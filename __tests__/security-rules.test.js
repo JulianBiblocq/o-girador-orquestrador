@@ -746,17 +746,25 @@ describe('Sécurité Firestore — Isolation Multi-Tenant & Événements', () =>
           visibility: 'group'
         }));
 
-        // Simple élève : refusé en visibilité de groupe, autorisé en visibilité private
+        // Simple élève : refusé en visibilité de groupe, autorisé en visibilité private (sans groupId sur /presets)
         await assertFails(eleveDb.doc(`${col}/eleve_group_forbid`).set({
           name: 'Brouillon Public Interdit',
           ownerId: 'simple_eleve',
           groupId: 'maracatu_sol',
           visibility: 'group'
         }));
+        if (col === 'presets') {
+          await assertFails(eleveDb.doc(`${col}/eleve_private_with_group_forbid`).set({
+            name: 'Brouillon Avec Groupe Interdit',
+            ownerId: 'simple_eleve',
+            groupId: 'maracatu_sol',
+            visibility: 'private'
+          }));
+        }
         await assertSucceeds(eleveDb.doc(`${col}/eleve_private_ok`).set({
           name: 'Brouillon Personnel',
           ownerId: 'simple_eleve',
-          groupId: 'maracatu_sol',
+          groupId: col === 'presets' ? '' : 'maracatu_sol',
           visibility: 'private'
         }));
       }
@@ -806,6 +814,301 @@ describe('Sécurité Firestore — Isolation Multi-Tenant & Événements', () =>
         await assertSucceeds(coauthor1Db.doc(`${col}/doc_coauthor_1`).delete());
         await assertSucceeds(mestreDb.doc(`${col}/doc_legacy_empty_owner`).delete());
       }
+    });
+  });
+
+  describe('Étape 2 (v1.1.3) — safeLower anti-crash null, Super-Admin & isShowcase, Quotas Brouillons & Essai 7 collections', () => {
+    const CREATIVE_COLLECTIONS = ['presets', 'patterns', 'sections', 'exercises', 'balancos', 'dispositions', 'toada_packs'];
+
+    it('Anti-crash null.lower() & distinction create vs update/delete sur groupId null', async () => {
+      await testEnv.withSecurityRulesDisabled(async (context) => {
+        const db = context.firestore();
+        await db.doc('users/free_null_group').set({
+          role: 'eleve',
+          groupId: null
+        });
+        await db.doc('users/mestre_null_group').set({
+          role: 'mestre',
+          groupId: null
+        });
+        await db.doc('users/mestre_cordao').set({
+          role: 'mestre',
+          groupId: 'cordao'
+        });
+        await db.doc('events/event_sam').set({
+          groupId: 'samambaia',
+          title: 'Répétition Samambaia'
+        });
+        await db.doc('documents/doc_null_group').set({
+          groupId: null,
+          titre: 'Brouillon sans groupe',
+          isPublic: false
+        });
+        await db.doc('presets/preset_null_group').set({
+          name: 'Brouillon Solo',
+          ownerId: 'free_null_group',
+          groupId: null,
+          mestreId: null,
+          visibility: 'private'
+        });
+      });
+
+      const freeNullDb = testEnv.authenticatedContext('free_null_group').firestore();
+      const mestreNullDb = testEnv.authenticatedContext('mestre_null_group').firestore();
+      const cordaoMestreDb = testEnv.authenticatedContext('mestre_cordao').firestore();
+
+      // Aucun crash sur évaluation de groupId: null (lecture refusée proprement sur autre groupe / doc privé)
+      await assertFails(freeNullDb.doc('events/event_sam').get());
+      await assertFails(freeNullDb.doc('documents/doc_null_group').get());
+
+      // L'auteur avec groupId: null met à jour et lit son propre brouillon ayant groupId: null sans crash null.lower()
+      await assertSucceeds(freeNullDb.doc('presets/preset_null_group').get());
+      await assertSucceeds(freeNullDb.doc('presets/preset_null_group').update({ name: 'Brouillon Solo v2' }));
+      await assertSucceeds(mestreNullDb.doc('presets/mestre_private_null').set({
+        name: 'Brouillon Mestre Sans Groupe',
+        ownerId: 'mestre_null_group',
+        groupId: null,
+        visibility: 'private'
+      }));
+
+      // Un Mestre d'un groupe A ne peut ni créer un preset usurpant un groupe B sur create (resource == null), ni écraser le brouillon privé sans groupe d'autrui
+      await assertFails(cordaoMestreDb.doc('presets/spoof_sam').set({
+        name: 'Usurpation Groupe Create',
+        ownerId: 'mestre_cordao',
+        groupId: 'samambaia',
+        visibility: 'group'
+      }));
+      await assertFails(cordaoMestreDb.doc('presets/preset_null_group').update({ name: 'Piratage Brouillon Privé' }));
+      await assertFails(cordaoMestreDb.doc('presets/preset_null_group').delete());
+    });
+
+    it('Super-Admin & Verrou isShowcase sur /presets/{presetId}', async () => {
+      await testEnv.withSecurityRulesDisabled(async (context) => {
+        const db = context.firestore();
+        await db.doc('users/role_admin_user').set({ role: 'admin', groupId: null });
+        await db.doc('users/mestre_standard').set({ role: 'mestre', groupId: 'maracatu_sol' });
+        await db.doc('users/solo_premium').set({ role: 'eleve', isPremium: true, subscriptionStatus: 'active' });
+        await db.doc('presets/mestre_existing').set({
+          name: 'Baque du Groupe',
+          ownerId: 'mestre_standard',
+          groupId: 'maracatu_sol',
+          visibility: 'public',
+          isShowcase: false
+        });
+      });
+
+      const hardcodedSuperAdminDb = testEnv.authenticatedContext('iA0SweEHyOPzAPGIDVZdeKAV2mk1').firestore();
+      const roleAdminDb = testEnv.authenticatedContext('role_admin_user').firestore();
+      const mestreDb = testEnv.authenticatedContext('mestre_standard').firestore();
+      const soloDb = testEnv.authenticatedContext('solo_premium').firestore();
+
+      // Non-Super-Admin : interdiction de créer avec isShowcase == true ou de toucher à la clé isShowcase sur update
+      await assertFails(mestreDb.doc('presets/forged_showcase_1').set({
+        name: 'Fausse Vitrine Mestre',
+        ownerId: 'mestre_standard',
+        groupId: 'maracatu_sol',
+        visibility: 'public',
+        isShowcase: true
+      }));
+      await assertFails(soloDb.doc('presets/forged_showcase_2').set({
+        name: 'Fausse Vitrine Solo',
+        ownerId: 'solo_premium',
+        groupId: null,
+        visibility: 'public',
+        isShowcase: true
+      }));
+      await assertFails(mestreDb.doc('presets/mestre_existing').update({ isShowcase: true }));
+
+      // Super-Admin (UID officiel & role admin) : autorisé à créer, basculer isShowcase et supprimer sur les 7 collections
+      await assertSucceeds(hardcodedSuperAdminDb.doc('presets/official_showcase').set({
+        name: 'Baque Vitrine Découverte',
+        ownerId: 'iA0SweEHyOPzAPGIDVZdeKAV2mk1',
+        visibility: 'admin_global',
+        isShowcase: true
+      }));
+      await assertSucceeds(roleAdminDb.doc('presets/mestre_existing').update({
+        isShowcase: true,
+        visibility: 'admin_global'
+      }));
+      await assertFails(mestreDb.doc('presets/mestre_existing').update({ isShowcase: false }));
+      await assertSucceeds(mestreDb.doc('presets/mestre_existing').update({ name: 'Baque du Groupe Renommé' }));
+    });
+
+    it('Quotas Brouillons Privés vs Co-Auteurs & Abonnés Solo sur /presets/{presetId}', async () => {
+      await testEnv.withSecurityRulesDisabled(async (context) => {
+        const db = context.firestore();
+        await db.doc('users/free_user').set({ role: 'visiteur' });
+        await db.doc('users/solo_sub').set({ role: 'eleve', subscriptionStatus: 'active', isPremium: true });
+        await db.doc('users/group_coauthor').set({
+          role: 'eleve',
+          groupId: 'nacao_aurora',
+          canWriteSequenciador: true
+        });
+        await db.doc('presets/mestre_aurora').set({
+          name: 'Hymne Officiel Aurora',
+          ownerId: 'mestre_aurora_uid',
+          groupId: 'nacao_aurora',
+          visibility: 'mestre_group'
+        });
+      });
+
+      const freeDb = testEnv.authenticatedContext('free_user').firestore();
+      const soloDb = testEnv.authenticatedContext('solo_sub').firestore();
+      const coauthorDb = testEnv.authenticatedContext('group_coauthor').firestore();
+
+      // Inscrit gratuit : uniquement ownerId == uid, visibility == 'private', groupId vide/null, isShowcase != true
+      await assertFails(freeDb.doc('presets/free_public').set({
+        name: 'Tentative Publique',
+        ownerId: 'free_user',
+        groupId: null,
+        visibility: 'public'
+      }));
+      await assertFails(freeDb.doc('presets/free_with_group').set({
+        name: 'Tentative Groupe',
+        ownerId: 'free_user',
+        groupId: 'nacao_aurora',
+        visibility: 'private'
+      }));
+      await assertSucceeds(freeDb.doc('presets/free_draft_1').set({
+        name: 'Mon Brouillon 1',
+        ownerId: 'free_user',
+        groupId: null,
+        visibility: 'private'
+      }));
+      // Interdiction d'escalader visibility ou groupId lors d'un update
+      await assertFails(freeDb.doc('presets/free_draft_1').update({ visibility: 'public' }));
+      await assertFails(freeDb.doc('presets/free_draft_1').update({ groupId: 'nacao_aurora' }));
+      await assertSucceeds(freeDb.doc('presets/free_draft_1').update({ name: 'Mon Brouillon 1 Edité' }));
+
+      // Abonné Solo actif : peut créer et mettre à jour ses presets publics/privés sans usurper un groupe tiers
+      await assertSucceeds(soloDb.doc('presets/solo_pub_1').set({
+        name: 'Création Solo Publique',
+        ownerId: 'solo_sub',
+        groupId: null,
+        visibility: 'public'
+      }));
+      await assertSucceeds(soloDb.doc('presets/solo_pub_1').update({ name: 'Création Solo v2' }));
+      await assertFails(soloDb.doc('presets/solo_spoof_group').set({
+        name: 'Intrusion Groupe',
+        ownerId: 'solo_sub',
+        groupId: 'nacao_aurora',
+        visibility: 'mestre_group'
+      }));
+
+      // Co-auteur : crée et met à jour ses propres créations, mais ne peut ni écraser ni supprimer celle du Mestre
+      await assertSucceeds(coauthorDb.doc('presets/coauthor_piece').set({
+        name: 'Arrangement Co-Auteur',
+        ownerId: 'group_coauthor',
+        groupId: 'nacao_aurora',
+        visibility: 'mestre_group'
+      }));
+      await assertSucceeds(coauthorDb.doc('presets/coauthor_piece').update({ name: 'Arrangement Co-Auteur v2' }));
+      await assertFails(coauthorDb.doc('presets/mestre_aurora').update({ name: 'Écrasement Interdit' }));
+      await assertFails(coauthorDb.doc('presets/mestre_aurora').delete());
+    });
+
+    it('Périodes d\'essai isTrialActive() sur les 7 collections créatives & droits /toada_packs (pro + co-auteurs)', async () => {
+      const futureMs = Date.now() + 1000 * 60 * 60 * 24 * 10;
+      const pastMs = Date.now() - 1000 * 60 * 60 * 24 * 5;
+
+      await testEnv.withSecurityRulesDisabled(async (context) => {
+        const db = context.firestore();
+        await db.doc('users/pro_trial_active').set({
+          role: 'pro',
+          groupId: 'guest-pro',
+          trialEndDateMs: futureMs
+        });
+        await db.doc('users/pro_trial_expired').set({
+          role: 'pro',
+          groupId: 'guest-pro',
+          trialEndDateMs: pastMs
+        });
+        await db.doc('users/mestre_expired_then_subscribed').set({
+          role: 'mestre',
+          groupId: 'nacao_aurora',
+          trialEndDateMs: pastMs,
+          subscriptionStatus: 'active'
+        });
+        await db.doc('users/vocal_coauthor').set({
+          role: 'membre',
+          groupId: 'nacao_aurora',
+          canWriteCantador: true
+        });
+        await db.doc('users/seq_coauthor').set({
+          role: 'membre',
+          groupId: 'nacao_aurora',
+          canWriteSequenciador: true
+        });
+        await db.doc('users/mestre_aurora').set({
+          role: 'mestre',
+          groupId: 'nacao_aurora'
+        });
+
+        for (const col of CREATIVE_COLLECTIONS) {
+          await db.doc(`${col}/existing_expired_doc`).set({
+            name: 'Doc Gelé',
+            title: 'Doc Gelé',
+            ownerId: 'pro_trial_expired',
+            groupId: 'guest-pro',
+            visibility: 'private'
+          });
+        }
+        await db.doc('toada_packs/official_mestre_pack').set({
+          title: 'Loa Officielle du Mestre',
+          groupId: 'nacao_aurora'
+        });
+      });
+
+      const proActiveDb = testEnv.authenticatedContext('pro_trial_active').firestore();
+      const proExpiredDb = testEnv.authenticatedContext('pro_trial_expired').firestore();
+      const mestreResubDb = testEnv.authenticatedContext('mestre_expired_then_subscribed').firestore();
+      const vocalCoauthorDb = testEnv.authenticatedContext('vocal_coauthor').firestore();
+      const seqCoauthorDb = testEnv.authenticatedContext('seq_coauthor').firestore();
+      const mestreAuroraDb = testEnv.authenticatedContext('mestre_aurora').firestore();
+
+      // 1. Essai actif (rôle pro) : création autorisée sur les 7 collections (y compris toada_packs sans groupId)
+      for (const col of CREATIVE_COLLECTIONS) {
+        await assertSucceeds(proActiveDb.doc(`${col}/active_doc_1`).set({
+          name: 'Création Essai Actif',
+          title: 'Création Essai Actif',
+          ownerId: 'pro_trial_active',
+          ...(col === 'toada_packs' ? {} : { visibility: 'private', groupId: '' })
+        }));
+      }
+
+      // 2. Essai expiré : create, update et delete bloqués sur les 7 collections créatives
+      for (const col of CREATIVE_COLLECTIONS) {
+        await assertFails(proExpiredDb.doc(`${col}/blocked_new`).set({
+          name: 'Création Expirée',
+          title: 'Création Expirée',
+          ownerId: 'pro_trial_expired',
+          visibility: 'private',
+          groupId: ''
+        }));
+        await assertFails(proExpiredDb.doc(`${col}/existing_expired_doc`).update({ title: 'Modif Expirée' }));
+        await assertFails(proExpiredDb.doc(`${col}/existing_expired_doc`).delete());
+      }
+
+      // 3. Essai expiré mais abonné actif (subscriptionStatus == 'active') : débloqué
+      await assertSucceeds(mestreResubDb.doc('toada_packs/resub_pack').set({
+        title: 'Pack Réabonné',
+        groupId: 'nacao_aurora'
+      }));
+
+      // 4. Co-auteurs Cantador / Sequenciador sur /toada_packs : create & update dans leur groupe, delete interdit sur le pack du Mestre
+      await assertSucceeds(vocalCoauthorDb.doc('toada_packs/vocal_coauthor_pack').set({
+        title: 'Toada Puxador',
+        groupId: 'nacao_aurora'
+      }));
+      await assertSucceeds(seqCoauthorDb.doc('toada_packs/vocal_coauthor_pack').update({
+        title: 'Toada Puxador Harmonisée'
+      }));
+      await assertFails(vocalCoauthorDb.doc('toada_packs/foreign_pack').set({
+        title: 'Intrusion Autre Groupe',
+        groupId: 'samambaia'
+      }));
+      await assertFails(vocalCoauthorDb.doc('toada_packs/official_mestre_pack').delete());
+      await assertSucceeds(mestreAuroraDb.doc('toada_packs/official_mestre_pack').delete());
     });
   });
 });

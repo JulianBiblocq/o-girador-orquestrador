@@ -1,11 +1,11 @@
-import React from 'react';
-import { PlayCircle, Sparkles, ArrowRight, LayoutDashboard } from 'lucide-react';
+import React, { useState, useEffect } from 'react';
+import { PlayCircle, Sparkles, ArrowRight } from 'lucide-react';
 import universData from '../data/univers.json';
 import { useLanguage } from '../hooks/useLanguage';
-import { useState, useEffect } from 'react';
 import { useAuth } from '../hooks/useAuth';
 import { launchCrossApp } from '../utils/crossAppAuth';
 import { getEcosystemUrl, SAMAMBAIA_VITRINE_URL } from '../constants/ecosystemUrls';
+import { SHOW_DANCADOR } from '../constants/featureFlags';
 import { fetchHeroMetrics } from '../services/cmsService';
 
 export default function HeroSection({ 
@@ -92,7 +92,7 @@ export default function HeroSection({
           )}
         </div>
 
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4 pt-6 max-w-6xl mx-auto">
+        <div className={`grid grid-cols-2 sm:grid-cols-3 ${SHOW_DANCADOR ? 'lg:grid-cols-6' : 'lg:grid-cols-5'} gap-4 pt-6 max-w-6xl mx-auto`}>
           <a 
             href={getEcosystemUrl('organizador')} 
             onClick={(e) => handleAppLaunch(e, getEcosystemUrl('organizador'), "organizador")}
@@ -137,15 +137,13 @@ export default function HeroSection({
             <div className="text-xl font-black text-[#9a3412] font-cordel leading-tight">{getMetric('cantador', 'hero.metrics.cantador')}</div>
             <div className="text-xs text-gray-700 mt-2">{getMetric('cantadorSub', 'hero.metrics.cantadorSub')}</div>
           </a>
-          <a 
-            href={getEcosystemUrl('dancador')} 
-            onClick={(e) => handleAppLaunch(e, getEcosystemUrl('dancador'), "dancador")}
-            className={`p-4 bg-white/70 rounded-lg xilo-border text-center flex flex-col items-center justify-start hover:bg-white transition-all hover:scale-105 cursor-pointer ${launchingApp === 'dancador' ? 'opacity-50 animate-pulse' : ''}`}
-          >
-            <img src="/logos/dancador.png" alt="Dançador" className="w-14 h-14 mb-3 object-contain drop-shadow-md" />
-            <div className="text-xl font-black text-[#991b1b] font-cordel leading-tight">{getMetric('dancador', 'hero.metrics.dancador')}</div>
-            <div className="text-xs text-gray-700 mt-2">{getMetric('dancadorSub', 'hero.metrics.dancadorSub')}</div>
-          </a>
+          {SHOW_DANCADOR && (
+            <a href={getEcosystemUrl('dancador')} onClick={(e) => handleAppLaunch(e, getEcosystemUrl('dancador'), 'dancador')} className={`p-4 bg-white/70 rounded-lg xilo-border text-center flex flex-col items-center justify-start hover:bg-white transition-all hover:scale-105 cursor-pointer ${launchingApp === 'dancador' ? 'opacity-50 animate-pulse' : ''}`}>
+              <img src="/logos/dancador.png" alt="Dançador" className="w-14 h-14 mb-3 object-contain drop-shadow-md" />
+              <div className="text-xl font-black text-[#991b1b] font-cordel leading-tight">{getMetric('dancador', 'hero.metrics.dancador')}</div>
+              <div className="text-xs text-gray-700 mt-2">{getMetric('dancadorSub', 'hero.metrics.dancadorSub')}</div>
+            </a>
+          )}
           <a href={getEcosystemUrl('hub')} target="_blank" rel="noopener noreferrer" className="p-4 bg-white/70 rounded-lg xilo-border text-center flex flex-col items-center justify-start hover:bg-white transition-all hover:scale-105 cursor-pointer">
             <img src="/logos/orquestrador.png" alt="Orquestrador" className="w-14 h-14 mb-3 object-contain drop-shadow-md rounded-full border border-[#8b4513]/20" />
             <div className="text-xl font-black text-[#8b4513] font-cordel leading-tight">{getMetric('terreiro', 'hero.metrics.terreiro')}</div>

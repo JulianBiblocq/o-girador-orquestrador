@@ -3,6 +3,10 @@
  * Domaines de production OVH & cartographie stricte des ports locaux (5170..5178).
  */
 
+import { SHOW_AFINADOR, SHOW_DANCADOR } from './featureFlags';
+
+export { SHOW_AFINADOR, SHOW_DANCADOR };
+
 export const ECOSYSTEM_DOMAINS = Object.freeze({
   hub: 'https://www.o-girador.com',
   orquestrador: 'https://www.o-girador.com',
@@ -41,10 +45,10 @@ export const ECOSYSTEM_LOCAL_URLS = Object.freeze({
 export const DEFAULT_ECOSYSTEM_ACCESS = Object.freeze({
   vitrine: true,
   sequenciador: true,
-  dancador: true,
+  dancador: SHOW_DANCADOR,
   hub: true,
   cantador: true,
-  afinador: false,
+  afinador: SHOW_AFINADOR,
 });
 
 export const ECOSYSTEM_APPS_REGISTRY = Object.freeze({
@@ -52,9 +56,9 @@ export const ECOSYSTEM_APPS_REGISTRY = Object.freeze({
   sequenciador: { key: 'sequenciador', label: 'Sequenciador', port: 5174, enabled: true, comingSoon: false },
   organizador: { key: 'organizador', label: 'Organizador', port: 5175, enabled: true, comingSoon: false },
   mostrador: { key: 'mostrador', label: 'Mostrador', port: 5175, enabled: true, comingSoon: false },
-  dancador: { key: 'dancador', label: 'Dançador', port: 5176, enabled: true, comingSoon: false },
+  dancador: { key: 'dancador', label: 'Dançador', port: 5176, enabled: SHOW_DANCADOR, comingSoon: !SHOW_DANCADOR },
   cantador: { key: 'cantador', label: 'Cantador', port: 5177, enabled: true, comingSoon: false },
-  afinador: { key: 'afinador', label: 'Afinador', port: 5178, enabled: false, comingSoon: true },
+  afinador: { key: 'afinador', label: 'Afinador', port: 5178, enabled: SHOW_AFINADOR, comingSoon: true },
 });
 
 export function getEnabledEcosystemApps() {

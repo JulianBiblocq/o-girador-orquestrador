@@ -1,9 +1,9 @@
 import React, { useState } from 'react';
 import { Lock, Flame, Settings, Store } from 'lucide-react';
 import { getEcosystemUrl } from '../../constants/ecosystemUrls';
+import { SHOW_AFINADOR, SHOW_DANCADOR } from '../../constants/featureFlags';
 import MestreUpsellModal from './MestreUpsellModal';
 
-// Macaron neutre O Girador (repli par défaut)
 const NEUTRAL_BADGE = '/assets/badge-girador-neutre.png';
 
 /** Barre de navigation supérieure du Hub (App Switcher) */
@@ -73,7 +73,7 @@ export default function MestreTopBar({ associationData, activeTab, setActiveTab 
       textActive: 'text-white', textHover: 'group-hover:text-white', descTextActive: 'text-gray-300', descTextHover: 'group-hover:text-gray-300'
     },
     {
-      id: 'dancador', label: 'Dançador', desc: 'Studio Chorégraphique', iconUrl: '/logos/dancador.png', isOwned: hasPack('dancador'), url: getEcosystemUrl('dancador'),
+      id: 'dancador', label: 'Dançador', desc: 'Studio Chorégraphique', iconUrl: '/logos/dancador.png', isOwned: hasPack('dancador'), enabled: SHOW_DANCADOR, url: getEcosystemUrl('dancador'),
       colorActive: 'bg-[#b22222] border-[#8b0000]', colorHover: 'hover:bg-[#b22222] hover:border-[#8b0000]',
       textActive: 'text-white', textHover: 'group-hover:text-white', descTextActive: 'text-red-100', descTextHover: 'group-hover:text-red-100'
     },
@@ -99,7 +99,7 @@ export default function MestreTopBar({ associationData, activeTab, setActiveTab 
       ...goldStyle
     },
     {
-      id: 'afinador', label: 'Afinador', desc: 'Accordeur Acoustique', iconUrl: NEUTRAL_BADGE, isOwned: false, enabled: false, comingSoon: true, ...goldStyle
+      id: 'afinador', label: 'Afinador', desc: 'Accordeur Acoustique', iconUrl: NEUTRAL_BADGE, isOwned: false, enabled: SHOW_AFINADOR, comingSoon: true, ...goldStyle
     },
     {
       id: 'profile', label: 'Mon Espace', desc: 'Identité & Quotas', isIcon: true, isOwned: true,

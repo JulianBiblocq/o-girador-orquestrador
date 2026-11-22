@@ -10,38 +10,74 @@ service cloud.firestore {
       return request.auth != null;
     }
 
+    function safeLower(val) {
+      return val is string ? val.lower() : '';
+    }
+
     function getUserData() {
       return get(/databases/$(database)/documents/users/$(request.auth.uid)).data;
     }
 
+    function isTokenOrUidSystemAdmin() {
+      return request.auth.uid == 'iA0SweEHyOPzAPGIDVZdeKAV2mk1' ||
+        (request.auth.token.keys().hasAny(['isSystemAdmin']) && request.auth.token.isSystemAdmin == true) ||
+        (request.auth.token.keys().hasAny(['admin']) && request.auth.token.admin == true);
+    }
+
+    function isUserMapSystemAdmin(u) {
+      let r = safeLower(u.get('role', ''));
+      return u.get('isSystemAdmin', false) == true ||
+        r in ['super-admin', 'superadmin', 'admin'];
+    }
+
     function isSystemAdmin() {
       return isAuthenticated() && (
-        (request.auth.token.keys().hasAny(['isSystemAdmin']) && request.auth.token.isSystemAdmin == true) ||
-        (request.auth.token.keys().hasAny(['admin']) && request.auth.token.admin == true) ||
-        (exists(/databases/$(database)/documents/users/$(request.auth.uid)) && getUserData().get('isSystemAdmin', false) == true)
+        isTokenOrUidSystemAdmin() ||
+        (
+          exists(/databases/$(database)/documents/users/$(request.auth.uid)) &&
+          isUserMapSystemAdmin(getUserData())
+        )
       );
     }
 
-    // Vérifie l'isolation multi-tenant par groupe (hors sas d'attente onboarding non validé)
-    function isUserSameGroup(u) {
-      return resource == null || 
-        !resource.data.keys().hasAny(['groupId']) || (
-          u.get('isNew', false) != true &&
-          u.get('statutActuel', 'active') != 'pending' && (
-            resource.data.get('groupId', '').lower() == u.get('groupId', '').lower() ||
-            (
-              (u.get('groupId', '').lower() == 'samambaia' || u.get('mestreId', '') == 'iA0SweEHyOPzAPGIDVZdeKAV2mk1') &&
-              resource.data.get('groupId', '').lower() == 'samambaia'
-            )
+    function matchesUserGroupValue(u, rawGroupId) {
+      let docGrp = safeLower(rawGroupId);
+      let userGrp = safeLower(u.get('groupId', ''));
+      return u.get('isNew', false) != true &&
+        u.get('statutActuel', 'active') != 'pending' &&
+        docGrp != '' && (
+          docGrp == userGrp ||
+          (
+            (userGrp == 'samambaia' || u.get('mestreId', '') == 'iA0SweEHyOPzAPGIDVZdeKAV2mk1') &&
+            docGrp == 'samambaia'
           )
         );
+    }
+
+    // Vérifie l'isolation multi-tenant par groupe (hors sas d'attente onboarding non validé)
+    // Distingue strictement request.resource.data sur create (resource == null)
+    // et resource.data sur read/update/delete (resource != null).
+    function isUserSameGroup(u) {
+      return (
+        resource == null && (
+          !('resource' in request) ||
+          request.resource == null ||
+          !request.resource.data.keys().hasAny(['groupId']) ||
+          safeLower(request.resource.data.get('groupId', '')) == '' ||
+          matchesUserGroupValue(u, request.resource.data.get('groupId', ''))
+        )
+      ) || (
+        resource != null && (
+          !resource.data.keys().hasAny(['groupId']) ||
+          matchesUserGroupValue(u, resource.data.get('groupId', ''))
+        )
+      );
     }
 
     function isDocSameGroup() {
       return isAuthenticated() && (
         isSystemAdmin() || 
-        resource == null || 
-        !resource.data.keys().hasAny(['groupId']) ||
+        (resource == null && (!('resource' in request) || request.resource == null)) || 
         (
           exists(/databases/$(database)/documents/users/$(request.auth.uid)) &&
           isUserSameGroup(getUserData())
@@ -52,7 +88,7 @@ service cloud.firestore {
     function canReadGroupData() {
       return isAuthenticated() && (
         isSystemAdmin() || 
-        resource == null || 
+        (resource == null && (!('resource' in request) || request.resource == null)) || 
         (
           exists(/databases/$(database)/documents/users/$(request.auth.uid)) &&
           isUserSameGroup(getUserData())
@@ -60,13 +96,15 @@ service cloud.firestore {
       );
     }
 
-    function isUserAdminOrMestre(u) {
-      return (
-        u.get('role', '').lower() in ['mestre', 'super-admin', 'superadmin', 'admin', 'bureau', 'ca', 'secretaire'] ||
-        u.get('roleOfficiel', '').lower() in ['president', 'président', 'presidente', 'présidente', 'tresorier', 'trésorier', 'tresoriere', 'trésorière', 'secretaire', 'secrétaire', 'bureau', 'ca'] ||
+    function hasAdminOrMestreRoleOrTag(u) {
+      let role = safeLower(u.get('role', ''));
+      let roleOff = safeLower(u.get('roleOfficiel', ''));
+      let tags = u.get('tags', []);
+      return role in ['mestre', 'super-admin', 'superadmin', 'admin', 'bureau', 'ca', 'secretaire'] ||
+        roleOff in ['president', 'président', 'presidente', 'présidente', 'tresorier', 'trésorier', 'tresoriere', 'trésorière', 'secretaire', 'secrétaire', 'bureau', 'ca'] ||
         u.get('isSystemAdmin', false) == true ||
         u.get('hasAccessLogistique', false) == true ||
-        (u.get('tags', []) is list && u.get('tags', []).hasAny([
+        (tags is list && tags.hasAny([
           'Bureau', 'bureau', 'Président', 'président', 'President', 'president', 'Présidente', 'présidente', 'Presidente',
           'Trésorier', 'trésorier', 'Tresorier', 'Trésorière', 'trésorière', 'Tresoriere',
           'Secrétaire', 'secrétaire', 'Secretaire', 'Secrétariat', 'secrétariat', 'Secretariat',
@@ -75,8 +113,11 @@ service cloud.firestore {
           'CA', 'ca', 'C.A', 'c.a', 'C.A.', 'c.a.', 'Conseil d\'Administration', 'Conseil d\'administration', 'Direction', 'direction', 'Conseil', 'conseil',
           'Admin', 'admin', 'Administrateur', 'administrateur', 'Modérateur', 'modérateur', 'Moderateur', 'moderateur',
           'Mestre', 'mestre', 'Mestria', 'mestria'
-        ]))
-      ) && isUserSameGroup(u);
+        ]));
+    }
+
+    function isUserAdminOrMestre(u) {
+      return hasAdminOrMestreRoleOrTag(u) && isUserSameGroup(u);
     }
 
     function isAdminOrMestre() {
@@ -109,15 +150,13 @@ service cloud.firestore {
     }
 
     function isUserRequestSameGroup(u, targetGroupId) {
-      return targetGroupId != null &&
-        targetGroupId != '' &&
+      return safeLower(targetGroupId) != '' && (
+        safeLower(targetGroupId) == safeLower(u.get('groupId', '')) ||
         (
-          targetGroupId.lower() == u.get('groupId', '').lower() ||
-          (
-            (u.get('groupId', '').lower() == 'samambaia' || u.get('mestreId', '') == 'iA0SweEHyOPzAPGIDVZdeKAV2mk1') &&
-            targetGroupId.lower() == 'samambaia'
-          )
-        );
+          (safeLower(u.get('groupId', '')) == 'samambaia' || u.get('mestreId', '') == 'iA0SweEHyOPzAPGIDVZdeKAV2mk1') &&
+          safeLower(targetGroupId) == 'samambaia'
+        )
+      );
     }
 
     function isRequestSameGroup(targetGroupId) {
@@ -131,17 +170,16 @@ service cloud.firestore {
     }
 
     function isExistingAssociationGroup(targetGroupId) {
-      return targetGroupId != null && targetGroupId != '' && (
-        targetGroupId.lower() == 'samambaia' ||
+      return safeLower(targetGroupId) != '' && (
+        safeLower(targetGroupId) == 'samambaia' ||
         exists(/databases/$(database)/documents/associations/$(targetGroupId)) ||
-        exists(/databases/$(database)/documents/associations/$(targetGroupId.lower()))
+        exists(/databases/$(database)/documents/associations/$(safeLower(targetGroupId)))
       );
     }
 
     function canSelfAssignUserGroup(targetGroupId) {
-      return targetGroupId == null ||
-        targetGroupId == '' ||
-        targetGroupId.lower() in ['demo', 'demo_group', 'maracatu-na-chuva'] ||
+      return safeLower(targetGroupId) == '' ||
+        safeLower(targetGroupId) in ['demo', 'demo_group', 'maracatu-na-chuva'] ||
         !isExistingAssociationGroup(targetGroupId) ||
         (
           request.resource.data.get('onboardingCompleted', false) == true &&
@@ -151,13 +189,13 @@ service cloud.firestore {
         ) ||
         (
           'email' in request.auth.token &&
-          request.auth.token.email != null && (
-            exists(/databases/$(database)/documents/pending_payments/$(request.auth.token.email.lower())) ||
+          safeLower(request.auth.token.email) != '' && (
+            exists(/databases/$(database)/documents/pending_payments/$(safeLower(request.auth.token.email))) ||
             (
-              request.resource.data.get('reconciledFromDocId', '') != '' &&
+              safeLower(request.resource.data.get('reconciledFromDocId', '')) != '' &&
               exists(/databases/$(database)/documents/users/$(request.resource.data.reconciledFromDocId)) &&
-              get(/databases/$(database)/documents/users/$(request.resource.data.reconciledFromDocId)).data.get('email', '').lower() == request.auth.token.email.lower() &&
-              get(/databases/$(database)/documents/users/$(request.resource.data.reconciledFromDocId)).data.get('groupId', '').lower() == targetGroupId.lower()
+              safeLower(get(/databases/$(database)/documents/users/$(request.resource.data.reconciledFromDocId)).data.get('email', '')) == safeLower(request.auth.token.email) &&
+              safeLower(get(/databases/$(database)/documents/users/$(request.resource.data.reconciledFromDocId)).data.get('groupId', '')) == safeLower(targetGroupId)
             )
           )
         ) ||
@@ -174,7 +212,7 @@ service cloud.firestore {
         resource.data.get('publierSurVitrine', false) == true ||
         resource.data.get('isShowcase', false) == true ||
         resource.data.get('visibility', '') in ['public', 'admin_global'] ||
-        resource.data.get('groupId', '').lower() in ['demo', 'demo_group', 'maracatu-na-chuva']
+        safeLower(resource.data.get('groupId', '')) in ['demo', 'demo_group', 'maracatu-na-chuva']
       );
     }
 
@@ -185,44 +223,219 @@ service cloud.firestore {
         getUserData().get('tags', []).hasAny(tagList);
     }
 
-    // Vérifie si un Mestre à l'essai est encore dans sa période d'évaluation active
-    function isTrialActive() {
-      return !exists(/databases/$(database)/documents/users/$(request.auth.uid)) ||
-        !getUserData().keys().hasAny(['trialEndDateMs']) ||
-        getUserData().trialEndDateMs == null ||
-        request.time.toMillis() < getUserData().trialEndDateMs ||
-        getUserData().get('paymentStatus', '') == 'paid' ||
-        isSystemAdmin();
+    function isUserMapTrialActive(hasUser, u) {
+      return !hasUser ||
+        !u.keys().hasAny(['trialEndDateMs']) ||
+        u.trialEndDateMs == null ||
+        request.time.toMillis() <= u.trialEndDateMs ||
+        u.get('paymentStatus', '') == 'paid' ||
+        u.get('isPremium', false) == true ||
+        u.get('subscriptionStatus', '') == 'active';
     }
 
-    // Utilisé par le Séquenceur pour autoriser les élèves d'un même mestre
+    // Vérifie si un Mestre à l'essai est encore dans sa période d'évaluation active ou abonné actif
+    function isTrialActive() {
+      return isSystemAdmin() ||
+        !exists(/databases/$(database)/documents/users/$(request.auth.uid)) ||
+        isUserMapTrialActive(true, getUserData());
+    }
+
+    function isUserMapSoloOrPro(hasUser, u) {
+      let role = safeLower(u.get('role', ''));
+      let plan = safeLower(u.get('plan', ''));
+      let planType = safeLower(u.get('planType', ''));
+      return hasUser && (
+        u.get('isPremium', false) == true ||
+        safeLower(u.get('subscriptionStatus', '')) == 'active' ||
+        role == 'pro' ||
+        plan in ['solo', 'pro', 'createur', 'integrale'] ||
+        planType in ['solo', 'pro', 'createur', 'integrale', 'permanent']
+      );
+    }
+
+    // Utilisé par le Sequenciador pour autoriser les élèves d'un même mestre
     function isSameGroup(docMestreId) {
       return isAuthenticated() &&
-        docMestreId != null &&
-        docMestreId != '' &&
-        exists(/databases/$(database)/documents/users/$(request.auth.uid)) &&
-        (
+        safeLower(docMestreId) != '' &&
+        exists(/databases/$(database)/documents/users/$(request.auth.uid)) && (
           getUserData().get('mestreId', '') == docMestreId ||
           (
-            (getUserData().get('groupId', '').lower() == 'samambaia' || getUserData().get('mestreId', '') == 'iA0SweEHyOPzAPGIDVZdeKAV2mk1') &&
-            (docMestreId == 'iA0SweEHyOPzAPGIDVZdeKAV2mk1' || docMestreId == 'Samambaia' || docMestreId == 'samambaia' || docMestreId.lower() == 'samambaia' || docMestreId == 'pFAmvjJWGtaWV0a6i9JcReuiyTJ2')
+            (safeLower(getUserData().get('groupId', '')) == 'samambaia' || getUserData().get('mestreId', '') == 'iA0SweEHyOPzAPGIDVZdeKAV2mk1') &&
+            (docMestreId == 'iA0SweEHyOPzAPGIDVZdeKAV2mk1' || safeLower(docMestreId) == 'samambaia' || docMestreId == 'pFAmvjJWGtaWV0a6i9JcReuiyTJ2')
           )
         );
     }
 
-    // Vérifie si l'utilisateur est co-auteur dans le même groupe pour le Séquenceur
+    // Vérifie si l'utilisateur est co-auteur dans le même groupe pour le Sequenciador
     function isCoAuthorInSameGroup(docGroupId) {
       return isAuthenticated() &&
-        docGroupId != null &&
-        docGroupId != '' &&
+        safeLower(docGroupId) != '' &&
         exists(/databases/$(database)/documents/users/$(request.auth.uid)) &&
         getUserData().get('canWriteSequenciador', false) == true &&
-        (
-          getUserData().get('groupId', '').lower() == docGroupId.lower() ||
+        matchesUserGroupValue(getUserData(), docGroupId);
+    }
+
+    // Helpers optimisés (1 seul exists/get via let, <= 8 variables let) pour les 7 collections créatives
+    function canCreateSequenciadorDoc() {
+      let hasUser = isAuthenticated() && exists(/databases/$(database)/documents/users/$(request.auth.uid));
+      let u = hasUser ? getUserData() : {};
+      let reqOwner = request.resource.data.get('ownerId', '');
+      let reqGrp = safeLower(request.resource.data.get('groupId', ''));
+      let sameReqGrp = reqGrp == '' || (hasUser && matchesUserGroupValue(u, reqGrp));
+      return isAuthenticated() &&
+        isUserMapTrialActive(hasUser, u) && (
+          (hasUser && hasAdminOrMestreRoleOrTag(u) && sameReqGrp) ||
           (
-            (getUserData().get('groupId', '').lower() == 'samambaia' || getUserData().get('mestreId', '') == 'iA0SweEHyOPzAPGIDVZdeKAV2mk1') &&
-            docGroupId.lower() == 'samambaia'
+            request.auth.uid == reqOwner &&
+            safeLower(reqOwner) != '' && (
+              (hasUser && u.get('canWriteSequenciador', false) == true && reqGrp != '' && matchesUserGroupValue(u, reqGrp)) ||
+              (isUserMapSoloOrPro(hasUser, u) && sameReqGrp) ||
+              request.resource.data.get('visibility', 'private') == 'private'
+            )
           )
+        );
+    }
+
+    function canUpdateSequenciadorDoc() {
+      let hasUser = isAuthenticated() && exists(/databases/$(database)/documents/users/$(request.auth.uid));
+      let u = hasUser ? getUserData() : {};
+      let resOwner = resource.data.get('ownerId', '');
+      let resMestre = resource.data.get('mestreId', '');
+      let resGrp = safeLower(resource.data.get('groupId', ''));
+      let reqGrp = safeLower(request.resource.data.get('groupId', ''));
+      let sameReqGrp = reqGrp == '' || (hasUser && matchesUserGroupValue(u, reqGrp));
+      return isAuthenticated() &&
+        isUserMapTrialActive(hasUser, u) && (
+          (
+            hasUser && hasAdminOrMestreRoleOrTag(u) &&
+            ((resGrp != '' && matchesUserGroupValue(u, resGrp)) || (resGrp == '' && (resOwner == request.auth.uid || resMestre == request.auth.uid))) &&
+            sameReqGrp
+          ) ||
+          (request.auth.uid == resMestre && safeLower(resMestre) != '') ||
+          (request.auth.uid == resOwner && safeLower(resOwner) != '')
+        );
+    }
+
+    function canDeleteSequenciadorDoc() {
+      let hasUser = isAuthenticated() && exists(/databases/$(database)/documents/users/$(request.auth.uid));
+      let u = hasUser ? getUserData() : {};
+      let resOwner = resource.data.get('ownerId', '');
+      let resMestre = resource.data.get('mestreId', '');
+      let resGrp = safeLower(resource.data.get('groupId', ''));
+      return isAuthenticated() &&
+        isUserMapTrialActive(hasUser, u) && (
+          (
+            hasUser && hasAdminOrMestreRoleOrTag(u) &&
+            ((resGrp != '' && matchesUserGroupValue(u, resGrp)) || (resGrp == '' && (resOwner == request.auth.uid || resMestre == request.auth.uid)))
+          ) ||
+          (request.auth.uid == resMestre && safeLower(resMestre) != '') ||
+          (request.auth.uid == resOwner && safeLower(resOwner) != '')
+        );
+    }
+
+    function canCreatePresetDoc() {
+      let hasUser = isAuthenticated() && exists(/databases/$(database)/documents/users/$(request.auth.uid));
+      let u = hasUser ? getUserData() : {};
+      let reqOwner = request.resource.data.get('ownerId', '');
+      let reqGrp = safeLower(request.resource.data.get('groupId', ''));
+      let sameReqGrp = reqGrp == '' || (hasUser && matchesUserGroupValue(u, reqGrp));
+      return isAuthenticated() &&
+        isUserMapTrialActive(hasUser, u) &&
+        request.resource.data.get('isShowcase', false) != true && (
+          (hasUser && hasAdminOrMestreRoleOrTag(u) && sameReqGrp) ||
+          (
+            request.auth.uid == reqOwner &&
+            safeLower(reqOwner) != '' && (
+              (hasUser && u.get('canWriteSequenciador', false) == true && reqGrp != '' && matchesUserGroupValue(u, reqGrp)) ||
+              (isUserMapSoloOrPro(hasUser, u) && sameReqGrp) ||
+              (request.resource.data.get('visibility', '') == 'private' && reqGrp == '')
+            )
+          )
+        );
+    }
+
+    function canUpdatePresetDoc() {
+      let hasUser = isAuthenticated() && exists(/databases/$(database)/documents/users/$(request.auth.uid));
+      let u = hasUser ? getUserData() : {};
+      let resOwner = resource.data.get('ownerId', '');
+      let resMestre = resource.data.get('mestreId', '');
+      let resGrp = safeLower(resource.data.get('groupId', ''));
+      let reqGrp = safeLower(request.resource.data.get('groupId', ''));
+      let sameResGrp = resGrp != '' && hasUser && matchesUserGroupValue(u, resGrp);
+      let sameReqGrp = reqGrp == '' || (hasUser && matchesUserGroupValue(u, reqGrp));
+      return isAuthenticated() &&
+        isUserMapTrialActive(hasUser, u) &&
+        !request.resource.data.diff(resource.data).affectedKeys().hasAny(['isShowcase']) && (
+          (
+            hasUser && hasAdminOrMestreRoleOrTag(u) &&
+            (sameResGrp || (resGrp == '' && (resOwner == request.auth.uid || resMestre == request.auth.uid))) &&
+            sameReqGrp
+          ) ||
+          (request.auth.uid == resMestre && safeLower(resMestre) != '') ||
+          (
+            request.auth.uid == resOwner &&
+            safeLower(resOwner) != '' &&
+            request.resource.data.get('ownerId', '') == request.auth.uid && (
+              (hasUser && u.get('canWriteSequenciador', false) == true && (resGrp == '' || sameResGrp) && reqGrp != '' && matchesUserGroupValue(u, reqGrp)) ||
+              (isUserMapSoloOrPro(hasUser, u) && sameReqGrp) ||
+              (request.resource.data.get('visibility', '') == 'private' && reqGrp == '' && request.resource.data.get('isShowcase', false) != true)
+            )
+          )
+        );
+    }
+
+    function canCreateToadaPackDoc() {
+      let hasUser = isAuthenticated() && exists(/databases/$(database)/documents/users/$(request.auth.uid));
+      let u = hasUser ? getUserData() : {};
+      let reqGrp = safeLower(request.resource.data.get('groupId', ''));
+      let reqOwner = request.resource.data.get('ownerId', '');
+      let sameReqGrp = reqGrp == '' || (hasUser && matchesUserGroupValue(u, reqGrp));
+      let isMestreOrPro = hasUser && (hasAdminOrMestreRoleOrTag(u) || isUserMapSoloOrPro(hasUser, u)) && sameReqGrp;
+      let isCoAuth = hasUser &&
+        (u.get('canWriteCantador', false) == true || u.get('canWriteSequenciador', false) == true) &&
+        reqGrp != '' &&
+        matchesUserGroupValue(u, reqGrp) &&
+        (safeLower(reqOwner) == '' || reqOwner == request.auth.uid);
+      return isAuthenticated() &&
+        isUserMapTrialActive(hasUser, u) &&
+        (isMestreOrPro || isCoAuth);
+    }
+
+    function canUpdateToadaPackDoc() {
+      let hasUser = isAuthenticated() && exists(/databases/$(database)/documents/users/$(request.auth.uid));
+      let u = hasUser ? getUserData() : {};
+      let resGrp = safeLower(resource.data.get('groupId', ''));
+      let reqGrp = safeLower(request.resource.data.get('groupId', ''));
+      let resOwner = resource.data.get('ownerId', '');
+      let sameResGrp = resGrp == '' || (hasUser && matchesUserGroupValue(u, resGrp));
+      let sameReqGrp = reqGrp == '' || (hasUser && matchesUserGroupValue(u, reqGrp));
+      let isMestreOrPro = hasUser && (hasAdminOrMestreRoleOrTag(u) || isUserMapSoloOrPro(hasUser, u)) &&
+        sameResGrp &&
+        sameReqGrp &&
+        (resGrp != '' || safeLower(resOwner) == '' || resOwner == request.auth.uid);
+      let isCoAuth = hasUser &&
+        (u.get('canWriteCantador', false) == true || u.get('canWriteSequenciador', false) == true) &&
+        resGrp != '' &&
+        matchesUserGroupValue(u, resGrp) &&
+        (reqGrp == '' || matchesUserGroupValue(u, reqGrp));
+      return isAuthenticated() &&
+        isUserMapTrialActive(hasUser, u) &&
+        (isMestreOrPro || isCoAuth);
+    }
+
+    function canDeleteToadaPackDoc() {
+      let hasUser = isAuthenticated() && exists(/databases/$(database)/documents/users/$(request.auth.uid));
+      let u = hasUser ? getUserData() : {};
+      let resGrp = safeLower(resource.data.get('groupId', ''));
+      let resOwner = resource.data.get('ownerId', '');
+      let sameResGrp = resGrp == '' || (hasUser && matchesUserGroupValue(u, resGrp));
+      let isMestre = hasUser && hasAdminOrMestreRoleOrTag(u) &&
+        sameResGrp &&
+        (resGrp != '' || safeLower(resOwner) == '' || resOwner == request.auth.uid);
+      return isAuthenticated() &&
+        isUserMapTrialActive(hasUser, u) && (
+          isMestre ||
+          (safeLower(resOwner) != '' && resOwner == request.auth.uid)
         );
     }
 
@@ -284,7 +497,7 @@ service cloud.firestore {
     function isModerator() {
       return isAuthenticated() &&
         exists(/databases/$(database)/documents/users/$(request.auth.uid)) && (
-          getUserData().get('role', '').lower() in ['mestre', 'super-admin', 'admin', 'bureau', 'moderator'] ||
+          safeLower(getUserData().get('role', '')) in ['mestre', 'super-admin', 'admin', 'bureau', 'moderator'] ||
           getUserData().get('isSystemAdmin', false) == true ||
           (getUserData().keys().hasAny(['tags']) && 
            getUserData().tags.hasAny([
@@ -415,15 +628,15 @@ service cloud.firestore {
         ) ||
         // Autoriser la mise à jour par le mestre/admin sur son propre profil sans changement d'association non autorisé
         (request.auth.uid == userId && (
-          resource.data.get('role', '').lower() in ['mestre', 'admin', 'super-admin', 'superadmin']
+          safeLower(resource.data.get('role', '')) in ['mestre', 'admin', 'super-admin', 'superadmin']
         ) && (
           !request.resource.data.diff(resource.data).affectedKeys().hasAny(['groupId']) ||
-          resource.data.get('groupId', '').lower() == request.resource.data.get('groupId', '').lower()
+          safeLower(resource.data.get('groupId', '')) == safeLower(request.resource.data.get('groupId', ''))
         )) ||
         // Finalisation d'onboarding par le membre (sur document partiel préexistant ou première inscription)
         (request.auth.uid == userId && resource.data.get('onboardingCompleted', false) == false && (
           !request.resource.data.diff(resource.data).affectedKeys().hasAny(['groupId']) ||
-          resource.data.get('groupId', '').lower() == request.resource.data.get('groupId', '').lower() ||
+          safeLower(resource.data.get('groupId', '')) == safeLower(request.resource.data.get('groupId', '')) ||
           canSelfAssignUserGroup(request.resource.data.get('groupId', ''))
         ) && (
           (!request.resource.data.keys().hasAny(['isSystemAdmin']) || request.resource.data.isSystemAdmin == false) &&
@@ -444,7 +657,7 @@ service cloud.firestore {
             'paymentStatus', 'role', 'isSystemAdmin', 'hasAccessLogistique', 'canWriteSequenciador', 'canWriteDansador', 'canWriteOrchestrador'
           ]) && (
             !request.resource.data.diff(resource.data).affectedKeys().hasAny(['groupId']) ||
-            resource.data.get('groupId', '').lower() == request.resource.data.get('groupId', '').lower()
+            safeLower(resource.data.get('groupId', '')) == safeLower(request.resource.data.get('groupId', ''))
           )
         )) || (
           // Membres dépendants
@@ -531,65 +744,65 @@ service cloud.firestore {
       allow update: if isAdminOrMestre() || hasAnyTag(['Vitrine', 'Webmaster', 'Bureau', 'Président', 'President', 'Présidente', 'Presidente', 'CA']) || request.resource.data.diff(resource.data).affectedKeys().hasOnly(['vitrineViews']);
 
       match /private_settings/credentials {
-        allow read, write: if isAdminOrMestre() && getUserData().get('groupId', '').lower() == assocId.lower();
+        allow read, write: if isAdminOrMestre() && safeLower(getUserData().get('groupId', '')) == safeLower(assocId);
       }
 
       match /contacts_diffusion/{contactId} {
-        allow read, write: if isAuthenticated() && getUserData().get('groupId', '').lower() == assocId.lower();
+        allow read, write: if isAuthenticated() && safeLower(getUserData().get('groupId', '')) == safeLower(assocId);
       }
 
       match /blocNotes/{noteId} {
-        allow read, write: if isAdminOrMestre() && getUserData().get('groupId', '').lower() == assocId.lower();
+        allow read, write: if isAdminOrMestre() && safeLower(getUserData().get('groupId', '')) == safeLower(assocId);
       }
 
       match /rhythmMetadata/{rhythmId} {
         allow read: if isAuthenticated() && (
           isSystemAdmin() || 
-          getUserData().get('groupId', '').lower() == assocId.lower() ||
-          (assocId.lower() == 'samambaia' && getUserData().get('mestreId', '') == 'iA0SweEHyOPzAPGIDVZdeKAV2mk1')
+          safeLower(getUserData().get('groupId', '')) == safeLower(assocId) ||
+          (safeLower(assocId) == 'samambaia' && getUserData().get('mestreId', '') == 'iA0SweEHyOPzAPGIDVZdeKAV2mk1')
         );
-        allow write: if isAdminOrMestre() && getUserData().get('groupId', '').lower() == assocId.lower();
+        allow write: if isAdminOrMestre() && safeLower(getUserData().get('groupId', '')) == safeLower(assocId);
       }
 
       // Classeur central du répertoire de la troupe (morceaux de la saison, chantiers, archives)
       match /repertoire/{pieceId} {
         allow read: if isAuthenticated() && (
           isSystemAdmin() || 
-          getUserData().get('groupId', '').lower() == assocId.lower() ||
-          (assocId.lower() == 'samambaia' && getUserData().get('mestreId', '') == 'iA0SweEHyOPzAPGIDVZdeKAV2mk1')
+          safeLower(getUserData().get('groupId', '')) == safeLower(assocId) ||
+          (safeLower(assocId) == 'samambaia' && getUserData().get('mestreId', '') == 'iA0SweEHyOPzAPGIDVZdeKAV2mk1')
         );
-        allow write: if (isSystemAdmin() || getUserData().get('groupId', '').lower() == assocId.lower()) && canManageRepertoire();
+        allow write: if (isSystemAdmin() || safeLower(getUserData().get('groupId', '')) == safeLower(assocId)) && canManageRepertoire();
       }
 
       // Documents et fiches Varal de l'association (Toadas, fiches pédagogiques, culture)
       match /varal/{varalId} {
         allow read: if isAuthenticated() && (
           isSystemAdmin() || 
-          getUserData().get('groupId', '').lower() == assocId.lower() ||
-          (assocId.lower() == 'samambaia' && getUserData().get('mestreId', '') == 'iA0SweEHyOPzAPGIDVZdeKAV2mk1')
+          safeLower(getUserData().get('groupId', '')) == safeLower(assocId) ||
+          (safeLower(assocId) == 'samambaia' && getUserData().get('mestreId', '') == 'iA0SweEHyOPzAPGIDVZdeKAV2mk1')
         );
-        allow write: if (isSystemAdmin() || getUserData().get('groupId', '').lower() == assocId.lower()) && (canManageDocs() || canManageRepertoire() || isAdminOrMestre());
+        allow write: if (isSystemAdmin() || safeLower(getUserData().get('groupId', '')) == safeLower(assocId)) && (canManageDocs() || canManageRepertoire() || isAdminOrMestre());
       }
 
       // Fiches culturelles et ateliers sous l'association
       match /culture/{cultureId} {
         allow read: if isAuthenticated() && (
           isSystemAdmin() || 
-          getUserData().get('groupId', '').lower() == assocId.lower() ||
-          (assocId.lower() == 'samambaia' && getUserData().get('mestreId', '') == 'iA0SweEHyOPzAPGIDVZdeKAV2mk1')
+          safeLower(getUserData().get('groupId', '')) == safeLower(assocId) ||
+          (safeLower(assocId) == 'samambaia' && getUserData().get('mestreId', '') == 'iA0SweEHyOPzAPGIDVZdeKAV2mk1')
         );
-        allow write: if (isSystemAdmin() || getUserData().get('groupId', '').lower() == assocId.lower()) && (canManageDocs() || canManageRepertoire() || isAdminOrMestre());
+        allow write: if (isSystemAdmin() || safeLower(getUserData().get('groupId', '')) == safeLower(assocId)) && (canManageDocs() || canManageRepertoire() || isAdminOrMestre());
       }
 
       // Règles d'automatisation et de relances d'agenda de l'association
       match /automation_rules/{ruleId} {
-        allow read: if isAuthenticated() && (getUserData().get('groupId', '').lower() == assocId.lower() || isAdminOrMestre());
-        allow write: if isAuthenticated() && (isAdminOrMestre() || canManageEvents()) && (getUserData().get('groupId', '').lower() == assocId.lower() || request.auth.token.isSystemAdmin == true);
+        allow read: if isAuthenticated() && (safeLower(getUserData().get('groupId', '')) == safeLower(assocId) || isAdminOrMestre());
+        allow write: if isAuthenticated() && (isAdminOrMestre() || canManageEvents()) && (safeLower(getUserData().get('groupId', '')) == safeLower(assocId) || request.auth.token.isSystemAdmin == true);
       }
 
       // Traçabilité et historique des notifications de paiement HelloAsso
       match /helloasso_logs/{logId} {
-        allow read: if isAdminOrMestre() && getUserData().get('groupId', '').lower() == assocId.lower();
+        allow read: if isAdminOrMestre() && safeLower(getUserData().get('groupId', '')) == safeLower(assocId);
       }
     }
 
@@ -633,7 +846,7 @@ service cloud.firestore {
         allow read: if isAuthenticated() && (
           canReadGroupData() ||
           !resource.data.keys().hasAny(['groupId']) ||
-          resource.data.get('groupId', '').lower() == getUserData().get('groupId', '').lower()
+          (safeLower(resource.data.get('groupId', '')) != '' && safeLower(resource.data.get('groupId', '')) == safeLower(getUserData().get('groupId', '')))
         );
         allow create: if isAuthenticated() && request.resource.data.auteurId == request.auth.uid;
         allow update, delete: if isAuthenticated() && (
@@ -648,14 +861,15 @@ service cloud.firestore {
         // Lecture autorisée aux membres authentifiés appartenant au même groupe associatif
         allow read: if isAuthenticated() && (
           isSystemAdmin() ||
-          getUserData().get('groupId', '').lower() == get(/databases/$(database)/documents/events/$(event)).data.get('groupId', '').lower()
+          (safeLower(getUserData().get('groupId', '')) != '' && safeLower(getUserData().get('groupId', '')) == safeLower(get(/databases/$(database)/documents/events/$(event)).data.get('groupId', '')))
         );
 
         // Écriture (création, mise à jour, suppression) réservée aux Mestres / Admins / gestionnaires d'événements du groupe
         allow write: if isAuthenticated() && (
           isSystemAdmin() ||
           (
-            getUserData().get('groupId', '').lower() == get(/databases/$(database)/documents/events/$(event)).data.get('groupId', '').lower() &&
+            safeLower(getUserData().get('groupId', '')) != '' &&
+            safeLower(getUserData().get('groupId', '')) == safeLower(get(/databases/$(database)/documents/events/$(event)).data.get('groupId', '')) &&
             (isAdminOrMestre() || canManageEvents())
           )
         );
@@ -678,7 +892,7 @@ service cloud.firestore {
 
     match /transactions/{transaction} {
       allow read, write: if (canManageTreasury() || isAdminOrMestre()) && (
-        resource == null || getUserData().get('groupId', '').lower() == resource.data.get('groupId', '').lower()
+        resource == null || safeLower(getUserData().get('groupId', '')) == safeLower(resource.data.get('groupId', ''))
       );
     }
 
@@ -721,7 +935,7 @@ service cloud.firestore {
     match /pending_payments/{email} {
       allow read, delete: if isAuthenticated() && (
         isAdminOrMestre() ||
-        (request.auth.token.email != null && request.auth.token.email.lower() == email.lower())
+        (safeLower(request.auth.token.email) != '' && safeLower(request.auth.token.email) == safeLower(email))
       );
       allow create, update: if isAdminOrMestre();
     }
@@ -920,7 +1134,7 @@ service cloud.firestore {
           isSystemAdmin() ||
           isAdminOrMestre() ||
           isModerator() ||
-          get(/databases/$(database)/documents/forum/$(threadId)).data.get('groupId', '').lower() == getUserData().get('groupId', '').lower()
+          (safeLower(getUserData().get('groupId', '')) != '' && safeLower(get(/databases/$(database)/documents/forum/$(threadId)).data.get('groupId', '')) == safeLower(getUserData().get('groupId', '')))
         );
         allow create: if isAuthenticated() && (
           isSystemAdmin() ||
@@ -931,7 +1145,8 @@ service cloud.firestore {
               request.resource.data.get('senderId', '') == request.auth.uid ||
               request.resource.data.get('userId', '') == request.auth.uid
             ) &&
-            get(/databases/$(database)/documents/forum/$(threadId)).data.get('groupId', '').lower() == getUserData().get('groupId', '').lower()
+            safeLower(getUserData().get('groupId', '')) != '' &&
+            safeLower(get(/databases/$(database)/documents/forum/$(threadId)).data.get('groupId', '')) == safeLower(getUserData().get('groupId', ''))
           )
         );
         allow update: if isAuthenticated() && (
@@ -952,7 +1167,8 @@ service cloud.firestore {
           ) ||
           // Les participants peuvent interagir (réactions, lectures, sondages)
           (
-            get(/databases/$(database)/documents/forum/$(threadId)).data.get('groupId', '').lower() == getUserData().get('groupId', '').lower() &&
+            safeLower(getUserData().get('groupId', '')) != '' &&
+            safeLower(get(/databases/$(database)/documents/forum/$(threadId)).data.get('groupId', '')) == safeLower(getUserData().get('groupId', '')) &&
             request.resource.data.diff(resource.data).affectedKeys().hasOnly(['reactions', 'readBy', 'lectures', 'poll'])
           )
         );
@@ -972,7 +1188,7 @@ service cloud.firestore {
           isSystemAdmin() ||
           isAdminOrMestre() ||
           isModerator() ||
-          get(/databases/$(database)/documents/forum/$(threadId)).data.get('groupId', '').lower() == getUserData().get('groupId', '').lower()
+          (safeLower(getUserData().get('groupId', '')) != '' && safeLower(get(/databases/$(database)/documents/forum/$(threadId)).data.get('groupId', '')) == safeLower(getUserData().get('groupId', '')))
         );
         allow create: if isAuthenticated() && (
           isSystemAdmin() ||
@@ -983,7 +1199,8 @@ service cloud.firestore {
               request.resource.data.get('senderId', '') == request.auth.uid ||
               request.resource.data.get('userId', '') == request.auth.uid
             ) &&
-            get(/databases/$(database)/documents/forum/$(threadId)).data.get('groupId', '').lower() == getUserData().get('groupId', '').lower()
+            safeLower(getUserData().get('groupId', '')) != '' &&
+            safeLower(get(/databases/$(database)/documents/forum/$(threadId)).data.get('groupId', '')) == safeLower(getUserData().get('groupId', ''))
           )
         );
         allow update: if isAuthenticated() && (
@@ -1004,7 +1221,8 @@ service cloud.firestore {
           ) ||
           // Les participants peuvent interagir (réactions, lectures, sondages)
           (
-            get(/databases/$(database)/documents/forum/$(threadId)).data.get('groupId', '').lower() == getUserData().get('groupId', '').lower() &&
+            safeLower(getUserData().get('groupId', '')) != '' &&
+            safeLower(get(/databases/$(database)/documents/forum/$(threadId)).data.get('groupId', '')) == safeLower(getUserData().get('groupId', '')) &&
             request.resource.data.diff(resource.data).affectedKeys().hasOnly(['reactions', 'readBy', 'lectures', 'poll'])
           )
         );
@@ -1246,17 +1464,17 @@ service cloud.firestore {
 
     match /choreographies/{document} {
       allow read: if isAuthenticated();
-      allow write: if (isAdminOrMestre() || (getUserData().keys().hasAny(['canWriteDansador']) && getUserData().canWriteDansador == true)) && (resource == null || getUserData().get('groupId', '').lower() == resource.data.get('tenantId', '').lower() || getUserData().get('groupId', '').lower() == request.resource.data.get('tenantId', '').lower());
+      allow write: if isSystemAdmin() || ((isAdminOrMestre() || (getUserData().keys().hasAny(['canWriteDansador']) && getUserData().canWriteDansador == true)) && (resource == null || safeLower(getUserData().get('groupId', '')) == safeLower(resource.data.get('tenantId', '')) || safeLower(getUserData().get('groupId', '')) == safeLower(request.resource.data.get('tenantId', ''))));
     }
 
     match /steps/{document} {
       allow read: if isAuthenticated();
-      allow write: if (isAdminOrMestre() || (getUserData().keys().hasAny(['canWriteDansador']) && getUserData().canWriteDansador == true)) && (resource == null || getUserData().get('groupId', '').lower() == resource.data.get('tenantId', '').lower() || getUserData().get('groupId', '').lower() == request.resource.data.get('tenantId', '').lower());
+      allow write: if isSystemAdmin() || ((isAdminOrMestre() || (getUserData().keys().hasAny(['canWriteDansador']) && getUserData().canWriteDansador == true)) && (resource == null || safeLower(getUserData().get('groupId', '')) == safeLower(resource.data.get('tenantId', '')) || safeLower(getUserData().get('groupId', '')) == safeLower(request.resource.data.get('tenantId', ''))));
     }
 
     match /programs/{document} {
       allow read: if isAuthenticated();
-      allow write: if (isAdminOrMestre() || (getUserData().keys().hasAny(['canWriteDansador']) && getUserData().canWriteDansador == true)) && (resource == null || getUserData().get('groupId', '').lower() == resource.data.get('tenantId', '').lower() || getUserData().get('groupId', '').lower() == request.resource.data.get('tenantId', '').lower());
+      allow write: if isSystemAdmin() || ((isAdminOrMestre() || (getUserData().keys().hasAny(['canWriteDansador']) && getUserData().canWriteDansador == true)) && (resource == null || safeLower(getUserData().get('groupId', '')) == safeLower(resource.data.get('tenantId', '')) || safeLower(getUserData().get('groupId', '')) == safeLower(request.resource.data.get('tenantId', ''))));
     }
 
     match /user_dance_audio_files/{fileId} {
@@ -1297,127 +1515,52 @@ service cloud.firestore {
     // Balanços (Grooves, swing presets et micro-offsets)
     match /balancos/{balancoId} {
       allow read: if request.auth != null || (resource != null && resource.data.visibility == 'public');
-      allow create: if request.auth != null 
-                    && (isAdminOrMestre()
-                        || (request.auth.uid == request.resource.data.get('ownerId', '')
-                            && request.resource.data.get('ownerId', '') != ''
-                            && (isCoAuthorInSameGroup(request.resource.data.get('groupId', ''))
-                                || request.resource.data.get('visibility', 'private') == 'private')));
-      allow update: if request.auth != null 
-                    && (isAdminOrMestre()
-                        || request.auth.uid == resource.data.get('mestreId', '')
-                        || (request.auth.uid == resource.data.get('ownerId', '') && resource.data.get('ownerId', '') != ''));
-      allow delete: if request.auth != null 
-                    && (isAdminOrMestre()
-                        || request.auth.uid == resource.data.get('mestreId', '')
-                        || (request.auth.uid == resource.data.get('ownerId', '') && resource.data.get('ownerId', '') != ''));
+      allow create: if isSystemAdmin() || canCreateSequenciadorDoc();
+      allow update: if isSystemAdmin() || canUpdateSequenciadorDoc();
+      allow delete: if isSystemAdmin() || canDeleteSequenciadorDoc();
     }
 
     // Dispositions spatiales (Placement scène, cône acoustique, Toada)
     match /dispositions/{dispositionId} {
       allow read: if request.auth != null || (resource != null && resource.data.visibility == 'public');
-      allow create: if request.auth != null 
-                    && (isAdminOrMestre()
-                        || (request.auth.uid == request.resource.data.get('ownerId', '')
-                            && request.resource.data.get('ownerId', '') != ''
-                            && (isCoAuthorInSameGroup(request.resource.data.get('groupId', ''))
-                                || request.resource.data.get('visibility', 'private') == 'private')));
-      allow update: if request.auth != null 
-                    && (isAdminOrMestre()
-                        || request.auth.uid == resource.data.get('mestreId', '')
-                        || (request.auth.uid == resource.data.get('ownerId', '') && resource.data.get('ownerId', '') != ''));
-      allow delete: if request.auth != null 
-                    && (isAdminOrMestre()
-                        || request.auth.uid == resource.data.get('mestreId', '')
-                        || (request.auth.uid == resource.data.get('ownerId', '') && resource.data.get('ownerId', '') != ''));
+      allow create: if isSystemAdmin() || canCreateSequenciadorDoc();
+      allow update: if isSystemAdmin() || canUpdateSequenciadorDoc();
+      allow delete: if isSystemAdmin() || canDeleteSequenciadorDoc();
     }
 
     // Grilles rythmiques et patterns
     match /patterns/{patternId} {
       allow read: if true;
-      allow create: if request.auth != null 
-                    && isTrialActive()
-                    && (isAdminOrMestre()
-                        || (request.auth.uid == request.resource.data.get('ownerId', '')
-                            && request.resource.data.get('ownerId', '') != ''
-                            && (isCoAuthorInSameGroup(request.resource.data.get('groupId', ''))
-                                || request.resource.data.get('visibility', 'private') == 'private')));
-      allow update: if request.auth != null 
-                    && isTrialActive()
-                    && (isAdminOrMestre()
-                        || request.auth.uid == resource.data.get('mestreId', '')
-                        || (request.auth.uid == resource.data.get('ownerId', '') && resource.data.get('ownerId', '') != ''));
-      allow delete: if request.auth != null 
-                    && isTrialActive()
-                    && (isAdminOrMestre()
-                        || request.auth.uid == resource.data.get('mestreId', '')
-                        || (request.auth.uid == resource.data.get('ownerId', '') && resource.data.get('ownerId', '') != ''));
+      allow create: if isSystemAdmin() || canCreateSequenciadorDoc();
+      allow update: if isSystemAdmin() || canUpdateSequenciadorDoc();
+      allow delete: if isSystemAdmin() || canDeleteSequenciadorDoc();
     }
 
     // Sections du séquenceur
     match /sections/{sectionId} {
       allow read: if true;
-      allow create: if request.auth != null 
-                    && isTrialActive()
-                    && (isAdminOrMestre()
-                        || (request.auth.uid == request.resource.data.get('ownerId', '')
-                            && request.resource.data.get('ownerId', '') != ''
-                            && (isCoAuthorInSameGroup(request.resource.data.get('groupId', ''))
-                                || request.resource.data.get('visibility', 'private') == 'private')));
-      allow update: if request.auth != null 
-                    && isTrialActive()
-                    && (isAdminOrMestre()
-                        || request.auth.uid == resource.data.get('mestreId', '')
-                        || (request.auth.uid == resource.data.get('ownerId', '') && resource.data.get('ownerId', '') != ''));
-      allow delete: if request.auth != null 
-                    && isTrialActive()
-                    && (isAdminOrMestre()
-                        || request.auth.uid == resource.data.get('mestreId', '')
-                        || (request.auth.uid == resource.data.get('ownerId', '') && resource.data.get('ownerId', '') != ''));
+      allow create: if isSystemAdmin() || canCreateSequenciadorDoc();
+      allow update: if isSystemAdmin() || canUpdateSequenciadorDoc();
+      allow delete: if isSystemAdmin() || canDeleteSequenciadorDoc();
     }
 
     // Presets complets de morceaux
     match /presets/{presetId} {
       allow read: if true;
-      allow create: if request.auth != null 
-                    && isTrialActive()
-                    && (isAdminOrMestre()
-                        || (request.auth.uid == request.resource.data.get('ownerId', '')
-                            && request.resource.data.get('ownerId', '') != ''
-                            && (isCoAuthorInSameGroup(request.resource.data.get('groupId', ''))
-                                || request.resource.data.get('visibility', 'private') == 'private')));
-      allow update: if request.auth != null 
-                    && isTrialActive()
-                    && (isAdminOrMestre()
-                        || request.auth.uid == resource.data.get('mestreId', '')
-                        || (request.auth.uid == resource.data.get('ownerId', '') && resource.data.get('ownerId', '') != ''));
-      allow delete: if request.auth != null 
-                    && isTrialActive()
-                    && (isAdminOrMestre()
-                        || request.auth.uid == resource.data.get('mestreId', '')
-                        || (request.auth.uid == resource.data.get('ownerId', '') && resource.data.get('ownerId', '') != ''));
+      allow create: if isSystemAdmin() || canCreatePresetDoc();
+      allow update: if isSystemAdmin() || (
+        (!request.resource.data.diff(resource.data).affectedKeys().hasAny(['isShowcase']) || isSystemAdmin()) &&
+        canUpdatePresetDoc()
+      );
+      allow delete: if isSystemAdmin() || canDeleteSequenciadorDoc();
     }
 
     // Exercices pédagogiques
     match /exercises/{exerciseId} {
       allow read: if true;
-      allow create: if request.auth != null 
-                    && isTrialActive()
-                    && (isAdminOrMestre()
-                        || (request.auth.uid == request.resource.data.get('ownerId', '')
-                            && request.resource.data.get('ownerId', '') != ''
-                            && (isCoAuthorInSameGroup(request.resource.data.get('groupId', ''))
-                                || request.resource.data.get('visibility', 'private') == 'private')));
-      allow update: if request.auth != null 
-                    && isTrialActive()
-                    && (isAdminOrMestre()
-                        || request.auth.uid == resource.data.get('mestreId', '')
-                        || (request.auth.uid == resource.data.get('ownerId', '') && resource.data.get('ownerId', '') != ''));
-      allow delete: if request.auth != null 
-                    && isTrialActive()
-                    && (isAdminOrMestre()
-                        || request.auth.uid == resource.data.get('mestreId', '')
-                        || (request.auth.uid == resource.data.get('ownerId', '') && resource.data.get('ownerId', '') != ''));
+      allow create: if isSystemAdmin() || canCreateSequenciadorDoc();
+      allow update: if isSystemAdmin() || canUpdateSequenciadorDoc();
+      allow delete: if isSystemAdmin() || canDeleteSequenciadorDoc();
     }
 
     // Progressions de pratique individuelle
@@ -1433,7 +1576,7 @@ service cloud.firestore {
       // Lecture autorisée aux membres appartenant au même groupe
       allow read: if isAuthenticated() && (
         !resource.data.keys().hasAny(['groupId']) || 
-        resource.data.groupId.lower() == getUserData().groupId.lower() ||
+        (safeLower(resource.data.get('groupId', '')) != '' && safeLower(resource.data.get('groupId', '')) == safeLower(getUserData().get('groupId', ''))) ||
         isSystemAdmin()
       );
       
@@ -1488,22 +1631,9 @@ service cloud.firestore {
     // Packs de Toadas & Chants (Cantador & Atelier Vocal)
     match /toada_packs/{packId} {
       allow read: if true;
-      allow create: if (
-        isAdminOrMestre() &&
-        isDocSameGroup() &&
-        (!request.resource.data.keys().hasAny(['groupId']) || isRequestSameGroup(request.resource.data.get('groupId', '')))
-      ) || isSystemAdmin();
-      allow update: if (
-        isAdminOrMestre() &&
-        isDocSameGroup() &&
-        (resource.data.keys().hasAny(['groupId']) || !resource.data.keys().hasAny(['ownerId']) || resource.data.get('ownerId', '') == request.auth.uid) &&
-        (!request.resource.data.keys().hasAny(['groupId']) || isRequestSameGroup(request.resource.data.get('groupId', '')))
-      ) || isSystemAdmin();
-      allow delete: if (
-        isAdminOrMestre() &&
-        isDocSameGroup() &&
-        (resource.data.keys().hasAny(['groupId']) || !resource.data.keys().hasAny(['ownerId']) || resource.data.get('ownerId', '') == request.auth.uid)
-      ) || isSystemAdmin();
+      allow create: if isSystemAdmin() || canCreateToadaPackDoc();
+      allow update: if isSystemAdmin() || canUpdateToadaPackDoc();
+      allow delete: if isSystemAdmin() || canDeleteToadaPackDoc();
     }
 
     // Varal racine (fiches pédagogiques et partitions de cordel)

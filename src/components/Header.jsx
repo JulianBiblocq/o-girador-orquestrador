@@ -9,6 +9,7 @@ import LeaveReviewModal from './espace-client/LeaveReviewModal';
 import OrquestradorStamp from './common/OrquestradorStamp';
 import { launchCrossApp } from '../utils/crossAppAuth';
 import { getEcosystemUrl } from '../constants/ecosystemUrls';
+import { SHOW_DANCADOR } from '../constants/featureFlags';
 
 export default function Header({ 
   activeUniverse, 
@@ -238,20 +239,17 @@ export default function Header({
                       {launchingApp === 'organizador' ? 'Connexion en cours...' : 'Organizador'}
                     </a>
                     <a href={getEcosystemUrl('mostrador')} target="_blank" rel="noopener noreferrer" className="block w-full text-left px-4 py-2 text-xs text-[#4a2e1b] font-semibold hover:bg-[#f4e8cf] transition-colors cursor-pointer">Mostrador (Vitrine)</a>
-                    <a 
-                      href={getEcosystemUrl('sequenciador')} 
-                      onClick={(e) => handleAppLaunch(e, getEcosystemUrl('sequenciador'), "sequenciador")}
-                      className={`block w-full text-left px-4 py-2 text-xs text-[#4a2e1b] font-semibold hover:bg-[#f4e8cf] transition-colors cursor-pointer ${launchingApp === 'sequenciador' ? 'opacity-50 animate-pulse' : ''}`}
-                    >
+                    <a href={getEcosystemUrl('sequenciador')} onClick={(e) => handleAppLaunch(e, getEcosystemUrl('sequenciador'), 'sequenciador')} className={`block w-full text-left px-4 py-2 text-xs text-[#4a2e1b] font-semibold hover:bg-[#f4e8cf] transition-colors cursor-pointer ${launchingApp === 'sequenciador' ? 'opacity-50 animate-pulse' : ''}`}>
                       {launchingApp === 'sequenciador' ? 'Connexion en cours...' : 'Sequenciador'}
                     </a>
-                    <a 
-                      href={getEcosystemUrl('dancador')} 
-                      onClick={(e) => handleAppLaunch(e, getEcosystemUrl('dancador'), "dancador")}
-                      className={`block w-full text-left px-4 py-2 text-xs text-[#4a2e1b] font-semibold hover:bg-[#f4e8cf] transition-colors cursor-pointer border-b border-[#8b4513]/10 ${launchingApp === 'dancador' ? 'opacity-50 animate-pulse' : ''}`}
-                    >
-                      {launchingApp === 'dancador' ? 'Connexion en cours...' : 'Dançador'}
+                    <a href={getEcosystemUrl('cantador')} onClick={(e) => handleAppLaunch(e, getEcosystemUrl('cantador'), 'cantador')} className={`block w-full text-left px-4 py-2 text-xs text-[#4a2e1b] font-semibold hover:bg-[#f4e8cf] transition-colors cursor-pointer ${!SHOW_DANCADOR ? 'border-b border-[#8b4513]/10' : ''} ${launchingApp === 'cantador' ? 'opacity-50 animate-pulse' : ''}`}>
+                      {launchingApp === 'cantador' ? 'Connexion en cours...' : 'Cantador'}
                     </a>
+                    {SHOW_DANCADOR && (
+                      <a href={getEcosystemUrl('dancador')} onClick={(e) => handleAppLaunch(e, getEcosystemUrl('dancador'), 'dancador')} className={`block w-full text-left px-4 py-2 text-xs text-[#4a2e1b] font-semibold hover:bg-[#f4e8cf] transition-colors cursor-pointer border-b border-[#8b4513]/10 ${launchingApp === 'dancador' ? 'opacity-50 animate-pulse' : ''}`}>
+                        {launchingApp === 'dancador' ? 'Connexion en cours...' : 'Dançador'}
+                      </a>
+                    )}
                     <button
                       onClick={() => {
                         setShowReviewModal(true);
@@ -499,20 +497,17 @@ export default function Header({
                       {launchingApp === 'organizador' ? 'Connexion en cours...' : 'Organizador'}
                     </a>
                     <a href={getEcosystemUrl('mostrador')} target="_blank" rel="noopener noreferrer" className="text-left py-1.5 text-[#4a2e1b] text-xs font-semibold hover:text-[#d2691e] transition-colors cursor-pointer">Mostrador</a>
-                    <a 
-                      href={getEcosystemUrl('sequenciador')} 
-                      onClick={(e) => handleAppLaunch(e, getEcosystemUrl('sequenciador'), "sequenciador")}
-                      className={`text-left py-1.5 text-[#4a2e1b] text-xs font-semibold hover:text-[#d2691e] transition-colors cursor-pointer ${launchingApp === 'sequenciador' ? 'opacity-50 animate-pulse' : ''}`}
-                    >
+                    <a href={getEcosystemUrl('sequenciador')} onClick={(e) => handleAppLaunch(e, getEcosystemUrl('sequenciador'), 'sequenciador')} className={`text-left py-1.5 text-[#4a2e1b] text-xs font-semibold hover:text-[#d2691e] transition-colors cursor-pointer ${launchingApp === 'sequenciador' ? 'opacity-50 animate-pulse' : ''}`}>
                       {launchingApp === 'sequenciador' ? 'Connexion en cours...' : 'Sequenciador'}
                     </a>
-                    <a 
-                      href={getEcosystemUrl('dancador')} 
-                      onClick={(e) => handleAppLaunch(e, getEcosystemUrl('dancador'), "dancador")}
-                      className={`text-left py-1.5 text-[#4a2e1b] text-xs font-semibold hover:text-[#d2691e] transition-colors cursor-pointer border-b border-[#8b4513]/10 pb-2 mb-1 ${launchingApp === 'dancador' ? 'opacity-50 animate-pulse' : ''}`}
-                    >
-                      {launchingApp === 'dancador' ? 'Connexion en cours...' : 'Dançador'}
+                    <a href={getEcosystemUrl('cantador')} onClick={(e) => handleAppLaunch(e, getEcosystemUrl('cantador'), 'cantador')} className={`text-left py-1.5 text-[#4a2e1b] text-xs font-semibold hover:text-[#d2691e] transition-colors cursor-pointer ${!SHOW_DANCADOR ? 'border-b border-[#8b4513]/10 pb-2 mb-1' : ''} ${launchingApp === 'cantador' ? 'opacity-50 animate-pulse' : ''}`}>
+                      {launchingApp === 'cantador' ? 'Connexion en cours...' : 'Cantador'}
                     </a>
+                    {SHOW_DANCADOR && (
+                      <a href={getEcosystemUrl('dancador')} onClick={(e) => handleAppLaunch(e, getEcosystemUrl('dancador'), 'dancador')} className={`text-left py-1.5 text-[#4a2e1b] text-xs font-semibold hover:text-[#d2691e] transition-colors cursor-pointer border-b border-[#8b4513]/10 pb-2 mb-1 ${launchingApp === 'dancador' ? 'opacity-50 animate-pulse' : ''}`}>
+                        {launchingApp === 'dancador' ? 'Connexion en cours...' : 'Dançador'}
+                      </a>
+                    )}
                     <button 
                       onClick={() => { setShowReviewModal(true); setMobileMenuOpen(false); }}
                       className="text-left py-1.5 text-[#4a2e1b] text-xs font-semibold hover:text-[#d2691e] transition-colors cursor-pointer border-b border-[#8b4513]/10 pb-2 mb-1"

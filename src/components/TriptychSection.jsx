@@ -1,6 +1,7 @@
 import React from 'react';
 import TriptychCard from './ui/TriptychCard';
 import { useLanguage } from '../hooks/useLanguage';
+import { SHOW_DANCADOR } from '../constants/featureFlags';
 
 export default function TriptychSection() {
   const { t } = useLanguage();
@@ -26,7 +27,7 @@ export default function TriptychSection() {
           <TriptychCard type="vitrine" />
           <TriptychCard type="sequenceur" />
           <TriptychCard type="cantador" />
-          <TriptychCard type="dancador" />
+          {SHOW_DANCADOR && <TriptychCard type="dancador" />}
           <TriptychCard type="terreiro" />
         </div>
 

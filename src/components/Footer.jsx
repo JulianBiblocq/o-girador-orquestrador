@@ -3,6 +3,7 @@ import { Heart, Globe, Compass, ArrowUp, Lock, ShieldCheck } from 'lucide-react'
 import { Github } from './ui/SocialIcons';
 import universData from '../data/univers.json';
 import { useAuth } from '../hooks/useAuth';
+import { SHOW_AFINADOR, SHOW_DANCADOR } from '../constants/featureFlags';
 
 export default function Footer({ onNavigate, onOpenAdminModal }) {
   const { currentUser } = useAuth();
@@ -40,9 +41,9 @@ export default function Footer({ onNavigate, onOpenAdminModal }) {
                 { key: 'sequenciador', label: 'O Girador Sequenciador', enabled: true },
                 { key: 'organizador', label: 'O Girador Organizador', enabled: true },
                 { key: 'mostrador', label: 'O Girador Mostrador', enabled: true },
-                { key: 'dancador', label: 'O Girador Dançador', enabled: true },
+                { key: 'dancador', label: 'O Girador Dançador', enabled: SHOW_DANCADOR },
                 { key: 'cantador', label: 'O Girador Cantador', enabled: true },
-                { key: 'afinador', label: 'O Girador Afinador', enabled: false },
+                { key: 'afinador', label: 'O Girador Afinador', enabled: SHOW_AFINADOR },
               ].filter((app) => app.enabled !== false).map((app) => (
                 <li key={app.key}>
                   <a href="#triptyque" className="hover:text-white transition-colors">{app.label}</a>
