@@ -1671,5 +1671,44 @@ service cloud.firestore {
       // Écriture réservée aux administrateurs
       allow write: if isAuthenticated() && (isSystemAdmin() || isAdminOrMestre());
     }
+
+    // =========================================================================
+    // 18. AFINADOR : CONFIGURATION D'ACCORDAGE OFFICIEL PAR GROUPE
+    // =========================================================================
+
+    match /groups/{groupId}/config/batuqueTuning {
+      allow read: if isAuthenticated() && (
+        isSystemAdmin() ||
+        (
+          exists(/databases/$(database)/documents/users/$(request.auth.uid)) &&
+          matchesUserGroupValue(getUserData(), groupId)
+        ) ||
+        (
+          !exists(/databases/$(database)/documents/users/$(request.auth.uid)) &&
+          safeLower(groupId) != '' &&
+          safeLower(request.auth.token.get('groupId', '')) == safeLower(groupId)
+        )
+      );
+      allow create, update, delete: if isAuthenticated() && (
+        isTokenOrUidSystemAdmin() ||
+        (
+          exists(/databases/$(database)/documents/users/$(request.auth.uid)) && (
+            getUserData().get('isSystemAdmin', false) == true ||
+            safeLower(getUserData().get('role', '')) in ['super-admin', 'superadmin'] ||
+            (safeLower(getUserData().get('role', '')) == 'admin' && safeLower(getUserData().get('groupId', '')) == '') ||
+            (
+              matchesUserGroupValue(getUserData(), groupId) &&
+              safeLower(getUserData().get('role', '')) in ['mestre', 'admin']
+            )
+          )
+        ) ||
+        (
+          !exists(/databases/$(database)/documents/users/$(request.auth.uid)) &&
+          safeLower(groupId) != '' &&
+          safeLower(request.auth.token.get('groupId', '')) == safeLower(groupId) &&
+          safeLower(request.auth.token.get('role', '')) in ['mestre', 'admin', 'super-admin', 'superadmin']
+        )
+      );
+    }
   }
 }
