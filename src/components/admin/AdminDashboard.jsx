@@ -71,11 +71,8 @@ export default function AdminDashboard() {
   };
 
   const handleQuickToggleApp = async (assoc, appKey) => {
-    const updated = {
-      ...assoc,
-      appAccess: { ...assoc.appAccess, [appKey]: !assoc.appAccess?.[appKey] }
-    };
-    await addOrUpdateAssociation(updated);
+    const currentVal = assoc.appAccess?.[appKey] ?? (appKey !== 'dancador');
+    await addOrUpdateAssociation({ ...assoc, appAccess: { ...assoc.appAccess, [appKey]: !currentVal } });
   };
 
   const handleQuickToggleUniverse = async (assoc, uniKey) => {

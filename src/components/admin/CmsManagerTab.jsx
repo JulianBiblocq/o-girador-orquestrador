@@ -4,14 +4,12 @@ import { fetchHeroMetrics, saveHeroMetrics, fetchPricingPlans, savePricingPlans 
 import tarifsData from '../../data/tarifs.json';
 
 const DEFAULT_METRICS = {
-  sequenceur: "Sequenciador",
-  sequenceurSub: "Micro-timing, Tone.js & Toadas",
-  manager: "Organizador",
-  managerSub: "Agenda, Trésorerie & Varal",
-  vitrine: "Mostrador",
-  vitrineSub: "Identité Cordel & Recrutement",
-  dancador: "Dançador",
-  dancadorSub: "Chorégraphies & Formations"
+  sequenceur: "Sequenciador", sequenceurSub: "Micro-timing, Tone.js & Toadas",
+  manager: "Organizador", managerSub: "Agenda, Trésorerie & Varal",
+  vitrine: "Mostrador", vitrineSub: "Identité Cordel & Recrutement",
+  cantador: "Cantador", cantadorSub: "Toadas, Chants & Karaoké",
+  afinador: "Afinador", afinadorSub: "Empreinte & Accordage du Batuque",
+  dancador: "Dançador", dancadorSub: "Chorégraphies & Formations"
 };
 
 export default function CmsManagerTab() {

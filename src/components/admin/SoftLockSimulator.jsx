@@ -16,12 +16,7 @@ export default function SoftLockSimulator() {
     planType: testPlan,
     startDate: new Date().toISOString().split('T')[0],
     endDate: simulatedEndDate,
-    appAccess: {
-      sequenceur: true,
-      manager: true,
-      vitrine: true,
-      dancador: true
-    },
+    appAccess: { sequenceur: true, manager: true, vitrine: true, cantador: true, afinador: true, dancador: true },
     universeAccess: {
       maracatu: true,
       capoeira: false,

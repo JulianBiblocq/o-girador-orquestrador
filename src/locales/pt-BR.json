@@ -20,7 +20,7 @@
     "badge": "Universo",
     "title": "O Ecossistema das",
     "titleHighlight": "Percussões & Culturas Brasileiras",
-    "subtitle": "Um conjunto de aplicações interconectadas para compor no Sequenciador, cantar com o Cantador, coreografar com o Dançador, administrar seu Bloco com o Organizador e brilhar com o Mostrador.",
+    "subtitle": "Um conjunto de aplicações interconectadas para compor no Sequenciador, cantar com o Cantador, afinar seu batuque com o Afinador, administrar seu Bloco com o Organizador e brilhar com o Mostrador.",
     "exploreTriptyque": "Explorar a Suíte",
     "discoverTarifs": "Ver Planos e Preços",
     "watchDemos": "Assistir Vídeos Demonstrativos",
@@ -34,6 +34,8 @@
       "vitrineLiveBadge": "Exemplo ao vivo: Samambaia ↗",
       "cantador": "🎤 Cantador",
       "cantadorSub": "Toadas, Cantos & Karaokê",
+      "afinador": "🎯 Afinador",
+      "afinadorSub": "Afinação & Identidade do Batuque",
       "dancador": "👣 Dançador",
       "dancadorSub": "Coreografias & Formações",
       "terreiro": "🎛️ Orquestrador",
@@ -53,6 +55,18 @@
       "feat3": "Grade Harmônica Automática: detecção de acordes e acompanhamento harmônico (cavaquinho, violão).",
       "feat4": "Dicionário Pedagógico & Quiz: detecção de termos culturais brasileiros e geração automática de testes bilíngues.",
       "feat5": "Diagnóstico de Tessitura & Âmbito: análise da voz de cada cantor e transposição adaptada ao registro vocal."
+    },
+    "afinador": {
+      "badge": "Afinação & Identidade do Batuque",
+      "title": "O Girador Afinador",
+      "description": "A bancada acústica de campo para registrar a identidade sonora do batuque, equilibrar cada tirante e harmonizar os naipes em torno do diapasão do Mestre.",
+      "feat1": "Identidade & Diapasão do Mestre: notas oficiais por naipe e diapasão compartilhado do batuque sincronizados via Nuvem e SSO.",
+      "feat2": "Coroa de Tirantes Interativa: giro guiado tirante por tirante (cordas de alfaia ou afinação mecânica) para equalizar a pele.",
+      "feat3": "Consonância do Gonguê & Tambores: ajuste harmônico em oitava, quarta ou quinta sobre o gonguê referência e leitura de pele dupla.",
+      "feat4": "Análise Acústica Percussiva: leitura espectral em tempo real dedicada aos graves de alfaia, caixas, agbê e mineiro.",
+      "feat5": "Modo Batuque & Pessoal Offline: aplicativo PWA autônomo pronto para ensaios sem rede, com espaço pessoal livre para cada aluno.",
+      "repo": "Código-Fonte",
+      "openBtn": "Abrir"
     },
     "sequenceur": {
       "badge": "Estúdio & Ritmos",

@@ -8,17 +8,10 @@ import AxePointsBadge from './AxePointsBadge';
 import LeaveReviewModal from './espace-client/LeaveReviewModal';
 import OrquestradorStamp from './common/OrquestradorStamp';
 import { launchCrossApp } from '../utils/crossAppAuth';
-import { getEcosystemUrl } from '../constants/ecosystemUrls';
-import { SHOW_DANCADOR } from '../constants/featureFlags';
+import { getEcosystemUrl, ECOSYSTEM_APPS_REGISTRY } from '../constants/ecosystemUrls';
+import { SHOW_AFINADOR, SHOW_DANCADOR } from '../constants/featureFlags';
 
-export default function Header({ 
-  activeUniverse, 
-  onSelectUniverse, 
-  activeView, 
-  onNavigate,
-  onOpenTeaser,
-  hubSettings = { showPricing: true, showAddons: true, showTutorials: true }
-}) {
+export default function Header({ activeUniverse, onSelectUniverse, activeView, onNavigate, onOpenTeaser, hubSettings = { showPricing: true, showAddons: true, showTutorials: true } }) {
   const { t } = useLanguage();
   const { currentUser, userData, loginWithGoogle, logout } = useAuth();
   const { cartItems, toggleCart } = useCart();
@@ -31,11 +24,10 @@ export default function Header({
   const handleAppLaunch = async (e, url, appKey) => {
     e.preventDefault();
     if (launchingApp) return;
-
     setLaunchingApp(appKey);
     try {
-      const destination = url || getEcosystemUrl(appKey);
-      await launchCrossApp(destination, { appKey, appLabel: appKey });
+      const label = ECOSYSTEM_APPS_REGISTRY[appKey]?.label || appKey;
+      await launchCrossApp(url || appKey, { appKey, appLabel: label });
     } finally {
       setLaunchingApp(null);
     }
@@ -58,10 +50,7 @@ export default function Header({
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between h-20 gap-3">
           
-          {/* Logo & Brand: 
-              - Smartphone (<768px): Icon + Title (Ultra-compact, no subtitle badge, no tagline)
-              - Tablet (768-1023px) & Desktop (>=1024px): Icon + Title + Subtitle badge + Tagline
-          */}
+          {/* Logo & Brand */}
           <div className="flex items-center gap-2.5 sm:gap-3 cursor-pointer shrink-0" onClick={() => onNavigate('home')}>
             <img 
               src="/logos/orquestrador.png" 
@@ -242,9 +231,14 @@ export default function Header({
                     <a href={getEcosystemUrl('sequenciador')} onClick={(e) => handleAppLaunch(e, getEcosystemUrl('sequenciador'), 'sequenciador')} className={`block w-full text-left px-4 py-2 text-xs text-[#4a2e1b] font-semibold hover:bg-[#f4e8cf] transition-colors cursor-pointer ${launchingApp === 'sequenciador' ? 'opacity-50 animate-pulse' : ''}`}>
                       {launchingApp === 'sequenciador' ? 'Connexion en cours...' : 'Sequenciador'}
                     </a>
-                    <a href={getEcosystemUrl('cantador')} onClick={(e) => handleAppLaunch(e, getEcosystemUrl('cantador'), 'cantador')} className={`block w-full text-left px-4 py-2 text-xs text-[#4a2e1b] font-semibold hover:bg-[#f4e8cf] transition-colors cursor-pointer ${!SHOW_DANCADOR ? 'border-b border-[#8b4513]/10' : ''} ${launchingApp === 'cantador' ? 'opacity-50 animate-pulse' : ''}`}>
+                    <a href={getEcosystemUrl('cantador')} onClick={(e) => handleAppLaunch(e, getEcosystemUrl('cantador'), 'cantador')} className={`block w-full text-left px-4 py-2 text-xs text-[#4a2e1b] font-semibold hover:bg-[#f4e8cf] transition-colors cursor-pointer ${!SHOW_AFINADOR && !SHOW_DANCADOR ? 'border-b border-[#8b4513]/10' : ''} ${launchingApp === 'cantador' ? 'opacity-50 animate-pulse' : ''}`}>
                       {launchingApp === 'cantador' ? 'Connexion en cours...' : 'Cantador'}
                     </a>
+                    {SHOW_AFINADOR && (
+                      <a href={getEcosystemUrl('afinador')} onClick={(e) => handleAppLaunch(e, getEcosystemUrl('afinador'), 'afinador')} title={t('triptyque.afinador.badge')} className={`block w-full text-left px-4 py-2 text-xs text-[#4a2e1b] font-semibold hover:bg-[#f4e8cf] transition-colors cursor-pointer ${!SHOW_DANCADOR ? 'border-b border-[#8b4513]/10' : ''} ${launchingApp === 'afinador' ? 'opacity-50 animate-pulse' : ''}`}>
+                        {launchingApp === 'afinador' ? 'Connexion en cours...' : 'Afinador'}
+                      </a>
+                    )}
                     {SHOW_DANCADOR && (
                       <a href={getEcosystemUrl('dancador')} onClick={(e) => handleAppLaunch(e, getEcosystemUrl('dancador'), 'dancador')} className={`block w-full text-left px-4 py-2 text-xs text-[#4a2e1b] font-semibold hover:bg-[#f4e8cf] transition-colors cursor-pointer border-b border-[#8b4513]/10 ${launchingApp === 'dancador' ? 'opacity-50 animate-pulse' : ''}`}>
                         {launchingApp === 'dancador' ? 'Connexion en cours...' : 'Dançador'}
@@ -500,9 +494,14 @@ export default function Header({
                     <a href={getEcosystemUrl('sequenciador')} onClick={(e) => handleAppLaunch(e, getEcosystemUrl('sequenciador'), 'sequenciador')} className={`text-left py-1.5 text-[#4a2e1b] text-xs font-semibold hover:text-[#d2691e] transition-colors cursor-pointer ${launchingApp === 'sequenciador' ? 'opacity-50 animate-pulse' : ''}`}>
                       {launchingApp === 'sequenciador' ? 'Connexion en cours...' : 'Sequenciador'}
                     </a>
-                    <a href={getEcosystemUrl('cantador')} onClick={(e) => handleAppLaunch(e, getEcosystemUrl('cantador'), 'cantador')} className={`text-left py-1.5 text-[#4a2e1b] text-xs font-semibold hover:text-[#d2691e] transition-colors cursor-pointer ${!SHOW_DANCADOR ? 'border-b border-[#8b4513]/10 pb-2 mb-1' : ''} ${launchingApp === 'cantador' ? 'opacity-50 animate-pulse' : ''}`}>
+                    <a href={getEcosystemUrl('cantador')} onClick={(e) => handleAppLaunch(e, getEcosystemUrl('cantador'), 'cantador')} className={`text-left py-1.5 text-[#4a2e1b] text-xs font-semibold hover:text-[#d2691e] transition-colors cursor-pointer ${!SHOW_AFINADOR && !SHOW_DANCADOR ? 'border-b border-[#8b4513]/10 pb-2 mb-1' : ''} ${launchingApp === 'cantador' ? 'opacity-50 animate-pulse' : ''}`}>
                       {launchingApp === 'cantador' ? 'Connexion en cours...' : 'Cantador'}
                     </a>
+                    {SHOW_AFINADOR && (
+                      <a href={getEcosystemUrl('afinador')} onClick={(e) => handleAppLaunch(e, getEcosystemUrl('afinador'), 'afinador')} title={t('triptyque.afinador.badge')} className={`text-left py-1.5 text-[#4a2e1b] text-xs font-semibold hover:text-[#d2691e] transition-colors cursor-pointer ${!SHOW_DANCADOR ? 'border-b border-[#8b4513]/10 pb-2 mb-1' : ''} ${launchingApp === 'afinador' ? 'opacity-50 animate-pulse' : ''}`}>
+                        {launchingApp === 'afinador' ? 'Connexion en cours...' : 'Afinador'}
+                      </a>
+                    )}
                     {SHOW_DANCADOR && (
                       <a href={getEcosystemUrl('dancador')} onClick={(e) => handleAppLaunch(e, getEcosystemUrl('dancador'), 'dancador')} className={`text-left py-1.5 text-[#4a2e1b] text-xs font-semibold hover:text-[#d2691e] transition-colors cursor-pointer border-b border-[#8b4513]/10 pb-2 mb-1 ${launchingApp === 'dancador' ? 'opacity-50 animate-pulse' : ''}`}>
                         {launchingApp === 'dancador' ? 'Connexion en cours...' : 'Dançador'}

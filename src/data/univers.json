@@ -48,6 +48,13 @@
           "url": "https://cantador.o-girador.com"
         },
         {
+          "id": "afinador",
+          "name": "O Girador - Afinador",
+          "description": "Empreinte acoustique et accordage du batuque : diapason du Mestre, couronne de tirants, peaux d'alfaia, caixa et consonance du gonguê.",
+          "badge": "Disponible",
+          "url": "https://afinador.o-girador.com"
+        },
+        {
           "id": "dancador",
           "name": "O Girador - Dançador",
           "description": "Studio chorégraphique interactif pour concevoir, animer et partager vos formations de danse et défilés.",

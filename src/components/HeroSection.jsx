@@ -4,18 +4,13 @@ import universData from '../data/univers.json';
 import { useLanguage } from '../hooks/useLanguage';
 import { useAuth } from '../hooks/useAuth';
 import { launchCrossApp } from '../utils/crossAppAuth';
-import { getEcosystemUrl, SAMAMBAIA_VITRINE_URL } from '../constants/ecosystemUrls';
-import { SHOW_DANCADOR } from '../constants/featureFlags';
+import { getEcosystemUrl, SAMAMBAIA_VITRINE_URL, ECOSYSTEM_APPS_REGISTRY } from '../constants/ecosystemUrls';
+import { SHOW_AFINADOR, SHOW_DANCADOR } from '../constants/featureFlags';
 import { fetchHeroMetrics } from '../services/cmsService';
 
-export default function HeroSection({ 
-  activeUniverse, 
-  onNavigate, 
-  hubSettings = { showPricing: true, showTutorials: true } 
-}) {
+export default function HeroSection({ activeUniverse, onNavigate, hubSettings = { showPricing: true, showTutorials: true } }) {
   const { t } = useLanguage();
   const universeObj = universData.universes.find(u => u.id === activeUniverse) || universData.universes[0];
-
   const { currentUser } = useAuth();
   const [cmsMetrics, setCmsMetrics] = useState(null);
   const [launchingApp, setLaunchingApp] = useState(null);
@@ -23,26 +18,25 @@ export default function HeroSection({
   const handleAppLaunch = async (e, url, appKey) => {
     e.preventDefault();
     if (launchingApp) return;
-
     setLaunchingApp(appKey);
     try {
-      const destination = url || getEcosystemUrl(appKey);
-      await launchCrossApp(destination, { appKey, appLabel: appKey });
+      const label = ECOSYSTEM_APPS_REGISTRY[appKey]?.label || appKey;
+      await launchCrossApp(url || appKey, { appKey, appLabel: label });
     } finally {
       setLaunchingApp(null);
     }
   };
 
   useEffect(() => {
-    fetchHeroMetrics().then(m => {
-      if (m) setCmsMetrics(m);
-    });
+    fetchHeroMetrics().then(m => { if (m) setCmsMetrics(m); });
   }, []);
 
   const getMetric = (key, fallbackKey) => {
     if (cmsMetrics && cmsMetrics[key]) return cmsMetrics[key];
-    return t(fallbackKey).replace(/🥁|📋|🌟|👣|🎛️|🎤/g, '').trim();
+    return t(fallbackKey).replace(/🥁|📋|🌟|👣|🎛️|🎤|🎯/g, '').trim();
   };
+
+  const lgColsClass = SHOW_AFINADOR && SHOW_DANCADOR ? 'lg:grid-cols-7' : (SHOW_AFINADOR || SHOW_DANCADOR ? 'lg:grid-cols-6' : 'lg:grid-cols-5');
 
   return (
     <section className="relative overflow-hidden py-12 lg:py-16 paper-texture border-b-2 border-[#4a2e1b]">
@@ -92,7 +86,7 @@ export default function HeroSection({
           )}
         </div>
 
-        <div className={`grid grid-cols-2 sm:grid-cols-3 ${SHOW_DANCADOR ? 'lg:grid-cols-6' : 'lg:grid-cols-5'} gap-4 pt-6 max-w-6xl mx-auto`}>
+        <div className={`grid grid-cols-2 sm:grid-cols-3 ${lgColsClass} gap-4 pt-6 max-w-6xl mx-auto`}>
           <a 
             href={getEcosystemUrl('organizador')} 
             onClick={(e) => handleAppLaunch(e, getEcosystemUrl('organizador'), "organizador")}
@@ -128,15 +122,18 @@ export default function HeroSection({
             <div className="text-xl font-black text-[#18181b] font-cordel leading-tight">{getMetric('sequenceur', 'hero.metrics.sequenceur')}</div>
             <div className="text-xs text-gray-700 mt-2">{getMetric('sequenceurSub', 'hero.metrics.sequenceurSub')}</div>
           </a>
-          <a 
-            href={getEcosystemUrl('cantador')} 
-            onClick={(e) => handleAppLaunch(e, getEcosystemUrl('cantador'), "cantador")}
-            className={`p-4 bg-white/70 rounded-lg xilo-border text-center flex flex-col items-center justify-start hover:bg-white transition-all hover:scale-105 cursor-pointer ${launchingApp === 'cantador' ? 'opacity-50 animate-pulse' : ''}`}
-          >
+          <a href={getEcosystemUrl('cantador')} onClick={(e) => handleAppLaunch(e, getEcosystemUrl('cantador'), "cantador")} className={`p-4 bg-white/70 rounded-lg xilo-border text-center flex flex-col items-center justify-start hover:bg-white transition-all hover:scale-105 cursor-pointer ${launchingApp === 'cantador' ? 'opacity-50 animate-pulse' : ''}`}>
             <img src="/logos/cantador.png" alt="Cantador" className="w-14 h-14 mb-3 rounded-full object-cover drop-shadow-md border border-[#9a3412]/20" />
             <div className="text-xl font-black text-[#9a3412] font-cordel leading-tight">{getMetric('cantador', 'hero.metrics.cantador')}</div>
             <div className="text-xs text-gray-700 mt-2">{getMetric('cantadorSub', 'hero.metrics.cantadorSub')}</div>
           </a>
+          {SHOW_AFINADOR && (
+            <a href={getEcosystemUrl('afinador')} onClick={(e) => handleAppLaunch(e, getEcosystemUrl('afinador'), 'afinador')} title={getMetric('afinadorSub', 'hero.metrics.afinadorSub')} className={`p-4 bg-white/70 rounded-lg xilo-border text-center flex flex-col items-center justify-start hover:bg-white transition-all hover:scale-105 cursor-pointer ${launchingApp === 'afinador' ? 'opacity-50 animate-pulse' : ''}`}>
+              <img src="/logos/afinador.png" alt="Afinador" className="w-14 h-14 mb-3 object-contain drop-shadow-md" />
+              <div className="text-xl font-black text-[#0f766e] font-cordel leading-tight">{getMetric('afinador', 'hero.metrics.afinador')}</div>
+              <div className="text-xs text-gray-700 mt-2">{getMetric('afinadorSub', 'hero.metrics.afinadorSub')}</div>
+            </a>
+          )}
           {SHOW_DANCADOR && (
             <a href={getEcosystemUrl('dancador')} onClick={(e) => handleAppLaunch(e, getEcosystemUrl('dancador'), 'dancador')} className={`p-4 bg-white/70 rounded-lg xilo-border text-center flex flex-col items-center justify-start hover:bg-white transition-all hover:scale-105 cursor-pointer ${launchingApp === 'dancador' ? 'opacity-50 animate-pulse' : ''}`}>
               <img src="/logos/dancador.png" alt="Dançador" className="w-14 h-14 mb-3 object-contain drop-shadow-md" />

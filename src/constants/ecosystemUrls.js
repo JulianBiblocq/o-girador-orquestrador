@@ -3,7 +3,7 @@
  * Domaines de production OVH & cartographie stricte des ports locaux (5170..5178).
  */
 
-import { SHOW_AFINADOR, SHOW_DANCADOR } from './featureFlags';
+import { SHOW_AFINADOR, SHOW_DANCADOR } from './featureFlags.js';
 
 export { SHOW_AFINADOR, SHOW_DANCADOR };
 
@@ -58,7 +58,7 @@ export const ECOSYSTEM_APPS_REGISTRY = Object.freeze({
   mostrador: { key: 'mostrador', label: 'Mostrador', port: 5175, enabled: true, comingSoon: false },
   dancador: { key: 'dancador', label: 'Dançador', port: 5176, enabled: SHOW_DANCADOR, comingSoon: !SHOW_DANCADOR },
   cantador: { key: 'cantador', label: 'Cantador', port: 5177, enabled: true, comingSoon: false },
-  afinador: { key: 'afinador', label: 'Afinador', port: 5178, enabled: SHOW_AFINADOR, comingSoon: true },
+  afinador: { key: 'afinador', label: 'Afinador', port: 5178, enabled: SHOW_AFINADOR, comingSoon: !SHOW_AFINADOR },
 });
 
 export function getEnabledEcosystemApps() {

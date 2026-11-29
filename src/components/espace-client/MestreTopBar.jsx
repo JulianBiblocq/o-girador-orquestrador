@@ -1,7 +1,8 @@
 import React, { useState } from 'react';
 import { Lock, Flame, Settings, Store } from 'lucide-react';
-import { getEcosystemUrl } from '../../constants/ecosystemUrls';
+import { getEcosystemUrl, DEFAULT_ECOSYSTEM_ACCESS } from '../../constants/ecosystemUrls';
 import { SHOW_AFINADOR, SHOW_DANCADOR } from '../../constants/featureFlags';
+import { useLanguage } from '../../hooks/useLanguage';
 import MestreUpsellModal from './MestreUpsellModal';
 
 const NEUTRAL_BADGE = '/assets/badge-girador-neutre.png';
@@ -9,23 +10,25 @@ const NEUTRAL_BADGE = '/assets/badge-girador-neutre.png';
 /** Barre de navigation supérieure du Hub (App Switcher) */
 export default function MestreTopBar({ associationData, activeTab, setActiveTab }) {
   const [lockedAppClicked, setLockedAppClicked] = useState(null);
-
-  // 1. Détection de la source de données et extraction du logo de la structure active
+  const { language } = useLanguage();
+  const isPt = language === 'pt-BR' || language === 'pt';
   const assocLogo = associationData?.logoUrl || associationData?.branding?.logoUrl || null;
 
-  // Vérification des droits d'accès aux packs
+  // Vérification des droits d'accès aux applications et packs
   const hasPack = (packId) => {
     if (associationData?.isAdmin || associationData?.role === 'admin') return true;
+    if (associationData?.appAccess?.[packId] === false) return false;
     if (associationData?.appAccess?.[packId] === true) return true;
-    
-    // Grandfathering & Mode Trial : Accès complet pour démo et préservation des accès existants
-    const isTrial = associationData?.subscription?.plan === 'trial' || 
+
+    const isTrial = associationData?.subscription?.plan === 'trial' ||
                     associationData?.subscriptionStatus === 'trial' ||
                     associationData?.planType === 'trial';
     if (isTrial) return true;
 
-    // Si le groupe existe dans Firestore sans configuration de packs explicite,
-    // maintenir l'accès ouvert aux applications principales (Organizador, Sequenciador, Vitrine)
+    if (packId === 'cantador' || packId === 'afinador') {
+      return (associationData?.ecosystemAccess?.[packId] ?? DEFAULT_ECOSYSTEM_ACCESS[packId]) !== false;
+    }
+
     const packs = associationData?.unlockedPacks;
     if (!packs && (packId === 'manager' || packId === 'sequenceur' || packId === 'vitrine')) return true;
 
@@ -46,14 +49,7 @@ export default function MestreTopBar({ associationData, activeTab, setActiveTab 
   };
 
   // Styles communs pour les onglets dorés du Hub
-  const goldStyle = {
-    colorActive: 'bg-[#5c3a21] border-amber-500',
-    colorHover: 'hover:bg-[#4a2e1b] hover:border-amber-400',
-    textActive: 'text-amber-400',
-    textHover: 'group-hover:text-amber-400',
-    descTextActive: 'text-amber-200',
-    descTextHover: 'group-hover:text-amber-200'
-  };
+  const goldStyle = { colorActive: 'bg-[#5c3a21] border-amber-500', colorHover: 'hover:bg-[#4a2e1b] hover:border-amber-400', textActive: 'text-amber-400', textHover: 'group-hover:text-amber-400', descTextActive: 'text-amber-200', descTextHover: 'group-hover:text-amber-200' };
 
   // Liste des applications et outils du Hub
   const apps = [
@@ -78,9 +74,14 @@ export default function MestreTopBar({ associationData, activeTab, setActiveTab 
       textActive: 'text-white', textHover: 'group-hover:text-white', descTextActive: 'text-red-100', descTextHover: 'group-hover:text-red-100'
     },
     {
-      id: 'cantador', label: 'Cantador', desc: 'Atelier Vocal', iconUrl: '/logos/cantador.png', isOwned: true, url: getEcosystemUrl('cantador'),
+      id: 'cantador', label: 'Cantador', desc: isPt ? 'Oficina Vocal' : 'Atelier Vocal', iconUrl: '/logos/cantador.png', isOwned: hasPack('cantador'), url: getEcosystemUrl('cantador'),
       colorActive: 'bg-[#3730a3] border-indigo-400', colorHover: 'hover:bg-[#312e81] hover:border-indigo-300',
       textActive: 'text-indigo-200', textHover: 'group-hover:text-indigo-200', descTextActive: 'text-indigo-100', descTextHover: 'group-hover:text-indigo-100'
+    },
+    {
+      id: 'afinador', label: 'Afinador', desc: isPt ? 'Afinação do Batuque' : 'Accordage du Batuque', title: isPt ? 'Afinador — Afinação & Identidade do Batuque' : 'Afinador — Empreinte & Accordage du Batuque', iconUrl: '/logos/afinador.png', isOwned: hasPack('afinador'), enabled: SHOW_AFINADOR, url: getEcosystemUrl('afinador'),
+      colorActive: 'bg-[#0f766e] border-amber-400', colorHover: 'hover:bg-[#115e59] hover:border-amber-300',
+      textActive: 'text-amber-200', textHover: 'group-hover:text-amber-200', descTextActive: 'text-teal-100', descTextHover: 'group-hover:text-teal-100'
     },
     {
       id: 'vitrine', label: 'Mostrador', desc: 'Site Public', iconUrl: '/logos/mostrador.png', isOwned: hasPack('vitrine'), url: getEcosystemUrl('mostrador'),
@@ -97,9 +98,6 @@ export default function MestreTopBar({ associationData, activeTab, setActiveTab 
       id: 'boutique', label: 'Boutique', desc: 'Packs & Modules', isIcon: true, isOwned: true,
       iconComponent: <Store className="w-8 h-8 text-amber-200 group-hover:scale-110 transition-transform" />,
       ...goldStyle
-    },
-    {
-      id: 'afinador', label: 'Afinador', desc: 'Accordeur Acoustique', iconUrl: NEUTRAL_BADGE, isOwned: false, enabled: SHOW_AFINADOR, comingSoon: true, ...goldStyle
     },
     {
       id: 'profile', label: 'Mon Espace', desc: 'Identité & Quotas', isIcon: true, isOwned: true,
@@ -127,6 +125,7 @@ export default function MestreTopBar({ associationData, activeTab, setActiveTab 
               <button
                 key={app.id}
                 type="button"
+                title={app.title || `${app.label} — ${app.desc}`}
                 onClick={() => {
                   if (app.isOwned && setActiveTab) setActiveTab(app.id);
                   else if (!app.isOwned) setLockedAppClicked(app);

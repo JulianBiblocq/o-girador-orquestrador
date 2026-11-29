@@ -12,6 +12,7 @@ import MestreDashboard from './MestreDashboard';
 import SequencerView from './views/SequencerView';
 import DancadorView from './views/DancadorView';
 import CantadorView from './views/CantadorView';
+import AfinadorView from './views/AfinadorView';
 import OrganizadorView from './views/OrganizadorView';
 import VitrineView from './views/VitrineView';
 import AddonsStore from './views/AddonsStore';
@@ -198,12 +199,7 @@ export default function EspaceClient({ onNavigateHome }) {
       {/* Main Content Area (Cockpit Mestre) */}
       <div className="bg-transparent mt-2">
         {activeTab === 'dashboard' && (
-          <MestreDashboard 
-            associationData={associationData} 
-            userData={userData} 
-            onNavigateHome={onNavigateHome}
-            setActiveTab={setActiveTab}
-          />
+          <MestreDashboard associationData={associationData} userData={userData} onNavigateHome={onNavigateHome} setActiveTab={setActiveTab} />
         )}
         {activeTab === 'sequenceur' && (
           <SequencerView userData={userData} associationData={associationData} onBack={() => setActiveTab('dashboard')} />
@@ -213,6 +209,9 @@ export default function EspaceClient({ onNavigateHome }) {
         )}
         {activeTab === 'cantador' && (
           <CantadorView groupId={userData?.groupId || associationData?.groupId} onBack={() => setActiveTab('dashboard')} />
+        )}
+        {activeTab === 'afinador' && (
+          <AfinadorView associationData={associationData} onBack={() => setActiveTab('dashboard')} />
         )}
         {activeTab === 'manager' && (
           <OrganizadorView userData={userData} onBack={() => setActiveTab('dashboard')} />

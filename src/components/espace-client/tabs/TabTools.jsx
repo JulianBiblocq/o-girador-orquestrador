@@ -6,38 +6,30 @@ import { useCart } from '../../../context/CartContext';
 import { useCurrency } from '../../../context/CurrencyContext';
 import StorageQuotaGauge from '../dashboard/StorageQuotaGauge';
 import { launchCrossApp } from '../../../utils/crossAppAuth';
-import { getEcosystemUrl } from '../../../constants/ecosystemUrls';
+import { getEcosystemUrl, DEFAULT_ECOSYSTEM_ACCESS } from '../../../constants/ecosystemUrls';
+import { SHOW_AFINADOR, SHOW_DANCADOR } from '../../../constants/featureFlags';
 
 export default function TabTools({ associationData, userData }) {
   const { addToCart, cartItems } = useCart();
   const { currency, symbol } = useCurrency();
-  
-  // Extraire les IDs de base sans la période de facturation
-  const unlockedIdsRaw = associationData?.unlockedPacks || [];
-  const unlockedIds = unlockedIdsRaw.map(id => {
-    return id.replace('-monthly', '').replace('-annual', '');
-  });
+  const unlockedIds = (associationData?.unlockedPacks || []).map(id => id.replace('-monthly', '').replace('-annual', ''));
 
   const getAppUrl = (targetApp) => {
-    switch(targetApp) {
-      case 'manager':
-        return getEcosystemUrl('organizador');
-      case 'sequenceur':
-        return getEcosystemUrl('sequenciador');
-      case 'dancador':
-        return getEcosystemUrl('dancador');
-      case 'vitrine':
-        return getEcosystemUrl('mostrador', userData?.groupId || '');
-      default:
-        return '#';
+    switch (targetApp) {
+      case 'manager': return getEcosystemUrl('organizador');
+      case 'sequenceur': return getEcosystemUrl('sequenciador');
+      case 'cantador': return getEcosystemUrl('cantador');
+      case 'afinador': return getEcosystemUrl('afinador');
+      case 'dancador': return getEcosystemUrl('dancador');
+      case 'vitrine': return getEcosystemUrl('mostrador', userData?.groupId || '');
+      default: return '#';
     }
   };
 
   const handleLaunchApp = (e, appId) => {
     e.preventDefault();
-    const url = getAppUrl(appId);
     const appKey = appId === 'manager' ? 'organizador' : appId === 'sequenceur' ? 'sequenciador' : appId;
-    launchCrossApp(url, { appKey, appLabel: appKey });
+    launchCrossApp(getAppUrl(appId), { appKey, appLabel: appKey.charAt(0).toUpperCase() + appKey.slice(1) });
   };
 
   // --- PLANS & FORFAITS ---
@@ -78,32 +70,25 @@ export default function TabTools({ associationData, userData }) {
   // --- DROITS APPLICATIONS ---
   const hasPack = (packId) => {
     if (associationData?.isAdmin || associationData?.role === 'admin') return true;
-    
+    if (associationData?.appAccess?.[packId] === false) return false;
+    if (associationData?.appAccess?.[packId] === true) return true;
     let userMaxLevel = 1;
     for (const p of unlockedIds) {
       if (p.includes('integrale')) userMaxLevel = Math.max(userMaxLevel, 4);
       else if (p.includes('gestion')) userMaxLevel = Math.max(userMaxLevel, 3);
       else if (p.includes('createur')) userMaxLevel = Math.max(userMaxLevel, 2);
     }
-    
-    let requiredLevel = 5;
-    if (packId === 'dancador' || packId === 'integrale') requiredLevel = 4;
-    if (packId === 'manager' || packId === 'vitrine' || packId === 'gestion') requiredLevel = 3;
-    if (packId === 'sequenceur' || packId === 'createur') requiredLevel = 2;
-
-    if (unlockedIds.some(p => p.includes(packId) || p.includes(`${packId}-solo`))) {
-      return true;
-    }
-
-    return userMaxLevel >= requiredLevel;
+    let requiredLevel = packId === 'dancador' || packId === 'integrale' ? 4 : (packId === 'manager' || packId === 'vitrine' || packId === 'gestion' ? 3 : (packId === 'sequenceur' || packId === 'createur' ? 2 : 5));
+    return unlockedIds.some(p => p.includes(packId) || p.includes(`${packId}-solo`)) || userMaxLevel >= requiredLevel;
   };
 
   const appsRights = [
     { id: 'sequenceur', label: 'Sequenciador', icon: <img src="/logos/sequenciador.png" alt="Sequenciador" className="w-6 h-6 object-contain drop-shadow-sm" />, isOwned: hasPack('sequenceur'), enabled: true },
     { id: 'manager', label: 'Organizador', icon: <img src="/logos/organizador.png" alt="Organizador" className="w-6 h-6 object-contain drop-shadow-sm" />, isOwned: hasPack('manager'), enabled: true },
     { id: 'vitrine', label: 'Mostrador', icon: <img src="/logos/mostrador.png" alt="Mostrador" className="w-6 h-6 object-contain rounded-full drop-shadow-sm" />, isOwned: hasPack('vitrine'), enabled: true },
-    { id: 'dancador', label: 'Dançador', icon: <img src="/logos/dancador.png" alt="Dançador" className="w-6 h-6 object-contain drop-shadow-sm" />, isOwned: hasPack('dancador'), enabled: true },
-    { id: 'afinador', label: 'Afinador', icon: null, isOwned: false, enabled: false, comingSoon: true }
+    { id: 'cantador', label: 'Cantador', icon: <img src="/logos/cantador.png" alt="Cantador" className="w-6 h-6 object-cover rounded-full drop-shadow-sm" />, isOwned: (associationData?.appAccess?.cantador ?? associationData?.ecosystemAccess?.cantador ?? DEFAULT_ECOSYSTEM_ACCESS.cantador) !== false, enabled: true },
+    { id: 'afinador', label: 'Afinador', icon: <img src="/logos/afinador.png" alt="Afinador" className="w-6 h-6 object-contain drop-shadow-sm" />, isOwned: (associationData?.appAccess?.afinador ?? associationData?.ecosystemAccess?.afinador ?? DEFAULT_ECOSYSTEM_ACCESS.afinador) !== false, enabled: SHOW_AFINADOR },
+    { id: 'dancador', label: 'Dançador', icon: <img src="/logos/dancador.png" alt="Dançador" className="w-6 h-6 object-contain drop-shadow-sm" />, isOwned: hasPack('dancador'), enabled: SHOW_DANCADOR }
   ].filter(app => app.enabled !== false);
 
   // --- DROITS UNIVERS CULTURELS (5 univers canoniques) ---

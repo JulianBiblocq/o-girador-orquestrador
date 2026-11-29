@@ -4,6 +4,7 @@ import { doc, setDoc, getDoc, serverTimestamp } from 'firebase/firestore';
 import { db } from '../../services/firebase';
 import { slugifyAssociationId } from '../../utils/slugUtils';
 import { sanitizePitchHz } from '../../utils/pitchHzContract';
+import { DEFAULT_ECOSYSTEM_ACCESS } from '../../constants/ecosystemUrls';
 
 const formatBytes = (bytes) => {
   if (bytes == null) return '0 Go';
@@ -30,7 +31,7 @@ export default function AssociationModal({ isOpen, initialData, onClose, onSave,
     membersCount: 20,
     universeId: 'maracatu',
     referencePitchHz: 440,
-    appAccess: { sequenceur: true, manager: true, vitrine: true, dancador: false },
+    appAccess: { sequenceur: true, manager: true, vitrine: true, cantador: true, afinador: Boolean(DEFAULT_ECOSYSTEM_ACCESS.afinador), dancador: false },
     universeAccess: { maracatu: true, batucada: false, sambareggae: false, samba: false, capoeira: false },
     quotas: {
       sequenciador: null,
@@ -71,6 +72,8 @@ export default function AssociationModal({ isOpen, initialData, onClose, onSave,
           sequenceur: Boolean(initialData.appAccess?.sequenceur ?? true),
           manager: Boolean(initialData.appAccess?.manager ?? true),
           vitrine: Boolean(initialData.appAccess?.vitrine ?? true),
+          cantador: Boolean(initialData.appAccess?.cantador ?? DEFAULT_ECOSYSTEM_ACCESS.cantador),
+          afinador: Boolean(initialData.appAccess?.afinador ?? initialData.ecosystemAccess?.afinador ?? DEFAULT_ECOSYSTEM_ACCESS.afinador),
           dancador: Boolean(initialData.appAccess?.dancador ?? false)
         },
         universeAccess: {
@@ -94,19 +97,13 @@ export default function AssociationModal({ isOpen, initialData, onClose, onSave,
       setTechnicalId('');
       setIsIdManuallyEdited(false);
       setFormData({
-        id: '',
-        name: '',
-        city: '',
-        contactName: '',
-        planType: 'trial',
-        formule: 'integrale',
+        id: '', name: '', city: '', contactName: '',
+        planType: 'trial', formule: 'integrale',
         unlockedPacks: ['integrale', 'pack-tresorerie', 'pack-boutique', 'pack-dancador'],
         startDate: new Date().toISOString().split('T')[0],
         endDate: new Date(Date.now() + 30 * 24 * 60 * 60 * 1000).toISOString().split('T')[0],
-        membersCount: 20,
-        universeId: 'maracatu',
-        referencePitchHz: 440,
-        appAccess: { sequenceur: true, manager: true, vitrine: true, dancador: true },
+        membersCount: 20, universeId: 'maracatu', referencePitchHz: 440,
+        appAccess: { sequenceur: true, manager: true, vitrine: true, cantador: true, afinador: Boolean(DEFAULT_ECOSYSTEM_ACCESS.afinador), dancador: true },
         universeAccess: { maracatu: true, batucada: false, sambareggae: false, samba: false, capoeira: false },
         quotas: {
           sequenciador: null,
@@ -699,16 +696,18 @@ export default function AssociationModal({ isOpen, initialData, onClose, onSave,
                     <img src="/logos/mostrador.png" alt="Mostrador" className="w-5 h-5 object-contain drop-shadow-sm" />
                     <span className="font-semibold text-gray-800">Mostrador</span>
                   </div>
-                  <button
-                    type="button"
-                    onClick={() => toggleApp('vitrine')}
-                    className="cursor-pointer"
-                  >
-                    {formData.appAccess.vitrine ? (
-                      <ToggleRight className="w-7 h-7 text-green-700" />
-                    ) : (
-                      <ToggleLeft className="w-7 h-7 text-gray-400" />
-                    )}
+                  <button type="button" onClick={() => toggleApp('vitrine')} className="cursor-pointer">
+                    {formData.appAccess.vitrine ? <ToggleRight className="w-7 h-7 text-green-700" /> : <ToggleLeft className="w-7 h-7 text-gray-400" />}
+                  </button>
+                </div>
+
+                <div className="flex items-center justify-between p-2 bg-[#fdf6e7] rounded border border-gray-200">
+                  <div className="flex items-center gap-2">
+                    <img src="/logos/afinador.png" alt="Afinador" className="w-5 h-5 object-contain drop-shadow-sm" />
+                    <span className="font-semibold text-gray-800">Afinador</span>
+                  </div>
+                  <button type="button" onClick={() => toggleApp('afinador')} className="cursor-pointer">
+                    {formData.appAccess.afinador !== false ? <ToggleRight className="w-7 h-7 text-green-700" /> : <ToggleLeft className="w-7 h-7 text-gray-400" />}
                   </button>
                 </div>
 
@@ -717,16 +716,8 @@ export default function AssociationModal({ isOpen, initialData, onClose, onSave,
                     <img src="/logos/dancador.png" alt="Dançador" className="w-5 h-5 object-contain drop-shadow-sm" />
                     <span className="font-semibold text-gray-800">Dançador</span>
                   </div>
-                  <button
-                    type="button"
-                    onClick={() => toggleApp('dancador')}
-                    className="cursor-pointer"
-                  >
-                    {formData.appAccess.dancador ? (
-                      <ToggleRight className="w-7 h-7 text-green-700" />
-                    ) : (
-                      <ToggleLeft className="w-7 h-7 text-gray-400" />
-                    )}
+                  <button type="button" onClick={() => toggleApp('dancador')} className="cursor-pointer">
+                    {formData.appAccess.dancador ? <ToggleRight className="w-7 h-7 text-green-700" /> : <ToggleLeft className="w-7 h-7 text-gray-400" />}
                   </button>
                 </div>
               </div>

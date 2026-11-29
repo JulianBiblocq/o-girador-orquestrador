@@ -4,12 +4,12 @@ import { fetchPacks, savePack, deletePack } from '../../services/packsService';
 
 const APP_TARGETS = [
   { id: 'sequenceur', label: 'Sequenciador (Audio)' },
-  { id: 'cantador', label: 'Cantador (Vocal Lab / Toadas)' },
+  { id: 'cantador', label: 'Cantador (Atelier Vocal / Toadas)' },
+  { id: 'afinador', label: 'Afinador (Accordage du Batuque)' },
   { id: 'manager', label: 'Organizador' },
   { id: 'dancador', label: 'Dançador (Chorégraphie)' },
   { id: 'vitrine', label: 'Mostrador (Vitrine)' }
 ];
-
 const UNIVERSES = [
   { id: 'maracatu', label: 'Maracatu' },
   { id: 'samba', label: 'Samba' },

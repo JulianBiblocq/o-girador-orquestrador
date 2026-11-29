@@ -1,7 +1,7 @@
 import React from 'react';
 import TriptychCard from './ui/TriptychCard';
 import { useLanguage } from '../hooks/useLanguage';
-import { SHOW_DANCADOR } from '../constants/featureFlags';
+import { SHOW_AFINADOR, SHOW_DANCADOR } from '../constants/featureFlags';
 
 export default function TriptychSection() {
   const { t } = useLanguage();
@@ -9,7 +9,6 @@ export default function TriptychSection() {
   return (
     <section id="triptyque" className="py-16 sm:py-20 bg-white/50 border-b-2 border-[#4a2e1b]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
-        
         <div className="text-center max-w-3xl mx-auto space-y-2">
           <div className="inline-block px-3 py-1 bg-[#8b4513] text-[#fdf6e7] text-xs font-bold uppercase tracking-wider rounded">
             {t('triptyque.badge')}
@@ -27,10 +26,10 @@ export default function TriptychSection() {
           <TriptychCard type="vitrine" />
           <TriptychCard type="sequenceur" />
           <TriptychCard type="cantador" />
+          {SHOW_AFINADOR && <TriptychCard type="afinador" />}
           {SHOW_DANCADOR && <TriptychCard type="dancador" />}
           <TriptychCard type="terreiro" />
         </div>
-
       </div>
     </section>
   );

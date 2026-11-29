@@ -20,7 +20,7 @@
     "badge": "Univers",
     "title": "L'Écosystème des",
     "titleHighlight": "Percussions & Cultures Brésiliennes",
-    "subtitle": "Une suite d'applications interconnectées pour composer sur le Sequenciador, chanter avec le Cantador, chorégraphier avec le Dançador, administrer votre Bloco avec l'Organizador, et rayonner grâce au Mostrador.",
+    "subtitle": "Une suite d'applications interconnectées pour composer sur le Sequenciador, chanter avec le Cantador, accorder votre batuque avec l'Afinador, administrer votre Bloco avec l'Organizador, et rayonner grâce au Mostrador.",
     "exploreTriptyque": "Explorer la Suite",
     "discoverTarifs": "Découvrir les Tarifs",
     "watchDemos": "Voir les démos vidéo",
@@ -34,6 +34,8 @@
       "vitrineLiveBadge": "Exemple live : Samambaia ↗",
       "cantador": "🎤 Cantador",
       "cantadorSub": "Toadas, Chants & Karaoké",
+      "afinador": "🎯 Afinador",
+      "afinadorSub": "Empreinte & Accordage du Batuque",
       "dancador": "👣 Dançador",
       "dancadorSub": "Chorégraphies & Formations",
       "terreiro": "🎛️ Orquestrador",
@@ -53,6 +55,18 @@
       "feat3": "Grille Harmonique Automatique : détection d'accords et accompagnement d'instruments harmoniques (cavaquinho, guitare).",
       "feat4": "Dictionnaire Pédagogique & QCM : détection de termes culturels brésiliens et génération automatique de quiz bilingues.",
       "feat5": "Diagnostic de Tessiture & Ambitus : analyse de la voix de chaque chanteur et transposition adaptée au registre."
+    },
+    "afinador": {
+      "badge": "Empreinte & Accordage du Batuque",
+      "title": "O Girador Afinador",
+      "description": "Le banc acoustique de terrain pour sceller l'empreinte sonore du batuque, équilibrer chaque tirant et harmoniser les pupitres autour du diapason du Mestre.",
+      "feat1": "Empreinte & Diapason du Mestre : cibles officielles par pupitre et diapason partagé de la troupe synchronisés via Cloud et SSO.",
+      "feat2": "Couronne de Tirants Interactive : tour guidé tirant par tirant (cordes d'alfaia ou tirants mécaniques) pour égaliser la tension de peau.",
+      "feat3": "Consonance Gonguê & Fûts : calage harmonique à l'octave, quarte ou quinte sur le gonguê étalon et lecture double peau frappe/résonance.",
+      "feat4": "Traitement Acoustique Percussif : analyse spectrale temps réel dédiée aux transitoires graves d'alfaia, timbres de caixa, agbê et mineiro.",
+      "feat5": "Atelier Troupe & Perso Hors-Ligne : application PWA autonome utilisable en cave ou en rue, avec mode personnel déverrouillé pour chaque élève.",
+      "repo": "Code Source",
+      "openBtn": "Ouvrir"
     },
     "sequenceur": {
       "badge": "Studio de création",

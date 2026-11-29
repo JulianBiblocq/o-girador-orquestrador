@@ -46,6 +46,12 @@ export default function AccessMatrixTable({ associations, onToggleApp, onToggleU
               </th>
               <th className="p-3 text-center bg-[#6e370f]">
                 <div className="flex items-center justify-center gap-1.5">
+                  <img src="/logos/afinador.png" alt="Afinador" className="w-4 h-4 object-contain drop-shadow-sm" />
+                  <span>Afinador</span>
+                </div>
+              </th>
+              <th className="p-3 text-center bg-[#6e370f]">
+                <div className="flex items-center justify-center gap-1.5">
                   <img src="/logos/dancador.png" alt="Dançador" className="w-4 h-4 object-contain drop-shadow-sm" />
                   <span>Dançador</span>
                 </div>
@@ -91,7 +97,13 @@ export default function AccessMatrixTable({ associations, onToggleApp, onToggleU
 
                 <td className="p-3 text-center bg-amber-50/50">
                   <button onClick={() => onToggleApp(assoc, 'vitrine')} className="cursor-pointer inline-block">
-                    {assoc.appAccess?.vitrine ? <ToggleRight className="w-7 h-7 text-green-700" /> : <ToggleLeft className="w-7 h-7 text-gray-400" />}
+                    {assoc.appAccess?.vitrine !== false ? <ToggleRight className="w-7 h-7 text-green-700" /> : <ToggleLeft className="w-7 h-7 text-gray-400" />}
+                  </button>
+                </td>
+
+                <td className="p-3 text-center bg-amber-50/50">
+                  <button onClick={() => onToggleApp(assoc, 'afinador')} className="cursor-pointer inline-block">
+                    {assoc.appAccess?.afinador !== false ? <ToggleRight className="w-7 h-7 text-green-700" /> : <ToggleLeft className="w-7 h-7 text-gray-400" />}
                   </button>
                 </td>
 

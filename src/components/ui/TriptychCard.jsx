@@ -3,18 +3,14 @@ import { Disc3, Calendar, Globe, Footprints, LayoutDashboard } from 'lucide-reac
 import { Github } from './SocialIcons';
 import { useLanguage } from '../../hooks/useLanguage';
 import TriptychCardCantador from './TriptychCardCantador';
+import TriptychCardAfinador from './TriptychCardAfinador';
 import TriptychCardVitrine from './TriptychCardVitrine';
 
 export default function TriptychCard({ type }) {
   const { t } = useLanguage();
-
-  if (type === 'cantador') {
-    return <TriptychCardCantador />;
-  }
-
-  if (type === 'vitrine') {
-    return <TriptychCardVitrine />;
-  }
+  if (type === 'cantador') return <TriptychCardCantador />;
+  if (type === 'afinador') return <TriptychCardAfinador />;
+  if (type === 'vitrine') return <TriptychCardVitrine />;
 
   const renderFeatures = (typeKey, styleClass) => {
     return (

@@ -1,22 +1,26 @@
 import { httpsCallable } from 'firebase/functions';
 import { functions, auth } from '../services/firebase';
+import { ECOSYSTEM_DOMAINS, getEcosystemUrl } from '../constants/ecosystemUrls';
 
 /**
- * Lance une application satellite de la suite O-Girador avec injection sécurisée
+ * Lance une application satellite de la suite O Girador avec injection sécurisée
  * du jeton SSO (customToken avec revendications de rôle et groupe).
  *
- * Gère de manière transparente les bloqueurs de popups et préserve la session utilisateur.
- *
- * @param {string} targetUrl - URL brute de destination (ex: https://sequenciador.o-girador.com/app)
- * @param {Object} [options] - Paramètres optionnels
- * @param {string} [options.appLabel] - Nom de l'application affiché pendant le chargement
- * @param {boolean} [options.forceSameTab=false] - Forcer la navigation dans le même onglet
- * @param {string} [options.appKey] - Identifiant de l'application
+ * Accepte soit une URL complète, soit une clé d'application ('afinador', 'cantador', 'sequenciador', etc.).
  */
-export async function launchCrossApp(targetUrl, options = {}) {
-  const { appLabel = "l'application", forceSameTab = false, appKey = null } = options;
+export async function launchCrossApp(targetOrAppKey, options = {}) {
+  if (!targetOrAppKey) return;
 
-  if (!targetUrl) return;
+  const isDirectAppKey =
+    typeof targetOrAppKey === 'string' &&
+    !targetOrAppKey.startsWith('http://') &&
+    !targetOrAppKey.startsWith('https://') &&
+    !targetOrAppKey.startsWith('/') &&
+    (targetOrAppKey in ECOSYSTEM_DOMAINS || targetOrAppKey === 'sequenceur');
+
+  const appKey = options.appKey || (isDirectAppKey ? targetOrAppKey : null);
+  const targetUrl = isDirectAppKey ? getEcosystemUrl(targetOrAppKey, options.path || '') : targetOrAppKey;
+  const { appLabel = appKey ? appKey.charAt(0).toUpperCase() + appKey.slice(1) : "l'application", forceSameTab = false } = options;
 
   // Si non connecté ou cible publique vitrine / sans session requise, ouverture immédiate
   if (!auth.currentUser || appKey === 'mostrador') {
@@ -35,59 +39,29 @@ export async function launchCrossApp(targetUrl, options = {}) {
       newTab = window.open('about:blank', '_blank');
       if (newTab) {
         try {
-          newTab.document.write(`
-            <!DOCTYPE html>
-            <html lang="fr">
-            <head>
-              <meta charset="utf-8">
-              <meta name="viewport" content="width=device-width, initial-scale=1">
-              <title>O-Girador - Connexion sécurisée...</title>
-              <style>
-                body {
-                  margin: 0;
-                  background-color: #fdfaf2;
-                  color: #181716;
-                  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-                  display: flex;
-                  align-items: center;
-                  justify-content: center;
-                  min-height: 100vh;
-                  text-align: center;
-                  padding: 24px;
-                  box-sizing: border-box;
-                }
-                .card {
-                  background: #fdfaf2;
-                  border: 2px solid #181716;
-                  border-radius: 8px;
-                  padding: 32px 24px;
-                  box-shadow: 4px 4px 0px 0px #181716;
-                  max-width: 380px;
-                  width: 100%;
-                }
-                .spinner {
-                  width: 40px;
-                  height: 40px;
-                  border: 3px solid rgba(24, 23, 22, 0.15);
-                  border-top-color: #8b2a1a;
-                  border-radius: 50%;
-                  animation: spin 0.8s linear infinite;
-                  margin: 0 auto 20px auto;
-                }
-                @keyframes spin { to { transform: rotate(360deg); } }
-                h2 { margin: 0 0 10px 0; font-size: 1.15rem; text-transform: uppercase; font-weight: 800; letter-spacing: 0.05em; }
-                p { margin: 0; opacity: 0.75; font-size: 0.88rem; line-height: 1.4; }
-              </style>
-            </head>
-            <body>
-              <div class="card">
-                <div class="spinner"></div>
-                <h2>Redirection vers ${appLabel}</h2>
-                <p>Authentification sécurisée de votre session en cours...</p>
-              </div>
-            </body>
-            </html>
-          `);
+          newTab.document.write(`<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>O Girador — Connexion sécurisée...</title>
+  <style>
+    body { margin: 0; background-color: #fdfaf2; color: #181716; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; display: flex; align-items: center; justify-content: center; min-height: 100vh; text-align: center; padding: 24px; box-sizing: border-box; }
+    .card { background: #fdfaf2; border: 2px solid #181716; border-radius: 8px; padding: 32px 24px; box-shadow: 4px 4px 0px 0px #181716; max-width: 380px; width: 100%; }
+    .spinner { width: 40px; height: 40px; border: 3px solid rgba(24, 23, 22, 0.15); border-top-color: #8b2a1a; border-radius: 50%; animation: spin 0.8s linear infinite; margin: 0 auto 20px auto; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    h2 { margin: 0 0 10px 0; font-size: 1.15rem; text-transform: uppercase; font-weight: 800; letter-spacing: 0.05em; }
+    p { margin: 0; opacity: 0.75; font-size: 0.88rem; line-height: 1.4; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="spinner"></div>
+    <h2>Redirection vers ${appLabel}</h2>
+    <p>Authentification sécurisée de votre session en cours...</p>
+  </div>
+</body>
+</html>`);
         } catch (_) {
           // Contexte de sécurité strict
         }
