@@ -639,6 +639,100 @@ describe('Sécurité Firestore — Isolation Multi-Tenant & Événements', () =>
       await assertSucceeds(samSt.ref('transactions/samambaia/releve.pdf').getDownloadURL());
       await assertSucceeds(samSt.ref('orders/samambaia/bon_commande.pdf').getDownloadURL());
     });
+
+    it("Débloque l'envoi d'images Porte-Voix (iOS HEIC, MIME vide, casse Samambaia, résidu isNew sur membre validé) tout en bloquant le sas pending et les archivés", async () => {
+      await testEnv.withSecurityRulesDisabled(async (context) => {
+        const db = context.firestore();
+        // Profil type Amandine Fustec (iOS, groupId 'Samambaia' avec majuscule, sans custom claims)
+        await db.doc('users/amandine_ios').set({
+          groupId: 'Samambaia',
+          mestreId: 'iA0SweEHyOPzAPGIDVZdeKAV2mk1',
+          role: 'membre',
+          statutActuel: 'active',
+          onboardingCompleted: true,
+          paymentStatus: 'exempted'
+        });
+        // Membre validé conservant un résidu isNew: true ou status: 'pending'
+        await db.doc('users/validated_with_isnew').set({
+          groupId: 'Samambaia',
+          role: 'membre',
+          isNew: true,
+          status: 'pending',
+          statutActuel: 'active',
+          onboardingCompleted: true,
+          paymentStatus: 'paid'
+        });
+        // Candidat non validé dans le sas d'onboarding
+        await db.doc('users/sas_pending_user').set({
+          groupId: 'Samambaia',
+          role: 'membre',
+          isNew: true,
+          status: 'pending',
+          statutActuel: 'pending',
+          onboardingCompleted: true
+        });
+        // Ancien membre archivé
+        await db.doc('users/archived_member').set({
+          groupId: 'Samambaia',
+          role: 'membre',
+          statutActuel: 'archived',
+          onboardingCompleted: true
+        });
+        await db.doc('forum/thread_anim').set({
+          groupId: 'Samambaia',
+          channelId: 'Samambaia_general',
+          auteurId: 'mestre_sam',
+          titre: 'Animations avec le public',
+          reponses: []
+        });
+      });
+
+      const amandineSt = testEnv.authenticatedContext('amandine_ios').storage();
+      const amandineDb = testEnv.authenticatedContext('amandine_ios').firestore();
+      const residualSt = testEnv.authenticatedContext('validated_with_isnew').storage();
+      const residualDb = testEnv.authenticatedContext('validated_with_isnew').firestore();
+      const sasSt = testEnv.authenticatedContext('sas_pending_user').storage();
+      const archivedSt = testEnv.authenticatedContext('archived_member').storage();
+
+      // 1. iOS WebP, HEIC et contentType vide / octet-stream sous documents/Samambaia/forum/ et forum_images/
+      await assertSucceeds(
+        amandineSt.ref('documents/Samambaia/forum/1795682820_IMG_1234.webp').putString('webpdata', 'raw', { contentType: 'image/webp' })
+      );
+      await assertSucceeds(
+        amandineSt.ref('documents/Samambaia/forum/1795682821_IMG_1235.HEIC').putString('heicdata', 'raw', { contentType: 'image/heic' })
+      );
+      await assertSucceeds(
+        amandineSt.ref('documents/Samambaia/forum/1795682822_IMG_1236.HEIC').putString('heicempty', 'raw', { contentType: '' })
+      );
+      await assertSucceeds(
+        amandineSt.ref('forum_images/Samambaia/1795682823_IMG_1237.HEIC').putString('heicforum', 'raw', { contentType: 'application/octet-stream' })
+      );
+
+      // 2. Réponse Forum avec image + sondage (nbReponses / derniereReponse)
+      await assertSucceeds(amandineDb.doc('forum/thread_anim').update({
+        reponses: [{ auteurId: 'amandine_ios', message: '<img src="https://example.com/photo.webp"><p>Super idée !</p>' }],
+        derniereModification: '2026-11-26T08:47:04.000Z',
+        nbReponses: 1,
+        derniereReponse: '2026-11-26T08:47:04.000Z'
+      }));
+
+      // 3. Membre validé avec résidu isNew: true / status: 'pending' débloqué sur Storage et Forum
+      await assertSucceeds(
+        residualSt.ref('documents/Samambaia/forum/1795682824_photo.jpg').putString('jpgdata', 'raw', { contentType: 'image/jpeg' })
+      );
+      await assertSucceeds(residualDb.doc('forum/thread_anim').update({
+        reponses: [{ auteurId: 'validated_with_isnew', message: '<p>Présent !</p>' }],
+        derniereModification: '2026-11-26T08:48:00.000Z'
+      }));
+
+      // 4. Sas pending et compte archivé toujours strictement bloqués sur Storage
+      await assertFails(
+        sasSt.ref('documents/Samambaia/forum/intrusion.jpg').putString('hack', 'raw', { contentType: 'image/jpeg' })
+      );
+      await assertFails(
+        archivedSt.ref('documents/Samambaia/forum/intrusion_arch.jpg').putString('hack', 'raw', { contentType: 'image/jpeg' })
+      );
+    });
   });
 
   describe('Sequenciador — Sanctuarisation des créations du Mestre face aux co-auteurs (canWriteSequenciador)', () => {

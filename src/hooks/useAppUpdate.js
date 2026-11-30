@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 
-export const CURRENT_VERSION = typeof __APP_VERSION__ !== 'undefined' ? __APP_VERSION__ : '1.1.4';
+export const CURRENT_VERSION = typeof __APP_VERSION__ !== 'undefined' ? __APP_VERSION__ : '1.1.5';
 
 /**
  * Hook de détection de version et purge de cache PWA pour Orquestrador.

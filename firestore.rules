@@ -43,14 +43,11 @@ service cloud.firestore {
     function matchesUserGroupValue(u, rawGroupId) {
       let docGrp = safeLower(rawGroupId);
       let userGrp = safeLower(u.get('groupId', ''));
-      return u.get('isNew', false) != true &&
-        u.get('statutActuel', 'active') != 'pending' &&
+      return u.get('statutActuel', 'active') != 'pending' &&
+        (u.get('isNew', false) != true || u.get('onboardingCompleted', false) == true) &&
         docGrp != '' && (
           docGrp == userGrp ||
-          (
-            (userGrp == 'samambaia' || u.get('mestreId', '') == 'iA0SweEHyOPzAPGIDVZdeKAV2mk1') &&
-            docGrp == 'samambaia'
-          )
+          (docGrp == 'samambaia' && u.get('mestreId', '') == 'iA0SweEHyOPzAPGIDVZdeKAV2mk1')
         );
     }
 
@@ -816,21 +813,24 @@ service cloud.firestore {
     }
 
     match /events/{event} {
-      allow read: if (resource != null && resource.data.get('isPublic', false) == true) || canReadGroupData();
+      allow read: if (
+        resource != null && (
+          resource.data.get('isPublic', false) == true ||
+          resource.data.get('publicVolunteerConfig', {}).get('enabled', false) == true
+        )
+      ) || canReadGroupData();
       allow create, delete: if canManageEvents();
       allow update: if isAuthenticated() && (
         canManageEvents() || 
         (
-          isDocSameGroup() && 
+          request.resource.data.statutPublication == 'en_attente' &&
           request.resource.data.diff(resource.data).affectedKeys().hasOnly([
             'publicationTexte', 'publicationVisuelUrl', 'publicationMediaUrls', 'statutPublication', 
             'publicationRedacteurId', 'publicationDateSoumission', 'publicationValidationThreadId'
           ]) &&
-          request.resource.data.statutPublication == 'en_attente'
+          isDocSameGroup()
         ) ||
         (
-          isDocSameGroup() &&
-          isActiveMember() &&
           request.resource.data.diff(resource.data).affectedKeys().hasOnly([
             'inscriptions', 'invitesExternes', 'covoiturage', 'demandesModificationInscription', 'sujetsProposes', 'suggestionsOrdreDuJour',
             'compteRenduApprovals', 'compteRenduStatus', 'compteRenduPublishedAt', 'compteRenduVaralId',
@@ -838,7 +838,9 @@ service cloud.firestore {
             'targetGroup', 'reunionPrivacyMode', 'hideAgendaFromNonTarget', 'audience', 'portee',
             'autoValidateAfter7Days', 'compteRenduSubmittedAt', 'compteRenduAutoValidateAt',
             'compteRenduValidationMode', 'compteRenduValidationTags', 'compteRenduValidators'
-          ])
+          ]) &&
+          isActiveMember() &&
+          isDocSameGroup()
         )
       );
 
@@ -874,6 +876,24 @@ service cloud.firestore {
           )
         );
       }
+    }
+
+    // Candidatures bénévoles externes par événement (Organizador & Mostrador — isolation RGPD)
+    match /volunteer_applications/{applicationId} {
+      allow create: if (
+        request.resource.data.get('status', '') == 'pending' &&
+        request.resource.data.get('eventId', '') is string && request.resource.data.get('eventId', '').size() > 0 &&
+        request.resource.data.get('groupId', '') is string && request.resource.data.get('groupId', '').size() > 0 &&
+        request.resource.data.get('prenom', '') is string && request.resource.data.get('prenom', '').size() > 0 &&
+        request.resource.data.keys().size() <= 25
+      ) || isSystemAdmin() || (
+        isActiveMember() && isRequestSameGroup(request.resource.data.get('groupId', ''))
+      );
+      allow read: if isSystemAdmin() || (isActiveMember() && isDocSameGroup());
+      allow update: if (
+        isSystemAdmin() || (isActiveMember() && isDocSameGroup())
+      ) && !request.resource.data.diff(resource.data).affectedKeys().hasAny(['groupId', 'eventId']);
+      allow delete: if isSystemAdmin() || (isActiveMember() && isDocSameGroup());
     }
 
     match /reunions/{reunion} {
@@ -1096,23 +1116,34 @@ service cloud.firestore {
           resource.data.get('senderId', '') == request.auth.uid ||
           resource.data.get('userId', '') == request.auth.uid
         ) ||
-        // N'importe quel membre autorisé peut répondre ou participer au fil
+        // N'importe quel membre autorisé peut répondre ou participer au fil (y compris images, pièces jointes et sondages)
         (
           isDocSameGroup() &&
           request.resource.data.diff(resource.data).affectedKeys().hasOnly([
             'reponses', 
             'derniereModification', 
+            'derniereReponse',
             'dernierMessage', 
             'dernierAuteur', 
+            'dernierAuteurNom',
             'dernierAuteurId', 
             'nombreReponses', 
+            'nbReponses',
             'participants', 
             'derniersParticipants', 
             'poll', 
             'validationData', 
             'unreadBy',
+            'readBy',
             'reactions',
-            'lectures'
+            'lectures',
+            'lastActivity',
+            'lastPushSentAt',
+            'updatedAt',
+            'attachments',
+            'images',
+            'imageUrl',
+            'mediaUrls'
           ])
         )
       );

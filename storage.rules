@@ -10,56 +10,117 @@ service firebase.storage {
       return request.auth != null;
     }
 
+    function safeStorageLower(val) {
+      return val is string ? val.lower() : '';
+    }
+
     function isImage() {
-      return request.resource.contentType.matches('image/.*');
+      return (
+        request.resource.contentType != null &&
+        request.resource.contentType.matches('image/.*')
+      ) || (
+        (
+          request.resource.contentType == null ||
+          request.resource.contentType == '' ||
+          request.resource.contentType == 'application/octet-stream'
+        ) &&
+        request.resource.name != null &&
+        request.resource.name.lower().matches('.*\\.(heic|heif|jpg|jpeg|png|webp|gif|avif|svg)$')
+      );
     }
 
     function isAudio() {
-      return request.resource.contentType.matches('audio/.*');
+      return request.resource.contentType != null && request.resource.contentType.matches('audio/.*');
     }
 
     function isVideo() {
-      return request.resource.contentType.matches('video/.*');
+      return request.resource.contentType != null && request.resource.contentType.matches('video/.*');
+    }
+
+    function isStorageTokenSystemAdmin() {
+      return request.auth.uid == 'iA0SweEHyOPzAPGIDVZdeKAV2mk1' ||
+        (request.auth.token != null && 'isSystemAdmin' in request.auth.token && request.auth.token.isSystemAdmin == true) ||
+        (request.auth.token != null && 'admin' in request.auth.token && request.auth.token.admin == true);
+    }
+
+    function isStorageUserMapSystemAdmin(u) {
+      let r = safeStorageLower(u.get('role', ''));
+      return u.get('isSystemAdmin', false) == true ||
+        r in ['super-admin', 'superadmin', 'admin'];
     }
 
     function isStorageSystemAdmin() {
       return isAuthenticated() && (
-        (request.auth.token != null && 'isSystemAdmin' in request.auth.token && request.auth.token.isSystemAdmin == true) ||
-        (request.auth.token != null && 'admin' in request.auth.token && request.auth.token.admin == true) ||
+        isStorageTokenSystemAdmin() ||
         (
           firestore.exists(/databases/(default)/documents/users/$(request.auth.uid)) &&
-          firestore.get(/databases/(default)/documents/users/$(request.auth.uid)).data.get('isSystemAdmin', false) == true
+          isStorageUserMapSystemAdmin(firestore.get(/databases/(default)/documents/users/$(request.auth.uid)).data)
         )
       );
     }
 
-    function isStorageUserInGroup(u, groupId) {
-      return u.get('isNew', false) != true &&
-        u.get('statutActuel', 'active') != 'pending' &&
-        (
-          u.get('groupId', '').lower() == groupId.lower() ||
-          (groupId.lower() == 'samambaia' && u.get('mestreId', '') == 'iA0SweEHyOPzAPGIDVZdeKAV2mk1')
+    // Aligné sur isUserActive() de firestore.rules : exclut les comptes archivés, inactifs ou suspendus
+    function isStorageUserActive(u) {
+      return u.get('isArchived', false) != true &&
+        u.get('archived', false) != true &&
+        !(u.get('statutActuel', 'active') in ['archived', 'inactive', 'suspendu']) &&
+        !(u.get('statut', 'active') in ['archive', 'suspendu']) &&
+        !(u.get('status', 'active') in ['archived', 'inactive']);
+    }
+
+    // Bloque le sas d'onboarding en attente (statutActuel == 'pending'), sans bloquer un membre déjà validé
+    // ayant onboardingCompleted == true, statutActuel == 'active' ou un rôle/paiement actif malgré un résidu isNew: true
+    function isStorageValidatedMember(u) {
+      let role = safeStorageLower(u.get('role', ''));
+      let statutActuel = safeStorageLower(u.get('statutActuel', ''));
+      let payStatus = safeStorageLower(u.get('paymentStatus', ''));
+      return isStorageUserActive(u) &&
+        statutActuel != 'pending' && (
+          u.get('isNew', false) != true ||
+          u.get('onboardingCompleted', false) == true ||
+          statutActuel == 'active' ||
+          payStatus in ['paid', 'exempted', 'partial'] ||
+          role in ['mestre', 'admin', 'super-admin', 'superadmin', 'bureau', 'ca']
         );
     }
 
+    function isStorageUserInGroup(u, groupId) {
+      let targetGrp = safeStorageLower(groupId);
+      let userGrp = safeStorageLower(u.get('groupId', ''));
+      return isStorageUserMapSystemAdmin(u) || (
+        isStorageValidatedMember(u) &&
+        targetGrp != '' && (
+          userGrp == targetGrp ||
+          (targetGrp == 'samambaia' && u.get('mestreId', '') == 'iA0SweEHyOPzAPGIDVZdeKAV2mk1')
+        )
+      );
+    }
+
+    // Optimisé à 1 seul document Firestore lu (/users/{uid}) pour respecter le plafond strict Storage (<= 2 docs)
     function isStorageSameGroup(groupId) {
-      return isAuthenticated() && groupId != null && groupId != '' && (
-        isStorageSystemAdmin() ||
-        groupId.lower() in ['demo', 'demo_group', 'maracatu-na-chuva'] ||
-        (request.auth.token != null && 'groupId' in request.auth.token && request.auth.token.groupId.lower() == groupId.lower()) ||
+      let targetGrp = safeStorageLower(groupId);
+      let tokenGrp = request.auth != null && request.auth.token != null && 'groupId' in request.auth.token
+        ? safeStorageLower(request.auth.token.groupId)
+        : '';
+      return isAuthenticated() && targetGrp != '' && (
+        isStorageTokenSystemAdmin() ||
+        targetGrp in ['demo', 'demo_group', 'maracatu-na-chuva'] ||
+        (tokenGrp != '' && tokenGrp == targetGrp) ||
         (
           firestore.exists(/databases/(default)/documents/users/$(request.auth.uid)) &&
-          isStorageUserInGroup(firestore.get(/databases/(default)/documents/users/$(request.auth.uid)).data, groupId)
+          isStorageUserInGroup(firestore.get(/databases/(default)/documents/users/$(request.auth.uid)).data, targetGrp)
         )
       );
     }
 
     function canWriteAssociationPublicFolder(groupId) {
+      let lowerGrp = safeStorageLower(groupId);
       return isStorageSameGroup(groupId) || (
         isAuthenticated() &&
-        groupId.lower() != 'samambaia' &&
-        !firestore.exists(/databases/(default)/documents/associations/$(groupId)) &&
-        !firestore.exists(/databases/(default)/documents/associations/$(groupId.lower()))
+        lowerGrp != '' &&
+        lowerGrp != 'samambaia' &&
+        groupId == lowerGrp &&
+        !firestore.exists(/databases/(default)/documents/associations/$(lowerGrp))
       );
     }
 
@@ -156,10 +217,10 @@ service firebase.storage {
       allow delete: if folder != 'expenses' && canWriteAssociationPublicFolder(groupId);
     }
 
-    // Documents internes (Varal, partitions, comptes-rendus — cloisonnement strict par groupId)
+    // Documents internes & pièces jointes Porte-Voix / Messagerie (Varal, partitions, forum, chat — max 30 Mo, compatible HEIC/vide iOS)
     match /documents/{groupId}/{allPaths=**} {
       allow read: if isStorageSameGroup(groupId);
-      allow create, update: if isStorageSameGroup(groupId) && request.resource.size < 25 * 1024 * 1024;
+      allow create, update: if isStorageSameGroup(groupId) && request.resource.size < 30 * 1024 * 1024;
       allow delete: if isStorageSameGroup(groupId);
     }
 
