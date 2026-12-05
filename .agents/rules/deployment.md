@@ -23,4 +23,4 @@ Le déploiement des règles s'effectue exclusivement depuis ce répertoire :
 firebase deploy --only firestore:rules
 firebase deploy --only storage
 ```
-*(Interdiction formelle pour les applications satellites **Organizador**, **Mostrador**, **Sequenciador**, **Cantador** et **Dançador** de détenir, modifier ou déployer des règles).*
+*(Interdiction formelle pour les applications satellites **Organizador**, **Mostrador**, **Sequenciador**, **Cantador**, **Dançador** et **Afinador** de détenir, modifier ou déployer des règles).*

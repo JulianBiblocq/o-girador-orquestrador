@@ -1741,5 +1741,75 @@ service cloud.firestore {
         )
       );
     }
+
+    match /groups/{groupId}/tuningRequests/{inventoryId} {
+      allow read: if isAuthenticated() && (
+        isSystemAdmin() ||
+        (
+          exists(/databases/$(database)/documents/users/$(request.auth.uid)) &&
+          matchesUserGroupValue(getUserData(), groupId)
+        ) ||
+        (
+          !exists(/databases/$(database)/documents/users/$(request.auth.uid)) &&
+          safeLower(groupId) != '' &&
+          safeLower(request.auth.token.get('groupId', '')) == safeLower(groupId)
+        )
+      );
+      allow create, update: if isAuthenticated() && (
+        isTokenOrUidSystemAdmin() ||
+        (
+          exists(/databases/$(database)/documents/users/$(request.auth.uid)) && (
+            getUserData().get('isSystemAdmin', false) == true ||
+            safeLower(getUserData().get('role', '')) in ['super-admin', 'superadmin'] ||
+            (safeLower(getUserData().get('role', '')) == 'admin' && safeLower(getUserData().get('groupId', '')) == '') ||
+            (
+              matchesUserGroupValue(getUserData(), groupId) &&
+              safeLower(getUserData().get('role', '')) in ['mestre', 'admin']
+            )
+          )
+        ) ||
+        (
+          !exists(/databases/$(database)/documents/users/$(request.auth.uid)) &&
+          safeLower(groupId) != '' &&
+          safeLower(request.auth.token.get('groupId', '')) == safeLower(groupId) &&
+          safeLower(request.auth.token.get('role', '')) in ['mestre', 'admin', 'super-admin', 'superadmin']
+        ) ||
+        (
+          exists(/databases/$(database)/documents/users/$(request.auth.uid)) &&
+          matchesUserGroupValue(getUserData(), groupId) &&
+          getUserData().get('statutActuel', '') != 'pending' &&
+          (getUserData().get('isNew', false) != true || getUserData().get('onboardingCompleted', false) == true) &&
+          request.resource.data.keys().hasOnly([
+            'groupId', 'inventoryId', 'instrumentName', 'sectionId',
+            'headScope', 'requestedByUid', 'requestedByLabel', 'createdAtMs', 'status'
+          ]) &&
+          safeLower(request.resource.data.get('groupId', '')) == safeLower(groupId) &&
+          request.resource.data.get('inventoryId', '') == inventoryId &&
+          request.resource.data.get('requestedByUid', '') == request.auth.uid &&
+          request.resource.data.get('headScope', '') in ['batter', 'resonant', 'both'] &&
+          request.resource.data.get('status', '') == 'pending'
+        )
+      );
+      allow delete: if isAuthenticated() && (
+        isTokenOrUidSystemAdmin() ||
+        (
+          exists(/databases/$(database)/documents/users/$(request.auth.uid)) && (
+            getUserData().get('isSystemAdmin', false) == true ||
+            safeLower(getUserData().get('role', '')) in ['super-admin', 'superadmin'] ||
+            (safeLower(getUserData().get('role', '')) == 'admin' && safeLower(getUserData().get('groupId', '')) == '') ||
+            (
+              matchesUserGroupValue(getUserData(), groupId) &&
+              safeLower(getUserData().get('role', '')) in ['mestre', 'admin']
+            )
+          )
+        ) ||
+        (
+          !exists(/databases/$(database)/documents/users/$(request.auth.uid)) &&
+          safeLower(groupId) != '' &&
+          safeLower(request.auth.token.get('groupId', '')) == safeLower(groupId) &&
+          safeLower(request.auth.token.get('role', '')) in ['mestre', 'admin', 'super-admin', 'superadmin']
+        )
+      );
+    }
   }
 }

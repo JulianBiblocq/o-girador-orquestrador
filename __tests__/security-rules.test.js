@@ -1205,5 +1205,213 @@ describe('Sécurité Firestore — Isolation Multi-Tenant & Événements', () =>
       await assertSucceeds(mestreAuroraDb.doc('toada_packs/official_mestre_pack').delete());
     });
   });
+
+  describe('Afinador — Requêtes Peau Changée (/groups/{groupId}/tuningRequests/{inventoryId})', () => {
+    beforeEach(async () => {
+      await testEnv.withSecurityRulesDisabled(async (context) => {
+        const db = context.firestore();
+        await db.doc('users/eleve_sol').set({
+          role: 'membre',
+          groupId: 'maracatu_sol',
+          statutActuel: 'active',
+          isNew: false,
+          onboardingCompleted: true
+        });
+        await db.doc('users/eleve_pending').set({
+          role: 'membre',
+          groupId: 'maracatu_sol',
+          statutActuel: 'pending'
+        });
+        await db.doc('users/eleve_onboarding').set({
+          role: 'membre',
+          groupId: 'maracatu_sol',
+          statutActuel: 'active',
+          isNew: true,
+          onboardingCompleted: false
+        });
+        await db.doc('users/mestre_sol').set({
+          role: 'mestre',
+          groupId: 'maracatu_sol',
+          statutActuel: 'active'
+        });
+        await db.doc('users/mestre_autre').set({
+          role: 'mestre',
+          groupId: 'cordao',
+          statutActuel: 'active'
+        });
+        await db.doc('users/eleve_autre').set({
+          role: 'membre',
+          groupId: 'cordao',
+          statutActuel: 'active'
+        });
+      });
+    });
+
+    it('Autorise un membre validé du groupe à créer, mettre à jour et lire une requête peau changée conforme, et refuse les champs/statuts invalides ou delete', async () => {
+      const eleveDb = testEnv.authenticatedContext('eleve_sol').firestore();
+      const reqRef = eleveDb.doc('groups/maracatu_sol/tuningRequests/tarol_1');
+
+      await assertSucceeds(reqRef.set({
+        groupId: 'Maracatu_Sol',
+        inventoryId: 'tarol_1',
+        instrumentName: 'Tarol 1',
+        sectionId: 'tarol',
+        headScope: 'batter',
+        requestedByUid: 'eleve_sol',
+        requestedByLabel: 'Lucas',
+        createdAtMs: 1733270000000,
+        status: 'pending'
+      }));
+      await assertSucceeds(reqRef.get());
+      await assertSucceeds(reqRef.set({
+        groupId: 'maracatu_sol',
+        inventoryId: 'tarol_1',
+        instrumentName: 'Tarol 1',
+        sectionId: 'tarol',
+        headScope: 'both',
+        requestedByUid: 'eleve_sol',
+        requestedByLabel: 'Lucas',
+        createdAtMs: 1733270005000,
+        status: 'pending'
+      }));
+
+      // Refus si clé supplémentaire, usurpation uid, mauvais id, mauvais groupe, headScope/status invalide ou delete
+      await assertFails(eleveDb.doc('groups/maracatu_sol/tuningRequests/tarol_2').set({
+        groupId: 'maracatu_sol',
+        inventoryId: 'tarol_2',
+        instrumentName: 'Tarol 2',
+        sectionId: 'tarol',
+        headScope: 'batter',
+        requestedByUid: 'eleve_sol',
+        requestedByLabel: 'Lucas',
+        createdAtMs: 1733270000000,
+        status: 'pending',
+        extra: true
+      }));
+      await assertFails(eleveDb.doc('groups/maracatu_sol/tuningRequests/tarol_2').set({
+        groupId: 'maracatu_sol',
+        inventoryId: 'tarol_2',
+        instrumentName: 'Tarol 2',
+        sectionId: 'tarol',
+        headScope: 'batter',
+        requestedByUid: 'autre_uid',
+        requestedByLabel: 'Lucas',
+        createdAtMs: 1733270000000,
+        status: 'pending'
+      }));
+      await assertFails(eleveDb.doc('groups/maracatu_sol/tuningRequests/tarol_2').set({
+        groupId: 'maracatu_sol',
+        inventoryId: 'wrong_id',
+        instrumentName: 'Tarol 2',
+        sectionId: 'tarol',
+        headScope: 'batter',
+        requestedByUid: 'eleve_sol',
+        requestedByLabel: 'Lucas',
+        createdAtMs: 1733270000000,
+        status: 'pending'
+      }));
+      await assertFails(eleveDb.doc('groups/maracatu_sol/tuningRequests/tarol_2').set({
+        groupId: 'cordao',
+        inventoryId: 'tarol_2',
+        instrumentName: 'Tarol 2',
+        sectionId: 'tarol',
+        headScope: 'batter',
+        requestedByUid: 'eleve_sol',
+        requestedByLabel: 'Lucas',
+        createdAtMs: 1733270000000,
+        status: 'pending'
+      }));
+      await assertFails(eleveDb.doc('groups/maracatu_sol/tuningRequests/tarol_2').set({
+        groupId: 'maracatu_sol',
+        inventoryId: 'tarol_2',
+        instrumentName: 'Tarol 2',
+        sectionId: 'tarol',
+        headScope: 'invalid',
+        requestedByUid: 'eleve_sol',
+        requestedByLabel: 'Lucas',
+        createdAtMs: 1733270000000,
+        status: 'pending'
+      }));
+      await assertFails(eleveDb.doc('groups/maracatu_sol/tuningRequests/tarol_2').set({
+        groupId: 'maracatu_sol',
+        inventoryId: 'tarol_2',
+        instrumentName: 'Tarol 2',
+        sectionId: 'tarol',
+        headScope: 'resonant',
+        requestedByUid: 'eleve_sol',
+        requestedByLabel: 'Lucas',
+        createdAtMs: 1733270000000,
+        status: 'approved'
+      }));
+      await assertFails(reqRef.delete());
+    });
+
+    it('Refuse les comptes pending / onboarding incomplet, autres groupes et non authentifiés', async () => {
+      await testEnv.withSecurityRulesDisabled(async (context) => {
+        const db = context.firestore();
+        await db.doc('groups/maracatu_sol/tuningRequests/alfaia_1').set({
+          groupId: 'maracatu_sol',
+          inventoryId: 'alfaia_1',
+          instrumentName: 'Alfaia 1',
+          sectionId: 'marcante',
+          headScope: 'batter',
+          requestedByUid: 'eleve_sol',
+          requestedByLabel: 'Lucas',
+          createdAtMs: 1733270000000,
+          status: 'pending'
+        });
+      });
+
+      const pendingDb = testEnv.authenticatedContext('eleve_pending').firestore();
+      const onboardingDb = testEnv.authenticatedContext('eleve_onboarding').firestore();
+      const otherMemberDb = testEnv.authenticatedContext('eleve_autre').firestore();
+      const otherMestreDb = testEnv.authenticatedContext('mestre_autre').firestore();
+      const unauthDb = testEnv.unauthenticatedContext().firestore();
+
+      const validPayload = (uid) => ({
+        groupId: 'maracatu_sol',
+        inventoryId: 'alfaia_2',
+        instrumentName: 'Alfaia 2',
+        sectionId: 'marcante',
+        headScope: 'batter',
+        requestedByUid: uid,
+        requestedByLabel: 'Test',
+        createdAtMs: 1733270000000,
+        status: 'pending'
+      });
+
+      await assertFails(pendingDb.doc('groups/maracatu_sol/tuningRequests/alfaia_1').get());
+      await assertFails(pendingDb.doc('groups/maracatu_sol/tuningRequests/alfaia_2').set(validPayload('eleve_pending')));
+      await assertFails(onboardingDb.doc('groups/maracatu_sol/tuningRequests/alfaia_1').get());
+      await assertFails(onboardingDb.doc('groups/maracatu_sol/tuningRequests/alfaia_2').set(validPayload('eleve_onboarding')));
+      await assertFails(otherMemberDb.doc('groups/maracatu_sol/tuningRequests/alfaia_1').get());
+      await assertFails(otherMemberDb.doc('groups/maracatu_sol/tuningRequests/alfaia_2').set(validPayload('eleve_autre')));
+      await assertFails(otherMestreDb.doc('groups/maracatu_sol/tuningRequests/alfaia_1').get());
+      await assertFails(otherMestreDb.doc('groups/maracatu_sol/tuningRequests/alfaia_1').delete());
+      await assertFails(unauthDb.doc('groups/maracatu_sol/tuningRequests/alfaia_1').get());
+      await assertFails(unauthDb.doc('groups/maracatu_sol/tuningRequests/alfaia_2').set(validPayload('anon')));
+      await assertFails(unauthDb.doc('groups/maracatu_sol/tuningRequests/alfaia_1').delete());
+    });
+
+    it('Autorise le Mestre du groupe à lire, créer, mettre à jour et supprimer une requête', async () => {
+      const mestreDb = testEnv.authenticatedContext('mestre_sol').firestore();
+      const reqRef = mestreDb.doc('groups/maracatu_sol/tuningRequests/caixa_7');
+
+      await assertSucceeds(reqRef.set({
+        groupId: 'maracatu_sol',
+        inventoryId: 'caixa_7',
+        instrumentName: 'Caixa 7',
+        sectionId: 'caixa',
+        headScope: 'resonant',
+        requestedByUid: 'mestre_sol',
+        requestedByLabel: 'Mestre',
+        createdAtMs: 1733270000000,
+        status: 'pending'
+      }));
+      await assertSucceeds(reqRef.get());
+      await assertSucceeds(reqRef.update({ headScope: 'both' }));
+      await assertSucceeds(reqRef.delete());
+    });
+  });
 });
 

@@ -1,6 +1,6 @@
 # Architecture de Sécurité Firebase : Orquestrador SSOT
 
-Ce document consigne la gouvernance de sécurité centralisée pour l'écosystème applicatif **O Girador** (Orquestrador, Séquenciad'Or, Organizad'Or, Dançad'Or).
+Ce document consigne la gouvernance de sécurité centralisée pour l'écosystème applicatif **O Girador** (Orquestrador, Organizador, Mostrador, Sequenciador, Cantador, Dançador, Afinador).
 
 ---
 
@@ -17,12 +17,14 @@ Toute modification structurelle ou d'accès aux données doit être rédigée, t
 ## 2. Règle d'Or d'Écosystème
 
 > **⚠️ RÈGLE D'OR ABSOLUE**  
-> Il est **strictement interdit** de réintroduire les sections `"firestore"` ou `"storage"` dans les fichiers `firebase.json` des projets satellites (`o-girador-sequenciador`, `o-girador-organizador`, `o-girador-dancador`).
+> Il est **strictement interdit** de réintroduire les sections `"firestore"` ou `"storage"` dans les fichiers `firebase.json` des projets satellites (`o-girador-sequenciador`, `o-girador-organizador`, `o-girador-vocal-lab`, `o-girador-dancador`, `o-girador-afinador`).
 
 Les satellites sont configurés exclusivement pour leurs déploiements applicatifs :
-- **Séquenciad'Or** : `hosting`
-- **Organizad'Or** : `hosting`, `functions` (SSR)
-- **Dançad'Or** : `hosting`
+- **Sequenciador** : `hosting`
+- **Organizador** & **Mostrador** : `hosting`, `functions` (SSR)
+- **Cantador** : `hosting`
+- **Dançador** : `hosting`
+- **Afinador** : `hosting` (`target: afinador`)
 
 Toute tentative de réintroduction déclenche l'échec immédiat de la suite de tests et bloque la pipeline CI.
 
@@ -30,7 +32,7 @@ Toute tentative de réintroduction déclenche l'échec immédiat de la suite de 
 
 ## 3. Archivage des Règles Fantômes Satellites
 
-Afin d'éviter que les extensions d'IDE (Firebase Toolkit, ESLint, Linters) ou les assistants IA ne ciblent par inadvertance des fichiers de sécurité obsolètes, tous les fichiers de règles résiduels dans les satellites ont été renommés en extension non exécutable :
+Afin d'éviter que les extensions d'IDE (Firebase Toolkit, ESLint, Linters) ou les assistants de code ne ciblent par inadvertance des fichiers de sécurité obsolètes, tous les fichiers de règles résiduels dans les satellites ont été archivés puis supprimés :
 - `o-girador-sequenciador/firestore.rules.DEPRECATED`
 - `o-girador-sequenciador/storage.rules.DEPRECATED`
 - `o-girador-organizador/storage.rules.DEPRECATED`

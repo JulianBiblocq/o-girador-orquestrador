@@ -2,7 +2,7 @@
 
 ## 0. RÈGLE STRICTE DE NOMMAGE DES APPLICATIONS O GIRADOR
 Orthographe brésilienne pure obligatoire (zéro apostrophe, zéro majuscule interne avant `-or`, zéro `ch`, cédille obligatoire sur **Dançador**) :
-**O Girador** | **Orquestrador** | **Organizador** | **Sequenciador** | **Cantador** | **Dançador** | **Mostrador** | **Afinador** *(en conception, `enabled: false`)*
+**O Girador** | **Orquestrador** | **Organizador** | **Sequenciador** | **Cantador** | **Dançador** | **Mostrador** | **Afinador** *(actif en production, `SHOW_AFINADOR = true`)*
 
 ## RÈGLE STRICTE DES PORTS LOCAUX (ÉCOSYSTÈME O GIRADOR)
 - Cet agent doit respecter la cartographie des ports :
@@ -11,12 +11,13 @@ Orthographe brésilienne pure obligatoire (zéro apostrophe, zéro majuscule int
   * **Organizador** / **Mostrador** : `5175`
   * **Dançador** : `5176`
   * **Cantador** : `5177`
-  * **Afinador** *(réservé, inactif)* : `5178`
+  * **Afinador** *(actif en production)* : `5178`
 - Interdiction de modifier le port local sans instruction explicite (`strictPort: true` obligatoire).
 
 ---
 ### 🏛️ Gouvernance Centralisée des Règles Firebase & Modularité
 - **Orquestrador** est l'**unique source de vérité (SSOT)** pour `firestore.rules` et `storage.rules`.
 - Cloud Functions isolées sous `"codebase": "orquestrador"` (`firebase deploy --only functions:orquestrador`).
-- **Plafond `< 145 lignes` dans `src/`** (Mode Cliquet `newLines <= oldLines` sur les fichiers legacy `>= 145` lignes, hors `src/locales/*`).
+- **Loi des lignes utiles dans `src/`** (`<= 220` général, `<= 280` `src/audio|music|dsp`, vigilance `160`, exemption `src/locales/**` et `src/i18n/**`, Mode Cliquet `newUsefulLines <= oldUsefulLines` sur legacy).
+- **Pacte d'Excellence (`04-excellence-and-deep-design.md`)** : options avant code sur choix structurants, zéro compression syntaxique, zéro `firebase deploy` / `git push` spontané.
 - Interdiction de `Bateria` en contexte Maracatu (`Batuque` / `Baque`) et de `IA` dans l'UI.
