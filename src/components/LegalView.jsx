@@ -53,7 +53,7 @@ export default function LegalView({ onNavigateHome }) {
                 isBr ? 'bg-[#8b4513] text-[#fdf6e7]' : 'text-[#4a2e1b] hover:bg-[#ebd8b3]'
               }`}
             >
-              BR
+              PT
             </button>
           </div>
         </div>

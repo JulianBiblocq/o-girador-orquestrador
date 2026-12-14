@@ -1,7 +1,8 @@
 import React from 'react';
-import { Disc3, Calendar, Globe, Footprints, LayoutDashboard } from 'lucide-react';
+import { Disc3, Calendar, Footprints, LayoutDashboard, ExternalLink } from 'lucide-react';
 import { Github } from './SocialIcons';
 import { useLanguage } from '../../hooks/useLanguage';
+import { getEcosystemUrl, getOrganizadorDemoUrl } from '../../constants/ecosystemUrls';
 import TriptychCardCantador from './TriptychCardCantador';
 import TriptychCardAfinador from './TriptychCardAfinador';
 import TriptychCardVitrine from './TriptychCardVitrine';
@@ -12,22 +13,20 @@ export default function TriptychCard({ type }) {
   if (type === 'afinador') return <TriptychCardAfinador />;
   if (type === 'vitrine') return <TriptychCardVitrine />;
 
-  const renderFeatures = (typeKey, styleClass) => {
-    return (
-      <div className="space-y-3 mb-8 text-xs">
-        {[1, 2, 3, 4, 5, 6, 7].map(num => {
-          const featText = t(`triptyque.${typeKey}.feat${num}`);
-          if (!featText || featText === `triptyque.${typeKey}.feat${num}` || featText.includes('triptyque.')) return null;
-          return (
-            <div key={num} className="flex items-start gap-2">
-              <span className={`w-4 h-4 rounded flex items-center justify-center shrink-0 font-bold ${styleClass}`}>✓</span>
-              <span>{featText}</span>
-            </div>
-          );
-        })}
-      </div>
-    );
-  };
+  const renderFeatures = (typeKey, styleClass) => (
+    <div className="space-y-3 mb-8 text-xs">
+      {[1, 2, 3, 4, 5, 6, 7].map((num) => {
+        const featText = t(`triptyque.${typeKey}.feat${num}`);
+        if (!featText || featText === `triptyque.${typeKey}.feat${num}` || featText.includes('triptyque.')) return null;
+        return (
+          <div key={num} className="flex items-start gap-2">
+            <span className={`w-4 h-4 rounded flex items-center justify-center shrink-0 font-bold ${styleClass}`}>✓</span>
+            <span>{featText}</span>
+          </div>
+        );
+      })}
+    </div>
+  );
 
   if (type === 'sequenceur') {
     return (
@@ -52,16 +51,24 @@ export default function TriptychCard({ type }) {
           {renderFeatures('sequenceur', 'bg-white/20 text-white')}
         </div>
 
-        <div className="border-t border-white/20 pt-4 flex items-center justify-between">
+        <div className="border-t border-white/20 pt-4 flex items-center justify-between gap-2">
           <a
             href="https://github.com/julianbiblocq/o-girador"
             target="_blank"
             rel="noreferrer"
             className="text-xs text-gray-300 hover:text-white flex items-center gap-1 font-semibold"
           >
-            <Github className="w-3.5 h-3.5" /> {t('triptyque.sequenceur.repo') || 'Code Source'}
+            <Github className="w-3.5 h-3.5" /> {t('triptyque.sequenceur.repo')}
           </a>
-          <span className="text-[10px] font-mono text-gray-400">React + Tone.js</span>
+          <a
+            href={getEcosystemUrl('sequenciador')}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white text-[#18181b] hover:bg-amber-200 text-xs font-bold transition-all shadow-sm"
+          >
+            <span>{t('triptyque.sequenceur.openBtn')}</span>
+            <ExternalLink className="w-3.5 h-3.5" />
+          </a>
         </div>
       </div>
     );
@@ -88,6 +95,18 @@ export default function TriptychCard({ type }) {
           </p>
 
           {renderFeatures('manager', 'bg-[#8b4513] text-[#fdf6e7]')}
+
+          <div className="mb-6 pt-2">
+            <a
+              href={getOrganizadorDemoUrl()}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="w-full inline-flex items-center justify-center gap-2 px-4 py-3 bg-[#8b4513] text-[#fdf6e7] hover:bg-[#6e370f] font-bold text-sm rounded-lg shadow-lg transition-all border-2 border-[#4a2e1b]"
+            >
+              <span>{t('triptyque.manager.demoButton')}</span>
+              <ExternalLink className="w-3.5 h-3.5 opacity-90" />
+            </a>
+          </div>
         </div>
 
         <div className="border-t border-[#8b4513]/20 pt-4 flex items-center justify-between">
@@ -97,7 +116,7 @@ export default function TriptychCard({ type }) {
             rel="noreferrer"
             className="text-xs text-[#8b4513] hover:text-[#4a2e1b] flex items-center gap-1 font-semibold"
           >
-            <Github className="w-3.5 h-3.5" /> {t('triptyque.manager.repo') || 'Code Source'}
+            <Github className="w-3.5 h-3.5" /> {t('triptyque.manager.repo')}
           </a>
           <span className="text-[10px] font-mono text-[#8b4513]/60">React + Firebase</span>
         </div>
@@ -114,28 +133,18 @@ export default function TriptychCard({ type }) {
               <Footprints className="w-6 h-6" />
             </div>
             <span className="text-[10px] uppercase font-bold px-2.5 py-1 rounded bg-red-950 text-red-200 border border-red-800">
-              {t('triptyque.dancador.badge') || 'Studio chorégraphique'}
+              {t('triptyque.dancador.badge')}
             </span>
           </div>
-
           <h3 className="text-2xl font-black font-cordel text-white mb-2 group-hover:text-red-300 transition-colors">
             {t('triptyque.dancador.title')}
           </h3>
-          <p className="text-xs text-red-100/90 mb-6 leading-relaxed">
-            {t('triptyque.dancador.description')}
-          </p>
-
+          <p className="text-xs text-red-100/90 mb-6 leading-relaxed">{t('triptyque.dancador.description')}</p>
           {renderFeatures('dancador', 'bg-red-400/30 text-red-200')}
         </div>
-
         <div className="border-t border-white/20 pt-4 flex items-center justify-between">
-          <a
-            href="https://github.com/JulianBiblocq/o-girador-dancador"
-            target="_blank"
-            rel="noreferrer"
-            className="text-xs text-red-300 hover:text-white flex items-center gap-1 font-semibold"
-          >
-            <Github className="w-3.5 h-3.5" /> Code Source
+          <a href="https://github.com/JulianBiblocq/o-girador-dancador" target="_blank" rel="noreferrer" className="text-xs text-red-300 hover:text-white flex items-center gap-1 font-semibold">
+            <Github className="w-3.5 h-3.5" /> {t('triptyque.dancador.repo')}
           </a>
           <span className="text-[10px] font-mono text-red-200/60">React + Three.js</span>
         </div>
@@ -152,24 +161,15 @@ export default function TriptychCard({ type }) {
               <LayoutDashboard className="w-6 h-6" />
             </div>
             <span className="text-[10px] uppercase font-bold px-2.5 py-1 rounded bg-black/30 text-amber-100 border border-white/10">
-              {t('triptyque.terreiro.badge') || 'Le Hub Global'}
+              {t('triptyque.terreiro.badge')}
             </span>
           </div>
-
-          <h3 className="text-2xl font-black font-cordel text-white mb-2 group-hover:text-amber-200 transition-colors">
-            {t('triptyque.terreiro.title')}
-          </h3>
-          <p className="text-xs text-amber-50/90 mb-6 leading-relaxed">
-            {t('triptyque.terreiro.description')}
-          </p>
-
+          <h3 className="text-2xl font-black font-cordel text-white mb-2">{t('triptyque.terreiro.title')}</h3>
+          <p className="text-xs text-amber-50/90 mb-6 leading-relaxed">{t('triptyque.terreiro.description')}</p>
           {renderFeatures('terreiro', 'bg-black/20 text-amber-100')}
         </div>
-
         <div className="border-t border-white/20 pt-4 flex items-center justify-between">
-          <span className="text-xs text-amber-200 flex items-center gap-1 font-semibold">
-            {t('triptyque.terreiro.note') || 'Connecté à l\'écosystème'}
-          </span>
+          <span className="text-xs text-amber-200 font-semibold">{t('triptyque.terreiro.note')}</span>
           <span className="text-[10px] font-mono text-amber-100/60">React + Firebase</span>
         </div>
       </div>

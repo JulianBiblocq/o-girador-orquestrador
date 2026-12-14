@@ -7,6 +7,7 @@ import React, { useState, useEffect } from 'react';
 import { X, Send, Save, CheckCircle2, Loader2, Sparkles } from 'lucide-react';
 import EditorialFeedbackBanner from '../dashboard/EditorialFeedbackBanner.jsx';
 import { resubmitResource, updateResource } from '../../../services/resourceService.js';
+import { notify } from '../../../utils/feedbackBus';
 
 export default function ResourceEditorModal({ isOpen, onClose, resource, collectionName = 'rhythms', onResubmitted }) {
   const [title, setTitle] = useState('');
@@ -52,7 +53,7 @@ export default function ResourceEditorModal({ isOpen, onClose, resource, collect
         onClose();
       }, 1400);
     } catch (err) {
-      alert("Erreur lors de l'enregistrement : " + err.message);
+      notify("Erreur lors de l'enregistrement : " + err.message, 'error');
     } finally {
       setLoading(false);
     }

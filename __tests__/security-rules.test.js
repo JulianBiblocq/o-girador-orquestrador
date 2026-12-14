@@ -1,5 +1,5 @@
 // __tests__/security-rules.test.js
-import { describe, it, beforeAll, afterAll, beforeEach } from 'vitest';
+import { describe, it, expect, beforeAll, afterAll, beforeEach } from 'vitest';
 import { initializeTestEnvironment, assertFails, assertSucceeds } from '@firebase/rules-unit-testing';
 import fs from 'fs';
 import path from 'path';
@@ -2638,6 +2638,577 @@ describe('Sécurité Firestore — Isolation Multi-Tenant & Événements', () =>
       await assertSucceeds(db.doc('associations/assoA/counters/billing_2026').set({ groupId: 'assoA', value: 4 }));
       await assertFails(db.doc('associations/assoA/counters/billing_2026').delete());
       await assertFails(db.doc('associations/assoB/counters/billing_2026').set({ groupId: 'assoB', value: 1 }));
+    });
+  });
+
+  describe('Brique 1 — Alignement SSOT Dançador (Firestore & Storage)', () => {
+    beforeEach(async () => {
+      await testEnv.withSecurityRulesDisabled(async (context) => {
+        const db = context.firestore();
+        await db.doc('associations/assoA').set({ nom: 'Asso A', groupId: 'assoA' });
+        await db.doc('associations/assoB').set({ nom: 'Asso B', groupId: 'assoB' });
+
+        await db.doc('users/mestra_a').set({
+          groupId: 'assoA',
+          role: 'membre',
+          tags: ['mestra de dança'],
+          statutActuel: 'active',
+        });
+        await db.doc('users/maitre_a').set({
+          groupId: 'assoA',
+          role: 'membre',
+          tags: ['maître de danse'],
+          statutActuel: 'active',
+        });
+        await db.doc('users/writer_flag_a').set({
+          groupId: 'assoA',
+          role: 'membre',
+          canWriteDansador: true,
+          statutActuel: 'active',
+        });
+        await db.doc('users/eleve_a').set({
+          groupId: 'assoA',
+          role: 'eleve',
+          statutActuel: 'active',
+        });
+        await db.doc('users/membre_b').set({
+          groupId: 'assoB',
+          role: 'membre',
+          statutActuel: 'active',
+        });
+
+        await db.doc('events/event_asso_a').set({
+          groupId: 'assoA',
+          title: 'Répétition Danse',
+          type: 'repetition',
+          includesDance: true,
+        });
+        await db.doc('events/event_asso_b').set({
+          groupId: 'assoB',
+          title: 'Spectacle Asso B',
+          type: 'prestation',
+          includesDance: true,
+        });
+      });
+    });
+
+    it('1. Profils Dançador (mestra de dança, maître de danse, canWriteDansador) : CRUD choreographies/programs/audio_masters et champs whitelistés sur /events', async () => {
+      for (const uid of ['mestra_a', 'maitre_a', 'writer_flag_a']) {
+        const db = testEnv.authenticatedContext(uid).firestore();
+
+        // CRUD sur choreographies, programs et audio_masters du groupe
+        const choreoRef = db.doc(`choreographies/choreo_${uid}`);
+        await assertSucceeds(choreoRef.set({
+          title: 'Chorégraphie Test',
+          tenantId: 'assoA',
+          groupId: 'assoA',
+          ownerId: uid,
+          isPublished: false,
+        }));
+        await assertSucceeds(choreoRef.update({ isPublished: true, groupId: 'assoA', tenantId: 'assoA' }));
+        await assertSucceeds(choreoRef.delete());
+
+        const progRef = db.doc(`programs/prog_${uid}`);
+        await assertSucceeds(progRef.set({
+          title: 'Programme Scène',
+          tenantId: 'assoA',
+          groupId: 'assoA',
+          ownerId: uid,
+          sequence: [],
+        }));
+        await assertSucceeds(progRef.update({ title: 'Programme Scène v2', groupId: 'assoA', tenantId: 'assoA' }));
+        await assertSucceeds(progRef.delete());
+
+        const audioRef = db.doc(`audio_masters/audio_${uid}`);
+        await assertSucceeds(audioRef.set({
+          nom: 'Boucle Gonguê',
+          bpm: 118,
+          audioUrl: 'https://storage.example/boucle.mp3',
+          groupId: 'assoA',
+          tenantId: 'assoA',
+          ownerId: uid,
+          visibility: 'private',
+          categorie: 'section',
+        }));
+        await assertSucceeds(audioRef.update({ bpm: 122, groupId: 'assoA', tenantId: 'assoA' }));
+        await assertSucceeds(audioRef.delete());
+
+        // Mise à jour autorisée des seuls champs Dançador sur /events/{id} du même groupId
+        await assertSucceeds(db.doc('events/event_asso_a').update({
+          linkedProgramId: `prog_${uid}`,
+          dancadorChoreoIds: [`choreo_${uid}`],
+          dancadorStepsIds: ['pas_1'],
+          costumeId: 'costume_1',
+          casting: { eleves: ['eleve_a'], mestres: [uid] },
+        }));
+
+        // Refus strict des champs administratifs ou financiers et du cross-tenant sur /events
+        await assertFails(db.doc('events/event_asso_a').update({ title: 'Titre piraté' }));
+        await assertFails(db.doc('events/event_asso_a').update({ montantRecette: 9999 }));
+        await assertFails(db.doc('events/event_asso_b').update({ linkedProgramId: `prog_${uid}` }));
+      }
+
+      // Un élève standard du groupe est refusé en écriture sur Dançador et /events
+      const eleveDb = testEnv.authenticatedContext('eleve_a').firestore();
+      await assertFails(eleveDb.doc('choreographies/choreo_eleve').set({
+        title: 'Interdit',
+        tenantId: 'assoA',
+        groupId: 'assoA',
+      }));
+      await assertFails(eleveDb.doc('events/event_asso_a').update({ linkedProgramId: 'prog_hack' }));
+    });
+
+    it('2. Storage /spritesheets/{groupId}/pas1.webp : écriture mestra de dança, lecture élève même groupe, refus élève en écriture et cross-tenant', async () => {
+      const mestraSt = testEnv.authenticatedContext('mestra_a').storage();
+      const eleveSt = testEnv.authenticatedContext('eleve_a').storage();
+      const membreBSt = testEnv.authenticatedContext('membre_b').storage();
+
+      await assertSucceeds(
+        mestraSt.ref('spritesheets/assoA/pas1.webp').putString('webp-data', 'raw', { contentType: 'image/webp' })
+      );
+      await assertSucceeds(eleveSt.ref('spritesheets/assoA/pas1.webp').getDownloadURL());
+      await assertFails(
+        eleveSt.ref('spritesheets/assoA/pas2.webp').putString('webp-data', 'raw', { contentType: 'image/webp' })
+      );
+      await assertFails(membreBSt.ref('spritesheets/assoA/pas1.webp').getDownloadURL());
+    });
+
+    it('3. Storage /audios/{groupId}/boucle.mp3 : privé par groupId (mestra écrit, élève lit, autre groupe et /audios/default refusés)', async () => {
+      await testEnv.withSecurityRulesDisabled(async (context) => {
+        await context.storage().ref('audios/default/boucle.mp3').putString('mp3', 'raw', { contentType: 'audio/mpeg' });
+      });
+
+      const mestraSt = testEnv.authenticatedContext('mestra_a').storage();
+      const eleveSt = testEnv.authenticatedContext('eleve_a').storage();
+      const membreBSt = testEnv.authenticatedContext('membre_b').storage();
+
+      await assertSucceeds(
+        mestraSt.ref('audios/assoA/boucle.mp3').putString('mp3-data', 'raw', { contentType: 'audio/mpeg' })
+      );
+      await assertSucceeds(eleveSt.ref('audios/assoA/boucle.mp3').getDownloadURL());
+      await assertFails(membreBSt.ref('audios/assoA/boucle.mp3').getDownloadURL());
+      await assertFails(eleveSt.ref('audios/default/boucle.mp3').getDownloadURL());
+      await assertFails(membreBSt.ref('audios/default/boucle.mp3').getDownloadURL());
+    });
+
+    it('4. Storage /videos/{groupId}/pas1.webm vs legacy /videos/capture_1.webm : isolation multi-tenant et non-régression', async () => {
+      await testEnv.withSecurityRulesDisabled(async (context) => {
+        await context.storage().ref('videos/capture_1.webm').putString('legacy', 'raw', { contentType: 'video/webm' });
+      });
+
+      const mestraSt = testEnv.authenticatedContext('mestra_a').storage();
+      const eleveSt = testEnv.authenticatedContext('eleve_a').storage();
+      const membreBSt = testEnv.authenticatedContext('membre_b').storage();
+
+      // Dossier cloisonné /videos/{groupId}/**
+      await assertSucceeds(
+        mestraSt.ref('videos/assoA/pas1.webm').putString('vid-data', 'raw', { contentType: 'video/webm' })
+      );
+      await assertSucceeds(eleveSt.ref('videos/assoA/pas1.webm').getDownloadURL());
+      await assertFails(
+        eleveSt.ref('videos/assoA/pas2.webm').putString('vid-data', 'raw', { contentType: 'video/webm' })
+      );
+      await assertFails(membreBSt.ref('videos/assoA/pas1.webm').getDownloadURL());
+      await assertFails(
+        membreBSt.ref('videos/assoA/pas_hack.webm').putString('vid-data', 'raw', { contentType: 'video/webm' })
+      );
+      await assertSucceeds(mestraSt.ref('videos/assoA/pas1.webm').delete());
+
+      // Non-régression legacy /videos/{videoFile}
+      await assertSucceeds(eleveSt.ref('videos/capture_1.webm').getDownloadURL());
+      await assertFails(
+        eleveSt.ref('videos/capture_1.webm').putString('overwrite', 'raw', { contentType: 'video/webm' })
+      );
+      await assertFails(membreBSt.ref('videos/capture_1.webm').delete());
+    });
+  });
+
+  describe('Budget CEL (< 1 000 expressions) & non-régression update /events/{event}', () => {
+    const expectPermissionDeniedWithoutCelOverflow = async (promise) => {
+      let caughtError = null;
+      try {
+        await promise;
+      } catch (err) {
+        caughtError = err;
+      }
+      expect(caughtError).not.toBeNull();
+      const message = String(caughtError?.message || caughtError || '');
+      expect(message).toContain('PERMISSION_DENIED');
+      expect(message).not.toContain('1000 expressions');
+      expect(message).not.toContain('Unable to evaluate');
+    };
+
+    beforeEach(async () => {
+      await testEnv.withSecurityRulesDisabled(async (context) => {
+        const db = context.firestore();
+        await db.doc('users/membre_tags_a').set({
+          groupId: 'assoA',
+          role: 'membre',
+          tags: ['Batuque', 'CustomTag'],
+          statutActuel: 'active',
+        });
+        await db.doc('users/studio_a').set({
+          groupId: 'assoA',
+          role: 'membre',
+          tags: ['Communication'],
+          statutActuel: 'active',
+        });
+        await db.doc('users/tresorier_a').set({
+          groupId: 'assoA',
+          role: 'tresorier',
+          tags: ['Trésorerie'],
+          statutActuel: 'active',
+        });
+        await db.doc('users/membre_b').set({
+          groupId: 'assoB',
+          role: 'membre',
+          tags: ['Batuque'],
+          statutActuel: 'active',
+        });
+
+        await db.doc('events/reunion_relecture_a').set({
+          groupId: 'assoA',
+          type: 'reunion',
+          title: 'AG Relecture',
+          redacteurId: 'autre_redacteur_a',
+          compteRenduStatus: 'attente_relecture',
+          compteRenduApprovals: {},
+          reunionPrivacyMode: 'public',
+        });
+        await db.doc('events/prestation_a').set({
+          groupId: 'assoA',
+          type: 'prestation',
+          title: 'Concert Place Centrale',
+        });
+      });
+    });
+
+    it('Refuse les updates /events non autorisés dans le pire cas sans atteindre le plafond de 1 000 expressions CEL', async () => {
+      const membreADb = testEnv.authenticatedContext('membre_tags_a').firestore();
+      const membreBDb = testEnv.authenticatedContext('membre_b').firestore();
+
+      await expectPermissionDeniedWithoutCelOverflow(
+        membreADb.doc('events/reunion_relecture_a').update({
+          title: 'Titre interdit',
+          compteRenduStatus: 'publie',
+        })
+      );
+      await expectPermissionDeniedWithoutCelOverflow(
+        membreADb.doc('events/prestation_a').update({
+          title: 'Prestation piratée',
+        })
+      );
+      await expectPermissionDeniedWithoutCelOverflow(
+        membreBDb.doc('events/reunion_relecture_a').update({
+          inscriptions: [{ userId: 'membre_b', status: 'present' }],
+        })
+      );
+    });
+
+    it('Préserve l\'iso-sécurité des branches réordonnées (RSVP membre, soumission publication, Studio, Trésorerie)', async () => {
+      const membreADb = testEnv.authenticatedContext('membre_tags_a').firestore();
+      const studioADb = testEnv.authenticatedContext('studio_a').firestore();
+      const tresorierADb = testEnv.authenticatedContext('tresorier_a').firestore();
+
+      await assertSucceeds(
+        membreADb.doc('events/prestation_a').update({
+          inscriptions: [{ userId: 'membre_tags_a', status: 'present' }],
+          covoiturage: [{ userId: 'membre_tags_a', places: 3 }],
+          updatedAt: '2026-12-14T16:00:00.000Z',
+        })
+      );
+
+      await assertSucceeds(
+        membreADb.doc('events/prestation_a').update({
+          statutPublication: 'en_attente',
+          publicationTexte: 'Texte proposé',
+          publicationRedacteurId: 'membre_tags_a',
+        })
+      );
+      await assertFails(
+        membreADb.doc('events/prestation_a').update({
+          statutPublication: 'publie',
+          publicationTexte: 'Bypass validation',
+        })
+      );
+
+      await assertSucceeds(
+        studioADb.doc('events/prestation_a').update({
+          socialVideoUrl: 'https://example.org/video.mp4',
+          publierSurVaral: true,
+        })
+      );
+      await assertFails(
+        membreADb.doc('events/prestation_a').update({
+          socialVideoUrl: 'https://example.org/hack.mp4',
+        })
+      );
+
+      await assertSucceeds(
+        tresorierADb.doc('events/prestation_a').update({
+          montantRecette: 1200,
+          budgetRecettes: 1500,
+          updatedAt: '2026-12-14T16:05:00.000Z',
+        })
+      );
+      await assertFails(membreADb.doc('events/prestation_a').update({
+        montantRecette: 9999,
+      }));
+    });
+  });
+
+  describe('Palier A — Tunnel Pilote, Newsletter, Subscriptions, PaperScanDrafts, Prestations & Storage', () => {
+    beforeEach(async () => {
+      await testEnv.withSecurityRulesDisabled(async (context) => {
+        const db = context.firestore();
+        await db.doc('users/sys_admin').set({
+          groupId: 'orquestrador',
+          role: 'super-admin',
+          isSystemAdmin: true,
+          statutActuel: 'active',
+        });
+        await db.doc('users/mestre_std_a').set({
+          groupId: 'assoA',
+          role: 'mestre',
+          isSystemAdmin: false,
+          statutActuel: 'active',
+        });
+        await db.doc('users/membre_std_a').set({
+          groupId: 'assoA',
+          role: 'membre',
+          statutActuel: 'active',
+        });
+        await db.doc('users/mestre_std_b').set({
+          groupId: 'assoB',
+          role: 'mestre',
+          isSystemAdmin: false,
+          statutActuel: 'active',
+        });
+        await db.doc('users/coauthor_a').set({
+          groupId: 'assoA',
+          role: 'eleve',
+          canWriteSequenciador: true,
+          canWriteCantador: true,
+          statutActuel: 'active',
+        });
+        await db.doc('subscriptions/sub_asso_a').set({
+          groupId: 'assoA',
+          plan: 'integrale',
+          status: 'active',
+        });
+        await db.doc('prestations/prest_a').set({
+          groupId: 'assoA',
+          titre: 'Festival Carnaval',
+        });
+        await db.doc('paperScanDrafts/draft_coauthor_a').set({
+          id: 'draft_coauthor_a',
+          title: 'Import Papier 1',
+          ownerId: 'coauthor_a',
+          authorUid: 'coauthor_a',
+          uid: 'coauthor_a',
+          groupId: 'assoA',
+          isProcessed: false,
+        });
+        await db.doc('forum_posts/post_1').set({
+          text: 'Ancien post Terreiro',
+          universeId: 'maracatu',
+        });
+
+        const st = context.storage();
+        await st.ref('bounces/presets/preset_mestre.wav').putString('wav-data', 'raw', {
+          contentType: 'audio/wav',
+          customMetadata: { ownerId: 'mestre_std_a', groupId: 'assoA' },
+        });
+        await st.ref('bounces/presets/preset_coauthor.wav').putString('wav-data', 'raw', {
+          contentType: 'audio/wav',
+          customMetadata: { ownerId: 'coauthor_a', groupId: 'assoA' },
+        });
+        await st.ref('vocalRecordings/toada1_p1.wav').putString('wav-data', 'raw', {
+          contentType: 'audio/wav',
+          customMetadata: { ownerId: 'mestre_std_a', groupId: 'assoA' },
+        });
+        await st.ref('videos/legacy_mestre.webm').putString('vid-data', 'raw', {
+          contentType: 'video/webm',
+          customMetadata: { ownerId: 'mestre_std_a', groupId: 'assoA' },
+        });
+      });
+    });
+
+    it('1. /pilot_requests : création publique valide OK, payload forgé/onboarded/lecture publique REJETÉS, Super-Admin OK', async () => {
+      const anonDb = testEnv.unauthenticatedContext().firestore();
+      const mestreDb = testEnv.authenticatedContext('mestre_std_a').firestore();
+      const adminDb = testEnv.authenticatedContext('sys_admin', { isSystemAdmin: true }).firestore();
+
+      const validPayload = {
+        groupName: 'Baque Atlantique',
+        universe: 'maracatu',
+        cityCountry: 'Nantes, France',
+        groupSize: '15_35',
+        contactName: 'Maria Silva',
+        contactRole: 'mestre_direction',
+        email: 'maria@baque-atlantique.fr',
+        phone: '+33601020304',
+        desiredTools: ['organizador_mostrador', 'sequenciador'],
+        message: 'Souhaitons démarrer à la rentrée.',
+        rgpdConsent: true,
+        status: 'pending',
+        utmSource: 'demo',
+        utmMedium: 'banner',
+        lang: 'fr',
+      };
+
+      await assertSucceeds(anonDb.doc('pilot_requests/req_valid').set(validPayload));
+
+      // Payloads forgés / invalides rejetés
+      await assertFails(anonDb.doc('pilot_requests/req_forged_status').set({ ...validPayload, status: 'onboarded' }));
+      await assertFails(anonDb.doc('pilot_requests/req_no_rgpd').set({ ...validPayload, rgpdConsent: false }));
+      await assertFails(anonDb.doc('pilot_requests/req_bad_email').set({ ...validPayload, email: 'not-an-email' }));
+      await assertFails(anonDb.doc('pilot_requests/req_extra_key').set({ ...validPayload, isAdmin: true }));
+
+      // Lecture/update/delete interdits aux visiteurs et membres
+      await assertFails(anonDb.doc('pilot_requests/req_valid').get());
+      await assertFails(anonDb.collection('pilot_requests').get());
+      await assertFails(mestreDb.doc('pilot_requests/req_valid').get());
+      await assertFails(mestreDb.doc('pilot_requests/req_valid').update({ status: 'contacted' }));
+      await assertFails(mestreDb.doc('pilot_requests/req_valid').delete());
+
+      // Super-Admin autorisé en lecture, mise à jour et suppression
+      await assertSucceeds(adminDb.doc('pilot_requests/req_valid').get());
+      await assertSucceeds(adminDb.doc('pilot_requests/req_valid').update({ status: 'onboarded' }));
+      await assertSucceeds(adminDb.doc('pilot_requests/req_valid').delete());
+    });
+
+    it('2. /newsletter_subscribers & /prospects : création publique bornée OK, lecture/abus REJETÉS, Super-Admin OK', async () => {
+      const anonDb = testEnv.unauthenticatedContext().firestore();
+      const mestreDb = testEnv.authenticatedContext('mestre_std_a').firestore();
+      const adminDb = testEnv.authenticatedContext('sys_admin', { isSystemAdmin: true }).firestore();
+
+      await assertSucceeds(anonDb.doc('newsletter_subscribers/sub_1').set({
+        email: 'contact@batucada.org',
+        lang: 'pt-BR',
+        source: 'orquestrador_footer',
+      }));
+      await assertFails(anonDb.doc('newsletter_subscribers/sub_bad').set({
+        email: 'invalide',
+        lang: 'fr',
+      }));
+      await assertFails(anonDb.doc('newsletter_subscribers/sub_extra').set({
+        email: 'ok@batucada.org',
+        role: 'admin',
+      }));
+      await assertFails(anonDb.doc('newsletter_subscribers/sub_1').get());
+      await assertFails(mestreDb.doc('newsletter_subscribers/sub_1').get());
+
+      await assertSucceeds(anonDb.doc('prospects/pros_1').set({
+        email: 'ancien@batucada.org',
+        source: 'hub_vitrine',
+        status: 'active',
+      }));
+      await assertFails(mestreDb.doc('prospects/pros_1').get());
+
+      await assertSucceeds(adminDb.doc('newsletter_subscribers/sub_1').get());
+      await assertSucceeds(adminDb.doc('prospects/pros_1').get());
+    });
+
+    it('3. /subscriptions : lecture Mestre même groupId OK, autre groupe/membre/écriture Mestre REJETÉS', async () => {
+      const mestreADb = testEnv.authenticatedContext('mestre_std_a').firestore();
+      const membreADb = testEnv.authenticatedContext('membre_std_a').firestore();
+      const mestreBDb = testEnv.authenticatedContext('mestre_std_b').firestore();
+      const adminDb = testEnv.authenticatedContext('sys_admin', { isSystemAdmin: true }).firestore();
+
+      await assertSucceeds(mestreADb.doc('subscriptions/sub_asso_a').get());
+      await assertFails(membreADb.doc('subscriptions/sub_asso_a').get());
+      await assertFails(mestreBDb.doc('subscriptions/sub_asso_a').get());
+      await assertFails(mestreADb.doc('subscriptions/sub_asso_a').update({ plan: 'free' }));
+      await assertSucceeds(adminDb.doc('subscriptions/sub_asso_a').update({ plan: 'createur' }));
+    });
+
+    it('4. /paperScanDrafts & /prestations : isolation propriétaire / groupId et verrouillage /forum_posts', async () => {
+      const coauthorDb = testEnv.authenticatedContext('coauthor_a').firestore();
+      const mestreADb = testEnv.authenticatedContext('mestre_std_a').firestore();
+      const membreADb = testEnv.authenticatedContext('membre_std_a').firestore();
+      const mestreBDb = testEnv.authenticatedContext('mestre_std_b').firestore();
+      const adminDb = testEnv.authenticatedContext('sys_admin', { isSystemAdmin: true }).firestore();
+
+      // paperScanDrafts : propriétaire & Mestre du groupe autorisés, tiers refusés
+      await assertSucceeds(coauthorDb.doc('paperScanDrafts/draft_coauthor_a').get());
+      await assertSucceeds(coauthorDb.doc('paperScanDrafts/draft_coauthor_a').update({ isProcessed: true }));
+      await assertSucceeds(mestreADb.doc('paperScanDrafts/draft_coauthor_a').update({ isProcessed: false }));
+      await assertFails(mestreBDb.doc('paperScanDrafts/draft_coauthor_a').get());
+      await assertFails(membreADb.doc('paperScanDrafts/draft_coauthor_a').get());
+      await assertSucceeds(coauthorDb.doc('paperScanDrafts/draft_new').set({
+        id: 'draft_new',
+        ownerId: 'coauthor_a',
+        groupId: 'assoA',
+        title: 'Import 2',
+      }));
+      await assertSucceeds(coauthorDb.doc('paperScanDrafts/draft_new').delete());
+
+      // prestations : lecture membre assoA OK, écriture Mestre assoA OK, membre/cross-tenant refusés
+      await assertSucceeds(membreADb.doc('prestations/prest_a').get());
+      await assertSucceeds(mestreADb.doc('prestations/prest_a').update({ titre: 'Carnaval Confirmé' }));
+      await assertFails(membreADb.doc('prestations/prest_a').update({ titre: 'Sabotage' }));
+      await assertFails(mestreBDb.doc('prestations/prest_a').get());
+      await assertFails(mestreBDb.doc('prestations/prest_a').update({ titre: 'Cross-tenant' }));
+
+      // forum_posts : verrouillé sauf Super-Admin
+      await assertFails(mestreADb.doc('forum_posts/post_1').get());
+      await assertFails(mestreADb.doc('forum_posts/post_new').set({ text: 'Spam' }));
+      await assertSucceeds(adminDb.doc('forum_posts/post_1').get());
+    });
+
+    it('5. Storage /bounces, /vocalRecordings, /audios & /videos : Mestre standard (isSystemAdmin=false) OK, simple membre REJETÉ', async () => {
+      const mestreASt = testEnv.authenticatedContext('mestre_std_a').storage();
+      const membreASt = testEnv.authenticatedContext('membre_std_a').storage();
+      const mestreBSt = testEnv.authenticatedContext('mestre_std_b').storage();
+
+      // Mestre standard (sans custom claims) : update + delete sur bounces et vocalRecordings
+      await assertSucceeds(
+        mestreASt.ref('bounces/presets/preset_mestre.wav').putString('wav-v2', 'raw', {
+          contentType: 'audio/wav',
+          customMetadata: { ownerId: 'mestre_std_a', groupId: 'assoA' },
+        })
+      );
+      await assertSucceeds(
+        mestreASt.ref('bounces/presets/preset_coauthor.wav').putString('wav-mestre', 'raw', {
+          contentType: 'audio/wav',
+          customMetadata: { ownerId: 'coauthor_a', groupId: 'assoA' },
+        })
+      );
+      await assertSucceeds(
+        mestreASt.ref('vocalRecordings/toada1_p1.wav').putString('wav-v2', 'raw', {
+          contentType: 'audio/wav',
+          customMetadata: { ownerId: 'mestre_std_a', groupId: 'assoA' },
+        })
+      );
+      await assertSucceeds(mestreASt.ref('vocalRecordings/toada1_p1.wav').delete());
+      await assertSucceeds(mestreASt.ref('bounces/presets/preset_mestre.wav').delete());
+
+      // Simple membre refusé sur update/delete bounces et vocalRecordings
+      await assertFails(
+        membreASt.ref('bounces/presets/preset_coauthor.wav').putString('hack', 'raw', { contentType: 'audio/wav' })
+      );
+      await assertFails(membreASt.ref('bounces/presets/preset_coauthor.wav').delete());
+
+      // Storage /audios/{groupId} & /audios/{audioFile} + /videos/{videoFile} pour Mestre standard Dançador
+      await assertSucceeds(
+        mestreASt.ref('audios/assoA/groove.mp3').putString('mp3', 'raw', { contentType: 'audio/mpeg' })
+      );
+      await assertSucceeds(
+        mestreASt.ref('audios/flat_groove.mp3').putString('mp3', 'raw', { contentType: 'audio/mpeg' })
+      );
+      await assertSucceeds(
+        mestreASt.ref('videos/legacy_mestre.webm').putString('vid-v2', 'raw', {
+          contentType: 'video/webm',
+          customMetadata: { ownerId: 'mestre_std_a', groupId: 'assoA' },
+        })
+      );
+      await assertFails(
+        membreASt.ref('audios/flat_hack.mp3').putString('mp3', 'raw', { contentType: 'audio/mpeg' })
+      );
+      await assertFails(
+        mestreBSt.ref('audios/assoA/hack.mp3').putString('mp3', 'raw', { contentType: 'audio/mpeg' })
+      );
     });
   });
 });

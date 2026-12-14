@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { createPortal } from 'react-dom';
 import { X, Star, Send, Loader2 } from 'lucide-react';
 import { submitReview } from '../../services/telemetryService';
+import { notify } from '../../utils/feedbackBus';
 
 export default function LeaveReviewModal({ isOpen, onClose, userEmail, groupId, appSource = 'Orquestrador' }) {
   const [targetApp, setTargetApp] = useState('Plateforme Globale');
@@ -53,7 +54,7 @@ export default function LeaveReviewModal({ isOpen, onClose, userEmail, groupId, 
         setComment('');
       }, 2000);
     } catch (error) {
-      alert("Erreur lors de l'envoi de votre avis. Veuillez réessayer.");
+      notify("Erreur lors de l'envoi de votre avis. Veuillez réessayer.", 'error');
     } finally {
       setIsSubmitting(false);
     }

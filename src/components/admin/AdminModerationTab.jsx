@@ -9,6 +9,7 @@ import { CheckCircle2, AlertTriangle, XCircle, Clock, ShieldCheck, Loader2, Spar
 import { approveResource, requestResourceRevision, rejectResource } from '../../services/resourceService.js';
 import { inferDefaultTier } from '../../utils/axeTiers.js';
 import EditorialReviewModal from './EditorialReviewModal.jsx';
+import { notify, confirmDialog } from '../../utils/feedbackBus';
 
 const STATUS_BADGES = {
   pending_review: { label: 'En attente', bg: 'bg-amber-100 text-amber-800 border-amber-200' },
@@ -64,13 +65,14 @@ export default function AdminModerationTab() {
   useEffect(() => { fetchItems(); }, []);
 
   const handleApprove = async (item) => {
-    if (!window.confirm(`Approuver et publier "${item.title}" ? La prime d'Axé sera versée au groupe.`)) return;
+    const confirmed = await confirmDialog(`Approuver et publier "${item.title}" ? La prime d'Axé sera versée au groupe.`);
+    if (!confirmed) return;
     setProcessingId(item.id);
     try {
       await approveResource(item.collection, item.id);
       setItems(prev => prev.map(i => i.id === item.id ? { ...i, publicationStatus: 'published', isPublic: true, rewardClaimed: true } : i));
     } catch (err) {
-      alert("Erreur lors de l'approbation : " + err.message);
+      notify("Erreur lors de l'approbation : " + err.message, 'error');
     } finally {
       setProcessingId(null);
     }
@@ -83,13 +85,14 @@ export default function AdminModerationTab() {
   };
 
   const handleReject = async (item) => {
-    if (!window.confirm(`Voulez-vous vraiment rejeter ou retirer "${item.title}" ?`)) return;
+    const confirmed = await confirmDialog(`Voulez-vous vraiment rejeter ou retirer "${item.title}" ?`);
+    if (!confirmed) return;
     setProcessingId(item.id);
     try {
       await rejectResource(item.collection, item.id, 'Contenu rejeté par la modération.');
       setItems(prev => prev.map(i => i.id === item.id ? { ...i, publicationStatus: 'rejected', isPublic: false } : i));
     } catch (err) {
-      alert("Erreur lors du rejet : " + err.message);
+      notify("Erreur lors du rejet : " + err.message, 'error');
     } finally {
       setProcessingId(null);
     }

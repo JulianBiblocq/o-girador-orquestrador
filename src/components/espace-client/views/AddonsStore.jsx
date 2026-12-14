@@ -6,6 +6,7 @@ import { useAuth } from '../../../hooks/useAuth';
 import { db } from '../../../services/firebase';
 import { doc, updateDoc, increment, collection, getDocs, query, where } from 'firebase/firestore';
 import { useCurrency } from '../../../context/CurrencyContext';
+import { notify, confirmDialog } from '../../../utils/feedbackBus';
 
 export default function AddonsStore({ associationData, onBack }) {
   const [loading, setLoading] = useState(true);
@@ -46,24 +47,23 @@ export default function AddonsStore({ associationData, onBack }) {
     if (pack.universeId !== userUniverse && !pack.isUniversal) {
       setSelectedWarningPack(pack);
     } else {
-      alert(`Redirection vers le paiement pour le pack : ${pack.name}`);
+      notify(`Redirection vers le paiement pour le pack : ${pack.name}`, 'info');
     }
   };
 
   const handleBuyWithPoints = async (pack) => {
-    if (points >= pack.pricePoints) {
-      if (window.confirm(`Voulez-vous vraiment débloquer "${pack.name}" pour ${pack.pricePoints} points ?`)) {
-        try {
-          const docRef = doc(db, 'associations', userData.groupId);
-          await updateDoc(docRef, {
-            contributionPoints: increment(-pack.pricePoints)
-          });
-          alert('Pack débloqué avec succès ! Vous pouvez maintenant y accéder.');
-        } catch (error) {
-          console.error("Erreur déduction points", error);
-          alert("Erreur lors de la déduction des points.");
-        }
-      }
+    if (points < pack.pricePoints) return;
+    const confirmed = await confirmDialog(`Voulez-vous vraiment débloquer "${pack.name}" pour ${pack.pricePoints} points ?`);
+    if (!confirmed) return;
+    try {
+      const docRef = doc(db, 'associations', userData.groupId);
+      await updateDoc(docRef, {
+        contributionPoints: increment(-pack.pricePoints)
+      });
+      notify('Pack débloqué avec succès ! Vous pouvez maintenant y accéder.', 'success');
+    } catch (error) {
+      console.error("Erreur déduction points", error);
+      notify("Erreur lors de la déduction des points.", 'error');
     }
   };
 
@@ -264,7 +264,7 @@ export default function AddonsStore({ associationData, onBack }) {
         isOpen={!!selectedWarningPack} 
         onClose={() => setSelectedWarningPack(null)}
         onConfirm={() => {
-          alert(`Redirection vers le paiement pour le pack : ${selectedWarningPack?.name}`);
+          notify(`Redirection vers le paiement pour le pack : ${selectedWarningPack?.name}`, 'info');
           setSelectedWarningPack(null);
         }}
         pack={selectedWarningPack}

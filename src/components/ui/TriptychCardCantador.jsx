@@ -48,7 +48,7 @@ export default function TriptychCardCantador() {
           rel="noreferrer"
           className="text-xs text-indigo-200 hover:text-white flex items-center gap-1 font-semibold"
         >
-          <Github className="w-3.5 h-3.5" /> Code Source
+            <Github className="w-3.5 h-3.5" /> {t('triptyque.cantador.repo')}
         </a>
         <a
           href={cantadorUrl}
@@ -56,7 +56,7 @@ export default function TriptychCardCantador() {
           rel="noreferrer"
           className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold transition-all shadow-sm"
         >
-          <span>Ouvrir</span>
+          <span>{t('triptyque.cantador.openBtn')}</span>
           <ExternalLink className="w-3.5 h-3.5" />
         </a>
       </div>

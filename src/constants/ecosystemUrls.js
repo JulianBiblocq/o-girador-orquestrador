@@ -3,9 +3,9 @@
  * Domaines de production OVH & cartographie stricte des ports locaux (5170..5178).
  */
 
-import { SHOW_AFINADOR, SHOW_DANCADOR } from './featureFlags.js';
+import { SHOW_AFINADOR, SHOW_DANCADOR, SHOW_TERREIRO } from './featureFlags.js';
 
-export { SHOW_AFINADOR, SHOW_DANCADOR };
+export { SHOW_AFINADOR, SHOW_DANCADOR, SHOW_TERREIRO };
 
 export const ECOSYSTEM_DOMAINS = Object.freeze({
   hub: 'https://www.o-girador.com',
@@ -66,11 +66,18 @@ export function getEnabledEcosystemApps() {
 }
 
 /**
- * URL publique officielle de la vitrine live de démonstration (Groupe pilote Samambaia).
+ * URL publique de la vitrine Démo Mostrador.
  */
-export const SAMAMBAIA_VITRINE_URL =
-  (typeof import.meta !== 'undefined' && import.meta.env?.VITE_SAMAMBAIA_VITRINE_URL) ||
-  'https://www.samambaia-maracatu.fr';
+export function getMostradorDemoUrl() {
+  return getEcosystemUrl('mostrador', '/?demo=true');
+}
+
+/**
+ * URL publique de l'espace d'essai Organizador Démo.
+ */
+export function getOrganizadorDemoUrl() {
+  return getEcosystemUrl('organizador', '/?demo=true');
+}
 
 export function isLocalEnvironment() {
   if (typeof window === 'undefined') return false;

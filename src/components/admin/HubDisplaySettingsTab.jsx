@@ -14,11 +14,12 @@ import {
   RotateCcw,
   ExternalLink
 } from 'lucide-react';
-import { 
-  getHubDisplaySettings, 
-  updateHubDisplaySettings, 
-  DEFAULT_HUB_DISPLAY_SETTINGS 
+import {
+  getHubDisplaySettings,
+  updateHubDisplaySettings,
+  DEFAULT_HUB_DISPLAY_SETTINGS
 } from '../../services/hubSettingsService';
+import { confirmDialog } from '../../utils/feedbackBus';
 
 export default function HubDisplaySettingsTab() {
   const [settings, setSettings] = useState(DEFAULT_HUB_DISPLAY_SETTINGS);
@@ -55,10 +56,9 @@ export default function HubDisplaySettingsTab() {
     }));
   };
 
-  const handleResetToDefault = () => {
-    if (window.confirm("Voulez-vous réinitialiser tous les toggles aux valeurs par défaut (tout masqué) ?")) {
-      setSettings(DEFAULT_HUB_DISPLAY_SETTINGS);
-    }
+  const handleResetToDefault = async () => {
+    const confirmed = await confirmDialog("Voulez-vous réinitialiser tous les toggles aux valeurs par défaut (tout masqué) ?");
+    if (confirmed) setSettings(DEFAULT_HUB_DISPLAY_SETTINGS);
   };
 
   const handleSave = async () => {

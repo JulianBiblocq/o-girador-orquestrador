@@ -6,6 +6,7 @@
 import React, { useState } from 'react';
 import { X, Sparkles, Music, Activity, BookOpen, Hammer, Lock, CheckCircle2, Loader2, Play } from 'lucide-react';
 import { adoptResource } from '../../../services/adoptionService.js';
+import { notify } from '../../../utils/feedbackBus';
 
 export default function PreviewModal({
   isOpen,
@@ -45,7 +46,7 @@ export default function PreviewModal({
         onClose();
       }, 1500);
     } catch (err) {
-      alert("Erreur lors de l'adoption : " + err.message);
+      notify("Erreur lors de l'adoption : " + err.message, 'error');
     } finally {
       setAdopting(false);
     }

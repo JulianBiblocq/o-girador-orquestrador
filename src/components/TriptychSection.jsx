@@ -1,7 +1,9 @@
 import React from 'react';
+import { ArrowRight } from 'lucide-react';
 import TriptychCard from './ui/TriptychCard';
 import { useLanguage } from '../hooks/useLanguage';
-import { SHOW_AFINADOR, SHOW_DANCADOR } from '../constants/featureFlags';
+import { SHOW_AFINADOR, SHOW_DANCADOR, SHOW_TERREIRO } from '../constants/featureFlags';
+import { scrollToPilotAccess } from '../utils/pilotNavigation';
 
 export default function TriptychSection() {
   const { t } = useLanguage();
@@ -28,7 +30,26 @@ export default function TriptychSection() {
           <TriptychCard type="cantador" />
           {SHOW_AFINADOR && <TriptychCard type="afinador" />}
           {SHOW_DANCADOR && <TriptychCard type="dancador" />}
-          <TriptychCard type="terreiro" />
+          {SHOW_TERREIRO && <TriptychCard type="terreiro" />}
+        </div>
+
+        <div className="bg-[#f4e8cf] border-2 border-[#8b4513] rounded-2xl p-6 sm:p-8 flex flex-col md:flex-row items-center justify-between gap-4 shadow-md">
+          <div className="text-center md:text-left space-y-1">
+            <h3 className="text-lg sm:text-xl font-black font-cordel text-[#4a2e1b]">
+              {t('triptyque.ctaTitle')}
+            </h3>
+            <p className="text-xs sm:text-sm text-[#8b4513] font-medium">
+              {t('triptyque.ctaSubtitle')}
+            </p>
+          </div>
+          <button
+            type="button"
+            onClick={() => scrollToPilotAccess('home')}
+            className="px-6 py-3 bg-[#8b4513] hover:bg-[#6e370f] text-[#fdf6e7] font-extrabold text-sm rounded-xl border-2 border-[#4a2e1b] shadow-md transition-all flex items-center gap-2 shrink-0 cursor-pointer"
+          >
+            <span>{t('triptyque.ctaButton')}</span>
+            <ArrowRight className="w-4 h-4" />
+          </button>
         </div>
       </div>
     </section>

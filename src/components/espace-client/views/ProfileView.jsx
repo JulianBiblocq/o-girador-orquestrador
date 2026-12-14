@@ -4,6 +4,7 @@ import { doc, updateDoc } from 'firebase/firestore';
 import { ref, uploadBytes, getDownloadURL } from 'firebase/storage';
 import { ArrowLeft, Save, Building2, Globe, MapPin, Mail, Link as LinkIcon, Shield, Eye, EyeOff, CheckCircle2, Phone, UploadCloud, Image as ImageIcon } from 'lucide-react';
 import { Facebook, Instagram } from '../../ui/SocialIcons';
+import { notify } from '../../../utils/feedbackBus';
 
 export default function ProfileView({ associationData, userData, onBack }) {
   const [loading, setLoading] = useState(false);
@@ -32,14 +33,13 @@ export default function ProfileView({ associationData, userData, onBack }) {
 
   const handleFileChange = (e) => {
     const file = e.target.files[0];
-    if (file) {
-      if (file.size > 2 * 1024 * 1024) {
-        alert("L'image est trop volumineuse (max 2Mo).");
-        return;
-      }
-      setLogoFile(file);
-      setLogoPreview(URL.createObjectURL(file));
+    if (!file) return;
+    if (file.size > 2 * 1024 * 1024) {
+      notify("L'image est trop volumineuse (max 2Mo).", 'warning');
+      return;
     }
+    setLogoFile(file);
+    setLogoPreview(URL.createObjectURL(file));
   };
 
   const handleChange = (e) => {
@@ -120,7 +120,7 @@ export default function ProfileView({ associationData, userData, onBack }) {
       setTimeout(() => setSuccess(false), 3000);
     } catch (error) {
       console.error("Erreur lors de la sauvegarde du profil:", error);
-      alert("Erreur lors de la sauvegarde.");
+      notify("Erreur lors de la sauvegarde.", 'error');
     } finally {
       setLoading(false);
     }

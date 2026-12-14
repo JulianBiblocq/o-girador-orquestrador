@@ -60,8 +60,11 @@ service cloud.firestore {
     }
 
     function isUserEligibleMember(u) {
-      return isUserActive(u) &&
-        u.get('statutActuel', 'active') != 'pending' &&
+      return u.get('isArchived', false) != true &&
+        u.get('archived', false) != true &&
+        !(u.get('statutActuel', 'active') in ['archived', 'inactive', 'suspendu', 'pending']) &&
+        !(u.get('statut', 'active') in ['archive', 'suspendu']) &&
+        !(u.get('status', 'active') in ['archived', 'inactive']) &&
         (u.get('isNew', false) != true || u.get('onboardingCompleted', false) == true);
     }
 
@@ -136,28 +139,36 @@ service cloud.firestore {
     }
 
     function userHasAnyTag(u, tagList) {
-      return u.get('tags', []) is list && u.get('tags', []).hasAny(tagList);
+      let tags = u.get('tags', []);
+      return tags is list && tags.size() > 0 && tags.hasAny(tagList);
     }
 
     // Socle exécutif transverse d'administration associative (hors gouvernance délibérative CA et badges sectoriels)
     function hasAdminOrMestreRoleOrTag(u) {
-      return safeLower(u.get('role', '')) in [
+      let role = safeLower(u.get('role', ''));
+      let roleOff = safeLower(u.get('roleOfficiel', ''));
+      let rawTags = u.get('tags', []);
+      return role in [
           'mestre', 'super-admin', 'superadmin', 'admin', 'bureau',
           'president', 'président', 'presidente', 'présidente'
         ] ||
-        safeLower(u.get('roleOfficiel', '')) in [
+        roleOff in [
           'president', 'président', 'presidente', 'présidente', 'bureau'
         ] ||
         u.get('isSystemAdmin', false) == true ||
-        userHasAnyTag(u, [
-          'Bureau', 'bureau',
-          'Président', 'président', 'President', 'president',
-          'Présidente', 'présidente', 'Presidente', 'presidente',
-          'Présidence', 'présidence', 'Presidence', 'presidence',
-          'Direction', 'direction',
-          'Admin', 'admin', 'Administrateur', 'administrateur', 'Administratrice', 'administratrice',
-          'Mestre', 'mestre', 'Mestria', 'mestria'
-        ]);
+        (
+          rawTags is list &&
+          rawTags.size() > 0 &&
+          rawTags.hasAny([
+            'Bureau', 'bureau',
+            'Président', 'président', 'President', 'president',
+            'Présidente', 'présidente', 'Presidente', 'presidente',
+            'Présidence', 'présidence', 'Presidence', 'presidence',
+            'Direction', 'direction',
+            'Admin', 'admin', 'Administrateur', 'administrateur', 'Administratrice', 'administratrice',
+            'Mestre', 'mestre', 'Mestria', 'mestria'
+          ])
+        );
     }
 
     // Helpers de rôles et badges sectoriels par pôle métier (évalués sur la map utilisateur mutualisée u)
@@ -182,35 +193,56 @@ service cloud.firestore {
         ]);
     }
 
-    function isUserTreasuryRoleOrTag(u) {
-      return safeLower(u.get('role', '')) in [
+    function isTreasuryRoleOrTagResolved(role, roleOff, rawTags, hasTags) {
+      return role in [
           'tresorier', 'trésorier', 'tresoriere', 'trésorière',
           'tresorerie', 'trésorerie', 'comptable'
         ] ||
-        safeLower(u.get('roleOfficiel', '')) in ['tresorier', 'trésorier', 'tresoriere', 'trésorière'] ||
-        userHasAnyTag(u, [
-          'Trésorier', 'trésorier', 'Tresorier', 'tresorier',
-          'Trésorière', 'trésorière', 'Tresoriere', 'tresoriere',
-          'Trésorerie', 'trésorerie', 'Tresorerie', 'tresorerie',
-          'Finances', 'finances', 'Finance', 'finance',
-          'Comptabilité', 'comptabilité', 'Comptabilite', 'comptabilite',
-          'Comptable', 'comptable'
-        ]);
+        roleOff in ['tresorier', 'trésorier', 'tresoriere', 'trésorière'] ||
+        (
+          hasTags &&
+          rawTags.hasAny([
+            'Trésorier', 'trésorier', 'Tresorier', 'tresorier',
+            'Trésorière', 'trésorière', 'Tresoriere', 'tresoriere',
+            'Trésorerie', 'trésorerie', 'Tresorerie', 'tresorerie',
+            'Finances', 'finances', 'Finance', 'finance',
+            'Comptabilité', 'comptabilité', 'Comptabilite', 'comptabilite',
+            'Comptable', 'comptable'
+          ])
+        );
+    }
+
+    function isUserTreasuryRoleOrTag(u) {
+      let role = safeLower(u.get('role', ''));
+      let roleOff = safeLower(u.get('roleOfficiel', ''));
+      let rawTags = u.get('tags', []);
+      let hasTags = rawTags is list && rawTags.size() > 0;
+      return isTreasuryRoleOrTagResolved(role, roleOff, rawTags, hasTags);
     }
 
     // Pôle Diffusion : exclut volontairement CA, Secrétariat, Logistique et simple membre
-    function isUserDiffusionRoleOrTag(u) {
-      return safeLower(u.get('role', '')) in [
+    function isDiffusionRoleOrTagResolved(role, rawTags, hasTags) {
+      return role in [
           'diffusion', 'booking', 'production', 'programmation', 'tourneur', 'commercial',
           'chargé de diffusion', 'charge de diffusion', 'chargée de diffusion', 'chargee de diffusion'
         ] ||
-        userHasAnyTag(u, [
-          'Diffusion', 'diffusion', 'Booking', 'booking',
-          'Production', 'production', 'Programmation', 'programmation',
-          'Tourneur', 'tourneur', 'Commercial', 'commercial',
-          'Chargé de diffusion', 'chargé de diffusion', 'Charge de diffusion', 'charge de diffusion',
-          'Chargée de diffusion', 'chargée de diffusion', 'Chargee de diffusion', 'chargee de diffusion'
-        ]);
+        (
+          hasTags &&
+          rawTags.hasAny([
+            'Diffusion', 'diffusion', 'Booking', 'booking',
+            'Production', 'production', 'Programmation', 'programmation',
+            'Tourneur', 'tourneur', 'Commercial', 'commercial',
+            'Chargé de diffusion', 'chargé de diffusion', 'Charge de diffusion', 'charge de diffusion',
+            'Chargée de diffusion', 'chargée de diffusion', 'Chargee de diffusion', 'chargee de diffusion'
+          ])
+        );
+    }
+
+    function isUserDiffusionRoleOrTag(u) {
+      let role = safeLower(u.get('role', ''));
+      let rawTags = u.get('tags', []);
+      let hasTags = rawTags is list && rawTags.size() > 0;
+      return isDiffusionRoleOrTagResolved(role, rawTags, hasTags);
     }
 
     function isUserLogisticsRoleOrTag(u) {
@@ -673,6 +705,29 @@ service cloud.firestore {
       );
     }
 
+    function isUserDansadorTagOrFlag(u, rawTags, hasTags) {
+      return u.get('canWriteDansador', false) == true || (
+        hasTags &&
+        rawTags.hasAny([
+          'maître de danse', 'Maître de danse', 'maitre de danse', 'Maitre de danse',
+          'maîtresse de danse', 'Maîtresse de danse', 'maitresse de danse', 'Maitresse de danse',
+          'mestre de dança', 'Mestre de dança', 'mestre de danca', 'Mestre de danca',
+          'mestra de dança', 'Mestra de dança', 'mestra de danca', 'Mestra de danca'
+        ])
+      );
+    }
+
+    function isUserDansadorEventWriter(u, rawTags, hasTags) {
+      return isUserDansadorTagOrFlag(u, rawTags, hasTags) ||
+        (hasTags && rawTags.hasAny(['Presidence', 'presidence']));
+    }
+
+    function hasDansadorWriteAccess(u) {
+      let rawTags = u.get('tags', []);
+      let hasTags = rawTags is list && rawTags.size() > 0;
+      return hasAdminOrMestreRoleOrTag(u) || isUserDansadorTagOrFlag(u, rawTags, hasTags);
+    }
+
     function canCreateDansadorDoc() {
       return isAuthenticated() && (
         isTokenSystemAdmin() ||
@@ -682,7 +737,7 @@ service cloud.firestore {
             (
               userMatchesRequestArtisticTenant(getUserData(), request.resource.data) &&
               isUserTrialActive(getUserData()) &&
-              (hasAdminOrMestreRoleOrTag(getUserData()) || getUserData().get('canWriteDansador', false) == true)
+              hasDansadorWriteAccess(getUserData())
             )
           )
         )
@@ -699,7 +754,7 @@ service cloud.firestore {
               userMatchesExistingArtisticTenant(getUserData(), resource.data) &&
               userMatchesRequestArtisticTenant(getUserData(), request.resource.data) &&
               isUserTrialActive(getUserData()) &&
-              (hasAdminOrMestreRoleOrTag(getUserData()) || getUserData().get('canWriteDansador', false) == true)
+              hasDansadorWriteAccess(getUserData())
             )
           )
         )
@@ -715,7 +770,7 @@ service cloud.firestore {
             (
               userMatchesExistingArtisticTenant(getUserData(), resource.data) &&
               isUserTrialActive(getUserData()) &&
-              (hasAdminOrMestreRoleOrTag(getUserData()) || getUserData().get('canWriteDansador', false) == true)
+              hasDansadorWriteAccess(getUserData())
             )
           )
         )
@@ -1400,157 +1455,184 @@ service cloud.firestore {
     }
 
     // Vérifie qu'aucun champ de confidentialité existant d'une réunion n'est muté lors d'une publication par validateur ou auto-validation J+7
-    function preservesReunionPrivacyFields() {
-      return request.resource.data.get('reunionPrivacyMode', 'public') == resource.data.get('reunionPrivacyMode', 'public') &&
-        request.resource.data.get('targetGroup', 'all') == resource.data.get('targetGroup', 'all') &&
-        request.resource.data.get('hideAgendaFromNonTarget', false) == resource.data.get('hideAgendaFromNonTarget', false) &&
-        request.resource.data.get('audience', 'publique') == resource.data.get('audience', 'publique') &&
-        request.resource.data.get('portee', 'publique') == resource.data.get('portee', 'publique');
+    function preservesReunionPrivacyFields(oldData, newData) {
+      return newData.get('reunionPrivacyMode', 'public') == oldData.get('reunionPrivacyMode', 'public') &&
+        newData.get('targetGroup', 'all') == oldData.get('targetGroup', 'all') &&
+        newData.get('hideAgendaFromNonTarget', false) == oldData.get('hideAgendaFromNonTarget', false) &&
+        newData.get('audience', 'publique') == oldData.get('audience', 'publique') &&
+        newData.get('portee', 'publique') == oldData.get('portee', 'publique');
     }
 
-    function isOwnApprovalDiffOnly() {
-      return request.resource.data.get('compteRenduApprovals', {})
-        .diff(resource.data.get('compteRenduApprovals', {}))
-        .affectedKeys()
-        .hasOnly([request.auth.uid]);
+    function isOwnApprovalDiffOnly(oldAppr, newAppr, uid) {
+      return newAppr.diff(oldAppr).affectedKeys().hasOnly([uid]);
     }
 
-    function hasCallerApprovedReport() {
+    function hasCallerApprovedReport(oldAppr, newAppr, uid) {
       return (
-        request.auth.uid in resource.data.get('compteRenduApprovals', {}) &&
-        resource.data.get('compteRenduApprovals', {})[request.auth.uid].get('approved', false) == true
+        uid in oldAppr &&
+        oldAppr[uid].get('approved', false) == true
       ) || (
-        isOwnApprovalDiffOnly() &&
-        request.auth.uid in request.resource.data.get('compteRenduApprovals', {}) &&
-        request.resource.data.get('compteRenduApprovals', {})[request.auth.uid].get('approved', false) == true
+        isOwnApprovalDiffOnly(oldAppr, newAppr, uid) &&
+        uid in newAppr &&
+        newAppr[uid].get('approved', false) == true
       );
     }
 
     // Appelée uniquement lorsque resource.data.compteRenduStatus == 'attente_relecture' (court-circuit immédiat sinon)
     function canValidatorOrAutoPublishActiveReport(diffKeys) {
+      let oldData = resource.data;
+      let newData = request.resource.data;
+      let uid = request.auth.uid;
+      let oldAppr = oldData.get('compteRenduApprovals', {});
+      let newAppr = newData.get('compteRenduApprovals', {});
       return (
         diffKeys.hasOnly(['compteRenduApprovals', 'compteRenduUpdatedAt']) &&
-        isOwnApprovalDiffOnly()
+        isOwnApprovalDiffOnly(oldAppr, newAppr, uid)
       ) || (
-        request.resource.data.get('compteRenduStatus', '') == 'publie' &&
-        preservesReunionPrivacyFields() &&
-        (
-          (
-            resource.data.get('autoValidateAfter7Days', false) == true &&
-            request.resource.data.get('compteRenduAutoValidated', false) == true
-          ) ||
-          hasCallerApprovedReport()
-        ) &&
+        newData.get('compteRenduStatus', '') == 'publie' &&
         diffKeys.hasOnly([
           'compteRenduApprovals', 'compteRenduStatus', 'compteRenduPublishedAt',
           'compteRenduUpdatedAt', 'compteRenduVaralId',
           'compteRenduAutoValidated', 'compteRenduAutoValidatedAt',
           'targetGroup', 'reunionPrivacyMode', 'hideAgendaFromNonTarget', 'audience', 'portee'
-        ])
+        ]) &&
+        preservesReunionPrivacyFields(oldData, newData) &&
+        (
+          (
+            oldData.get('autoValidateAfter7Days', false) == true &&
+            newData.get('compteRenduAutoValidated', false) == true
+          ) ||
+          hasCallerApprovedReport(oldAppr, newAppr, uid)
+        )
       );
     }
 
-    // Helper mutualisé Exécutif + Secrétariat + Agenda (1 seul scan de role, roleOfficiel et tags pour rester < 250 expressions)
-    function isUserEventFullManager(u) {
-      return u.get('isSystemAdmin', false) == true ||
-        safeLower(u.get('role', '')) in [
-          'mestre', 'super-admin', 'superadmin', 'admin', 'bureau',
+    // Helper mutualisé Exécutif + Secrétariat + Agenda (variables pré-résolues pour rester sous le plafond CEL)
+    function isUserEventFullManager(role, roleOff, rawTags, hasTags) {
+      return role in [
+          'mestre', 'admin', 'bureau',
           'president', 'président', 'presidente', 'présidente',
           'secretaire', 'secrétaire', 'secretariat', 'secrétariat'
         ] ||
-        safeLower(u.get('roleOfficiel', '')) in [
+        roleOff in [
           'president', 'président', 'presidente', 'présidente', 'bureau',
           'secretaire', 'secrétaire', 'secretariat', 'secrétariat'
         ] ||
-        userHasAnyTag(u, [
-          'Bureau', 'bureau', 'Président', 'président', 'President', 'president',
-          'Présidente', 'présidente', 'Presidente', 'presidente', 'Présidence', 'présidence',
-          'Direction', 'direction', 'Admin', 'admin', 'Administrateur', 'administrateur',
-          'Administratrice', 'administratrice', 'Mestre', 'mestre', 'Mestria', 'mestria',
-          'Secrétaire', 'secrétaire', 'Secretaire', 'secretaire',
-          'Secrétariat', 'secrétariat', 'Secretariat', 'secretariat',
-          'Comptes-Rendus', 'comptes-rendus',
-          'Agenda', 'agenda', 'Agenda & Événements', 'Agenda & Evenements'
-        ]);
+        (
+          hasTags &&
+          rawTags.hasAny([
+            'Bureau', 'bureau', 'Président', 'président', 'President', 'president',
+            'Présidente', 'présidente', 'Presidente', 'presidente', 'Présidence', 'présidence',
+            'Direction', 'direction', 'Admin', 'admin', 'Administrateur', 'administrateur',
+            'Administratrice', 'administratrice', 'Mestre', 'mestre', 'Mestria', 'mestria',
+            'Secrétaire', 'secrétaire', 'Secretaire', 'secretaire',
+            'Secrétariat', 'secrétariat', 'Secretariat', 'secretariat',
+            'Comptes-Rendus', 'comptes-rendus',
+            'Agenda', 'agenda', 'Agenda & Événements', 'Agenda & Evenements'
+          ])
+        );
     }
 
     // Helper mutualisé Gouvernance CA + Trésorier sur les événements de type 'reunion'
-    function isUserReunionPoleManager(u) {
-      return safeLower(u.get('role', '')) in [
+    function isUserReunionPoleManager(role, roleOff, rawTags, hasTags) {
+      return role in [
           'ca', 'gouvernance', 'tresorier', 'trésorier', 'tresoriere', 'trésorière'
         ] ||
-        safeLower(u.get('roleOfficiel', '')) in [
+        roleOff in [
           'ca', 'conseil', 'tresorier', 'trésorier', 'tresoriere', 'trésorière'
         ] ||
-        userHasAnyTag(u, [
-          'CA', 'ca', 'C.A', 'c.a', 'C.A.', 'c.a.',
-          'Conseil d\'Administration', 'Conseil d\'administration',
-          'Conseil', 'conseil', 'Gouvernance', 'gouvernance',
-          'Membre CA', 'membre ca', 'Administrateur CA', 'administrateur ca',
-          'Trésorier', 'trésorier', 'Tresorier', 'tresorier',
-          'Trésorière', 'trésorière', 'Tresoriere', 'tresoriere'
-        ]);
+        (
+          hasTags &&
+          rawTags.hasAny([
+            'CA', 'ca', 'C.A', 'c.a', 'C.A.', 'c.a.',
+            'Conseil d\'Administration', 'Conseil d\'administration',
+            'Conseil', 'conseil', 'Gouvernance', 'gouvernance',
+            'Membre CA', 'membre ca', 'Administrateur CA', 'administrateur ca',
+            'Trésorier', 'trésorier', 'Tresorier', 'tresorier',
+            'Trésorière', 'trésorière', 'Tresoriere', 'tresoriere'
+          ])
+        );
+    }
+
+    function canRoleUserUpdateEvent(u, diffKeys) {
+      let oldType = resource.data.get('type', '');
+      let newType = request.resource.data.get('type', '');
+      let role = safeLower(u.get('role', ''));
+      let roleOff = safeLower(u.get('roleOfficiel', ''));
+      let rawTags = u.get('tags', []);
+      let hasTags = rawTags is list && rawTags.size() > 0;
+      return isUserEventFullManager(role, roleOff, rawTags, hasTags) ||
+        (
+          oldType == 'reunion' &&
+          newType == 'reunion' &&
+          isUserReunionPoleManager(role, roleOff, rawTags, hasTags)
+        ) ||
+        (
+          oldType == 'prestation' &&
+          newType == 'prestation' &&
+          isDiffusionRoleOrTagResolved(role, rawTags, hasTags)
+        ) ||
+        (
+          diffKeys.hasOnly([
+            'linkedProgramId', 'dancadorChoreoIds', 'dancadorStepsIds',
+            'costumeId', 'casting', 'updatedAt'
+          ]) &&
+          isUserTrialActive(u) &&
+          isUserDansadorEventWriter(u, rawTags, hasTags)
+        ) ||
+        (
+          diffKeys.hasOnly(['montantRecette', 'montantDepense', 'budgetRecettes', 'budgetDepenses', 'updatedAt']) &&
+          isTreasuryRoleOrTagResolved(role, roleOff, rawTags, hasTags)
+        ) ||
+        (
+          diffKeys.hasOnly([
+            'socialVideoUrl', 'socialThumbnailUrl', 'lienDepotMedias', 'albumPhotosUrl',
+            'publierSurVaral', 'activerRecolteMedias', 'framaspaceFolder', 'framaspaceProvisionedAt'
+          ]) &&
+          hasTags &&
+          rawTags.hasAny(['Studio', 'studio', 'Communication', 'communication'])
+        );
+    }
+
+    function canSameGroupUserUpdateEvent(u) {
+      let diffKeys = request.resource.data.diff(resource.data).affectedKeys();
+      return diffKeys.hasOnly([
+          'inscriptions', 'invitesExternes', 'covoiturage', 'demandesModificationInscription',
+          'sujetsProposes', 'suggestionsOrdreDuJour', 'propositionsCR', 'votes', 'updatedAt'
+        ]) ||
+        (
+          request.resource.data.get('statutPublication', '') == 'en_attente' &&
+          diffKeys.hasOnly([
+            'publicationTexte', 'publicationVisuelUrl', 'publicationMediaUrls', 'statutPublication',
+            'publicationRedacteurId', 'publicationDateSoumission', 'publicationValidationThreadId'
+          ])
+        ) ||
+        (
+          resource.data.get('redacteurId', '') == request.auth.uid &&
+          resource.data.get('redacteurId', '') != '' &&
+          diffKeys.hasOnly([
+            'inscriptions', 'invitesExternes', 'invitesOuPublicCount',
+            'sujetsProposes', 'suggestionsOrdreDuJour', 'pointsOrdreDuJour', 'propositionsCR',
+            'compteRenduStatus', 'compteRenduUpdatedAt', 'compteRenduSubmittedAt',
+            'compteRenduAutoValidateAt', 'autoValidateAfter7Days',
+            'compteRenduValidationMode', 'compteRenduValidationTags', 'compteRenduValidators',
+            'compteRenduApprovals', 'compteRenduPublishedAt', 'compteRenduVaralId',
+            'compteRenduAutoValidated', 'compteRenduAutoValidatedAt',
+            'targetGroup', 'reunionPrivacyMode', 'hideAgendaFromNonTarget', 'audience', 'portee'
+          ])
+        ) ||
+        (
+          resource.data.get('compteRenduStatus', '') == 'attente_relecture' &&
+          canValidatorOrAutoPublishActiveReport(diffKeys)
+        ) ||
+        canRoleUserUpdateEvent(u, diffKeys);
     }
 
     function canUpdateEventDocForProfile() {
       let u = getUserData();
-      let diffKeys = request.resource.data.diff(resource.data).affectedKeys();
-      let oldType = resource.data.get('type', '');
-      let newType = request.resource.data.get('type', '');
       return isUserMapSystemAdmin(u) || (
-        isSameGroupOnUpdate(u) && (
-          isUserEventFullManager(u) ||
-          (
-            oldType == 'reunion' &&
-            newType == 'reunion' &&
-            isUserReunionPoleManager(u)
-          ) ||
-          (
-            oldType == 'prestation' &&
-            newType == 'prestation' &&
-            isUserDiffusionRoleOrTag(u)
-          ) ||
-          (
-            diffKeys.hasOnly(['montantRecette', 'montantDepense', 'budgetRecettes', 'budgetDepenses', 'updatedAt']) &&
-            isUserTreasuryRoleOrTag(u)
-          ) ||
-          (
-            diffKeys.hasOnly([
-              'socialVideoUrl', 'socialThumbnailUrl', 'lienDepotMedias', 'albumPhotosUrl',
-              'publierSurVaral', 'activerRecolteMedias', 'framaspaceFolder', 'framaspaceProvisionedAt'
-            ]) &&
-            userHasAnyTag(u, ['Studio', 'studio', 'Communication', 'communication'])
-          ) ||
-          (
-            resource.data.get('redacteurId', '') == request.auth.uid &&
-            safeLower(resource.data.get('redacteurId', '')) != '' &&
-            diffKeys.hasOnly([
-              'inscriptions', 'invitesExternes', 'invitesOuPublicCount',
-              'sujetsProposes', 'suggestionsOrdreDuJour', 'pointsOrdreDuJour', 'propositionsCR',
-              'compteRenduStatus', 'compteRenduUpdatedAt', 'compteRenduSubmittedAt',
-              'compteRenduAutoValidateAt', 'autoValidateAfter7Days',
-              'compteRenduValidationMode', 'compteRenduValidationTags', 'compteRenduValidators',
-              'compteRenduApprovals', 'compteRenduPublishedAt', 'compteRenduVaralId',
-              'compteRenduAutoValidated', 'compteRenduAutoValidatedAt',
-              'targetGroup', 'reunionPrivacyMode', 'hideAgendaFromNonTarget', 'audience', 'portee'
-            ])
-          ) ||
-          (
-            request.resource.data.get('statutPublication', '') == 'en_attente' &&
-            diffKeys.hasOnly([
-              'publicationTexte', 'publicationVisuelUrl', 'publicationMediaUrls', 'statutPublication',
-              'publicationRedacteurId', 'publicationDateSoumission', 'publicationValidationThreadId'
-            ])
-          ) ||
-          diffKeys.hasOnly([
-            'inscriptions', 'invitesExternes', 'covoiturage', 'demandesModificationInscription',
-            'sujetsProposes', 'suggestionsOrdreDuJour', 'propositionsCR', 'votes', 'updatedAt'
-          ]) ||
-          (
-            resource.data.get('compteRenduStatus', '') == 'attente_relecture' &&
-            canValidatorOrAutoPublishActiveReport(diffKeys)
-          )
-        )
+        isSameGroupOnUpdate(u) &&
+        canSameGroupUserUpdateEvent(u)
       );
     }
 
@@ -1723,6 +1805,123 @@ service cloud.firestore {
             )
           )
         )
+      );
+    }
+
+    function isBoundedString(val, minLen, maxLen) {
+      return val is string && val.size() >= minLen && val.size() <= maxLen;
+    }
+
+    function isOptionalBoundedString(data, field, maxLen) {
+      return !data.keys().hasAny([field]) || (
+        data[field] is string && data[field].size() <= maxLen
+      );
+    }
+
+    function isValidEmailString(val) {
+      return val is string &&
+        val.size() >= 5 &&
+        val.size() <= 160 &&
+        val.matches('^[^\\s@]+@[^\\s@]+\\.[^\\s@]{2,}$');
+    }
+
+    function isValidPilotRequestCreate() {
+      let d = request.resource.data;
+      return d.keys().hasOnly([
+          'groupName', 'universe', 'cityCountry', 'groupSize',
+          'contactName', 'contactRole', 'email', 'phone',
+          'desiredTools', 'message', 'rgpdConsent', 'status',
+          'utmSource', 'utmMedium', 'lang', 'createdAt'
+        ]) &&
+        d.keys().hasAll([
+          'groupName', 'universe', 'cityCountry', 'groupSize',
+          'contactName', 'contactRole', 'email', 'rgpdConsent', 'status'
+        ]) &&
+        isBoundedString(d.groupName, 2, 120) &&
+        d.universe in ['maracatu', 'batucada_samba', 'sambareggae', 'capoeira', 'fanfare_other'] &&
+        isBoundedString(d.cityCountry, 2, 120) &&
+        d.groupSize in ['lt15', '15_35', '35_60', '60plus'] &&
+        isBoundedString(d.contactName, 2, 120) &&
+        d.contactRole in ['mestre_direction', 'bureau_president', 'referent'] &&
+        isValidEmailString(d.email) &&
+        isOptionalBoundedString(d, 'phone', 40) &&
+        (!d.keys().hasAny(['desiredTools']) || (d.desiredTools is list && d.desiredTools.size() <= 6)) &&
+        isOptionalBoundedString(d, 'message', 2000) &&
+        d.rgpdConsent == true &&
+        d.status == 'pending' &&
+        isOptionalBoundedString(d, 'utmSource', 80) &&
+        isOptionalBoundedString(d, 'utmMedium', 80) &&
+        (!d.keys().hasAny(['lang']) || d.lang in ['fr', 'pt-BR', 'pt']);
+    }
+
+    function isValidNewsletterSubscriberCreate() {
+      let d = request.resource.data;
+      return d.keys().hasOnly(['email', 'lang', 'source', 'createdAt', 'groupId', 'universe', 'status']) &&
+        d.keys().hasAll(['email']) &&
+        isValidEmailString(d.email) &&
+        (!d.keys().hasAny(['lang']) || d.lang in ['fr', 'pt-BR', 'pt']) &&
+        isOptionalBoundedString(d, 'source', 80) &&
+        isOptionalBoundedString(d, 'groupId', 80) &&
+        isOptionalBoundedString(d, 'universe', 60) &&
+        (!d.keys().hasAny(['status']) || d.status == 'active');
+    }
+
+    function isPaperScanDraftOwner(d) {
+      return isAuthenticated() && (
+        d.get('ownerId', '') == request.auth.uid ||
+        d.get('authorUid', '') == request.auth.uid ||
+        d.get('uid', '') == request.auth.uid
+      );
+    }
+
+    function canReadPaperScanDraft() {
+      return isAuthenticated() && (
+        isSystemAdmin() ||
+        resource == null ||
+        isPaperScanDraftOwner(resource.data) ||
+        (safeLower(resource.data.get('groupId', '')) != '' && isAdminOrMestreOfGroup(resource.data.get('groupId', '')))
+      );
+    }
+
+    function canCreatePaperScanDraft() {
+      return isAuthenticated() && (
+        isSystemAdmin() || (
+          isPaperScanDraftOwner(request.resource.data) && (
+            safeLower(request.resource.data.get('groupId', '')) == '' ||
+            isRequestSameGroup(request.resource.data.get('groupId', ''))
+          )
+        )
+      );
+    }
+
+    function canUpdatePaperScanDraft() {
+      let resOwner = resource.data.get('ownerId', '');
+      let resAuthor = resource.data.get('authorUid', '');
+      let resUid = resource.data.get('uid', '');
+      let reqOwner = request.resource.data.get('ownerId', resOwner);
+      let reqAuthor = request.resource.data.get('authorUid', resAuthor);
+      let reqUid = request.resource.data.get('uid', resUid);
+      let resGrp = safeLower(resource.data.get('groupId', ''));
+      let reqGrp = safeLower(request.resource.data.get('groupId', resGrp));
+      return isAuthenticated() && (
+        isSystemAdmin() || (
+          (
+            isPaperScanDraftOwner(resource.data) ||
+            (resGrp != '' && isAdminOrMestreOfGroup(resGrp))
+          ) &&
+          reqOwner == resOwner &&
+          reqAuthor == resAuthor &&
+          reqUid == resUid &&
+          reqGrp == resGrp
+        )
+      );
+    }
+
+    function canDeletePaperScanDraft() {
+      return isAuthenticated() && (
+        isSystemAdmin() ||
+        isPaperScanDraftOwner(resource.data) ||
+        (safeLower(resource.data.get('groupId', '')) != '' && isAdminOrMestreOfGroup(resource.data.get('groupId', '')))
       );
     }
 
@@ -2353,8 +2552,37 @@ service cloud.firestore {
     }
 
     match /newsletter_subscribers/{subscriberDoc} {
-      allow create: if true;
-      allow read, update, delete: if isAdminOrMestre();
+      allow create: if isValidNewsletterSubscriberCreate();
+      allow read, update, delete: if isSystemAdmin();
+    }
+
+    match /prospects/{docId} {
+      allow create: if isValidNewsletterSubscriberCreate();
+      allow read, update, delete: if isSystemAdmin();
+    }
+
+    match /pilot_requests/{reqId} {
+      allow create: if isValidPilotRequestCreate();
+      allow read, update, delete: if isSystemAdmin();
+    }
+
+    match /subscriptions/{subId} {
+      allow read: if isSystemAdmin() || (
+        isAuthenticated() &&
+        resource != null &&
+        safeLower(resource.data.get('groupId', '')) != '' &&
+        isAdminOrMestreOfGroup(resource.data.get('groupId', ''))
+      );
+      allow create, update, delete: if isSystemAdmin();
+    }
+
+    match /prestations/{prestId} {
+      allow read: if canReadGroupData();
+      allow create, update, delete: if isAdminOrMestre() || canManageEvents();
+    }
+
+    match /forum_posts/{postId} {
+      allow read, write: if isSystemAdmin();
     }
 
     // Protocole QR Code (QrCodeLogin / approveQrSession) : listage interdit, get unitaire à forte entropie uniquement
@@ -2577,6 +2805,14 @@ service cloud.firestore {
     match /trainings/{trainingId} {
       allow read: if canReadGroupData();
       allow write: if isAdminOrMestre();
+    }
+
+    // Brouillons d'import papier (Sequenciador — propriétaire ou Mestre du groupId)
+    match /paperScanDrafts/{draftId} {
+      allow read: if canReadPaperScanDraft();
+      allow create: if canCreatePaperScanDraft();
+      allow update: if canUpdatePaperScanDraft();
+      allow delete: if canDeletePaperScanDraft();
     }
 
     // Suivi individuel des paliers d'aisance par adhérent (rattaché au groupId du parent /users/{userId})

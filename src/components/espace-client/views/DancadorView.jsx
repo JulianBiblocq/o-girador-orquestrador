@@ -7,6 +7,7 @@ import { deleteAudioResource } from '../../../services/audioDeletionService';
 import { awardAxePoints } from '../../../services/gamificationService';
 import { launchCrossApp } from '../../../utils/crossAppAuth';
 import { getEcosystemUrl } from '../../../constants/ecosystemUrls';
+import { confirmDialog } from '../../../utils/feedbackBus';
 
 export default function DancadorView({ userData, associationData, onBack }) {
   const [items, setItems] = useState([]);
@@ -69,31 +70,23 @@ export default function DancadorView({ userData, associationData, onBack }) {
       showToast("Cette création est déjà publique !");
       return;
     }
-
-    if (!window.confirm("Voulez-vous vraiment publier cette création dans le Terreiro ?")) return;
-
+    const confirmed = await confirmDialog("Voulez-vous vraiment publier cette création dans le Terreiro ?");
+    if (!confirmed) return;
     try {
       const creationRef = doc(db, 'choreographies', item.id);
-      
       const updateData = {
         isPublic: true,
         authorName: associationData?.name || associationData?.nom || 'Association',
         authorGroupId: userData.groupId
       };
-
-      if (!item.rewardClaimed) {
-        updateData.rewardClaimed = true;
-      }
-
+      if (!item.rewardClaimed) updateData.rewardClaimed = true;
       await updateDoc(creationRef, updateData);
-
       if (!item.rewardClaimed) {
         const awarded = await awardAxePoints(userData.groupId, 'create_choreography');
         showToast(`Félicitations ! Votre création est en ligne. Vous remportez ${awarded} Points d'Axé !`);
       } else {
         showToast("Votre création est désormais publique !");
       }
-
       setItems(items.map(i => i.id === item.id ? { ...i, isPublic: true, rewardClaimed: true } : i));
     } catch (error) {
       console.error("Erreur publication:", error);

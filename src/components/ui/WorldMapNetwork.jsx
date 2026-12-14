@@ -2,6 +2,7 @@ import React, { useEffect } from 'react';
 import { MapContainer, TileLayer, Marker, Popup, useMap } from 'react-leaflet';
 import 'leaflet/dist/leaflet.css';
 import L from 'leaflet';
+import { useLanguage } from '../../hooks/useLanguage';
 
 const getMarkerIcon = (universeId) => {
   let color = '#4a2e1b'; 
@@ -45,6 +46,7 @@ function AutoFitBounds({ markers }) {
 }
 
 export default function WorldMapNetwork({ associations = [] }) {
+  const { t } = useLanguage();
   const validAssociations = associations.filter(assoc => assoc.location?.lat && assoc.location?.lng);
   const markers = validAssociations.map(assoc => ({ lat: assoc.location.lat, lng: assoc.location.lng }));
 
@@ -69,7 +71,7 @@ export default function WorldMapNetwork({ associations = [] }) {
           >
             <Popup className="rounded-xl">
               <div className="font-sans">
-                <p className="font-bold text-[#4a2e1b] m-0 text-sm mb-1">{assoc.name || assoc.nom || 'Association'}</p>
+                <p className="font-bold text-[#4a2e1b] m-0 text-sm mb-1">{assoc.name || assoc.nom || t('network.defaultAssoc')}</p>
                 {assoc.city && <p className="text-xs text-gray-500 m-0 mb-2">{assoc.city}</p>}
                 <a 
                   href={
@@ -82,7 +84,7 @@ export default function WorldMapNetwork({ associations = [] }) {
                   rel="noreferrer"
                   className="text-xs font-bold text-[#d2691e] hover:text-[#b05819]"
                 >
-                  Voir la vitrine →
+                  {t('network.viewVitrine')}
                 </a>
               </div>
             </Popup>

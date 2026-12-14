@@ -228,6 +228,16 @@ service firebase.storage {
       ]);
     }
 
+    function hasStorageDancadorTagOrFlag(userData) {
+      return userData.get('canWriteDansador', false) == true ||
+        storageUserHasAnyTag(userData, [
+          'maître de danse', 'Maître de danse', 'maitre de danse', 'Maitre de danse',
+          'maîtresse de danse', 'Maîtresse de danse', 'maitresse de danse', 'Maitresse de danse',
+          'mestre de dança', 'Mestre de dança', 'mestre de danca', 'Mestre de danca',
+          'mestra de dança', 'Mestra de dança', 'mestra de danca', 'Mestra de danca'
+        ]);
+    }
+
     function isStorageDancadorWriter(groupId) {
       let targetGrp = safeStorageLower(groupId);
       let callerDoc = isAuthenticated() && targetGrp != '' && !isStorageTokenSystemAdmin()
@@ -241,7 +251,7 @@ service firebase.storage {
             isStorageUserMapSystemAdmin(callerDoc.data) ||
             (
               (targetGrp in ['demo', 'demo_group', 'maracatu-na-chuva', 'default', 'tenant_local'] || isStorageUserInGroup(callerDoc.data, targetGrp)) &&
-              (isStorageUserAdminOrMestre(callerDoc.data) || callerDoc.data.get('canWriteDansador', false) == true)
+              (isStorageUserAdminOrMestre(callerDoc.data) || hasStorageDancadorTagOrFlag(callerDoc.data))
             )
           )
         )
@@ -444,22 +454,26 @@ service firebase.storage {
     // Garde-fou anti-casse sur les dossiers médias historiques à plat (/bounces, /vocalRecordings) :
     // bloque tout update/delete par un simple membre, élève, visiteur, compte pending ou archivé (1 appel Firestore max)
     function canModifyFlatAudioMedia(allowSeqCoAuthor, allowVocalCoAuthor) {
-      let callerDoc = isAuthenticated() && !isStorageTokenSystemAdmin() ? getCallerStorageDoc() : null;
+      let isTokSysAdmin = isStorageTokenSystemAdmin();
+      let callerDoc = isAuthenticated() && !isTokSysAdmin ? getCallerStorageDoc() : null;
       let tokenRole = request.auth != null && request.auth.token != null && 'role' in request.auth.token
         ? safeStorageLower(request.auth.token.role)
         : '';
       let hasOwnerMeta = resource != null && resource.metadata != null && 'ownerId' in resource.metadata && safeStorageLower(resource.metadata.ownerId) != '';
       let matchesOwnerMeta = !hasOwnerMeta || resource.metadata.ownerId == request.auth.uid;
+      let hasGroupMeta = resource != null && resource.metadata != null && 'groupId' in resource.metadata && safeStorageLower(resource.metadata.groupId) != '';
+      let isAdminMestre = callerDoc != null && isStorageUserAdminOrMestre(callerDoc.data);
+      let isMestreOfMetaGroup = isAdminMestre && hasGroupMeta && isStorageUserInGroup(callerDoc.data, resource.metadata.groupId);
       return isAuthenticated() && (
-        isStorageTokenSystemAdmin() ||
+        isTokSysAdmin ||
         (callerDoc != null && isStorageUserMapSystemAdmin(callerDoc.data)) ||
         (
-          matchesOwnerMeta && (
+          (matchesOwnerMeta || isMestreOfMetaGroup) && (
             (callerDoc == null && tokenRole in ['mestre', 'admin', 'pro', 'super-admin', 'superadmin']) ||
             (
               callerDoc != null &&
               isStorageValidatedMember(callerDoc.data) && (
-                isStorageUserAdminOrMestre(callerDoc.data) ||
+                isAdminMestre ||
                 isStorageUserSoloOrPro(callerDoc.data) ||
                 (allowSeqCoAuthor && callerDoc.data.get('canWriteSequenciador', false) == true) ||
                 (allowVocalCoAuthor && callerDoc.data.get('canWriteCantador', false) == true)
@@ -467,6 +481,43 @@ service firebase.storage {
             )
           )
         )
+      );
+    }
+
+    function canModifyFlatDancadorMedia() {
+      let isTokSysAdmin = isStorageTokenSystemAdmin();
+      let callerDoc = isAuthenticated() && !isTokSysAdmin ? getCallerStorageDoc() : null;
+      let tokenRole = request.auth != null && request.auth.token != null && 'role' in request.auth.token
+        ? safeStorageLower(request.auth.token.role)
+        : '';
+      let hasOwnerMeta = resource != null && resource.metadata != null && 'ownerId' in resource.metadata && safeStorageLower(resource.metadata.ownerId) != '';
+      let matchesOwnerMeta = !hasOwnerMeta || resource.metadata.ownerId == request.auth.uid;
+      let hasGroupMeta = resource != null && resource.metadata != null && 'groupId' in resource.metadata && safeStorageLower(resource.metadata.groupId) != '';
+      let matchesGroupMeta = !hasGroupMeta || (callerDoc != null && isStorageUserInGroup(callerDoc.data, resource.metadata.groupId));
+      return isAuthenticated() && (
+        isTokSysAdmin ||
+        (callerDoc != null && isStorageUserMapSystemAdmin(callerDoc.data)) ||
+        (
+          (matchesOwnerMeta || (hasGroupMeta && matchesGroupMeta)) && (
+            (callerDoc == null && tokenRole in ['mestre', 'admin', 'super-admin', 'superadmin']) ||
+            (
+              callerDoc != null &&
+              isStorageValidatedMember(callerDoc.data) &&
+              (isStorageUserAdminOrMestre(callerDoc.data) || hasStorageDancadorTagOrFlag(callerDoc.data))
+            )
+          )
+        )
+      );
+    }
+
+    function canDeleteFlatOwnerMedia() {
+      return isStorageSystemAdmin() || (
+        isAuthenticated() &&
+        resource != null &&
+        resource.metadata != null &&
+        'ownerId' in resource.metadata &&
+        safeStorageLower(resource.metadata.ownerId) != '' &&
+        resource.metadata.ownerId == request.auth.uid
       );
     }
 
@@ -500,10 +551,10 @@ service firebase.storage {
     match /bounces/{allPaths=**} {
       allow read: if true;
       allow create: if ((resource == null && isStorageActiveCaller()) || canModifyFlatAudioMedia(true, false))
-        && (isAudio() || (request.resource.contentType != null && request.resource.contentType.matches('video/webm')))
+        && (isAudio() || (request.resource.contentType != null && request.resource.contentType.matches('video/webm.*')))
         && request.resource.size < 30 * 1024 * 1024;
       allow update: if canModifyFlatAudioMedia(true, false)
-        && (isAudio() || (request.resource.contentType != null && request.resource.contentType.matches('video/webm')))
+        && (isAudio() || (request.resource.contentType != null && request.resource.contentType.matches('video/webm.*')))
         && request.resource.size < 30 * 1024 * 1024;
       allow delete: if canModifyFlatAudioMedia(true, false);
     }
@@ -531,6 +582,35 @@ service firebase.storage {
         && (isVideo() || isAudio())
         && request.resource.size < 50 * 1024 * 1024;
       allow delete: if isStorageDancadorWriter(groupId);
+    }
+
+    // Planches d'animation WebP (spritesheets) cloisonnées par {groupId}
+    match /spritesheets/{groupId}/{allPaths=**} {
+      allow read: if isStorageSystemAdmin() ||
+        safeStorageLower(groupId) in ['global', 'default', 'tenant_local', 'demo', 'demo_group', 'maracatu-na-chuva'] ||
+        isStorageSameGroup(groupId);
+      allow create, update: if isStorageDancadorWriter(groupId)
+        && isImage()
+        && request.resource.size < 15 * 1024 * 1024;
+      allow delete: if isStorageDancadorWriter(groupId);
+    }
+
+    // Fichiers audio privés importés depuis Dançador (strictement cloisonnés au {groupId} — 1 seul appel Firestore max)
+    match /audios/{groupId}/{allPaths=**} {
+      allow read: if isStorageSameGroup(groupId);
+      allow create, update: if isStorageDancadorWriter(groupId)
+        && (isAudio() || (request.resource.contentType != null && request.resource.contentType.matches('video/webm.*')))
+        && request.resource.size < 50 * 1024 * 1024;
+      allow delete: if isStorageDancadorWriter(groupId);
+    }
+
+    // Fichiers audio à plat (1 segment) pour uploads/updates des Mestres/encadrants Dançador sans collision avec /audios/{groupId}/**
+    match /audios/{audioFile} {
+      allow read: if isAuthenticated();
+      allow create, update: if canModifyFlatDancadorMedia()
+        && (isAudio() || (request.resource.contentType != null && request.resource.contentType.matches('video/webm.*')))
+        && request.resource.size < 50 * 1024 * 1024;
+      allow delete: if canDeleteFlatOwnerMedia();
     }
 
     // ==========================================
@@ -643,23 +723,25 @@ service firebase.storage {
       allow delete: if isStorageAuthorizedManager(groupId);
     }
 
-    // Médias vidéo Studio Capture (chemin historique à plat dans Dançador : create d'un nouveau fichier autorisé, écrasement/delete sauvages interdits)
-    match /videos/{allPaths=**} {
+    // Médias vidéo Studio Capture (chemin historique à plat 1 segment : create/update légitime Mestre/encadrant Dançador, delete non sauvage)
+    match /videos/{videoFile} {
       allow read: if isAuthenticated();
-      allow create: if ((resource == null && isStorageActiveCaller()) || isStorageSystemAdmin())
+      allow create: if ((resource == null && isStorageActiveCaller()) || canModifyFlatDancadorMedia())
         && isVideo()
         && request.resource.size < 100 * 1024 * 1024;
-      allow update: if isStorageSystemAdmin()
+      allow update: if canModifyFlatDancadorMedia()
         && isVideo()
         && request.resource.size < 100 * 1024 * 1024;
-      allow delete: if isStorageSystemAdmin() || (
-        isAuthenticated() &&
-        resource != null &&
-        resource.metadata != null &&
-        'ownerId' in resource.metadata &&
-        safeStorageLower(resource.metadata.ownerId) != '' &&
-        resource.metadata.ownerId == request.auth.uid
-      );
+      allow delete: if canDeleteFlatOwnerMedia();
+    }
+
+    // Médias vidéo Studio Capture cloisonnés par {groupId} (Dançador — 1 seul appel Firestore max)
+    match /videos/{groupId}/{allPaths=**} {
+      allow read: if isStorageSameGroup(groupId);
+      allow create, update: if isStorageDancadorWriter(groupId)
+        && isVideo()
+        && request.resource.size < 100 * 1024 * 1024;
+      allow delete: if isStorageDancadorWriter(groupId);
     }
 
     // Médias images génériques (écrasement/delete sauvages interdits)

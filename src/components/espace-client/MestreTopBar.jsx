@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { Lock, Flame, Settings, Store } from 'lucide-react';
 import { getEcosystemUrl, DEFAULT_ECOSYSTEM_ACCESS } from '../../constants/ecosystemUrls';
-import { SHOW_AFINADOR, SHOW_DANCADOR } from '../../constants/featureFlags';
+import { SHOW_AFINADOR, SHOW_DANCADOR, SHOW_TERREIRO } from '../../constants/featureFlags';
 import { useLanguage } from '../../hooks/useLanguage';
 import MestreUpsellModal from './MestreUpsellModal';
 
@@ -89,7 +89,7 @@ export default function MestreTopBar({ associationData, activeTab, setActiveTab 
       textActive: 'text-white', textHover: 'group-hover:text-white', descTextActive: 'text-orange-100', descTextHover: 'group-hover:text-orange-100'
     },
     {
-      id: 'terreiro', label: 'Terreiro', desc: 'Communauté', isIcon: true, isOwned: true,
+      id: 'terreiro', label: 'Terreiro', desc: 'Communauté', isIcon: true, isOwned: true, enabled: SHOW_TERREIRO,
       iconComponent: <Flame className="w-8 h-8 text-white group-hover:scale-110 transition-transform" />,
       colorActive: 'bg-[#b05819] border-amber-400', colorHover: 'hover:bg-[#d2691e] hover:border-amber-300',
       textActive: 'text-white', textHover: 'group-hover:text-white', descTextActive: 'text-amber-100', descTextHover: 'group-hover:text-amber-100'

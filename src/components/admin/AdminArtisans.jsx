@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Edit2, Trash2, Plus, Save, X, Tag } from 'lucide-react';
 import artisansData from '../../data/artisans.json';
+import { notify, confirmDialog } from '../../utils/feedbackBus';
 
 const UNIVERSES = [
   { id: 'maracatu', label: 'Maracatu' },
@@ -56,14 +57,13 @@ export default function AdminArtisans() {
       }
       setEditingArtisan(null);
       setSaving(false);
-      alert("Artisan sauvegardé avec succès ! (Simulation)");
+      notify("Artisan sauvegardé avec succès ! (Simulation)", 'success');
     }, 600);
   };
 
-  const handleDelete = (id) => {
-    if (window.confirm("Êtes-vous sûr de vouloir supprimer ce partenaire ?")) {
-      setArtisans(artisans.filter(a => a.id !== id));
-    }
+  const handleDelete = async (id) => {
+    const confirmed = await confirmDialog("Êtes-vous sûr de vouloir supprimer ce partenaire ?");
+    if (confirmed) setArtisans(artisans.filter(a => a.id !== id));
   };
 
   if (loading) {

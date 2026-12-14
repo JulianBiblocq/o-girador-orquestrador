@@ -6,6 +6,7 @@ import { useAuth } from '../../context/AuthContext';
 import { functions, db } from '../../services/firebase';
 import { httpsCallable } from 'firebase/functions';
 import { doc, updateDoc, arrayUnion, serverTimestamp } from 'firebase/firestore';
+import { notify } from '../../utils/feedbackBus';
 
 export default function CartDrawer() {
   const { cartItems, cartTotal, removeFromCart, clearCart, isCartOpen, setIsCartOpen } = useCart();
@@ -19,7 +20,7 @@ export default function CartDrawer() {
   const handleDirectActivation = async () => {
     if (cartItems.length === 0) return;
     if (!effectiveGroupId) {
-      alert("Veuillez vous connecter avec votre compte Mestre pour activer ces packs sur votre groupe.");
+      notify("Veuillez vous connecter avec votre compte Mestre pour activer ces packs sur votre groupe.", 'warning');
       return;
     }
 
@@ -57,7 +58,7 @@ export default function CartDrawer() {
       }, 2200);
     } catch (err) {
       console.error("Erreur lors de l'activation directe des packs:", err);
-      alert("Erreur lors de l'activation des packs : " + err.message);
+      notify("Erreur lors de l'activation des packs : " + err.message, 'error');
     } finally {
       setIsProcessing(false);
     }

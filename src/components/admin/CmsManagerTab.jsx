@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { Save, Loader2, RefreshCw } from 'lucide-react';
 import { fetchHeroMetrics, saveHeroMetrics, fetchPricingPlans, savePricingPlans } from '../../services/cmsService';
 import tarifsData from '../../data/tarifs.json';
+import { confirmDialog } from '../../utils/feedbackBus';
 
 const DEFAULT_METRICS = {
   sequenceur: "Sequenciador", sequenceurSub: "Micro-timing, Tone.js & Toadas",
@@ -63,10 +64,9 @@ export default function CmsManagerTab() {
     setSaving(false);
   };
 
-  const handleResetPlans = () => {
-    if (window.confirm("Voulez-vous vraiment réinitialiser les forfaits avec les valeurs par défaut ?")) {
-      setPlans(JSON.parse(JSON.stringify(tarifsData.plans)));
-    }
+  const handleResetPlans = async () => {
+    const confirmed = await confirmDialog("Voulez-vous vraiment réinitialiser les forfaits avec les valeurs par défaut ?");
+    if (confirmed) setPlans(JSON.parse(JSON.stringify(tarifsData.plans)));
   };
 
   if (loading) {

@@ -1,5 +1,6 @@
 import React from 'react';
-import { AlertTriangle, X, Compass, ExternalLink } from 'lucide-react';
+import { AlertTriangle, X, Compass } from 'lucide-react';
+import { notify } from '../../../utils/feedbackBus';
 
 export default function UniverseWarningModal({ isOpen, onClose, onConfirm, pack, userUniverse }) {
   if (!isOpen || !pack) return null;
@@ -62,7 +63,7 @@ export default function UniverseWarningModal({ isOpen, onClose, onConfirm, pack,
           <button 
             onClick={() => {
               // Simule l'ouverture des réglages d'univers
-              alert(`Redirection vers la découverte de l'univers : ${pack.universeId}`);
+              notify(`Redirection vers la découverte de l'univers : ${pack.universeId}`, 'info');
               onClose();
             }}
             className="w-full sm:w-auto flex items-center justify-center gap-2 px-4 py-2 bg-orange-500 hover:bg-orange-600 text-white font-bold text-sm rounded-lg transition-colors shadow-md"

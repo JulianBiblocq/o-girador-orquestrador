@@ -5,10 +5,29 @@
     "tagline": "O Ecossistema das Percussões & Culturas Brasileiras",
     "universeLabel": "Universo",
     "changeUniverse": "Mudar de Universo Cultural",
+    "applications": "Aplicações",
+    "reviews": "Avaliações",
+    "shop": "Loja",
+    "pricing": "Planos",
+    "login": "Entrar",
+    "mySpace": "Meu Espaço",
+    "accessSpace": "Acessar meu espaço",
+    "connecting": "Conectando...",
+    "leaveReview": "Enviar avaliação",
+    "logout": "Sair",
+    "openMenu": "Abrir menu",
+    "closeMenu": "Fechar menu",
+    "menuLabel": "Menu",
+    "menuTitle": "Menu de Navegação",
+    "mainPages": "Páginas Principais",
+    "resources": "Recursos",
+    "equipGroup": "✨ Equipar meu grupo",
+    "viewCart": "Ver carrinho",
+    "mostradorLabel": "Mostrador (Vitrine)",
     "nav": {
       "home": "Início",
-      "triptyque": "O Quadríptico",
-      "tarifs": "Planos & Sinergia",
+      "triptyque": "As 5 Aplicações",
+      "tarifs": "Planos & Acesso",
       "tutos": "Tutoriais",
       "boutique": "Loja & Extensões",
       "creator": "Criador",
@@ -19,19 +38,21 @@
   "hero": {
     "badge": "Universo",
     "title": "O Ecossistema das",
-    "titleHighlight": "Percussões & Culturas Brasileiras",
-    "subtitle": "Um conjunto de aplicações interconectadas para compor no Sequenciador, cantar com o Cantador, afinar seu batuque com o Afinador, administrar seu Bloco com o Organizador e brilhar com o Mostrador.",
-    "exploreTriptyque": "Explorar a Suíte",
+    "titleHighlight": "Percussões & Coletivos Artísticos",
+    "subtitle": "Cinco aplicações interconectadas para batucadas, maracatus, samba, samba-reggae, capoeira, fanfarras e coletivos artísticos: componha no Sequenciador, cante com o Cantador, afine seu batuque com o Afinador, administre seu grupo com o Organizador e ganhe visibilidade com o Mostrador.",
+    "exploreTriptyque": "Explorar as 5 Ferramentas",
     "discoverTarifs": "Ver Planos e Preços",
     "watchDemos": "Assistir Vídeos Demonstrativos",
+    "equipGroupCta": "✨ Equipar meu grupo",
+    "demoBadge": "Testar a demo",
     "metrics": {
       "sequenceur": "🥁 Sequenciador",
       "sequenceurSub": "Micro-timing, Tone.js & Balanço",
       "manager": "📋 Organizador",
       "managerSub": "Agenda, Tesouraria & Varal",
       "vitrine": "🌟 Mostrador",
-      "vitrineSub": "Identidade Cordel & Recrutamento",
-      "vitrineLiveBadge": "Exemplo ao vivo: Samambaia ↗",
+      "vitrineSub": "Vitrine Pública & Recrutamento",
+      "vitrineLiveBadge": "Ver Demo ao vivo",
       "cantador": "🎤 Cantador",
       "cantadorSub": "Toadas, Cantos & Karaokê",
       "afinador": "🎯 Afinador",
@@ -43,9 +64,12 @@
     }
   },
   "triptyque": {
-    "badge": "O Coração do Ecossistema",
-    "title": "A Suíte O Girador",
-    "subtitle": "Seis pilares complementares desenvolvidos sob medida para as necessidades da percussão e das associações culturais brasileiras.",
+    "badge": "Fichas Detalhadas",
+    "title": "As 5 Ferramentas Prontas da Suíte",
+    "subtitle": "Cinco aplicações prontas hoje mesmo para batucadas, maracatus, escolas de samba, blocos afro, grupos de capoeira, fanfarras e coletivos artísticos.",
+    "ctaTitle": "Pronto para abrir o espaço digital do seu grupo?",
+    "ctaSubtitle": "Solicite um acesso piloto acompanhado e receba uma implantação sob medida para o seu coletivo.",
+    "ctaButton": "✨ Equipar meu grupo",
     "cantador": {
       "badge": "Oficina Vocal",
       "title": "O Girador Cantador",
@@ -54,7 +78,9 @@
       "feat2": "Karaokê & Letras Universais: sincronização visual e rolagem no andamento 1 parágrafo = 1 compasso.",
       "feat3": "Grade Harmônica Automática: detecção de acordes e acompanhamento harmônico (cavaquinho, violão).",
       "feat4": "Dicionário Pedagógico & Quiz: detecção de termos culturais brasileiros e geração automática de testes bilíngues.",
-      "feat5": "Diagnóstico de Tessitura & Âmbito: análise da voz de cada cantor e transposição adaptada ao registro vocal."
+      "feat5": "Diagnóstico de Tessitura & Âmbito: análise da voz de cada cantor e transposição adaptada ao registro vocal.",
+      "repo": "Código-Fonte",
+      "openBtn": "Abrir"
     },
     "afinador": {
       "badge": "Afinação & Identidade do Batuque",
@@ -69,89 +95,313 @@
       "openBtn": "Abrir"
     },
     "sequenceur": {
-      "badge": "Estúdio & Ritmos",
-      "title": "O Girador-Sequenciador",
-      "description": "O sequenciador interativo de ritmos de Maracatu direto no seu navegador. Simule um bloco completo com a Roda circular.",
-      "feat1": "Roda Circular & Baqueta rotativa: Visualização em tempo real do círculo de ritmo.",
-      "feat2": "Escultura sonora passo a passo: Micro-timing, swing Maracatu e controle de decay.",
-      "feat3": "Toadas & Sílabas Karaokê: Acompanhamento dinâmico de textos para Puxador & Coro.",
-      "feat4": "Modo Song & Rampas de BPM: Acelerações fluidas de um compasso a outro.",
-      "repo": "Repositório Sequenciador"
+      "badge": "Estúdio de criação",
+      "title": "O Girador Sequenciador",
+      "description": "O coração musical do ecossistema, criado para a composição, o micro-timing e a autenticidade dos ritmos.",
+      "feat1": "Motor de Áudio de Alta Fidelidade: Sequenciador linear estável (Web Audio API & Tone.js) sem perda de sincronia.",
+      "feat2": "Algoritmo de Balanço: Sistema exclusivo que reproduz o gingado e o balanço tradicional do Baque Virado.",
+      "feat3": "Controle Dinâmico Cirúrgico: Ajuste passo a passo de volume, ressonância (decay) e micro-deslocamento temporal de cada toque.",
+      "feat4": "Roda Interativa: Visualização em círculo concêntrico simulando a disposição física dos instrumentos.",
+      "feat5": "Dinâmicas Avançadas: Rampas de andamento (aceleração/arrasto), múltiplas fórmulas de compasso e automações de volume.",
+      "feat6": "Toada (Karaokê): Geração de faixas vocais com separação visual entre Puxador e Coro.",
+      "feat7": "Utilitários Pro: Gravação de áudio em tempo real (.webm), exportação/importação JSON e biblioteca de ritmos tradicionais.",
+      "repo": "Código-Fonte",
+      "openBtn": "Abrir"
+    },
+    "dancador": {
+      "badge": "Estúdio coreográfico",
+      "title": "O Girador Dançador",
+      "description": "A ferramenta visual para sincronizar, ensinar e arquivar passos e coreografias.",
+      "feat1": "Timeline Coreográfica: Composição multifaixas para posicionar e sincronizar cada passo com a música.",
+      "feat2": "Player de Aprendizagem: Modo espelho, câmera lenta (até 0.25x) e loop A-B para o ensino.",
+      "feat3": "Captação em Vídeo: Estúdio móvel com reenquadramento automático e modo fantasma para sobrepor movimentos.",
+      "feat4": "Beat Tracker: Pulsação visual alinhada automaticamente ao andamento do Sequenciador.",
+      "feat5": "Dicionário Personalizado: Organização dos passos por nível para formar a biblioteca oficial da associação.",
+      "repo": "Código-Fonte"
     },
     "manager": {
-      "badge": "Gestão de Associação",
-      "title": "O Girador-Organizador",
-      "description": "A suíte administrativa dedicada aos mestres e diretores de Bloco: gerencie membros, ensaios e finanças com tranquilidade.",
-      "feat1": "Agenda & Convocações: Controle de presença em shows e ensaios.",
-      "feat2": "Tesouraria & Mensalidades: Reembolsos de transporte e acompanhamento de pagamentos.",
-      "feat3": "Varal de Anúncios & Fórum: Espaço comunitário e mURAL do grupo.",
-      "feat4": "Gestão de Instrumentos: Acervo de alfaias, caixas, gonguês e empréstimos.",
-      "repo": "Repositório Manager"
+      "badge": "Centro de comando",
+      "title": "O Girador Organizador",
+      "description": "A plataforma sob medida para gerir o dia a dia, a logística e as finanças de um grupo ou associação.",
+      "feat1": "Pessoas & Presenças: Diretório de membros por naipe e controle de presença nos ensaios e apresentações.",
+      "feat2": "Espaços Pessoais: Cada integrante acessa sua agenda, empréstimos e evolução pedagógica pelo celular.",
+      "feat3": "Direção Artística (Varal): Biblioteca compartilhada de partituras, mapas de palco interativos, quizzes e repertórios.",
+      "feat4": "Logística & Acervo: Inventário de instrumentos (manutenção de alfaias, caixas, gonguês), figurinos e pedidos coletivos.",
+      "feat5": "CRM & Tesouraria: Balanço financeiro por evento, reembolsos, funil de shows (Kanban) e controle de mensalidades.",
+      "feat6": "Comunicação: Canal interno organizado por salas e comunicados oficiais do Mestre.",
+      "repo": "Código-Fonte",
+      "demoButton": "Testar a Demo"
     },
     "vitrine": {
       "badge": "Visibilidade Pública",
-      "title": "O Girador-Mostrador",
-      "description": "O site público pronto para sua associação: divulgue seu Bloco e atraia novos ritmistas.",
-      "feat1": "Identidade Cordel Personalizada: Mostre a história e as cores do seu grupo.",
-      "feat2": "Calendário de Apresentações: Datas de shows abertas ao público.",
-      "feat3": "Formulário de Contato & Inscrição: Cadastro direto de novos batuqueiros.",
-      "feat4": "Galeria de Mídia & Toadas: Audição de faixas e vídeos de apresentações.",
-      "demoButton": "Ver exemplo ao vivo (Samambaia) ↗",
+      "title": "O Girador Mostrador",
+      "description": "O site público gerado automaticamente, sem nenhum trabalho de redigitação.",
+      "feat1": "Sincronização Automática: A vitrine é alimentada diretamente pelos dados do Organizador (agenda pública, fotos, apresentação).",
+      "feat2": "Espaço Pro: Disponibilização imediata de riders técnicos, mapas de palco e fichas para contratantes.",
+      "feat3": "Recrutamento: Formulário integrado para novos batuqueiros e módulo de inscrição na newsletter.",
+      "feat4": "Mais Visibilidade: Um site moderno que valoriza a imagem da associação.",
+      "demoButton": "Explorar a vitrine Demo",
       "note": "Integração direta com o Organizador"
     },
-    "dancador": {
-      "badge": "Novo",
-      "title": "O Girador Dançador",
-      "description": "Ferramenta pedagógica e sequenciador de passos de dança para construir suas coreografias, gerenciar os posicionamentos e preparar seus eventos.",
-      "feat1": "Sequenciador de Passos: Construa e aprenda uma coreografia completa passo a passo.",
-      "feat2": "Formações Modulares: Crie os deslocamentos (em linha, em roda) com o batuque e os mestres.",
-      "feat3": "Vídeos Pedagógicos: Os mestres compartilham seus passos sincronizados aos ritmos do Sequenciador.",
-      "feat4": "Programas & Eventos: Prepare o roteiro de um ensaio ou de uma apresentação (integrado ao Organizador)."
+    "terreiro": {
+      "badge": "O Hub Global",
+      "title": "O Girador Orquestrador",
+      "description": "O espaço global de administração para acompanhar o ecossistema e conectar a comunidade.",
+      "feat1": "Painel Global: Visão sintética das métricas de membros, eventos e criações de áudio ou dança.",
+      "feat2": "Rede & Compartilhamento: Diretório de associações parceiras, troca de sequências e mural comunitário.",
+      "feat3": "Diretório de Artesãos: Catálogo selecionado de luthiers e fabricantes de instrumentos com benefícios exclusivos.",
+      "feat4": "Loja de Extensões: Acesso a pacotes de ritmos, cadernos culturais e temas visuais.",
+      "note": "Conectado ao ecossistema"
+    }
+  },
+  "pilotBanner": {
+    "message": "Acabou de testar a demo do O Girador? Solicite a abertura acompanhada do espaço do seu grupo!",
+    "cta": "✨ Equipar meu grupo",
+    "closeLabel": "Fechar aviso de boas-vindas"
+  },
+  "pilotForm": {
+    "badge": "Acesso Piloto Acompanhado",
+    "title": "Equipe seu grupo com o O Girador",
+    "subtitle": "Conte um pouco sobre seu coletivo (batucada, maracatu, samba, samba-reggae, capoeira, fanfarra ou grupo artístico): preparamos seu espaço e acompanhamos os primeiros passos.",
+    "groupNameLabel": "Nome do grupo / associação *",
+    "groupNamePlaceholder": "Ex: Bloco Sol Nascente, Baque da Vila, Fanfarra...",
+    "universeLabel": "Universo principal *",
+    "universes": {
+      "maracatu": "Maracatu",
+      "batucada_samba": "Batucada / Samba",
+      "sambareggae": "Samba-Reggae",
+      "capoeira": "Capoeira",
+      "fanfare_other": "Fanfarra / Outro coletivo"
+    },
+    "cityCountryLabel": "Cidade & País *",
+    "cityCountryPlaceholder": "Ex: Recife, Brasil ou Nantes, França",
+    "groupSizeLabel": "Tamanho do coletivo *",
+    "sizes": {
+      "lt15": "Menos de 15 membros",
+      "15_35": "15 a 35 membros",
+      "35_60": "35 a 60 membros",
+      "60plus": "60+ membros"
+    },
+    "contactNameLabel": "Seu nome *",
+    "contactNamePlaceholder": "Nome e sobrenome",
+    "contactRoleLabel": "Sua função *",
+    "roles": {
+      "mestre_direction": "Mestre / Direção artística",
+      "bureau_president": "Presidente / Diretoria",
+      "referent": "Referente / Coordenação"
+    },
+    "emailLabel": "E-mail de contato *",
+    "emailPlaceholder": "voce@seu-grupo.org",
+    "phoneLabel": "Telefone / WhatsApp (opcional)",
+    "phonePlaceholder": "+55 81 99999-9999",
+    "toolsLabel": "Ferramentas desejadas",
+    "tools": {
+      "organizador_mostrador": "Organizador + Mostrador",
+      "sequenciador": "Sequenciador",
+      "cantador": "Cantador",
+      "afinador": "Afinador"
+    },
+    "messageLabel": "Conte-nos suas necessidades (opcional)",
+    "messagePlaceholder": "Número de naipes, calendário de ensaios, desafios de organização ou dúvidas...",
+    "rgpdLabel": "Concordo que estas informações sejam utilizadas apenas pela equipe do O Girador para analisar e acompanhar a abertura do espaço do meu grupo (sem compartilhamento comercial; exclusão a qualquer momento via contact@o-girador.com). *",
+    "submitBtn": "Solicitar acesso piloto acompanhado",
+    "submittingBtn": "Enviando solicitação...",
+    "requiredHint": "Os campos marcados com * são obrigatórios.",
+    "errors": {
+      "required": "Por favor, preencha todos os campos obrigatórios (*).",
+      "invalidEmail": "Por favor, informe um endereço de e-mail válido.",
+      "rgpdRequired": "Por favor, aceite o uso de seus dados para enviarmos sua solicitação.",
+      "submitFailed": "Não foi possível registrar sua solicitação agora. Tente novamente ou escreva para contact@o-girador.com."
+    },
+    "confirmation": {
+      "badge": "Solicitação recebida",
+      "title": "Obrigado! Seu pedido de acesso piloto foi registrado.",
+      "body": "Entraremos em contato em breve por e-mail para conversar sobre o seu coletivo e preparar a abertura acompanhada do espaço do grupo.",
+      "nextStepsTitle": "Quais são os próximos passos?",
+      "step1": "Contato personalizado para entender seus naipes, calendário e prioridades.",
+      "step2": "Criação e configuração inicial do espaço seguro (Organizador, Mostrador, Sequenciador, Cantador, Afinador).",
+      "step3": "Sessão de boas-vindas com a diretoria e mestres para começar com tranquilidade.",
+      "anotherBtn": "Enviar outra solicitação"
     }
   },
   "tarifs": {
     "badge": "Planos para Todas as Vontades",
     "title": "Um Plano Adaptado a Cada Prática",
-    "subtitle": "Do praticante individual ao grande Bloco de Maracatu, aproveite as ferramentas do ecossistema com condições acessíveis.",
+    "subtitle": "Do praticante individual ao grande coletivo percussivo, aproveite as ferramentas do ecossistema com condições acessíveis.",
     "annual": "Faturamento Anual",
     "monthly": "Faturamento Mensal",
     "annualBadge": "2 meses grátis (~20% de economia)",
     "monthlyBadge": "Sem fidelidade",
     "synergy": {
       "badge": "A Força da Sinergia",
-      "title": "Por que integrar Sequenciador, Organizador, Dançador & Mostrador?",
-      "description": "As aplicações estão em perfeita simbiose: prepare suas playlists de ensaio no Sequenciador, coreografe-as no Dançador, utilize-as para criar quizzes no Organizador e publique automaticamente as datas dos shows no Mostrador sem retrabalho!",
+      "title": "Por que integrar Sequenciador, Organizador, Cantador, Afinador & Mostrador?",
+      "description": "As aplicações trabalham juntas: prepare seus ritmos e partituras no Sequenciador, ensaie as vozes no Cantador, calibre seus tambores no Afinador, gerencie ensaios no Organizador e publique as datas no Mostrador sem retrabalho!",
       "feat1Title": "Sincronização de Agendas",
       "feat1Text": "Uma data adicionada no Organizador é publicada automaticamente no Mostrador.",
-      "feat2Title": "Playlists & Quizzes Pedagógicos",
-      "feat2Text": "Exporte suas playlists do Sequenciador e Dançador para gerar quizzes (QCM) no Organizador.",
+      "feat2Title": "Playlists & Estudos no Varal",
+      "feat2Text": "Conecte suas sequências do Sequenciador e Cantador aos ensaios e materiais do Varal no Organizador.",
       "feat3Title": "Recrutamento & Inscrições",
       "feat3Text": "Os formulários do Mostrador alimentam diretamente o cadastro de membros do Organizador.",
-      "feat4Title": "Preparação Coreográfica",
-      "feat4Text": "O banco de dados unificado conecta os ritmos (Sequenciador) aos passos (Dançador) para uma preparação ideal.",
-      "boxTitle": "Dupla Vencedora para seu Bloco",
-      "boxText": "Incluso nos planos Bloco & Associação e Ecossistema Mestre.",
-      "demoBtn": "Solicitar Demonstração para Grupos"
+      "feat4Title": "Afinação & Repertório Unificados",
+      "feat4Text": "O diapasão e as referências sonoras definidos pelo Mestre acompanham todo o batuque em campo.",
+      "boxTitle": "Ecossistema Completo",
+      "boxText": "Projetado para a fluidez dos coletivos musicais e associações.",
+      "demoBtn": "Solicitar acesso piloto"
     }
   },
   "newsletter": {
-    "badge": "Mantenha-se Conectado ao Baque Virado",
+    "badge": "Fique na Roda",
     "title": "Inscreva-se na Newsletter O Girador",
-    "subtitle": "Receba novas toadas, atualizações do Sequenciador, dicas de gestão para Bloco e anúncios dos próximos universos (Capoeira & Samba).",
+    "subtitle": "Receba novidades das ferramentas, novas toadas e dicas práticas de organização para coletivos.",
     "placeholder": "seu.email@exemplo.com",
     "button": "Inscrever-se",
     "sending": "Enviando...",
     "successTitle": "Inscrição Confirmada!",
     "successText": "Obrigado! Seu e-mail foi adicionado à nossa lista de transmissão.",
-    "another": "Cadastrar outro e-mail"
+    "another": "Cadastrar outro e-mail",
+    "errorInvalidEmail": "Por favor, informe um endereço de e-mail válido.",
+    "errorSubmit": "Não foi possível registrar sua inscrição no momento. Tente novamente.",
+    "privacyNote": "Sem spam, cancelamento em um clique a qualquer momento. Seus dados ficam protegidos.",
+    "contactPrefix": "Alguma dúvida? Escreva para"
+  },
+  "network": {
+    "title": "A comunidade O Girador pelo mundo",
+    "subtitle": "Conheça os grupos de Maracatu, Batucada, Samba, Samba-Reggae e Capoeira que utilizam nosso ecossistema para organizar, criar e compartilhar sua cultura.",
+    "ctaText": "Seu coletivo quer entrar nesse movimento? Solicite o acesso piloto acompanhado.",
+    "ctaButton": "✨ Equipar meu grupo",
+    "viewVitrine": "Ver vitrine →",
+    "defaultAssoc": "Associação"
+  },
+  "reviews": {
+    "titlePrefix": "Eles usam",
+    "subtitle": "Veja o que outros mestres e integrantes pensam da plataforma.",
+    "emptyTitle": "Nenhuma avaliação publicada ainda",
+    "emptySubtitle": "Seja o primeiro a compartilhar sua experiência com a comunidade!",
+    "emptyBtn": "Enviar avaliação pelo Meu Espaço",
+    "targetAppPrefix": "Sobre:",
+    "anonymous": "Anônimo",
+    "defaultRole": "Integrante"
+  },
+  "espaceClient": {
+    "loadingSpace": "Carregando seu espaço...",
+    "creatingSpace": "Criando seu espaço...",
+    "restrictedTitle": "Acesso Restrito",
+    "restrictedImport": "Entre na sua conta para importar esta criação ao seu repertório.",
+    "restrictedDefault": "Você precisa estar conectado para acessar este espaço.",
+    "continueGoogle": "Continuar com Google",
+    "backHome": "Voltar ao início",
+    "paymentSuccess": "Pagamento confirmado! Seus conteúdos foram liberados.",
+    "importSuccess": "Criação importada com sucesso para o seu repertório!",
+    "successTitle": "Sucesso",
+    "welcomeTitle": "Boas-vindas a bordo!",
+    "welcomeBody": "Seu espaço Mestre foi criado com sucesso. Para concluir, informe o nome da sua associação."
+  },
+  "publicCatalogue": {
+    "backHome": "Voltar ao início",
+    "title": "Catálogo Aberto",
+    "subtitle": "Descubra, ouça e importe criações compartilhadas pelas associações do ecossistema.",
+    "filters": {
+      "all": "Todas as criações",
+      "rhythm": "Ritmos",
+      "choreography": "Coreografias",
+      "culture": "Fichas Culturais",
+      "fabrication": "Fabricação de instrumentos"
+    },
+    "countSingular": "criação publicada",
+    "countPlural": "criações publicadas",
+    "types": {
+      "rhythm": "Ritmo",
+      "choreography": "Coreografia",
+      "culture": "Cultura",
+      "fabrication": "Modelo"
+    },
+    "noDescription": "Nenhuma descrição informada para esta criação.",
+    "importBtn": "Importar",
+    "importHint": "Entre no seu espaço para utilizar este material",
+    "emptyTitle": "Nenhuma criação pública",
+    "emptySubtitle": "A comunidade ainda não compartilhou criações públicas no momento. Volte em breve!",
+    "anonymousAuthor": "Autor Anônimo",
+    "untitled": "Sem título",
+    "universal": "Universal"
+  },
+  "footer": {
+    "brandDescription": "A caixa de ferramentas pensada para gerir, criar, afinar e divulgar batucadas, maracatus, escolas de samba, blocos afro, capoeira e fanfarras.",
+    "ecosystemTitle": "Ecossistema",
+    "universesTitle": "Universos Culturais",
+    "resourcesTitle": "Recursos & Legal",
+    "aboutLink": "Sobre o Criador",
+    "legalLink": "Aviso Legal & Termos",
+    "equipGroupCta": "✨ Equipar meu grupo",
+    "copyrightPrefix": "Desenvolvido para as culturas percussivas por",
+    "adminSpace": "Área Admin",
+    "backOfficeAdmin": "Painel Admin",
+    "scrollTop": "Topo da página"
+  },
+  "universeModal": {
+    "plannedRelease": "Lançamento Previsto",
+    "soon": "Em breve",
+    "teaserTitleFallback": "Apresentação do Universo",
+    "devFeaturesTitle": "Funcionalidades em desenvolvimento:",
+    "newsletterHint": "Inscreva-se na newsletter para ser avisado no lançamento.",
+    "closeBtn": "Fechar prévia"
+  },
+  "universes": {
+    "maracatu": {
+      "name": "Maracatu de Baque Virado",
+      "subtitle": "Cultura & Percussões de Pernambuco",
+      "badge": "Ativo"
+    },
+    "batucada": {
+      "name": "Batucada Festiva",
+      "subtitle": "Percussões de Rua & Batucada Associativa",
+      "badge": "Ativo"
+    },
+    "sambareggae": {
+      "name": "Samba-Reggae & Blocos Afro",
+      "subtitle": "Ritmos Baianos, Salvador & Tambores Afro",
+      "badge": "Ativo"
+    },
+    "samba": {
+      "name": "Samba & Escola de Samba",
+      "subtitle": "Samba-Enredo, Roda de Samba & Levadas Cariocas",
+      "badge": "Ativo"
+    },
+    "capoeira": {
+      "name": "Capoeira Regional & Angola",
+      "subtitle": "Arte Marcial, Música & Roda",
+      "badge": "Em breve",
+      "teaser": {
+        "title": "Em breve no Ecossistema",
+        "description": "Um universo dedicado à Roda de Capoeira: estudo dos toques de Berimbau (Gunga, Médio, Viola), Pandeiro, Atabaque, caderno de cantos e batizados.",
+        "feat1": "Estúdio interativo de Toques de Berimbau",
+        "feat2": "Caderno de Cantos, Ladainhas & Chulas",
+        "feat3": "Gestão de graduações, cordas e eventos de Batizado"
+      }
+    }
   },
   "creator": {
     "badge": "Criador & Desenvolvedor",
     "name": "Julian Biblocq",
     "tagline": "Apaixonado pelo Maracatu de Baque Virado, Percussionista & Desenvolvedor Web",
+    "bio": "Boas-vindas! Este projeto nasceu da vontade de unir a riqueza das percussões brasileiras e da estética de Cordel com as tecnologias modernas de Áudio Web e engenharia de software.",
     "back": "Voltar ao Hub do Ecossistema",
     "title": "Projetos Pessoais & Musicais",
-    "subtitle": "Uma visão geral das realizações em andamento no universo O Girador e além."
+    "subtitle": "Uma visão geral das realizações em andamento no universo O Girador e além.",
+    "repoLink": "Ver repositório no GitHub",
+    "quoteTitle": "Transmitir a Paixão pelas Percussões Coletivas",
+    "quoteBody": "A música coletiva é uma força viva que une as pessoas dentro do grupo. O objetivo do O Girador é oferecer ferramentas digitais respeitosas a essa tradição oral para facilitar a transmissão, o ensaio e a organização associativa."
+  },
+  "app": {
+    "tutosComingSoonTitle": "Seção Demonstrações & Tutoriais",
+    "tutosComingSoonBody": "Esta seção está sendo ajustada para o lançamento inaugural com nossas associações parceiras.",
+    "backHome": "Voltar ao início",
+    "loadingAdmin": "Carregando Painel Administrativo..."
+  },
+  "feedback": {
+    "confirmTitle": "Confirmação",
+    "confirmBtn": "Confirmar",
+    "cancelBtn": "Cancelar",
+    "closeBtn": "Fechar"
   },
   "admin": {
     "badge": "Painel do Administrador Privado",

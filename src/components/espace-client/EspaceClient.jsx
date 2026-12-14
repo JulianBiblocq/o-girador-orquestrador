@@ -1,5 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { useAuth } from '../../hooks/useAuth';
+import { useLanguage } from '../../hooks/useLanguage';
+import { SHOW_TERREIRO } from '../../constants/featureFlags';
 import { useCart } from '../../context/CartContext';
 import { CheckCircle2 } from 'lucide-react';
 import { db } from '../../services/firebase';
@@ -20,6 +22,7 @@ import TerreiroView from './views/TerreiroView';
 import ProfileView from './views/ProfileView';
 
 export default function EspaceClient({ onNavigateHome }) {
+  const { t } = useLanguage();
   const { currentUser, userData, loading, isProvisioning, loginWithGoogle } = useAuth();
   const { clearCart } = useCart();
   const [successMessage, setSuccessMessage] = useState('');
@@ -84,8 +87,7 @@ export default function EspaceClient({ onNavigateHome }) {
     
     if (hasSuccess) {
       clearCart();
-      setSuccessMessage('Paiement réussi ! Vos contenus ont été débloqués.');
-      // Nettoyer l'URL sans recharger la page
+      setSuccessMessage(t('espaceClient.paymentSuccess'));
       window.history.replaceState(null, '', window.location.pathname + '#espace-client');
     }
 
@@ -115,7 +117,7 @@ export default function EspaceClient({ onNavigateHome }) {
       <div className="pt-24 min-h-screen flex flex-col items-center justify-center gap-4">
         {isProvisioning && <Loader2 className="w-8 h-8 text-[#8b4513] animate-spin" />}
         <p className="text-amber-900 font-bold">
-          {isProvisioning ? "Création de votre espace en cours..." : "Chargement de votre espace..."}
+          {isProvisioning ? t('espaceClient.creatingSpace') : t('espaceClient.loadingSpace')}
         </p>
       </div>
     );
@@ -124,27 +126,26 @@ export default function EspaceClient({ onNavigateHome }) {
   if (!currentUser) {
     return (
       <div className="pt-24 min-h-screen flex flex-col items-center justify-center gap-6 max-w-md mx-auto text-center px-4">
-        
         <h2 className="text-2xl font-black text-[#4a2e1b] font-cordel">
-          Accès Restreint
+          {t('espaceClient.restrictedTitle')}
         </h2>
         <p className="text-[#8b4513]">
-          {importParams 
-            ? "Créez votre compte gratuit ou connectez-vous pour utiliser ce morceau dans votre répertoire." 
-            : "Vous devez être connecté pour accéder à cet espace."}
+          {importParams ? t('espaceClient.restrictedImport') : t('espaceClient.restrictedDefault')}
         </p>
-        <button 
+        <button
+          type="button"
           onClick={loginWithGoogle}
-          className="w-full flex items-center justify-center gap-3 px-6 py-3 bg-white text-gray-700 font-bold rounded-xl border border-gray-200 hover:bg-gray-50 transition-colors shadow-sm"
+          className="w-full flex items-center justify-center gap-3 px-6 py-3 bg-white text-gray-700 font-bold rounded-xl border border-gray-200 hover:bg-gray-50 transition-colors shadow-sm cursor-pointer"
         >
           <img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" alt="Google" className="w-5 h-5" />
-          Continuer avec Google
+          <span>{t('espaceClient.continueGoogle')}</span>
         </button>
-        <button 
+        <button
+          type="button"
           onClick={onNavigateHome}
-          className="text-gray-500 hover:text-gray-800 text-sm font-bold mt-4"
+          className="text-gray-500 hover:text-gray-800 text-sm font-bold mt-4 cursor-pointer"
         >
-          Retour à l'accueil
+          {t('espaceClient.backHome')}
         </button>
       </div>
     );
@@ -158,7 +159,7 @@ export default function EspaceClient({ onNavigateHome }) {
         <div className="mb-6 bg-green-50 border-l-4 border-green-500 p-4 rounded-r-lg flex items-start gap-3 shadow-sm">
           <CheckCircle2 className="w-5 h-5 text-green-600 shrink-0 mt-0.5" />
           <div>
-            <h3 className="text-green-800 font-bold text-sm uppercase tracking-wider">Succès</h3>
+            <h3 className="text-green-800 font-bold text-sm uppercase tracking-wider">{t('espaceClient.successTitle')}</h3>
             <p className="text-green-700 text-sm">{successMessage}</p>
           </div>
         </div>
@@ -169,8 +170,8 @@ export default function EspaceClient({ onNavigateHome }) {
         <div className="mb-6 bg-[#d2691e]/10 border-l-4 border-[#d2691e] p-4 rounded-r-lg flex items-start gap-3 shadow-sm">
           <CheckCircle2 className="w-5 h-5 text-[#8b4513] shrink-0 mt-0.5" />
           <div>
-            <h3 className="text-[#8b4513] font-bold text-sm uppercase tracking-wider">Bienvenue à bord !</h3>
-            <p className="text-[#8b4513]/80 text-sm">Votre espace Mestre a été créé avec succès. Pour finaliser votre inscription, veuillez renseigner le nom de votre association.</p>
+            <h3 className="text-[#8b4513] font-bold text-sm uppercase tracking-wider">{t('espaceClient.welcomeTitle')}</h3>
+            <p className="text-[#8b4513]/80 text-sm">{t('espaceClient.welcomeBody')}</p>
           </div>
         </div>
       )}
@@ -192,7 +193,7 @@ export default function EspaceClient({ onNavigateHome }) {
         importParams={importParams}
         associationData={associationData}
         onSuccess={() => {
-          setSuccessMessage('Création importée avec succès dans votre répertoire !');
+          setSuccessMessage(t('espaceClient.importSuccess'));
         }}
       />
 
@@ -222,7 +223,7 @@ export default function EspaceClient({ onNavigateHome }) {
         {activeTab === 'boutique' && (
           <AddonsStore associationData={associationData} onBack={() => setActiveTab('dashboard')} />
         )}
-        {activeTab === 'terreiro' && (
+        {SHOW_TERREIRO && activeTab === 'terreiro' && (
           <TerreiroView associationData={associationData} userData={userData} onBack={() => setActiveTab('dashboard')} />
         )}
         {activeTab === 'profile' && (

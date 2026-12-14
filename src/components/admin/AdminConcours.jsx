@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
-import { Save, Plus, X, BarChart3, Trophy, Globe, Flame } from 'lucide-react';
+import { Save, Plus, X, Trophy, Globe, Flame } from 'lucide-react';
+import { notify } from '../../utils/feedbackBus';
 
 const UNIVERSES = [
   { id: 'maracatu', label: 'Maracatu', color: 'bg-amber-100 text-amber-800' },
@@ -53,13 +54,11 @@ export default function AdminConcours({ associations = [] }) {
       }
       setEditingConcours(null);
       setSaving(false);
-      alert("Concours sauvegardé ! (Simulation)");
+      notify("Concours sauvegardé ! (Simulation)", 'success');
     }, 500);
   };
 
-  const toggleStatus = (id) => {
-    setConcours(concours.map(c => c.id === id ? { ...c, isActive: !c.isActive } : c));
-  };
+  const toggleStatus = (id) => setConcours(concours.map(c => c.id === id ? { ...c, isActive: !c.isActive } : c));
 
   // --- VUE FORMULAIRE ---
   if (editingConcours) {

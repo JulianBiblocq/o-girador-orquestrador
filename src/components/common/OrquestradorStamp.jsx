@@ -14,9 +14,11 @@ export default function OrquestradorStamp({ className = '', size = 'md' }) {
     ? 'text-[8.5px] px-2 py-0.5 tracking-[0.22em] border'
     : 'text-[9.5px] sm:text-[10.5px] px-2.5 py-0.5 tracking-[0.26em] border-[1.5px]';
 
+  const displayClass = /\bhidden\b/.test(className) ? '' : 'inline-flex';
+
   return (
     <span 
-      className={`inline-flex items-center justify-center font-serif font-black uppercase select-none rounded-[2px_3px_2px_4px] shadow-[1px_1px_0px_0px_rgba(139,42,26,0.25)] rotate-[-1deg] border-[#8b2a1a] bg-[#f4ecd8] text-[#8b2a1a] transition-transform hover:rotate-0 hover:scale-[1.02] ${sizeClasses} ${className}`}
+      className={`${displayClass} items-center justify-center font-serif font-black uppercase select-none rounded-[2px_3px_2px_4px] shadow-[1px_1px_0px_0px_rgba(139,42,26,0.25)] rotate-[-1deg] border-[#8b2a1a] bg-[#f4ecd8] text-[#8b2a1a] transition-transform hover:rotate-0 hover:scale-[1.02] ${sizeClasses} ${className}`}
       title="O Girador Orquestrador — Hub Central"
       style={{ fontFamily: '"Cinzel", "Georgia", serif' }}
     >

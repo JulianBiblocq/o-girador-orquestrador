@@ -5,6 +5,7 @@ import { ArrowLeft, Users, Store, Flame, MapPin, Tag, Search, Compass, Award, Sp
 import artisansData from '../../../data/artisans.json';
 import WorldMapNetwork from '../../ui/WorldMapNetwork';
 import TerreiroSharedBank from './TerreiroSharedBank';
+import { confirmDialog } from '../../../utils/feedbackBus';
 
 export default function TerreiroView({ associationData, userData, onBack }) {
   const [networkGroups, setNetworkGroups] = useState([]);
@@ -44,14 +45,9 @@ export default function TerreiroView({ associationData, userData, onBack }) {
     };
     
     fetchNetworkGroups();
-    
-    // 2. Load Artisans from JSON (filtered)
-    const filteredArtisans = artisansData.artisans.filter(
-      art => art.universeId === userUniverse || art.isUniversal
+    setArtisans(
+      artisansData.artisans.filter((art) => art.universeId === userUniverse || art.isUniversal)
     );
-    setArtisans(filteredArtisans);
-    
-    // 3. Fetch Leaderboard (Top 5 Associations)
     const fetchLeaderboard = async () => {
       try {
         const ref = collection(db, 'associations');
@@ -121,12 +117,12 @@ export default function TerreiroView({ associationData, userData, onBack }) {
   };
 
   const handleDeletePost = async (id) => {
-    if (window.confirm("Supprimer ce message ?")) {
-      try {
-        await deleteDoc(doc(db, 'forum_posts', id));
-      } catch (error) {
-        console.error("Erreur suppression message:", error);
-      }
+    const confirmed = await confirmDialog("Supprimer ce message ?");
+    if (!confirmed) return;
+    try {
+      await deleteDoc(doc(db, 'forum_posts', id));
+    } catch (error) {
+      console.error("Erreur suppression message:", error);
     }
   };
 

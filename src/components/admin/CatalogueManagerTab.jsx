@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Edit2, Trash2, Plus, Save, X, UploadCloud, FileJson, Image as ImageIcon, CheckCircle2 } from 'lucide-react';
 import { fetchPacks, savePack, deletePack } from '../../services/packsService';
+import { notify, confirmDialog } from '../../utils/feedbackBus';
 
 const APP_TARGETS = [
   { id: 'sequenceur', label: 'Sequenciador (Audio)' },
@@ -26,9 +27,7 @@ export default function CatalogueManagerTab() {
   const loadPacks = async () => {
     setLoading(true);
     const data = await fetchPacks();
-    // Tri par application
-    const sorted = [...data].sort((a, b) => a.targetApp.localeCompare(b.targetApp));
-    setPacks(sorted);
+    setPacks([...data].sort((a, b) => a.targetApp.localeCompare(b.targetApp)));
     setLoading(false);
   };
 
@@ -36,9 +35,7 @@ export default function CatalogueManagerTab() {
     loadPacks();
   }, []);
 
-  const handleEdit = (pack) => {
-    setEditingPack({ ...pack, features: pack.features ? [...pack.features] : [] });
-  };
+  const handleEdit = (pack) => setEditingPack({ ...pack, features: pack.features ? [...pack.features] : [] });
 
   const handleAddNew = () => {
     setEditingPack({
@@ -56,23 +53,19 @@ export default function CatalogueManagerTab() {
   };
 
   const handleSave = async () => {
-    if (!editingPack.name) return alert("Le nom est requis");
-    
-    // Nettoyer les features vides
+    if (!editingPack.name) {
+      notify("Le nom est requis", 'warning');
+      return;
+    }
     const cleanFeatures = editingPack.features.filter(f => f.trim() !== '');
-    
-    const packToSave = {
-      ...editingPack,
-      features: cleanFeatures
-    };
-    
-    await savePack(packToSave);
+    await savePack({ ...editingPack, features: cleanFeatures });
     await loadPacks();
     setEditingPack(null);
   };
 
   const handleDelete = async (id) => {
-    if (window.confirm("Êtes-vous sûr de vouloir supprimer ce pack du catalogue ?")) {
+    const confirmed = await confirmDialog("Êtes-vous sûr de vouloir supprimer ce pack du catalogue ?");
+    if (confirmed) {
       await deletePack(id);
       await loadPacks();
     }
@@ -105,9 +98,9 @@ export default function CatalogueManagerTab() {
           ...editingPack,
           jsonData: JSON.stringify(jsonContent) // On le stocke en string pour éviter les problèmes de structure complexe
         });
-        alert("Fichier JSON chargé avec succès !");
+        notify("Fichier JSON chargé avec succès !", 'success');
       } catch (error) {
-        alert("Erreur: Le fichier n'est pas un JSON valide.");
+        notify("Erreur: Le fichier n'est pas un JSON valide.", 'error');
       }
     };
     reader.readAsText(file);
@@ -118,7 +111,7 @@ export default function CatalogueManagerTab() {
     if (!file) return;
 
     if (file.size > 800000) {
-      alert("L'image est trop lourde. Veuillez choisir une image de moins de 800 Ko.");
+      notify("L'image est trop lourde. Veuillez choisir une image de moins de 800 Ko.", 'warning');
       return;
     }
 

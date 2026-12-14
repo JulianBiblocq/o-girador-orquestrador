@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { getReviews, updateReviewStatus } from '../../services/telemetryService';
+import { notify } from '../../utils/feedbackBus';
 
 export default function ReviewsTab() {
   const [reviews, setReviews] = useState([]);
@@ -25,7 +26,7 @@ export default function ReviewsTab() {
       setReviews(prev => prev.map(r => r.id === id ? { ...r, status: newStatus } : r));
     } catch (e) {
       console.error(e);
-      alert("Erreur lors de la mise à jour");
+      notify("Erreur lors de la mise à jour", 'error');
     } finally {
       setUpdatingId(null);
     }

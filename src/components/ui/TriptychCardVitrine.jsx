@@ -1,17 +1,18 @@
 import React from 'react';
 import { Globe, ExternalLink } from 'lucide-react';
 import { useLanguage } from '../../hooks/useLanguage';
-import { SAMAMBAIA_VITRINE_URL } from '../../constants/ecosystemUrls';
+import { getMostradorDemoUrl } from '../../constants/ecosystemUrls';
 
 /**
  * Fiche de présentation de l'application Mostrador pour la section Triptyque.
- * Propose une présentation des atouts vitrine et un accès direct à l'exemple live de Samambaia.
+ * Pointe vers la vitrine Démo v8 sans lien codé en dur vers un groupe particulier.
  */
 export default function TriptychCardVitrine() {
   const { t } = useLanguage();
+  const demoUrl = getMostradorDemoUrl();
 
   const features = [1, 2, 3, 4]
-    .map(num => t(`triptyque.vitrine.feat${num}`))
+    .map((num) => t(`triptyque.vitrine.feat${num}`))
     .filter(Boolean);
 
   return (
@@ -22,12 +23,12 @@ export default function TriptychCardVitrine() {
             <Globe className="w-6 h-6" />
           </div>
           <span className="text-[10px] uppercase font-bold px-2.5 py-1 rounded bg-white text-[#d2691e] shadow-sm">
-            {t('triptyque.vitrine.badge') || 'Rayonnement public'}
+            {t('triptyque.vitrine.badge')}
           </span>
         </div>
 
         <h3 className="text-2xl font-black font-cordel text-white mb-2 group-hover:text-amber-200 transition-colors">
-          {t('triptyque.vitrine.title') || 'O Girador Mostrador'}
+          {t('triptyque.vitrine.title')}
         </h3>
         <p className="text-xs text-white/90 mb-6 leading-relaxed">
           {t('triptyque.vitrine.description')}
@@ -42,16 +43,15 @@ export default function TriptychCardVitrine() {
           ))}
         </div>
 
-        {/* Bouton d'action proéminent vers la vitrine réelle Samambaia */}
         <div className="mb-6 pt-2">
           <a
-            href={SAMAMBAIA_VITRINE_URL}
+            href={demoUrl}
             target="_blank"
             rel="noopener noreferrer"
             className="w-full inline-flex items-center justify-center gap-2 px-4 py-3 bg-white text-[#b05819] hover:bg-amber-50 hover:text-[#8b4513] font-bold text-sm rounded-lg shadow-lg hover:shadow-xl transition-all transform hover:-translate-y-0.5 border-2 border-white/90 cursor-pointer group/btn"
           >
             <Globe className="w-4 h-4 text-[#d2691e] group-hover/btn:rotate-12 transition-transform" />
-            <span>{t('triptyque.vitrine.demoButton') || 'Découvrir un exemple live (Samambaia)'}</span>
+            <span>{t('triptyque.vitrine.demoButton')}</span>
             <ExternalLink className="w-3.5 h-3.5 ml-0.5 opacity-80" />
           </a>
         </div>
@@ -59,7 +59,7 @@ export default function TriptychCardVitrine() {
 
       <div className="border-t border-white/20 pt-4 flex items-center justify-between">
         <span className="text-xs text-white/90 font-semibold flex items-center gap-1">
-          {t('triptyque.vitrine.note') || 'Intégration directe Manager'}
+          {t('triptyque.vitrine.note')}
         </span>
         <span className="text-[10px] font-mono text-white/80">Responsive & SEO</span>
       </div>
