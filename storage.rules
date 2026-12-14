@@ -3,7 +3,7 @@ service firebase.storage {
   match /b/{bucket}/o {
 
     // ==========================================
-    // FONCTIONS UTILITAIRES DE SÉCURITÉ
+    // FONCTIONS UTILITAIRES DE SÉCURITÉ (<= 2 appels Firestore max par règle)
     // ==========================================
 
     function isAuthenticated() {
@@ -14,6 +14,7 @@ service firebase.storage {
       return val is string ? val.lower() : '';
     }
 
+    // Compatible iOS HEIC / HEIF et contentType vide ou application/octet-stream
     function isImage() {
       return (
         request.resource.contentType != null &&
@@ -37,25 +38,33 @@ service firebase.storage {
       return request.resource.contentType != null && request.resource.contentType.matches('video/.*');
     }
 
+    // Lecture mutualisée unique du profil appelant (/users/{uid}) — retourne null si absent (1 seul appel Firestore)
+    function getCallerStorageDoc() {
+      return isAuthenticated()
+        ? firestore.get(/databases/(default)/documents/users/$(request.auth.uid))
+        : null;
+    }
+
+    // Super-Admin plateforme uniquement (aucun UID codé en dur, aucun rôle 'admin' associatif)
     function isStorageTokenSystemAdmin() {
-      return request.auth.uid == 'iA0SweEHyOPzAPGIDVZdeKAV2mk1' ||
-        (request.auth.token != null && 'isSystemAdmin' in request.auth.token && request.auth.token.isSystemAdmin == true) ||
-        (request.auth.token != null && 'admin' in request.auth.token && request.auth.token.admin == true);
+      return request.auth != null && request.auth.token != null && (
+        ('isSystemAdmin' in request.auth.token && request.auth.token.isSystemAdmin == true) ||
+        ('admin' in request.auth.token && request.auth.token.admin == true) ||
+        ('role' in request.auth.token && safeStorageLower(request.auth.token.role) in ['super-admin', 'superadmin'])
+      );
     }
 
     function isStorageUserMapSystemAdmin(u) {
       let r = safeStorageLower(u.get('role', ''));
       return u.get('isSystemAdmin', false) == true ||
-        r in ['super-admin', 'superadmin', 'admin'];
+        r in ['super-admin', 'superadmin'];
     }
 
     function isStorageSystemAdmin() {
+      let callerDoc = !isStorageTokenSystemAdmin() ? getCallerStorageDoc() : null;
       return isAuthenticated() && (
         isStorageTokenSystemAdmin() ||
-        (
-          firestore.exists(/databases/(default)/documents/users/$(request.auth.uid)) &&
-          isStorageUserMapSystemAdmin(firestore.get(/databases/(default)/documents/users/$(request.auth.uid)).data)
-        )
+        (callerDoc != null && isStorageUserMapSystemAdmin(callerDoc.data))
       );
     }
 
@@ -68,8 +77,7 @@ service firebase.storage {
         !(u.get('status', 'active') in ['archived', 'inactive']);
     }
 
-    // Bloque le sas d'onboarding en attente (statutActuel == 'pending'), sans bloquer un membre déjà validé
-    // ayant onboardingCompleted == true, statutActuel == 'active' ou un rôle/paiement actif malgré un résidu isNew: true
+    // Bloque le sas d'onboarding en attente (statutActuel == 'pending'), tout en tolérant un résidu isNew: true sur membre validé
     function isStorageValidatedMember(u) {
       let role = safeStorageLower(u.get('role', ''));
       let statutActuel = safeStorageLower(u.get('statutActuel', ''));
@@ -84,43 +92,381 @@ service firebase.storage {
         );
     }
 
+    function isStorageActiveCaller() {
+      let callerDoc = !isStorageTokenSystemAdmin() ? getCallerStorageDoc() : null;
+      return isAuthenticated() && (
+        isStorageTokenSystemAdmin() ||
+        callerDoc == null ||
+        (isStorageUserActive(callerDoc.data) && safeStorageLower(callerDoc.data.get('statutActuel', '')) != 'pending')
+      );
+    }
+
     function isStorageUserInGroup(u, groupId) {
       let targetGrp = safeStorageLower(groupId);
       let userGrp = safeStorageLower(u.get('groupId', ''));
       return isStorageUserMapSystemAdmin(u) || (
         isStorageValidatedMember(u) &&
-        targetGrp != '' && (
-          userGrp == targetGrp ||
-          (targetGrp == 'samambaia' && u.get('mestreId', '') == 'iA0SweEHyOPzAPGIDVZdeKAV2mk1')
-        )
+        targetGrp != '' &&
+        userGrp == targetGrp
       );
     }
 
-    // Optimisé à 1 seul document Firestore lu (/users/{uid}) pour respecter le plafond strict Storage (<= 2 docs)
+    function storageUserHasAnyTag(u, tagList) {
+      return u.get('tags', []) is list && u.get('tags', []).hasAny(tagList);
+    }
+
+    function isStorageUserAdminOrMestre(u) {
+      let role = safeStorageLower(u.get('role', ''));
+      let roleOff = safeStorageLower(u.get('roleOfficiel', ''));
+      return role in ['mestre', 'super-admin', 'superadmin', 'admin', 'bureau', 'ca', 'secretaire'] ||
+        roleOff in ['president', 'président', 'presidente', 'présidente', 'tresorier', 'trésorier', 'tresoriere', 'trésorière', 'secretaire', 'secrétaire', 'bureau', 'ca'] ||
+        u.get('isSystemAdmin', false) == true ||
+        u.get('hasAccessLogistique', false) == true ||
+        storageUserHasAnyTag(u, [
+          'Bureau', 'bureau', 'Président', 'président', 'President', 'president', 'Présidente', 'présidente', 'Presidente',
+          'Trésorier', 'trésorier', 'Tresorier', 'Trésorière', 'trésorière', 'Tresoriere',
+          'Secrétaire', 'secrétaire', 'Secretaire', 'Secrétariat', 'secrétariat', 'Secretariat',
+          'Logistique', 'logistique', 'Logisticien', 'logisticien', 'Logisticienne', 'logisticienne',
+          'Matériel', 'matériel', 'Materiel', 'Inventaire', 'inventaire', 'Instruments', 'instruments',
+          'CA', 'ca', 'C.A', 'c.a', 'C.A.', 'c.a.', 'Conseil d\'Administration', 'Conseil d\'administration', 'Direction', 'direction', 'Conseil', 'conseil',
+          'Admin', 'admin', 'Administrateur', 'administrateur', 'Modérateur', 'modérateur', 'Moderateur', 'moderateur',
+          'Mestre', 'mestre', 'Mestria', 'mestria'
+        ]);
+    }
+
+    function isStorageUserSoloOrPro(u) {
+      let role = safeStorageLower(u.get('role', ''));
+      let plan = safeStorageLower(u.get('plan', ''));
+      let planType = safeStorageLower(u.get('planType', ''));
+      return u.get('isPremium', false) == true ||
+        safeStorageLower(u.get('subscriptionStatus', '')) == 'active' ||
+        role == 'pro' ||
+        plan in ['solo', 'pro', 'createur', 'integrale'] ||
+        planType in ['solo', 'pro', 'createur', 'integrale', 'permanent'];
+    }
+
+    function isStorageTokenAdminInGroup(groupId) {
+      let targetGrp = safeStorageLower(groupId);
+      let tokenGrp = request.auth != null && request.auth.token != null && 'groupId' in request.auth.token
+        ? safeStorageLower(request.auth.token.groupId)
+        : '';
+      let tokenRole = request.auth != null && request.auth.token != null && 'role' in request.auth.token
+        ? safeStorageLower(request.auth.token.role)
+        : '';
+      return targetGrp != '' &&
+        tokenGrp == targetGrp &&
+        tokenRole in ['mestre', 'admin', 'super-admin', 'superadmin'];
+    }
+
+    // Appartenance active au groupId (1 seul appel Firestore max)
     function isStorageSameGroup(groupId) {
       let targetGrp = safeStorageLower(groupId);
       let tokenGrp = request.auth != null && request.auth.token != null && 'groupId' in request.auth.token
         ? safeStorageLower(request.auth.token.groupId)
         : '';
+      let callerDoc = isAuthenticated() && targetGrp != '' && !isStorageTokenSystemAdmin() && !(targetGrp in ['demo', 'demo_group', 'maracatu-na-chuva'])
+        ? getCallerStorageDoc()
+        : null;
       return isAuthenticated() && targetGrp != '' && (
         isStorageTokenSystemAdmin() ||
         targetGrp in ['demo', 'demo_group', 'maracatu-na-chuva'] ||
-        (tokenGrp != '' && tokenGrp == targetGrp) ||
+        (callerDoc == null && tokenGrp != '' && tokenGrp == targetGrp) ||
+        (callerDoc != null && isStorageUserInGroup(callerDoc.data, targetGrp))
+      );
+    }
+
+    // Responsables habilités d'un groupe (Admin, Mestre, Bureau, CA ou tags de pôle spécifiques — 1 seul appel Firestore max)
+    function isStorageGroupManagerWithTags(groupId, extraTags) {
+      let targetGrp = safeStorageLower(groupId);
+      let callerDoc = isAuthenticated() && targetGrp != '' && !isStorageTokenSystemAdmin()
+        ? getCallerStorageDoc()
+        : null;
+      return isAuthenticated() && targetGrp != '' && (
+        isStorageTokenSystemAdmin() ||
+        (callerDoc == null && isStorageTokenAdminInGroup(targetGrp)) ||
         (
-          firestore.exists(/databases/(default)/documents/users/$(request.auth.uid)) &&
-          isStorageUserInGroup(firestore.get(/databases/(default)/documents/users/$(request.auth.uid)).data, targetGrp)
+          callerDoc != null && (
+            isStorageUserMapSystemAdmin(callerDoc.data) ||
+            (
+              isStorageUserInGroup(callerDoc.data, targetGrp) &&
+              (isStorageUserAdminOrMestre(callerDoc.data) || storageUserHasAnyTag(callerDoc.data, extraTags))
+            )
+          )
         )
       );
     }
 
+    function isStorageTreasuryManager(groupId) {
+      return isStorageGroupManagerWithTags(groupId, [
+        'Trésorerie', 'trésorerie', 'Tresorerie', 'tresorerie',
+        'Trésorier', 'trésorier', 'Tresorier', 'tresorier',
+        'Trésorière', 'trésorière', 'Tresoriere', 'tresoriere',
+        'Comptable', 'comptable', 'Finance', 'finance'
+      ]);
+    }
+
+    function isStorageLogisticsOrTreasuryManager(groupId) {
+      return isStorageGroupManagerWithTags(groupId, [
+        'Inventaire', 'inventaire', 'Logistique', 'logistique',
+        'Matériel', 'matériel', 'Materiel', 'materiel',
+        'Instruments', 'instruments', 'Commandes', 'commandes',
+        'Trésorerie', 'trésorerie', 'Tresorerie', 'tresorerie',
+        'Trésorier', 'trésorier', 'Tresorier', 'tresorier',
+        'Trésorière', 'trésorière', 'Tresoriere', 'tresoriere',
+        'Comptable', 'comptable', 'Finance', 'finance'
+      ]);
+    }
+
+    function isStorageAuthorizedManager(groupId) {
+      return isStorageGroupManagerWithTags(groupId, [
+        'Agenda', 'agenda', 'Agenda & Événements', 'Agenda & Evenements',
+        'Secrétariat', 'secrétariat', 'Secretariat', 'secretariat',
+        'Comptes-Rendus', 'comptes-rendus', 'Studio', 'studio',
+        'Communication', 'communication', 'Diffusion', 'diffusion', 'Booking', 'booking',
+        'Vitrine', 'vitrine', 'Webmaster', 'webmaster',
+        'Commandes', 'commandes', 'Trésorerie', 'trésorerie', 'Tresorerie', 'tresorerie'
+      ]);
+    }
+
+    function isStorageDancadorWriter(groupId) {
+      let targetGrp = safeStorageLower(groupId);
+      let callerDoc = isAuthenticated() && targetGrp != '' && !isStorageTokenSystemAdmin()
+        ? getCallerStorageDoc()
+        : null;
+      return isAuthenticated() && targetGrp != '' && (
+        isStorageTokenSystemAdmin() ||
+        (callerDoc == null && isStorageTokenAdminInGroup(targetGrp)) ||
+        (
+          callerDoc != null && (
+            isStorageUserMapSystemAdmin(callerDoc.data) ||
+            (
+              (targetGrp in ['demo', 'demo_group', 'maracatu-na-chuva', 'default', 'tenant_local'] || isStorageUserInGroup(callerDoc.data, targetGrp)) &&
+              (isStorageUserAdminOrMestre(callerDoc.data) || callerDoc.data.get('canWriteDansador', false) == true)
+            )
+          )
+        )
+      );
+    }
+
+    // Dépôt de justificatifs de notes de frais : membre sur son propre sous-dossier {uid} (création seule, resource == null) ou gestionnaire trésorerie
+    function canCreateExpenseReceipt(groupId, memberUid) {
+      let targetGrp = safeStorageLower(groupId);
+      let callerDoc = isAuthenticated() && targetGrp != '' && !isStorageTokenSystemAdmin()
+        ? getCallerStorageDoc()
+        : null;
+      return isAuthenticated() && targetGrp != '' && (
+        isStorageTokenSystemAdmin() ||
+        (callerDoc == null && isStorageTokenAdminInGroup(targetGrp)) ||
+        (
+          callerDoc != null && (
+            isStorageUserMapSystemAdmin(callerDoc.data) ||
+            (
+              isStorageUserInGroup(callerDoc.data, targetGrp) && (
+                (resource == null && request.auth.uid == memberUid) ||
+                isStorageUserAdminOrMestre(callerDoc.data) ||
+                storageUserHasAnyTag(callerDoc.data, [
+                  'Trésorerie', 'trésorerie', 'Tresorerie', 'tresorerie',
+                  'Trésorier', 'trésorier', 'Tresorier', 'tresorier',
+                  'Trésorière', 'trésorière', 'Tresoriere', 'tresoriere',
+                  'Comptable', 'comptable', 'Finance', 'finance'
+                ])
+              )
+            )
+          )
+        )
+      );
+    }
+
+    // Contrôles granulaires sur /documents/{groupId}/{allPaths=**} via request.resource.name / resource.name (string) en 1 seul appel Firestore
+    function canCreateInGroupDocuments(groupId) {
+      let targetGrp = safeStorageLower(groupId);
+      let objName = request.resource != null && request.resource.name != null ? request.resource.name : '';
+      let isMemberDeposit = resource == null && objName.matches('(^|.*/)documents/[^/]+/(forum|chat|reports|forum_staging)/.+');
+      let isSequencerPath = objName.matches('(^|.*/)documents/[^/]+/sequencer/.+');
+      let callerDoc = isAuthenticated() && targetGrp != '' && !isStorageTokenSystemAdmin()
+        ? getCallerStorageDoc()
+        : null;
+      let isPoleMgr = callerDoc != null && (
+        isStorageUserAdminOrMestre(callerDoc.data) ||
+        storageUserHasAnyTag(callerDoc.data, [
+          'Agenda', 'agenda', 'Agenda & Événements', 'Agenda & Evenements',
+          'Secrétariat', 'secrétariat', 'Secretariat', 'secretariat',
+          'Comptes-Rendus', 'comptes-rendus', 'Studio', 'studio',
+          'Communication', 'communication', 'Diffusion', 'diffusion', 'Booking', 'booking',
+          'Vitrine', 'vitrine', 'Webmaster', 'webmaster',
+          'Commandes', 'commandes', 'Trésorerie', 'trésorerie', 'Tresorerie', 'tresorerie'
+        ])
+      );
+      return isAuthenticated() && targetGrp != '' && (
+        isStorageTokenSystemAdmin() ||
+        (callerDoc == null && isStorageTokenAdminInGroup(targetGrp)) ||
+        (isMemberDeposit && targetGrp in ['demo', 'demo_group', 'maracatu-na-chuva']) ||
+        (
+          callerDoc != null && (
+            isStorageUserMapSystemAdmin(callerDoc.data) ||
+            (
+              isStorageUserInGroup(callerDoc.data, targetGrp) && (
+                isMemberDeposit ||
+                isPoleMgr ||
+                (isSequencerPath && callerDoc.data.get('canWriteSequenciador', false) == true)
+              )
+            )
+          )
+        )
+      );
+    }
+
+    function canUpdateInGroupDocuments(groupId) {
+      let targetGrp = safeStorageLower(groupId);
+      let objName = request.resource != null && request.resource.name != null ? request.resource.name : '';
+      let isSequencerPath = objName.matches('(^|.*/)documents/[^/]+/sequencer/.+');
+      let callerDoc = isAuthenticated() && targetGrp != '' && !isStorageTokenSystemAdmin()
+        ? getCallerStorageDoc()
+        : null;
+      let isPoleMgr = callerDoc != null && (
+        isStorageUserAdminOrMestre(callerDoc.data) ||
+        storageUserHasAnyTag(callerDoc.data, [
+          'Agenda', 'agenda', 'Agenda & Événements', 'Agenda & Evenements',
+          'Secrétariat', 'secrétariat', 'Secretariat', 'secretariat',
+          'Comptes-Rendus', 'comptes-rendus', 'Studio', 'studio',
+          'Communication', 'communication', 'Diffusion', 'diffusion', 'Booking', 'booking',
+          'Vitrine', 'vitrine', 'Webmaster', 'webmaster',
+          'Commandes', 'commandes', 'Trésorerie', 'trésorerie', 'Tresorerie', 'tresorerie'
+        ])
+      );
+      return isAuthenticated() && targetGrp != '' && (
+        isStorageTokenSystemAdmin() ||
+        (callerDoc == null && isStorageTokenAdminInGroup(targetGrp)) ||
+        (
+          callerDoc != null && (
+            isStorageUserMapSystemAdmin(callerDoc.data) ||
+            (
+              isStorageUserInGroup(callerDoc.data, targetGrp) && (
+                isPoleMgr ||
+                (isSequencerPath && callerDoc.data.get('canWriteSequenciador', false) == true)
+              )
+            )
+          )
+        )
+      );
+    }
+
+    function canDeleteInGroupDocuments(groupId) {
+      let targetGrp = safeStorageLower(groupId);
+      let objName = resource != null && resource.name != null ? resource.name : '';
+      let isOwnStagingCleanup = isAuthenticated() && objName.matches('(^|.*/)documents/[^/]+/forum_staging/.*_' + request.auth.uid + '\\.bin$');
+      let callerDoc = isAuthenticated() && targetGrp != '' && !isStorageTokenSystemAdmin()
+        ? getCallerStorageDoc()
+        : null;
+      let isPoleMgr = callerDoc != null && (
+        isStorageUserAdminOrMestre(callerDoc.data) ||
+        storageUserHasAnyTag(callerDoc.data, [
+          'Agenda', 'agenda', 'Agenda & Événements', 'Agenda & Evenements',
+          'Secrétariat', 'secrétariat', 'Secretariat', 'secretariat',
+          'Comptes-Rendus', 'comptes-rendus', 'Studio', 'studio',
+          'Communication', 'communication', 'Diffusion', 'diffusion', 'Booking', 'booking',
+          'Vitrine', 'vitrine', 'Webmaster', 'webmaster',
+          'Commandes', 'commandes', 'Trésorerie', 'trésorerie', 'Tresorerie', 'tresorerie'
+        ])
+      );
+      return isAuthenticated() && targetGrp != '' && (
+        isStorageTokenSystemAdmin() ||
+        (callerDoc == null && isStorageTokenAdminInGroup(targetGrp)) ||
+        (
+          callerDoc != null && (
+            isStorageUserMapSystemAdmin(callerDoc.data) ||
+            (
+              isStorageUserInGroup(callerDoc.data, targetGrp) &&
+              (isPoleMgr || isOwnStagingCleanup)
+            )
+          )
+        )
+      );
+    }
+
+    // Dossier public d'association : responsable vitrine/admin du groupe OU création initiale avant existence Firestore (<= 2 appels Firestore)
     function canWriteAssociationPublicFolder(groupId) {
       let lowerGrp = safeStorageLower(groupId);
-      return isStorageSameGroup(groupId) || (
-        isAuthenticated() &&
-        lowerGrp != '' &&
-        lowerGrp != 'samambaia' &&
-        groupId == lowerGrp &&
-        !firestore.exists(/databases/(default)/documents/associations/$(lowerGrp))
+      let callerDoc = isAuthenticated() && lowerGrp != '' && !isStorageTokenSystemAdmin()
+        ? getCallerStorageDoc()
+        : null;
+      let isGroupVitrineAdmin = (callerDoc == null && isStorageTokenAdminInGroup(lowerGrp)) || (
+        callerDoc != null && (
+          isStorageUserMapSystemAdmin(callerDoc.data) ||
+          (
+            isStorageUserInGroup(callerDoc.data, lowerGrp) && (
+              isStorageUserAdminOrMestre(callerDoc.data) ||
+              storageUserHasAnyTag(callerDoc.data, ['Vitrine', 'vitrine', 'Webmaster', 'webmaster', 'Communication', 'communication', 'Studio', 'studio'])
+            )
+          )
+        )
+      );
+      return isAuthenticated() && lowerGrp != '' && (
+        isStorageTokenSystemAdmin() ||
+        isGroupVitrineAdmin ||
+        (
+          groupId == lowerGrp &&
+          !(lowerGrp in ['orquestrador', 'organizador', 'sequenciador', 'cantador', 'dancador', 'mostrador', 'afinador', 'www', 'app', 'admin', 'api', 'global']) &&
+          !firestore.exists(/databases/(default)/documents/associations/$(lowerGrp))
+        )
+      );
+    }
+
+    // Protection stricte des avatars : propriétaire, Super-Admin, ou Admin/Mestre du MÊME groupId uniquement (<= 2 appels Firestore)
+    function canManageUserAvatar(targetUserId) {
+      let callerDoc = isAuthenticated() && request.auth.uid != targetUserId && !isStorageTokenSystemAdmin()
+        ? getCallerStorageDoc()
+        : null;
+      let targetDoc = callerDoc != null && !isStorageUserMapSystemAdmin(callerDoc.data)
+        ? firestore.get(/databases/(default)/documents/users/$(targetUserId))
+        : null;
+      return isAuthenticated() && (
+        request.auth.uid == targetUserId ||
+        isStorageTokenSystemAdmin() ||
+        (callerDoc != null && isStorageUserMapSystemAdmin(callerDoc.data)) ||
+        (
+          callerDoc != null &&
+          targetDoc != null &&
+          safeStorageLower(targetDoc.data.get('groupId', '')) != '' &&
+          isStorageUserInGroup(callerDoc.data, targetDoc.data.get('groupId', '')) &&
+          isStorageUserAdminOrMestre(callerDoc.data)
+        )
+      );
+    }
+
+    function canManageOwnerMedia(ownerUid) {
+      return isAuthenticated() && (
+        request.auth.uid == ownerUid ||
+        isStorageSystemAdmin()
+      );
+    }
+
+    // Garde-fou anti-casse sur les dossiers médias historiques à plat (/bounces, /vocalRecordings) :
+    // bloque tout update/delete par un simple membre, élève, visiteur, compte pending ou archivé (1 appel Firestore max)
+    function canModifyFlatAudioMedia(allowSeqCoAuthor, allowVocalCoAuthor) {
+      let callerDoc = isAuthenticated() && !isStorageTokenSystemAdmin() ? getCallerStorageDoc() : null;
+      let tokenRole = request.auth != null && request.auth.token != null && 'role' in request.auth.token
+        ? safeStorageLower(request.auth.token.role)
+        : '';
+      let hasOwnerMeta = resource != null && resource.metadata != null && 'ownerId' in resource.metadata && safeStorageLower(resource.metadata.ownerId) != '';
+      let matchesOwnerMeta = !hasOwnerMeta || resource.metadata.ownerId == request.auth.uid;
+      return isAuthenticated() && (
+        isStorageTokenSystemAdmin() ||
+        (callerDoc != null && isStorageUserMapSystemAdmin(callerDoc.data)) ||
+        (
+          matchesOwnerMeta && (
+            (callerDoc == null && tokenRole in ['mestre', 'admin', 'pro', 'super-admin', 'superadmin']) ||
+            (
+              callerDoc != null &&
+              isStorageValidatedMember(callerDoc.data) && (
+                isStorageUserAdminOrMestre(callerDoc.data) ||
+                isStorageUserSoloOrPro(callerDoc.data) ||
+                (allowSeqCoAuthor && callerDoc.data.get('canWriteSequenciador', false) == true) ||
+                (allowVocalCoAuthor && callerDoc.data.get('canWriteCantador', false) == true)
+              )
+            )
+          )
+        )
       );
     }
 
@@ -128,150 +474,211 @@ service firebase.storage {
     // 1. UTILISATEURS & PROFILS
     // ==========================================
 
-    // Photos de profil / Avatars : lecture publique (trombinoscope/vitrine), écriture par le propriétaire ou un admin
+    // Photos de profil / Avatars : lecture publique, écriture/suppression par le propriétaire ou un admin/mestre du même groupId
     match /avatars/{userId}/{allPaths=**} {
       allow read: if true;
-      allow create, update: if isAuthenticated()
-        && (request.auth.uid == userId || request.auth.token.role == 'admin' || request.auth.token.role == 'mestre' || isStorageSystemAdmin())
+      allow create, update: if canManageUserAvatar(userId)
         && isImage()
         && request.resource.size < 5 * 1024 * 1024;
-      allow delete: if isAuthenticated()
-        && (request.auth.uid == userId || request.auth.token.role == 'admin' || request.auth.token.role == 'mestre' || isStorageSystemAdmin());
+      allow delete: if canManageUserAvatar(userId);
     }
 
     // ==========================================
-    // 2. SEQUENCIADOR (Audio, Bounces & Signaux)
+    // 2. SEQUENCIADOR & CANTADOR (Audio, Bounces & Signaux)
     // ==========================================
 
-    // Signaux visuels du Mestre / Xilogravures Cordel (max 5 Mo)
-    match /sinais/{allPaths=**} {
+    // Signaux visuels du Mestre préfixés par {ownerUid} (sinais/{mestreId}/{signalId}, max 5 Mo)
+    match /sinais/{ownerUid}/{allPaths=**} {
       allow read: if true;
-      allow create, update: if isAuthenticated()
+      allow create, update: if canManageOwnerMedia(ownerUid)
         && isImage()
         && request.resource.size < 5 * 1024 * 1024;
-      allow delete: if isAuthenticated();
+      allow delete: if canManageOwnerMedia(ownerUid);
     }
 
-    // Bounces audio & extraits pour le catalogue et le Terreiro
+    // Bounces audio (chemin historique à plat : création nouveau fichier ou écrasement/delete réservé aux créateurs/Mestres habilités)
     match /bounces/{allPaths=**} {
       allow read: if true;
-      allow create, update: if isAuthenticated()
-        && (isAudio() || request.resource.contentType.matches('video/webm'))
+      allow create: if ((resource == null && isStorageActiveCaller()) || canModifyFlatAudioMedia(true, false))
+        && (isAudio() || (request.resource.contentType != null && request.resource.contentType.matches('video/webm')))
         && request.resource.size < 30 * 1024 * 1024;
-      allow delete: if isAuthenticated();
+      allow update: if canModifyFlatAudioMedia(true, false)
+        && (isAudio() || (request.resource.contentType != null && request.resource.contentType.matches('video/webm')))
+        && request.resource.size < 30 * 1024 * 1024;
+      allow delete: if canModifyFlatAudioMedia(true, false);
     }
 
-    // Enregistrements vocaux / Toadas (lecture publique pour lecteurs audio élèves)
+    // Enregistrements vocaux / Toadas (chemin historique à plat : lecture publique, écrasement/delete réservé aux créateurs/Mestres habilités)
     match /vocalRecordings/{allPaths=**} {
       allow read: if true;
-      allow create, update: if isAuthenticated()
+      allow create: if ((resource == null && isStorageActiveCaller()) || canModifyFlatAudioMedia(true, true))
         && isAudio()
         && request.resource.size < 20 * 1024 * 1024;
-      allow delete: if isAuthenticated();
+      allow update: if canModifyFlatAudioMedia(true, true)
+        && isAudio()
+        && request.resource.size < 20 * 1024 * 1024;
+      allow delete: if canModifyFlatAudioMedia(true, true);
     }
 
     // ==========================================
     // 3. DANÇADOR (Chorégraphies & Vidéos)
     // ==========================================
 
-    // Extraits vidéo, audio et boucles chorégraphiques pour les prévisualisations
-    match /exports_danse/{allPaths=**} {
-      allow read: if true;
-      allow create, update: if isAuthenticated()
-        && (isVideo() || isAudio() || request.resource.contentType.matches('audio/.*'))
+    // Extraits vidéo/audio chorégraphiques préfixés par {groupId} (ou 'tenant_local' / 'global')
+    match /exports_danse/{groupId}/{allPaths=**} {
+      allow read: if safeStorageLower(groupId) in ['global', 'default', 'tenant_local'] || isStorageSameGroup(groupId);
+      allow create, update: if isStorageDancadorWriter(groupId)
+        && (isVideo() || isAudio())
         && request.resource.size < 50 * 1024 * 1024;
-      allow delete: if isAuthenticated();
+      allow delete: if isStorageDancadorWriter(groupId);
     }
 
     // ==========================================
     // 4. ORGANIZADOR & GESTION MULTI-TENANT
     // ==========================================
 
-    // Justificatifs de notes de frais des adhérents sous /associations/{groupId}/expenses (CONFIDENTIEL - max 15 Mo)
-    match /associations/{groupId}/expenses/{allPaths=**} {
+    // Justificatifs de notes de frais sous /associations/{groupId}/expenses/{memberUid}/** (CONFIDENTIEL - max 15 Mo)
+    match /associations/{groupId}/expenses/{memberUid}/{allPaths=**} {
       allow read: if isStorageSameGroup(groupId);
-      allow create, update: if isStorageSameGroup(groupId)
+      allow create: if canCreateExpenseReceipt(groupId, memberUid)
         && request.resource.size < 15 * 1024 * 1024;
-      allow delete: if isStorageSameGroup(groupId);
+      allow update: if isStorageTreasuryManager(groupId)
+        && request.resource.size < 15 * 1024 * 1024;
+      allow delete: if isStorageTreasuryManager(groupId);
     }
 
-    // Justificatifs de notes de frais racine /expenses/{groupId} (CONFIDENTIEL - max 15 Mo)
-    match /expenses/{groupId}/{allPaths=**} {
+    // Justificatifs de notes de frais racine /expenses/{groupId}/{memberUid}/** (CONFIDENTIEL - max 15 Mo)
+    match /expenses/{groupId}/{memberUid}/{allPaths=**} {
       allow read: if isStorageSameGroup(groupId);
-      allow create, update: if isStorageSameGroup(groupId)
+      allow create: if canCreateExpenseReceipt(groupId, memberUid)
         && request.resource.size < 15 * 1024 * 1024;
-      allow delete: if isStorageSameGroup(groupId);
+      allow update: if isStorageTreasuryManager(groupId)
+        && request.resource.size < 15 * 1024 * 1024;
+      allow delete: if isStorageTreasuryManager(groupId);
     }
 
-    // Fichiers vitrine directs (Logos, dossiers de presse, images hero — Mostrador)
+    // Signatures officielles de l'association (CONFIDENTIEL : exclu de la lecture publique - max 5 Mo)
+    match /associations/{groupId}/signatures/{allPaths=**} {
+      allow read: if isStorageSameGroup(groupId);
+      allow create, update: if isStorageTreasuryManager(groupId)
+        && isImage()
+        && request.resource.size < 5 * 1024 * 1024;
+      allow delete: if isStorageTreasuryManager(groupId);
+    }
+
+    // Fichiers vitrine directs (Logos, images hero — Mostrador)
     match /associations/{groupId}/{fileName} {
       allow read: if true;
-      allow create, update: if canWriteAssociationPublicFolder(groupId) && request.resource.size < 10 * 1024 * 1024;
-      allow delete: if canWriteAssociationPublicFolder(groupId);
+      allow create, update: if canWriteAssociationPublicFolder(groupId)
+        && request.resource.size < 10 * 1024 * 1024;
+      allow delete: if isStorageAuthorizedManager(groupId);
     }
 
-    // Sous-dossiers vitrine & médias généraux (hors sous-dossier sensible "expenses")
+    // Sous-dossiers vitrine & médias généraux (hors sous-dossiers confidentiels "expenses" et "signatures")
     match /associations/{groupId}/{folder}/{allPaths=**} {
-      allow read: if folder != 'expenses';
-      allow create, update: if folder != 'expenses' && canWriteAssociationPublicFolder(groupId);
-      allow delete: if folder != 'expenses' && canWriteAssociationPublicFolder(groupId);
+      allow read: if !(folder in ['expenses', 'signatures']);
+      allow create, update: if !(folder in ['expenses', 'signatures'])
+        && canWriteAssociationPublicFolder(groupId)
+        && request.resource.size < 30 * 1024 * 1024;
+      allow delete: if !(folder in ['expenses', 'signatures'])
+        && isStorageAuthorizedManager(groupId);
     }
 
-    // Documents internes & pièces jointes Porte-Voix / Messagerie (Varal, partitions, forum, chat — max 30 Mo, compatible HEIC/vide iOS)
+    // Documents internes, Varal, Sequencer (/documents/{groupId}/sequencer/**) & pièces jointes Porte-Voix (max 30 Mo, compatible HEIC iOS)
     match /documents/{groupId}/{allPaths=**} {
-      allow read: if isStorageSameGroup(groupId);
-      allow create, update: if isStorageSameGroup(groupId) && request.resource.size < 30 * 1024 * 1024;
-      allow delete: if isStorageSameGroup(groupId);
+      allow read: if (isAuthenticated() && safeStorageLower(groupId) == 'global') || isStorageSameGroup(groupId);
+      allow create: if canCreateInGroupDocuments(groupId)
+        && request.resource.size < 30 * 1024 * 1024;
+      allow update: if canUpdateInGroupDocuments(groupId)
+        && request.resource.size < 30 * 1024 * 1024;
+      allow delete: if canDeleteInGroupDocuments(groupId);
     }
 
     // Médias des ateliers / Workshops
     match /workshops_media/{groupId}/{allPaths=**} {
-      allow read: if (isAuthenticated() && groupId == 'global') || isStorageSameGroup(groupId);
-      allow create, update: if ((isAuthenticated() && groupId == 'global') || isStorageSameGroup(groupId)) && request.resource.size < 50 * 1024 * 1024;
-      allow delete: if (isAuthenticated() && groupId == 'global') || isStorageSameGroup(groupId);
+      allow read: if (isAuthenticated() && safeStorageLower(groupId) == 'global') || isStorageSameGroup(groupId);
+      allow create, update: if (
+        (safeStorageLower(groupId) == 'global' && isStorageSystemAdmin()) ||
+        isStorageLogisticsOrTreasuryManager(groupId)
+      ) && request.resource.size < 50 * 1024 * 1024;
+      allow delete: if (safeStorageLower(groupId) == 'global' && isStorageSystemAdmin()) ||
+        isStorageLogisticsOrTreasuryManager(groupId);
     }
 
     // Studio social & médias en attente de validation
     match /studio_validation/{groupId}/{allPaths=**} {
       allow read: if isStorageSameGroup(groupId);
-      allow create, update: if isStorageSameGroup(groupId) && request.resource.size < 30 * 1024 * 1024;
-      allow delete: if isStorageSameGroup(groupId);
+      allow create: if ((resource == null && isStorageSameGroup(groupId)) || isStorageAuthorizedManager(groupId))
+        && request.resource.size < 30 * 1024 * 1024;
+      allow update: if isStorageAuthorizedManager(groupId)
+        && request.resource.size < 30 * 1024 * 1024;
+      allow delete: if isStorageAuthorizedManager(groupId);
     }
 
-    // Justificatifs de commandes (cloisonnement strict par groupId)
+    // Justificatifs de commandes (écriture et suppression réservées aux gestionnaires logistique/trésorerie du groupId)
     match /orders/{groupId}/{allPaths=**} {
       allow read: if isStorageSameGroup(groupId);
-      allow create, update: if isStorageSameGroup(groupId) && request.resource.size < 15 * 1024 * 1024;
-      allow delete: if isStorageSameGroup(groupId);
+      allow create, update: if isStorageLogisticsOrTreasuryManager(groupId)
+        && request.resource.size < 15 * 1024 * 1024;
+      allow delete: if isStorageLogisticsOrTreasuryManager(groupId);
     }
 
-    // Justificatifs de trésorerie / Opérations bancaires (cloisonnement strict par groupId)
+    // Justificatifs de trésorerie / Opérations bancaires (écriture et suppression réservées aux gestionnaires trésorerie du groupId)
     match /transactions/{groupId}/{allPaths=**} {
       allow read: if isStorageSameGroup(groupId);
-      allow create, update: if isStorageSameGroup(groupId) && request.resource.size < 15 * 1024 * 1024;
-      allow delete: if isStorageSameGroup(groupId);
+      allow create, update: if isStorageTreasuryManager(groupId)
+        && request.resource.size < 15 * 1024 * 1024;
+      allow delete: if isStorageTreasuryManager(groupId);
     }
 
-    // Images partagées dans le Forum / Salons
-    match /forum_images/{allPaths=**} {
-      allow read: if isAuthenticated();
-      allow create, update: if isAuthenticated()
+    // Images partagées dans le Forum / Salons (préfixées par groupId)
+    match /forum_images/{groupId}/{allPaths=**} {
+      allow read: if isStorageSameGroup(groupId);
+      allow create: if ((resource == null && isStorageSameGroup(groupId)) || isStorageAuthorizedManager(groupId))
         && isImage()
         && request.resource.size < 10 * 1024 * 1024;
-      allow delete: if isAuthenticated();
+      allow update: if isStorageAuthorizedManager(groupId)
+        && isImage()
+        && request.resource.size < 10 * 1024 * 1024;
+      allow delete: if isStorageAuthorizedManager(groupId);
     }
 
-    // Médias génériques vidéo et image
+    // Médias vidéo Studio Capture (chemin historique à plat dans Dançador : create d'un nouveau fichier autorisé, écrasement/delete sauvages interdits)
     match /videos/{allPaths=**} {
       allow read: if isAuthenticated();
-      allow create, update: if isAuthenticated() && isVideo() && request.resource.size < 100 * 1024 * 1024;
-      allow delete: if isAuthenticated();
+      allow create: if ((resource == null && isStorageActiveCaller()) || isStorageSystemAdmin())
+        && isVideo()
+        && request.resource.size < 100 * 1024 * 1024;
+      allow update: if isStorageSystemAdmin()
+        && isVideo()
+        && request.resource.size < 100 * 1024 * 1024;
+      allow delete: if isStorageSystemAdmin() || (
+        isAuthenticated() &&
+        resource != null &&
+        resource.metadata != null &&
+        'ownerId' in resource.metadata &&
+        safeStorageLower(resource.metadata.ownerId) != '' &&
+        resource.metadata.ownerId == request.auth.uid
+      );
     }
 
+    // Médias images génériques (écrasement/delete sauvages interdits)
     match /images/{allPaths=**} {
       allow read: if true;
-      allow create, update: if isAuthenticated() && isImage() && request.resource.size < 10 * 1024 * 1024;
-      allow delete: if isAuthenticated();
+      allow create: if ((resource == null && isStorageActiveCaller()) || isStorageSystemAdmin())
+        && isImage()
+        && request.resource.size < 10 * 1024 * 1024;
+      allow update: if isStorageSystemAdmin()
+        && isImage()
+        && request.resource.size < 10 * 1024 * 1024;
+      allow delete: if isStorageSystemAdmin() || (
+        isAuthenticated() &&
+        resource != null &&
+        resource.metadata != null &&
+        'ownerId' in resource.metadata &&
+        safeStorageLower(resource.metadata.ownerId) != '' &&
+        resource.metadata.ownerId == request.auth.uid
+      );
     }
 
     // ==========================================

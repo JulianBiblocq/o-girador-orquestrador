@@ -108,9 +108,9 @@ describe('Sécurité Firestore — Isolation Multi-Tenant & Événements', () =>
     await assertFails(selfDoc.update({ role: 'admin' }));
   });
 
-  it("Autorise la création de son profil avec paymentStatus 'unpaid' ou 'paid'", async () => {
+  it("Autorise la création de son profil avec paymentStatus 'unpaid' et bloque 'paid', 'exempted' ou cotisationAjour: true", async () => {
     const userNew1Db = testEnv.authenticatedContext('user_new1', { email: 'new1@example.com' }).firestore();
-    await assertSucceeds(userNew1Db.doc('users/user_new1').set({
+    await assertFails(userNew1Db.doc('users/user_new1').set({
       role: 'membre',
       paymentStatus: 'paid',
       statutActuel: 'active',
@@ -129,6 +129,14 @@ describe('Sécurité Firestore — Isolation Multi-Tenant & Événements', () =>
     await assertFails(userNew3Db.doc('users/user_new3').set({
       role: 'membre',
       paymentStatus: 'exempted',
+      statutActuel: 'active',
+      tags: []
+    }));
+
+    const userNew4Db = testEnv.authenticatedContext('user_new4', { email: 'new4@example.com' }).firestore();
+    await assertFails(userNew4Db.doc('users/user_new4').set({
+      role: 'membre',
+      cotisationAjour: true,
       statutActuel: 'active',
       tags: []
     }));
@@ -976,9 +984,10 @@ describe('Sécurité Firestore — Isolation Multi-Tenant & Événements', () =>
       await assertFails(cordaoMestreDb.doc('presets/preset_null_group').delete());
     });
 
-    it('Super-Admin & Verrou isShowcase sur /presets/{presetId}', async () => {
+    it('Super-Admin plateforme (isSystemAdmin / super-admin) vs non-élévation de role admin et UID fondateur sur /presets/{presetId}', async () => {
       await testEnv.withSecurityRulesDisabled(async (context) => {
         const db = context.firestore();
+        await db.doc('users/platform_super_admin').set({ role: 'super-admin', isSystemAdmin: true });
         await db.doc('users/role_admin_user').set({ role: 'admin', groupId: null });
         await db.doc('users/mestre_standard').set({ role: 'mestre', groupId: 'maracatu_sol' });
         await db.doc('users/solo_premium').set({ role: 'eleve', isPremium: true, subscriptionStatus: 'active' });
@@ -991,12 +1000,14 @@ describe('Sécurité Firestore — Isolation Multi-Tenant & Événements', () =>
         });
       });
 
-      const hardcodedSuperAdminDb = testEnv.authenticatedContext('iA0SweEHyOPzAPGIDVZdeKAV2mk1').firestore();
+      const bareLegacyUidDb = testEnv.authenticatedContext('iA0SweEHyOPzAPGIDVZdeKAV2mk1').firestore();
+      const platformSuperAdminDb = testEnv.authenticatedContext('platform_super_admin').firestore();
+      const tokenSuperAdminDb = testEnv.authenticatedContext('token_sys_admin', { isSystemAdmin: true }).firestore();
       const roleAdminDb = testEnv.authenticatedContext('role_admin_user').firestore();
       const mestreDb = testEnv.authenticatedContext('mestre_standard').firestore();
       const soloDb = testEnv.authenticatedContext('solo_premium').firestore();
 
-      // Non-Super-Admin : interdiction de créer avec isShowcase == true ou de toucher à la clé isShowcase sur update
+      // Non-Super-Admin (y compris role: 'admin' associatif et ancien UID codé en dur sans isSystemAdmin) : refus strict
       await assertFails(mestreDb.doc('presets/forged_showcase_1').set({
         name: 'Fausse Vitrine Mestre',
         ownerId: 'mestre_standard',
@@ -1011,16 +1022,26 @@ describe('Sécurité Firestore — Isolation Multi-Tenant & Événements', () =>
         visibility: 'public',
         isShowcase: true
       }));
-      await assertFails(mestreDb.doc('presets/mestre_existing').update({ isShowcase: true }));
-
-      // Super-Admin (UID officiel & role admin) : autorisé à créer, basculer isShowcase et supprimer sur les 7 collections
-      await assertSucceeds(hardcodedSuperAdminDb.doc('presets/official_showcase').set({
-        name: 'Baque Vitrine Découverte',
+      await assertFails(bareLegacyUidDb.doc('presets/forged_legacy_uid').set({
+        name: 'Ancien UID Sans Flag',
         ownerId: 'iA0SweEHyOPzAPGIDVZdeKAV2mk1',
         visibility: 'admin_global',
         isShowcase: true
       }));
-      await assertSucceeds(roleAdminDb.doc('presets/mestre_existing').update({
+      await assertFails(roleAdminDb.doc('presets/mestre_existing').update({
+        isShowcase: true,
+        visibility: 'admin_global'
+      }));
+      await assertFails(mestreDb.doc('presets/mestre_existing').update({ isShowcase: true }));
+
+      // Vrai Super-Admin plateforme (isSystemAdmin == true en base ou claim) : autorisé
+      await assertSucceeds(tokenSuperAdminDb.doc('presets/official_showcase').set({
+        name: 'Baque Vitrine Découverte',
+        ownerId: 'token_sys_admin',
+        visibility: 'admin_global',
+        isShowcase: true
+      }));
+      await assertSucceeds(platformSuperAdminDb.doc('presets/mestre_existing').update({
         isShowcase: true,
         visibility: 'admin_global'
       }));
@@ -1413,5 +1434,1212 @@ describe('Sécurité Firestore — Isolation Multi-Tenant & Événements', () =>
       await assertSucceeds(reqRef.delete());
     });
   });
+
+  describe('Lot 1 / Palier 1C — Verrouillage Multi-Tenant SSOT (Firestore & Storage)', () => {
+    beforeEach(async () => {
+      await testEnv.withSecurityRulesDisabled(async (context) => {
+        const db = context.firestore();
+        await db.doc('associations/asso_a').set({ nom: 'Asso A', groupId: 'asso_a' });
+        await db.doc('associations/asso_b').set({ nom: 'Asso B', groupId: 'asso_b' });
+
+        await db.doc('users/sys_superadmin').set({
+          role: 'super-admin',
+          isSystemAdmin: true,
+          groupId: 'asso_a',
+          statutActuel: 'active',
+          onboardingCompleted: true
+        });
+        await db.doc('users/admin_a').set({
+          role: 'admin',
+          groupId: 'Asso_A',
+          statutActuel: 'active',
+          onboardingCompleted: true
+        });
+        await db.doc('users/mestre_a').set({
+          role: 'mestre',
+          groupId: 'asso_a',
+          statutActuel: 'active',
+          onboardingCompleted: true
+        });
+        await db.doc('users/tagged_a').set({
+          role: 'membre',
+          groupId: 'asso_a',
+          tags: ['Bureau', 'Trésorier', 'Logistique', 'CA', 'Agenda', 'Secrétariat', 'Modérateur', 'Vitrine'],
+          statutActuel: 'active',
+          onboardingCompleted: true
+        });
+        await db.doc('users/membre_a').set({
+          role: 'membre',
+          groupId: 'asso_a',
+          isNew: true,
+          isArchived: false,
+          paymentStatus: 'unpaid',
+          statutActuel: 'active',
+          onboardingCompleted: true,
+          tags: []
+        });
+        await db.doc('users/pending_a').set({
+          role: 'membre',
+          groupId: 'asso_a',
+          isNew: true,
+          status: 'pending',
+          statutActuel: 'pending',
+          onboardingCompleted: true,
+          tags: []
+        });
+        await db.doc('users/archived_a').set({
+          role: 'membre',
+          groupId: 'asso_a',
+          isArchived: true,
+          statutActuel: 'archived',
+          onboardingCompleted: true,
+          tags: []
+        });
+
+        await db.doc('users/admin_b').set({
+          role: 'admin',
+          groupId: 'asso_b',
+          statutActuel: 'active',
+          onboardingCompleted: true
+        });
+        await db.doc('users/membre_b').set({
+          role: 'membre',
+          groupId: 'asso_b',
+          statutActuel: 'active',
+          onboardingCompleted: true
+        });
+        await db.doc('users/solo_1').set({ role: 'visiteur', groupId: '' });
+        await db.doc('users/solo_2').set({ role: 'visiteur', groupId: '' });
+
+        // Données de l'association B
+        await db.doc('events/event_b').set({ groupId: 'asso_b', title: 'Répétition B', isPublic: false });
+        await db.doc('events/event_b/comments/c_1').set({ auteurId: 'membre_b', texte: 'Commentaire interne B' });
+        await db.doc('inventory/inv_b').set({ groupId: 'asso_b', nom: 'Alfaia B' });
+        await db.doc('transactions/tx_b').set({ groupId: 'asso_b', montant: 150 });
+        await db.doc('invoices/inv_doc_b').set({ groupId: 'asso_b', montant: 200 });
+        await db.doc('documents/doc_b').set({ groupId: 'asso_b', titre: 'PV CA B', isPublic: false });
+        await db.doc('forum/thread_b').set({ groupId: 'asso_b', authorId: 'membre_b', titre: 'Fil B' });
+        await db.doc('forum/thread_b/messages/m_1').set({ authorId: 'membre_b', content: 'Message enfant sans groupId' });
+        await db.doc('forum/thread_b/reponses/r_1').set({ authorId: 'membre_b', content: 'Réponse enfant sans groupId' });
+        await db.doc('announcements/ann_b').set({ groupId: 'asso_b', titre: 'Annonce B' });
+        await db.doc('campaigns/camp_b').set({ groupId: 'asso_b', titre: 'T-shirts B', status: 'open' });
+        await db.doc('campaignRequests/req_b').set({ groupId: 'asso_b', campaignId: 'camp_b', userId: 'membre_b' });
+        await db.doc('game_rooms/room_b').set({ groupId: 'asso_b', hostUid: 'membre_b', status: 'lobby' });
+        await db.doc('associations/asso_b/automation_rules/rule_1').set({ titre: 'Relance J-2', isActive: true });
+        await db.doc('associations/asso_b/private_settings/credentials').set({ helloAssoClientId: 'secret_b' });
+
+        // Sous-collections utilisateurs sans champ groupId sur l'enfant
+        await db.doc('users/membre_b/parcours/asso_b').set({ evaluations: { baque1: 5 } });
+        await db.doc('users/membre_b/spaced_repetition/asso_b').set({ box: 3 });
+        await db.doc('users/membre_b/certifications/cert_1').set({ level: 'confirmé' });
+        await db.doc('users/membre_b/aisance/train_1').set({ stagesCompleted: [1, 2] });
+        await db.doc('users/solo_2/parcours/solo').set({ evaluations: {} });
+
+        // Document orphelin sans champ groupId (anti fail-open)
+        await db.doc('events/orphan_no_group').set({ title: 'Orphelin sans groupId', isPublic: false });
+      });
+    });
+
+    it("1. Non-élévation d'un role: 'admin' de l'asso A sur l'asso B (Firestore & Storage) et confinement au groupId", async () => {
+      await testEnv.withSecurityRulesDisabled(async (context) => {
+        const db = context.firestore();
+        await db.doc('events/event_a').set({ groupId: 'asso_a', title: 'Répétition A' });
+        const st = context.storage();
+        await st.ref('documents/asso_b/secret_b.pdf').putString('pdf-b');
+        await st.ref('transactions/asso_b/banque_b.pdf').putString('tx-b');
+        await st.ref('documents/asso_a/interne_a.pdf').putString('pdf-a');
+      });
+
+      const adminADb = testEnv.authenticatedContext('admin_a', { role: 'admin', groupId: 'asso_a' }).firestore();
+      const adminASt = testEnv.authenticatedContext('admin_a', { role: 'admin', groupId: 'asso_a' }).storage();
+      const superAdminDb = testEnv.authenticatedContext('sys_superadmin').firestore();
+
+      // Admin A autorisé sur Asso A (insensible à la casse Asso_A vs asso_a)
+      await assertSucceeds(adminADb.doc('events/event_a').get());
+      await assertSucceeds(adminADb.doc('events/event_a').update({ title: 'Répétition A modifiée' }));
+      await assertSucceeds(adminADb.doc('associations/asso_a').update({ nom: 'Asso A Officielle' }));
+      await assertSucceeds(adminASt.ref('documents/asso_a/interne_a.pdf').getDownloadURL());
+      await assertSucceeds(adminASt.ref('documents/asso_a/interne_a.pdf').delete());
+
+      // Admin A strictement rejeté sur Asso B (Firestore + Storage) et sur les réglages globaux plateforme
+      await assertFails(adminADb.doc('users/membre_b').get());
+      await assertFails(adminADb.doc('users/membre_b').update({ role: 'admin' }));
+      await assertFails(adminADb.doc('events/event_b').get());
+      await assertFails(adminADb.doc('transactions/tx_b').get());
+      await assertFails(adminADb.doc('documents/doc_b').get());
+      await assertFails(adminADb.doc('associations/asso_b').update({ nom: 'Piratage B' }));
+      await assertFails(adminADb.doc('associations/asso_b/private_settings/credentials').get());
+      await assertFails(adminADb.doc('settings/hub_display').set({ showPricing: false }));
+      await assertFails(adminADb.doc('premium_packs/pack_1').set({ title: 'Pack Faux', price: 0 }));
+      await assertFails(adminASt.ref('documents/asso_b/secret_b.pdf').getDownloadURL());
+      await assertFails(adminASt.ref('documents/asso_b/secret_b.pdf').delete());
+      await assertFails(adminASt.ref('transactions/asso_b/banque_b.pdf').getDownloadURL());
+
+      // Admin A ne peut pas s'auto-promouvoir Super-Admin plateforme
+      await assertFails(adminADb.doc('users/admin_a').update({ isSystemAdmin: true }));
+      await assertFails(adminADb.doc('users/admin_a').update({ role: 'super-admin' }));
+
+      // Le vrai Super-Admin plateforme conserve son accès cross-tenant
+      await assertSucceeds(superAdminDb.doc('events/event_b').get());
+      await assertSucceeds(superAdminDb.doc('documents/doc_b').get());
+    });
+
+    it('2. Rejet cross-tenant des porteurs de badges (Bureau, Trésorier, Logistique, CA, Modérateur) de Asso A sur Asso B', async () => {
+      await testEnv.withSecurityRulesDisabled(async (context) => {
+        const db = context.firestore();
+        await db.doc('inventory/inv_a').set({ groupId: 'asso_a', nom: 'Alfaia A' });
+        await db.doc('transactions/tx_a').set({ groupId: 'asso_a', montant: 90 });
+      });
+
+      const taggedADb = testEnv.authenticatedContext('tagged_a').firestore();
+
+      // Autorisé dans sa propre association (asso_a)
+      await assertSucceeds(taggedADb.doc('inventory/inv_a').update({ nom: 'Alfaia A Révisée' }));
+      await assertSucceeds(taggedADb.doc('transactions/tx_a').get());
+
+      // Rejeté sur toutes les collections de l'association B malgré ses badges
+      await assertFails(taggedADb.doc('events/event_b').update({ title: 'Sabotage Agenda B' }));
+      await assertFails(taggedADb.doc('events/event_b').delete());
+      await assertFails(taggedADb.doc('inventory/inv_b').get());
+      await assertFails(taggedADb.doc('inventory/inv_b').update({ nom: 'Vol Alfaia B' }));
+      await assertFails(taggedADb.doc('transactions/tx_b').get());
+      await assertFails(taggedADb.doc('transactions/tx_forged_b').set({ groupId: 'asso_b', montant: 9999 }));
+      await assertFails(taggedADb.doc('invoices/inv_doc_b').update({ montant: 0 }));
+      await assertFails(taggedADb.doc('documents/doc_b').get());
+      await assertFails(taggedADb.doc('documents/doc_b').delete());
+      await assertFails(taggedADb.doc('forum/thread_b').get());
+      await assertFails(taggedADb.doc('forum/thread_b').delete());
+      await assertFails(taggedADb.doc('campaigns/camp_b').get());
+      await assertFails(taggedADb.doc('campaignRequests/req_b').get());
+      await assertFails(taggedADb.doc('associations/asso_b').update({ nom: 'Vitrine Piratée' }));
+    });
+
+    it("3. Blocage de l'auto-attribution de privilèges sur /users/{uid} (tags, isNew, isArchived, paymentStatus, statutActuel...) tout en préservant fcmTokens", async () => {
+      const membreADb = testEnv.authenticatedContext('membre_a').firestore();
+      const pendingADb = testEnv.authenticatedContext('pending_a').firestore();
+      const archivedADb = testEnv.authenticatedContext('archived_a').firestore();
+
+      // Tentatives d'auto-élévation sur update refusées
+      await assertFails(membreADb.doc('users/membre_a').update({ tags: ['Bureau', 'Trésorier'] }));
+      await assertFails(membreADb.doc('users/membre_a').update({ isNew: false }));
+      await assertFails(membreADb.doc('users/membre_a').update({ paymentStatus: 'paid' }));
+      await assertFails(membreADb.doc('users/membre_a').update({ cotisationAjour: true }));
+      await assertFails(membreADb.doc('users/membre_a').update({ isCotisationExoneree: true }));
+      await assertFails(membreADb.doc('users/membre_a').update({ role: 'admin' }));
+      await assertFails(membreADb.doc('users/membre_a').update({ roleOfficiel: 'president' }));
+      await assertFails(membreADb.doc('users/membre_a').update({ isSystemAdmin: true }));
+      await assertFails(membreADb.doc('users/membre_a').update({ canViewAll: true }));
+      await assertFails(membreADb.doc('users/membre_a').update({ adhesionBase: true }));
+      await assertFails(membreADb.doc('users/membre_a').update({ selectedOptions: ['Danse'] }));
+      await assertFails(membreADb.doc('users/membre_a').update({ groupId: 'asso_b' }));
+
+      // Sas pending : impossible de s'auto-valider ; Archivé : impossible de se désarchiver
+      await assertFails(pendingADb.doc('users/pending_a').update({ statutActuel: 'active' }));
+      await assertFails(pendingADb.doc('users/pending_a').update({ status: 'active' }));
+      await assertFails(pendingADb.doc('users/pending_a').update({ isNew: false }));
+      await assertFails(archivedADb.doc('users/archived_a').update({ isArchived: false }));
+      await assertFails(archivedADb.doc('users/archived_a').update({ statutActuel: 'active' }));
+
+      // Tentatives d'auto-élévation sur create refusées
+      const hackerCreateDb = testEnv.authenticatedContext('new_hacker', { email: 'h@example.com' }).firestore();
+      await assertFails(hackerCreateDb.doc('users/new_hacker').set({ role: 'membre', isSystemAdmin: true }));
+      await assertFails(hackerCreateDb.doc('users/new_hacker').set({ role: 'admin' }));
+      await assertFails(hackerCreateDb.doc('users/new_hacker').set({ role: 'membre', tags: ['CA'] }));
+      await assertFails(hackerCreateDb.doc('users/new_hacker').set({ role: 'membre', paymentStatus: 'paid' }));
+      await assertFails(hackerCreateDb.doc('users/new_hacker').set({ role: 'membre', cotisationAjour: true }));
+
+      // Mises à jour légitimes de fcmTokens, préférences personnelles et profil enfant dépendant préservées
+      await assertSucceeds(membreADb.doc('users/membre_a').update({
+        fcmTokens: ['fcm_token_device_1', 'fcm_token_device_2'],
+        pushOptInContract: true,
+        surnom: 'Zumbi'
+      }));
+      await assertSucceeds(membreADb.doc('users/membre_a').set({
+        fcmTokens: ['fcm_token_device_1']
+      }, { merge: true }));
+
+      await assertSucceeds(membreADb.doc('users/child_dep_a').set({
+        groupId: 'asso_a',
+        role: 'membre',
+        isDependent: true,
+        managedBy: 'membre_a',
+        prenom: 'Tiago',
+        tags: []
+      }));
+      await assertSucceeds(membreADb.doc('users/child_dep_a').update({ prenom: 'Tiago Silva' }));
+      await assertFails(membreADb.doc('users/child_dep_a').update({ tags: ['Bureau'] }));
+    });
+
+    it('4. Protocole /qr_sessions : blocage absolu de list, autorisation du get unitaire à forte entropie et protection du customToken', async () => {
+      const sessionUuid = '550e8400-e29b-41d4-a716-446655440000';
+      const unauthDb = testEnv.unauthenticatedContext().firestore();
+      const attackerAuthDb = testEnv.authenticatedContext('membre_a').firestore();
+      const approverAuthDb = testEnv.authenticatedContext('membre_b').firestore();
+
+      // Création légitime d'une session QR en attente par le navigateur PC non authentifié
+      await assertSucceeds(unauthDb.doc(`qr_sessions/${sessionUuid}`).set({
+        status: 'pending',
+        createdAt: new Date(),
+        expiresAt: Date.now() + 300000
+      }));
+
+      // Refus d'un sessionId court ou d'une injection directe de customToken à la création
+      await assertFails(unauthDb.doc('qr_sessions/short123').set({
+        status: 'pending',
+        createdAt: new Date(),
+        expiresAt: Date.now() + 300000
+      }));
+      await assertFails(unauthDb.doc('qr_sessions/660e8400-e29b-41d4-a716-446655440000').set({
+        status: 'approved',
+        customToken: 'forged_token',
+        createdAt: new Date(),
+        expiresAt: Date.now() + 300000
+      }));
+
+      // Simulation de l'approbation par la Cloud Function Admin SDK
+      await testEnv.withSecurityRulesDisabled(async (context) => {
+        await context.firestore().doc(`qr_sessions/${sessionUuid}`).update({
+          status: 'approved',
+          customToken: 'secret_custom_jwt_token',
+          approvedBy: 'membre_b'
+        });
+      });
+
+      // Listage global strictement interdit (anonyme ET authentifié)
+      await assertFails(unauthDb.collection('qr_sessions').get());
+      await assertFails(attackerAuthDb.collection('qr_sessions').get());
+
+      // Lecture unitaire (get) autorisée uniquement par connaissance directe du sessionId >= 16 caractères
+      await assertSucceeds(unauthDb.doc(`qr_sessions/${sessionUuid}`).get());
+      await assertFails(unauthDb.doc(`qr_sessions/${sessionUuid}`).update({ status: 'pending' }));
+
+      // Suppression réservée à l'utilisateur approuvé (approvedBy) après signInWithCustomToken
+      await assertFails(attackerAuthDb.doc(`qr_sessions/${sessionUuid}`).delete());
+      await assertSucceeds(approverAuthDb.doc(`qr_sessions/${sessionUuid}`).delete());
+    });
+
+    it('5. Isolation des sous-collections sans champ groupId sur le document enfant et fin du fail-open sur documents orphelins', async () => {
+      const adminADb = testEnv.authenticatedContext('admin_a').firestore();
+      const mestreADb = testEnv.authenticatedContext('mestre_a').firestore();
+      const adminBDb = testEnv.authenticatedContext('admin_b').firestore();
+      const membreBDb = testEnv.authenticatedContext('membre_b').firestore();
+      const solo1Db = testEnv.authenticatedContext('solo_1').firestore();
+
+      // Document racine sans champ groupId : plus de fail-open pour un admin/mestre
+      await assertFails(adminADb.doc('events/orphan_no_group').get());
+      await assertFails(mestreADb.doc('events/orphan_no_group').update({ title: 'Prise de contrôle' }));
+
+      // Sous-collections de /users/membre_b : refusées à Admin/Mestre A et à Solo 1, autorisées à Membre B et Admin B
+      for (const subPath of [
+        'users/membre_b/parcours/asso_b',
+        'users/membre_b/spaced_repetition/asso_b',
+        'users/membre_b/certifications/cert_1',
+        'users/membre_b/aisance/train_1'
+      ]) {
+        await assertFails(adminADb.doc(subPath).get());
+        await assertFails(mestreADb.doc(subPath).set({ hacked: true }, { merge: true }));
+        await assertSucceeds(membreBDb.doc(subPath).get());
+        await assertSucceeds(adminBDb.doc(subPath).get());
+      }
+      // Deux utilisateurs solo sans groupId ('' == '') restent parfaitement isolés
+      await assertFails(solo1Db.doc('users/solo_2/parcours/solo').get());
+
+      // /associations/asso_b/automation_rules : refusé en lecture/écriture à Admin A, autorisé à Admin B / Membre B
+      await assertFails(adminADb.doc('associations/asso_b/automation_rules/rule_1').get());
+      await assertFails(adminADb.doc('associations/asso_b/automation_rules/rule_1').update({ isActive: false }));
+      await assertSucceeds(membreBDb.doc('associations/asso_b/automation_rules/rule_1').get());
+      await assertSucceeds(adminBDb.doc('associations/asso_b/automation_rules/rule_1').update({ isActive: false }));
+
+      // /forum/thread_b/messages, /reponses et /events/event_b/comments : rattachés au groupId du parent
+      await assertFails(adminADb.doc('forum/thread_b/messages/m_1').get());
+      await assertFails(adminADb.doc('forum/thread_b/reponses/r_1').get());
+      await assertFails(adminADb.doc('events/event_b/comments/c_1').get());
+      await assertFails(adminADb.doc('events/event_b/comments/c_forged').set({ auteurId: 'admin_a', texte: 'Intrusion' }));
+      await assertSucceeds(membreBDb.doc('forum/thread_b/messages/m_1').get());
+      await assertSucceeds(membreBDb.doc('events/event_b/comments/c_1').get());
+    });
+
+    it('6. Cloisonnement des collections associatives/artistiques, /settings unifié, anti-spam notifications et propriété /hub_reviews', async () => {
+      await testEnv.withSecurityRulesDisabled(async (context) => {
+        const db = context.firestore();
+        await db.doc('settings/gamification').set({ create_sequence: 10 });
+        await db.doc('choreographies/choreo_b_priv').set({ tenantId: 'asso_b', title: 'Choré Privée B', isPublished: true, isPublic: false });
+        await db.doc('choreographies/choreo_pub').set({ tenantId: 'asso_b', title: 'Choré Terreiro', isPublic: true });
+        await db.doc('audio_masters/master_b').set({ tenantId: 'asso_b', nom: 'Master B' });
+        await db.doc('audio_masters/master_default').set({ tenantId: 'default', nom: 'Master Démo' });
+        await db.doc('hub_reviews/rev_a').set({ authorId: 'membre_a', comment: 'Top', rating: 5, status: 'pending' });
+      });
+
+      const unauthDb = testEnv.unauthenticatedContext().firestore();
+      const membreADb = testEnv.authenticatedContext('membre_a').firestore();
+      const adminADb = testEnv.authenticatedContext('admin_a').firestore();
+      const membreBDb = testEnv.authenticatedContext('membre_b').firestore();
+
+      // /settings : gamification protégé contre la lecture anonyme et toute écriture non Super-Admin
+      await assertFails(unauthDb.doc('settings/gamification').get());
+      await assertSucceeds(membreADb.doc('settings/gamification').get());
+      await assertFails(adminADb.doc('settings/gamification').set({ create_sequence: 9999 }));
+
+      // Collections associatives & artistiques : isolement inter-tenant + préservation public/default
+      await assertFails(membreADb.doc('announcements/ann_b').get());
+      await assertFails(membreADb.doc('game_rooms/room_b').get());
+      await assertFails(membreADb.doc('choreographies/choreo_b_priv').get());
+      await assertFails(adminADb.doc('choreographies/choreo_b_priv').update({ title: 'Hijack', tenantId: 'asso_a' }));
+      await assertFails(membreADb.doc('audio_masters/master_b').get());
+
+      await assertSucceeds(unauthDb.doc('choreographies/choreo_pub').get());
+      await assertSucceeds(membreBDb.doc('choreographies/choreo_b_priv').get());
+      await assertSucceeds(membreADb.doc('audio_masters/master_default').get());
+
+      // Anti-spam notifications : interdiction d'injecter vers asso_b
+      await assertFails(membreADb.doc('notifications_queue/spam_b').set({ groupId: 'asso_b', title: 'Spam' }));
+      await assertFails(membreADb.doc('users/membre_b/in_app_notifications/spam_inapp').set({ groupId: 'asso_a', title: 'Spam Cross-User' }));
+      await assertSucceeds(membreADb.doc('notifications_queue/legit_a').set({ groupId: 'asso_a', title: 'Info A' }));
+      await assertSucceeds(membreADb.doc('users/admin_a/in_app_notifications/legit_inapp').set({ groupId: 'asso_a', title: 'Vœux A' }));
+
+      // /hub_reviews : seul l'auteur (ou Super-Admin) peut modifier/supprimer son avis, sans s'auto-publier
+      await assertFails(membreBDb.doc('hub_reviews/rev_a').update({ comment: 'Falsifié' }));
+      await assertFails(membreBDb.doc('hub_reviews/rev_a').delete());
+      await assertFails(membreADb.doc('hub_reviews/rev_a').update({ status: 'published' }));
+      await assertSucceeds(membreADb.doc('hub_reviews/rev_a').update({ comment: 'Très bon outil !' }));
+      await assertSucceeds(membreADb.doc('hub_reviews/rev_a').delete());
+    });
+
+    it('7. Durcissement Storage (signatures privées, anti-delete membre, avatars inter-groupes, dossiers médias <= 2 appels Firestore)', async () => {
+      await testEnv.withSecurityRulesDisabled(async (context) => {
+        const st = context.storage();
+        await st.ref('associations/asso_a/signatures/sig_pres.png').putString('sig', 'raw', { contentType: 'image/png' });
+        await st.ref('associations/asso_a/expenses/membre_a/frais_1.pdf').putString('pdf');
+        await st.ref('transactions/asso_a/tx_1.pdf').putString('pdf');
+        await st.ref('orders/asso_a/cmd_1.pdf').putString('pdf');
+        await st.ref('documents/asso_a/varal_officiel.pdf').putString('pdf');
+        await st.ref('documents/asso_a/sequencer/rythme_1.json').putString('{}');
+        await st.ref('documents/global/sequencer/catalogue_global.json').putString('{}');
+        await st.ref('avatars/membre_b/avatar.jpg').putString('jpg', 'raw', { contentType: 'image/jpeg' });
+        await st.ref('avatars/membre_a/avatar.jpg').putString('jpg', 'raw', { contentType: 'image/jpeg' });
+        await st.ref('sinais/mestre_a/sig_1.png').putString('png', 'raw', { contentType: 'image/png' });
+        await st.ref('videos/capture_1.webm').putString('vid', 'raw', { contentType: 'video/webm' });
+      });
+
+      const unauthSt = testEnv.unauthenticatedContext().storage();
+      const membreASt = testEnv.authenticatedContext('membre_a').storage();
+      const taggedASt = testEnv.authenticatedContext('tagged_a').storage();
+      const mestreASt = testEnv.authenticatedContext('mestre_a', { role: 'mestre', groupId: 'asso_a' }).storage();
+      const membreBSt = testEnv.authenticatedContext('membre_b').storage();
+
+      // 1. Signatures officielles : exclues de la lecture publique et cross-tenant, réservées au groupe (écriture/delete admin/trésorier)
+      await assertFails(unauthSt.ref('associations/asso_a/signatures/sig_pres.png').getDownloadURL());
+      await assertFails(membreBSt.ref('associations/asso_a/signatures/sig_pres.png').getDownloadURL());
+      await assertSucceeds(membreASt.ref('associations/asso_a/signatures/sig_pres.png').getDownloadURL());
+      await assertFails(membreASt.ref('associations/asso_a/signatures/forged.png').putString('img', 'raw', { contentType: 'image/png' }));
+      await assertFails(membreASt.ref('associations/asso_a/signatures/sig_pres.png').delete());
+      await assertSucceeds(taggedASt.ref('associations/asso_a/signatures/sig_tres.png').putString('img', 'raw', { contentType: 'image/png' }));
+
+      // 2. Anti-suppression & anti-écriture abusive par un simple membre, tout en préservant ses dépôts légitimes et sequencer/**
+      await assertSucceeds(membreASt.ref('associations/asso_a/expenses/membre_a/frais_2.pdf').putString('pdf'));
+      await assertFails(membreASt.ref('associations/asso_a/expenses/autre_uid/frais_spoof.pdf').putString('pdf'));
+      await assertFails(membreASt.ref('associations/asso_a/expenses/membre_a/frais_1.pdf').delete());
+      await assertFails(membreASt.ref('transactions/asso_a/tx_1.pdf').delete());
+      await assertFails(membreASt.ref('transactions/asso_a/tx_spoof.pdf').putString('pdf'));
+      await assertFails(membreASt.ref('orders/asso_a/cmd_1.pdf').delete());
+      await assertFails(membreASt.ref('documents/asso_a/varal_officiel.pdf').delete());
+      await assertSucceeds(membreASt.ref('documents/asso_a/sequencer/rythme_1.json').getDownloadURL());
+      await assertSucceeds(membreBSt.ref('documents/global/sequencer/catalogue_global.json').getDownloadURL());
+      await assertSucceeds(taggedASt.ref('transactions/asso_a/tx_1.pdf').delete());
+
+      // 3. Avatars : Mestre A ne peut ni écraser ni supprimer l'avatar de Membre B (autre groupId), mais peut gérer Asso A
+      await assertFails(mestreASt.ref('avatars/membre_b/avatar.jpg').putString('hack', 'raw', { contentType: 'image/jpeg' }));
+      await assertFails(mestreASt.ref('avatars/membre_b/avatar.jpg').delete());
+      await assertSucceeds(mestreASt.ref('avatars/membre_a/avatar.jpg').delete());
+
+      // 4. Médias : /sinais verrouillé sur ownerUid, /videos interdit en delete/update sauvages par simple membre
+      await assertFails(membreBSt.ref('sinais/mestre_a/sig_1.png').delete());
+      await assertSucceeds(mestreASt.ref('sinais/mestre_a/sig_1.png').delete());
+      await assertFails(membreASt.ref('videos/capture_1.webm').delete());
+      await assertFails(membreASt.ref('videos/capture_1.webm').putString('overwrite', 'raw', { contentType: 'video/webm' }));
+    });
+  });
+
+  describe('Lot 2 / Palier 2C — Ponts Gouvernance (CA), CRM Diffusion, Comptes-Rendus & Fermeture /reunions', () => {
+    beforeEach(async () => {
+      await testEnv.withSecurityRulesDisabled(async (context) => {
+        const db = context.firestore();
+        await db.doc('associations/asso_a').set({ nom: 'Asso A', groupId: 'asso_a' });
+
+        // Super-Admin plateforme
+        await db.doc('users/sys_admin_2c').set({
+          role: 'super-admin',
+          isSystemAdmin: true,
+          groupId: 'asso_a',
+          statutActuel: 'active',
+          onboardingCompleted: true
+        });
+
+        // Exécutif du groupe (Présidente / Bureau)
+        await db.doc('users/presidente_a').set({
+          role: 'membre',
+          roleOfficiel: 'presidente',
+          tags: ['Bureau', 'Présidente'],
+          groupId: 'asso_a',
+          statutActuel: 'active',
+          onboardingCompleted: true
+        });
+
+        // Membre CA pur (sans Trésorier ni Diffusion ni Bureau)
+        await db.doc('users/ca_pur_a').set({
+          role: 'membre',
+          tags: ['CA'],
+          groupId: 'asso_a',
+          statutActuel: 'active',
+          onboardingCompleted: true
+        });
+
+        // Pôles métiers dédiés purs (sans Bureau)
+        await db.doc('users/tresorier_pur_a').set({
+          role: 'membre',
+          tags: ['Trésorier'],
+          groupId: 'asso_a',
+          statutActuel: 'active',
+          onboardingCompleted: true
+        });
+        await db.doc('users/diffusion_pur_a').set({
+          role: 'membre',
+          tags: ['Programmation'],
+          groupId: 'asso_a',
+          statutActuel: 'active',
+          onboardingCompleted: true
+        });
+        await db.doc('users/secretaire_pur_a').set({
+          role: 'membre',
+          tags: ['Secrétaire'],
+          groupId: 'asso_a',
+          statutActuel: 'active',
+          onboardingCompleted: true
+        });
+        await db.doc('users/logistique_pur_a').set({
+          role: 'membre',
+          tags: ['Logistique'],
+          groupId: 'asso_a',
+          statutActuel: 'active',
+          onboardingCompleted: true
+        });
+
+        // Membres standards sans badge (dont rédacteur et validateur délégués)
+        await db.doc('users/membre_std_a').set({
+          role: 'membre',
+          tags: [],
+          groupId: 'asso_a',
+          statutActuel: 'active',
+          onboardingCompleted: true
+        });
+        await db.doc('users/redacteur_delegue_a').set({
+          role: 'membre',
+          tags: [],
+          groupId: 'asso_a',
+          statutActuel: 'active',
+          onboardingCompleted: true
+        });
+        await db.doc('users/validateur_delegue_a').set({
+          role: 'membre',
+          tags: [],
+          groupId: 'asso_a',
+          statutActuel: 'active',
+          onboardingCompleted: true
+        });
+        await db.doc('users/ca_other_asso').set({
+          role: 'membre',
+          tags: ['CA'],
+          groupId: 'asso_b',
+          statutActuel: 'active',
+          onboardingCompleted: true
+        });
+
+        // Documents métiers existants sur asso_a
+        await db.doc('transactions/tx_a_1').set({
+          groupId: 'asso_a',
+          type: 'recette',
+          montant: 250,
+          libelle: 'Cachet festival'
+        });
+        await db.doc('invoices/inv_a_1').set({
+          groupId: 'asso_a',
+          type: 'facture',
+          numero: 'FAC-2026-001',
+          montantTTC: 500,
+          statut: 'en_attente'
+        });
+        await db.doc('expense_claims/claim_other_a').set({
+          groupId: 'asso_a',
+          userId: 'membre_std_a',
+          montant: 45,
+          motif: 'Peaux alfaia',
+          status: 'pending'
+        });
+        await db.doc('gigs_pipeline/gig_a_1').set({
+          groupId: 'asso_a',
+          eventName: 'Carnaval de Rue',
+          organizer: 'Mairie',
+          status: '1_demande'
+        });
+        await db.doc('associations/asso_a/contacts_diffusion/contact_1').set({
+          nom_structure: 'Festival des Suds',
+          nom_contact: 'Claire',
+          email: 'prog@festival.org',
+          type: 'Festival'
+        });
+        await db.doc('inventory/item_a_1').set({
+          groupId: 'asso_a',
+          nom: 'Gonguê 1'
+        });
+      });
+    });
+
+    it('1. Badge CA pur : lecture consultative autorisée (get & list) mais écriture/suppression refusée en Trésorerie et Diffusion', async () => {
+      const caDb = testEnv.authenticatedContext('ca_pur_a').firestore();
+      const caOtherDb = testEnv.authenticatedContext('ca_other_asso').firestore();
+      const tresorierDb = testEnv.authenticatedContext('tresorier_pur_a').firestore();
+      const diffusionDb = testEnv.authenticatedContext('diffusion_pur_a').firestore();
+      const logistiqueDb = testEnv.authenticatedContext('logistique_pur_a').firestore();
+      const secretaireDb = testEnv.authenticatedContext('secretaire_pur_a').firestore();
+
+      // A. Lecture autorisée pour CA pur sur son groupe (ponts ca-finances, ca-prestations & bilans AG useAgReportsData)
+      await assertSucceeds(caDb.doc('transactions/tx_a_1').get());
+      await assertSucceeds(caDb.collection('transactions').where('groupId', '==', 'asso_a').get());
+      await assertSucceeds(caDb.doc('invoices/inv_a_1').get());
+      await assertSucceeds(caDb.collection('invoices').where('groupId', '==', 'asso_a').get());
+      await assertSucceeds(caDb.doc('expense_claims/claim_other_a').get());
+      await assertSucceeds(caDb.collection('expense_claims').where('groupId', '==', 'asso_a').get());
+      await assertSucceeds(caDb.doc('gigs_pipeline/gig_a_1').get());
+      await assertSucceeds(caDb.collection('gigs_pipeline').where('groupId', '==', 'asso_a').get());
+      await assertSucceeds(caDb.doc('associations/asso_a/contacts_diffusion/contact_1').get());
+      await assertSucceeds(caDb.collection('associations/asso_a/contacts_diffusion').get());
+
+      // Cloisonnement multi-tenant : un membre CA d'une autre association reste refusé en lecture
+      await assertFails(caOtherDb.doc('transactions/tx_a_1').get());
+      await assertFails(caOtherDb.doc('associations/asso_a/contacts_diffusion/contact_1').get());
+
+      // B. Écriture & suppression strictement refusées au badge CA pur en Trésorerie
+      await assertFails(caDb.doc('transactions/tx_new').set({ groupId: 'asso_a', montant: 100, libelle: 'Test CA' }));
+      await assertFails(caDb.doc('transactions/tx_a_1').update({ montant: 9999 }));
+      await assertFails(caDb.doc('transactions/tx_a_1').delete());
+
+      await assertFails(caDb.doc('invoices/inv_new').set({ groupId: 'asso_a', numero: 'FAC-2026-099', montantTTC: 300 }));
+      await assertFails(caDb.doc('invoices/inv_a_1').update({ statut: 'paye' }));
+      await assertFails(caDb.doc('invoices/inv_a_1').delete());
+
+      await assertFails(caDb.doc('expense_claims/claim_forged').set({
+        groupId: 'asso_a',
+        userId: 'membre_std_a',
+        montant: 80,
+        status: 'pending'
+      }));
+      await assertFails(caDb.doc('expense_claims/claim_other_a').update({ status: 'approved' }));
+      await assertFails(caDb.doc('expense_claims/claim_other_a').delete());
+
+      // Le membre CA conserve toutefois le droit de déposer sa propre note de frais personnelle comme tout adhérent
+      await assertSucceeds(caDb.doc('expense_claims/claim_self_ca').set({
+        groupId: 'asso_a',
+        userId: 'ca_pur_a',
+        montant: 22,
+        motif: 'Déplacement réunion',
+        status: 'pending'
+      }));
+      await assertFails(caDb.doc('expense_claims/claim_self_ca').update({ status: 'approved' }));
+
+      // C. Écriture & suppression strictement refusées au badge CA pur en Diffusion & CRM
+      await assertFails(caDb.doc('gigs_pipeline/gig_new').set({ groupId: 'asso_a', eventName: 'Date illégale' }));
+      await assertFails(caDb.doc('gigs_pipeline/gig_a_1').update({ status: '4_valide' }));
+      await assertFails(caDb.doc('gigs_pipeline/gig_a_1').delete());
+
+      await assertFails(caDb.doc('associations/asso_a/contacts_diffusion/contact_new').set({ nom_structure: 'Mairie X' }));
+      await assertFails(caDb.doc('associations/asso_a/contacts_diffusion/contact_1').update({ email: 'pirate@test.org' }));
+      await assertFails(caDb.doc('associations/asso_a/contacts_diffusion/contact_1').delete());
+
+      // D. Non-escalade inter-pôles & non-régression des pôles dédiés (Trésorier, Diffusion, Logistique, Secrétaire, CA)
+      await assertSucceeds(tresorierDb.doc('transactions/tx_a_1').update({ montant: 275 }));
+      await assertSucceeds(tresorierDb.doc('invoices/inv_a_1').update({ statut: 'paye' }));
+      await assertSucceeds(tresorierDb.doc('expense_claims/claim_other_a').update({ status: 'approved' }));
+      await assertFails(tresorierDb.doc('gigs_pipeline/gig_a_1').update({ status: '4_valide' }));
+      await assertFails(tresorierDb.doc('associations/asso_a/contacts_diffusion/contact_1').delete());
+
+      await assertSucceeds(diffusionDb.doc('gigs_pipeline/gig_a_1').update({ status: '2_option' }));
+      await assertSucceeds(diffusionDb.doc('associations/asso_a/contacts_diffusion/contact_2').set({ nom_structure: 'Scène Nationale' }));
+      await assertFails(diffusionDb.doc('transactions/tx_a_1').update({ montant: 1 }));
+
+      await assertSucceeds(logistiqueDb.doc('inventory/item_a_1').update({ nom: 'Gonguê 1 Restauré' }));
+      await assertFails(logistiqueDb.doc('transactions/tx_a_1').get());
+      await assertFails(logistiqueDb.doc('transactions/tx_a_1').delete());
+      await assertFails(logistiqueDb.doc('gigs_pipeline/gig_a_1').delete());
+      await assertFails(logistiqueDb.doc('associations/asso_a/contacts_diffusion/contact_1').get());
+
+      await assertSucceeds(secretaireDb.collection('transactions').where('groupId', '==', 'asso_a').get());
+      await assertFails(secretaireDb.doc('transactions/tx_a_1').delete());
+      await assertSucceeds(secretaireDb.doc('events/ev_sec_1').set({ groupId: 'asso_a', type: 'repetition', titre: 'Répétition' }));
+      await assertSucceeds(secretaireDb.doc('documents/doc_sec_1').set({ groupId: 'asso_a', titre: 'Statuts', isPublic: false }));
+
+      // Non-régression CA sur ses propres réunions (/events de type 'reunion') et CR (/documents de type 'report')
+      await assertSucceeds(caDb.doc('events/reunion_ca_1').set({
+        groupId: 'asso_a',
+        type: 'reunion',
+        titre: 'Réunion CA Mensuelle',
+        reunionPrivacyMode: 'transparent'
+      }));
+      await assertSucceeds(caDb.doc('events/reunion_ca_1').update({ reunionPrivacyMode: 'huis_clos' }));
+      await assertSucceeds(caDb.doc('documents/cr_ca_1').set({
+        groupId: 'asso_a',
+        type: 'report',
+        categorie: 'ComptesRendus',
+        titre: 'CR CA',
+        isPublic: false
+      }));
+      await assertFails(caDb.doc('events/ev_non_reunion').set({
+        groupId: 'asso_a',
+        type: 'prestation',
+        titre: 'Prestation hors CA'
+      }));
+    });
+
+    it('2. Simple membre sans badge : refusé en lecture et écriture sur contacts_diffusion CRM (et transactions)', async () => {
+      const membreDb = testEnv.authenticatedContext('membre_std_a').firestore();
+
+      await assertFails(membreDb.doc('associations/asso_a/contacts_diffusion/contact_1').get());
+      await assertFails(membreDb.collection('associations/asso_a/contacts_diffusion').get());
+      await assertFails(membreDb.doc('associations/asso_a/contacts_diffusion/contact_hack').set({ nom_structure: 'Intrusion' }));
+      await assertFails(membreDb.doc('associations/asso_a/contacts_diffusion/contact_1').update({ notes: 'Modifié' }));
+      await assertFails(membreDb.doc('associations/asso_a/contacts_diffusion/contact_1').delete());
+
+      await assertFails(membreDb.doc('transactions/tx_a_1').get());
+      await assertFails(membreDb.collection('transactions').where('groupId', '==', 'asso_a').get());
+    });
+
+    it("3. Protection serveur des Comptes-Rendus (/documents) : blocage lecture anonyme (get & list) même si visibility == 'public', préservation list Varal membres et verrouillage écriture", async () => {
+      await testEnv.withSecurityRulesDisabled(async (context) => {
+        const db = context.firestore();
+        // Ancien CR avec visibility: 'public' résiduel
+        await db.doc('documents/legacy_public_report').set({
+          groupId: 'asso_a',
+          titre: 'CR AG 2024',
+          type: 'report',
+          categorie: 'ComptesRendus',
+          visibility: 'public',
+          isPublic: false
+        });
+        // Ancien CR avec categorie 'ComptesRendus' sur groupe démo
+        await db.doc('documents/legacy_cat_report').set({
+          groupId: 'demo',
+          titre: 'CR Bureau',
+          categorie: 'ComptesRendus',
+          visibility: 'public'
+        });
+        // CR huis clos interne
+        await db.doc('documents/restricted_huis_clos_report').set({
+          groupId: 'asso_a',
+          titre: 'CR Bureau Huis Clos',
+          type: 'report',
+          categorie: 'ComptesRendus',
+          visibility: 'restricted',
+          reunionPrivacyMode: 'huis_clos',
+          isPublic: false
+        });
+        // Document vitrine public légitime (hors compte-rendu)
+        await db.doc('documents/showcase_press_kit').set({
+          groupId: 'asso_a',
+          titre: 'Dossier de Presse Officiel',
+          type: 'pdf',
+          categorie: 'Communication',
+          showInVitrine: true,
+          visibility: 'public',
+          isPublic: true
+        });
+      });
+
+      const unauthDb = testEnv.unauthenticatedContext().firestore();
+      const otherGroupCaDb = testEnv.authenticatedContext('ca_other_asso').firestore();
+      const membreDb = testEnv.authenticatedContext('membre_std_a').firestore();
+
+      // Visiteur non authentifié : refusé en get ET en list sur les CR, même avec visibility == 'public' ou groupId == 'demo'
+      await assertFails(unauthDb.doc('documents/legacy_public_report').get());
+      await assertFails(unauthDb.doc('documents/legacy_cat_report').get());
+      await assertFails(unauthDb.doc('documents/restricted_huis_clos_report').get());
+      await assertFails(unauthDb.collection('documents').where('type', '==', 'report').get());
+      await assertFails(unauthDb.collection('documents').where('visibility', '==', 'public').get());
+      await assertFails(unauthDb.collection('documents').where('groupId', '==', 'asso_a').get());
+
+      // Le document vitrine légitime (hors CR) reste accessible en lecture anonyme (get et list where isPublic == true)
+      await assertSucceeds(unauthDb.doc('documents/showcase_press_kit').get());
+      await assertSucceeds(unauthDb.collection('documents').where('isPublic', '==', true).get());
+
+      // Un utilisateur authentifié d'une autre association ne peut pas non plus lire le CR legacy visibility == 'public'
+      await assertFails(otherGroupCaDb.doc('documents/legacy_public_report').get());
+
+      // Non-régression « Rules are not filters » pour useVaralData.js : le list par groupId d'un membre connecté du groupe fonctionne
+      await assertSucceeds(membreDb.collection('documents').where('groupId', '==', 'asso_a').get());
+
+      // Verrouillage create / update / delete sur les documents type == 'report' face à un membre non habilité
+      await assertFails(membreDb.doc('documents/forged_report').set({
+        groupId: 'asso_a',
+        type: 'report',
+        categorie: 'ComptesRendus',
+        titre: 'Faux CR injecté',
+        isPublic: false
+      }));
+      await assertFails(membreDb.doc('documents/legacy_public_report').update({
+        texte: 'Falsification du PV'
+      }));
+      await assertFails(membreDb.doc('documents/legacy_public_report').delete());
+
+      // Le compteur de vues Varal (lectures / viewCount) reste fonctionnel pour les membres du groupe
+      await assertSucceeds(membreDb.doc('documents/legacy_public_report').update({
+        viewCount: 1
+      }));
+    });
+
+    it('4. Cycle de vie CR sur /events/{id} : autorise redacteur/validateur délégué avec compteRenduUpdatedAt et auto-validation J+7, refuse la mutation de reunionPrivacyMode ou compteRenduValidators par un membre ordinaire', async () => {
+      await testEnv.withSecurityRulesDisabled(async (context) => {
+        const db = context.firestore();
+        await db.doc('events/reunion_1').set({
+          groupId: 'asso_a',
+          type: 'reunion',
+          titre: 'CA Trimestriel',
+          date: '2026-11-15T19:00:00',
+          redacteurId: 'redacteur_delegue_a',
+          redacteurName: 'Lucas Rédacteur',
+          targetGroup: 'ca',
+          reunionPrivacyMode: 'huis_clos',
+          hideAgendaFromNonTarget: true,
+          audience: 'ca',
+          portee: 'ca',
+          pointsOrdreDuJour: [{ id: 'p1', titre: 'Bilan moral', notesCR: 'Initial' }],
+          compteRenduStatus: 'brouillon',
+          compteRenduApprovals: {},
+          compteRenduValidators: []
+        });
+      });
+
+      const redacteurDb = testEnv.authenticatedContext('redacteur_delegue_a').firestore();
+      const validateurDb = testEnv.authenticatedContext('validateur_delegue_a').firestore();
+      const membreDb = testEnv.authenticatedContext('membre_std_a').firestore();
+      const nowIso = '2026-12-11T14:00:00.000Z';
+
+      // A. Membre ordinaire non impliqué : refus strict sur reunionPrivacyMode, compteRenduValidators et pointsOrdreDuJour
+      await assertFails(membreDb.doc('events/reunion_1').update({
+        reunionPrivacyMode: 'public'
+      }));
+      await assertFails(membreDb.doc('events/reunion_1').update({
+        targetGroup: 'all',
+        hideAgendaFromNonTarget: false
+      }));
+      await assertFails(membreDb.doc('events/reunion_1').update({
+        compteRenduValidators: [{ uid: 'membre_std_a', displayName: 'Intrus' }]
+      }));
+      await assertFails(membreDb.doc('events/reunion_1').update({
+        pointsOrdreDuJour: [{ id: 'p1', titre: 'Sabotage ODJ', notesCR: 'Faux texte' }],
+        compteRenduUpdatedAt: nowIso
+      }));
+
+      // B. Membre ordinaire : RSVP, suggestions d'ODJ et propositions CR restent 100 % fonctionnels
+      await assertSucceeds(membreDb.doc('events/reunion_1').update({
+        inscriptions: [{ userId: 'membre_std_a', userName: 'Membre Std', status: 'present' }]
+      }));
+      await assertSucceeds(membreDb.doc('events/reunion_1').update({
+        suggestionsOrdreDuJour: [{ id: 's1', userId: 'membre_std_a', titre: 'Question diverse', status: 'en_attente' }]
+      }));
+      await assertSucceeds(membreDb.doc('events/reunion_1').update({
+        propositionsCR: [{ id: 'pr1', pointId: 'p1', userId: 'membre_std_a', texte: 'Précision chiffre', traitee: false }]
+      }));
+
+      // C. Rédacteur délégué (sans badge statutaire) : sauvegarde brouillon avec compteRenduUpdatedAt + soumission en relecture autorisées
+      await assertSucceeds(redacteurDb.doc('events/reunion_1').update({
+        pointsOrdreDuJour: [{ id: 'p1', titre: 'Bilan moral', notesCR: 'Adopté à l unanimité' }],
+        compteRenduStatus: 'brouillon',
+        compteRenduUpdatedAt: nowIso
+      }));
+      await assertSucceeds(redacteurDb.doc('events/reunion_1').update({
+        pointsOrdreDuJour: [{ id: 'p1', titre: 'Bilan moral', notesCR: 'Adopté à l unanimité' }],
+        compteRenduStatus: 'attente_relecture',
+        compteRenduApprovals: {},
+        autoValidateAfter7Days: true,
+        compteRenduSubmittedAt: nowIso,
+        compteRenduUpdatedAt: nowIso,
+        compteRenduAutoValidateAt: '2026-12-18T14:00:00.000Z',
+        compteRenduValidationMode: 'custom_users',
+        compteRenduValidationTags: [],
+        compteRenduValidators: [{ uid: 'validateur_delegue_a', displayName: 'Validateur Délégué' }]
+      }));
+
+      // D. Validateur délégué : vote avec compteRenduUpdatedAt autorisé sur sa propre clé, refusé sur la clé d'autrui
+      await assertFails(membreDb.doc('events/reunion_1').update({
+        compteRenduApprovals: {
+          validateur_delegue_a: { approved: true, date: nowIso, userName: 'Usurpation' }
+        },
+        compteRenduUpdatedAt: nowIso
+      }));
+
+      await assertSucceeds(validateurDb.doc('events/reunion_1').update({
+        compteRenduApprovals: {
+          validateur_delegue_a: { approved: true, date: nowIso, commentaire: 'RAS', userName: 'Validateur Délégué' }
+        },
+        compteRenduUpdatedAt: nowIso
+      }));
+
+      // Publication finale au Varal (/documents + passage de /events en 'publie') par le validateur sans altération de confidentialité
+      await assertSucceeds(validateurDb.doc('documents/cr_reunion_1').set({
+        groupId: 'asso_a',
+        eventId: 'reunion_1',
+        type: 'report',
+        categorie: 'ComptesRendus',
+        titre: 'CR du 15/11/2026',
+        texte: '### Bilan moral\n\nAdopté',
+        visibility: 'restricted',
+        isPublic: false
+      }));
+      // Impossible de profiter de la publication pour ouvrir reunionPrivacyMode en 'public'
+      await assertFails(validateurDb.doc('events/reunion_1').update({
+        compteRenduStatus: 'publie',
+        compteRenduVaralId: 'cr_reunion_1',
+        reunionPrivacyMode: 'public'
+      }));
+      await assertSucceeds(validateurDb.doc('events/reunion_1').update({
+        compteRenduStatus: 'publie',
+        compteRenduVaralId: 'cr_reunion_1',
+        compteRenduUpdatedAt: nowIso,
+        targetGroup: 'ca',
+        reunionPrivacyMode: 'huis_clos',
+        hideAgendaFromNonTarget: true,
+        audience: 'ca',
+        portee: 'ca',
+        pointsOrdreDuJour: [{ id: 'p1', titre: 'Bilan moral', notesCR: 'Adopté à l unanimité' }]
+      }));
+
+      // E. Auto-validation J+7 (checkAndExecuteAutoValidation) préservée sur une réunion éligible
+      await testEnv.withSecurityRulesDisabled(async (context) => {
+        await context.firestore().doc('events/reunion_autoval').set({
+          groupId: 'asso_a',
+          type: 'reunion',
+          titre: 'Réunion Auto J+7',
+          date: '2026-11-01T19:00:00',
+          targetGroup: 'all',
+          reunionPrivacyMode: 'public',
+          hideAgendaFromNonTarget: false,
+          audience: 'publique',
+          portee: 'publique',
+          pointsOrdreDuJour: [{ id: 'p1', titre: 'Point auto', notesCR: 'RAS' }],
+          compteRenduStatus: 'attente_relecture',
+          autoValidateAfter7Days: true,
+          compteRenduAutoValidateAt: '2026-11-08T19:00:00.000Z',
+          compteRenduApprovals: {}
+        });
+      });
+
+      await assertSucceeds(membreDb.doc('documents/cr_reunion_autoval').set({
+        groupId: 'asso_a',
+        eventId: 'reunion_autoval',
+        type: 'report',
+        categorie: 'ComptesRendus',
+        titre: 'CR du 01/11/2026',
+        visibility: 'members',
+        isPublic: false
+      }));
+      await assertSucceeds(membreDb.doc('events/reunion_autoval').update({
+        compteRenduStatus: 'publie',
+        compteRenduVaralId: 'cr_reunion_autoval',
+        compteRenduAutoValidated: true,
+        compteRenduAutoValidatedAt: nowIso,
+        targetGroup: 'all',
+        reunionPrivacyMode: 'public',
+        hideAgendaFromNonTarget: false,
+        audience: 'publique',
+        portee: 'publique',
+        pointsOrdreDuJour: [{ id: 'p1', titre: 'Point auto', notesCR: 'RAS' }]
+      }));
+    });
+
+    it('5. Fermeture de la collection morte /reunions/{id} aux non-Super-Admins (lecture Super-Admin seule, écriture toujours refusée)', async () => {
+      await testEnv.withSecurityRulesDisabled(async (context) => {
+        await context.firestore().doc('reunions/old_reunion_1').set({
+          groupId: 'asso_a',
+          titre: 'Reliquat historique'
+        });
+      });
+
+      const unauthDb = testEnv.unauthenticatedContext().firestore();
+      const membreDb = testEnv.authenticatedContext('membre_std_a').firestore();
+      const caDb = testEnv.authenticatedContext('ca_pur_a').firestore();
+      const secretaireDb = testEnv.authenticatedContext('secretaire_pur_a').firestore();
+      const presidenteDb = testEnv.authenticatedContext('presidente_a').firestore();
+      const sysAdminDb = testEnv.authenticatedContext('sys_admin_2c').firestore();
+
+      for (const clientDb of [unauthDb, membreDb, caDb, secretaireDb, presidenteDb]) {
+        await assertFails(clientDb.doc('reunions/old_reunion_1').get());
+        await assertFails(clientDb.collection('reunions').where('groupId', '==', 'asso_a').get());
+        await assertFails(clientDb.doc('reunions/new_reunion').set({ groupId: 'asso_a', titre: 'Interdit' }));
+        await assertFails(clientDb.doc('reunions/old_reunion_1').delete());
+      }
+
+      // Seul le Super-Admin plateforme conserve la lecture d'audit, et toute écriture est verrouillée (allow write: if false)
+      await assertSucceeds(sysAdminDb.doc('reunions/old_reunion_1').get());
+      await assertFails(sysAdminDb.doc('reunions/new_reunion').set({ groupId: 'asso_a', titre: 'Même sysadmin bloqué en écriture' }));
+      await assertFails(sysAdminDb.doc('reunions/old_reunion_1').delete());
+    });
+  });
+
+  describe('Lot 4 / Palier 4C — Workflow complet du Pôle Diffusion (Devis, Encaissement atomique, Options /events, Compteur billing)', () => {
+    const activeProfile = (groupId, tags, role = 'membre') => ({
+      role,
+      tags,
+      groupId,
+      statutActuel: 'active',
+      onboardingCompleted: true
+    });
+
+    beforeEach(async () => {
+      await testEnv.withSecurityRulesDisabled(async (context) => {
+        const db = context.firestore();
+        await db.doc('associations/assoA').set({ nom: 'Asso A', groupId: 'assoA' });
+        await db.doc('associations/assoB').set({ nom: 'Asso B', groupId: 'assoB' });
+
+        await db.doc('users/diffusion_pur').set(activeProfile('assoA', ['Diffusion']));
+        await db.doc('users/diffusion_b').set(activeProfile('assoB', ['Diffusion']));
+        await db.doc('users/ca_pur').set(activeProfile('assoA', ['CA']));
+        await db.doc('users/membre_simple').set(activeProfile('assoA', []));
+        await db.doc('users/tresorier_pur').set(activeProfile('assoA', ['Trésorier']));
+        await db.doc('users/secretaire_pur').set(activeProfile('assoA', ['Secrétaire']));
+        await db.doc('users/logistique_pur').set(activeProfile('assoA', ['Logistique']));
+        await db.doc('users/tourneur_pur').set(activeProfile('assoA', ['Tourneur']));
+        await db.doc('users/commercial_pur').set(activeProfile('assoA', ['Commercial']));
+        await db.doc('users/charge_diffusion_pur').set(activeProfile('assoA', ['Chargé de diffusion']));
+        await db.doc('users/booking_role_pur').set(activeProfile('assoA', [], 'booking'));
+
+        await db.doc('invoices/inv_gig_devis').set({
+          groupId: 'assoA', gigId: 'gig_1', type: 'devis', statut: 'devis', montantTTC: 900
+        });
+        await db.doc('invoices/inv_gig_payee').set({
+          groupId: 'assoA', gigId: 'gig_1', type: 'facture', statut: 'payee', montantTTC: 900
+        });
+        await db.doc('invoices/inv_sans_gig').set({
+          groupId: 'assoA', type: 'facture', statut: 'brouillon', montantTTC: 120
+        });
+
+        await db.doc('transactions/tx_grand_livre').set({
+          groupId: 'assoA', type: 'recette', montant: 250, source: 'manuel'
+        });
+        await db.doc('transactions/inv_pay_existante').set({
+          groupId: 'assoA', type: 'recette', montant: 900, source: 'facturation_gig'
+        });
+        await db.doc('transactions/inv_pay_etrangere').set({
+          groupId: 'assoB', type: 'recette', montant: 300, source: 'facturation_gig'
+        });
+
+        await db.doc('events/option_a').set({
+          groupId: 'assoA', type: 'prestation', isOption: true, gigId: 'gig_1', titre: '[OPTION] Festival'
+        });
+        await db.doc('events/option_b').set({
+          groupId: 'assoB', type: 'prestation', isOption: true, gigId: 'gig_b', titre: '[OPTION] Autre troupe'
+        });
+        await db.doc('events/prestation_libre_a').set({
+          groupId: 'assoA', type: 'prestation', titre: 'Prestation sans dossier'
+        });
+        await db.doc('events/reunion_a').set({
+          groupId: 'assoA', type: 'reunion', titre: 'Réunion CA'
+        });
+        await db.doc('gigs_pipeline/gig_1').set({
+          groupId: 'assoA', eventName: 'Festival', status: '1_demande'
+        });
+      });
+    });
+
+    it('1. Diffusion pur : devis & factures liés à une prestation (create/update, delete limité aux brouillons et devis)', async () => {
+      const db = testEnv.authenticatedContext('diffusion_pur').firestore();
+
+      await assertSucceeds(db.doc('invoices/inv_nouvelle').set({
+        groupId: 'assoA', gigId: 'gig_1', type: 'devis', statut: 'devis', montantTTC: 1500
+      }));
+      await assertSucceeds(db.doc('invoices/inv_gig_devis').update({ montantTTC: 1000, statut: 'facture_emise' }));
+      await assertSucceeds(db.doc('invoices/inv_gig_payee').update({ notes: 'Relance courrier' }));
+
+      // Hors prestation, cross-tenant ou détournement du lien gigId : refusé
+      await assertFails(db.doc('invoices/inv_orpheline').set({ groupId: 'assoA', type: 'facture', montantTTC: 10 }));
+      await assertFails(db.doc('invoices/inv_orpheline_vide').set({ groupId: 'assoA', gigId: '', montantTTC: 10 }));
+      await assertFails(db.doc('invoices/inv_autre_asso').set({ groupId: 'assoB', gigId: 'gig_1', montantTTC: 10 }));
+      await assertFails(db.doc('invoices/inv_gig_devis').update({ gigId: 'gig_2' }));
+      await assertFails(db.doc('invoices/inv_gig_devis').update({ groupId: 'assoB' }));
+      await assertFails(db.doc('invoices/inv_sans_gig').update({ montantTTC: 1 }));
+
+      // Suppression : brouillon/devis lié uniquement, jamais une facture payée ni un document hors prestation
+      await assertFails(db.doc('invoices/inv_gig_payee').delete());
+      await assertFails(db.doc('invoices/inv_sans_gig').delete());
+      await assertSucceeds(db.doc('invoices/inv_nouvelle').delete());
+    });
+
+    it('2. Diffusion pur : encaissement atomique runTransaction (compteur billing_2026 + transaction déterministe inv_pay_)', async () => {
+      const db = testEnv.authenticatedContext('diffusion_pur').firestore();
+      const counterRef = db.doc('associations/assoA/counters/billing_2026');
+
+      // Lecture d'un compteur inexistant puis incrémentation
+      await assertSucceeds(counterRef.get());
+      await assertSucceeds(counterRef.set({ groupId: 'assoA', value: 1 }));
+      await assertSucceeds(counterRef.update({ value: 2 }));
+      await assertFails(counterRef.delete());
+
+      const txRef = db.doc('transactions/inv_pay_123');
+      await assertSucceeds(txRef.get());
+      await assertSucceeds(db.runTransaction(async (tx) => {
+        const counterSnap = await tx.get(counterRef);
+        const existingTx = await tx.get(txRef);
+        if (!existingTx.exists) {
+          tx.set(txRef, {
+            groupId: 'assoA', source: 'facturation_gig', type: 'recette', montant: 500, invoiceId: 'inv_gig_devis'
+          });
+        }
+        tx.update(counterRef, { value: counterSnap.data().value + 1 });
+      }));
+      await assertSucceeds(txRef.get());
+      await assertSucceeds(db.doc('transactions/gig_acompte_abc').set({
+        groupId: 'assoA', source: 'facturation_gig', type: 'recette', montant: 200
+      }));
+      await assertSucceeds(db.doc('transactions/inv_pay_existante').get());
+    });
+
+    it('3. Diffusion pur : Grand Livre /transactions verrouillé (list, update, delete, dépenses, clés libres, cross-tenant)', async () => {
+      const db = testEnv.authenticatedContext('diffusion_pur').firestore();
+
+      await assertFails(db.collection('transactions').where('groupId', '==', 'assoA').get());
+      await assertFails(db.doc('transactions/inv_pay_existante').delete());
+      await assertFails(db.doc('transactions/inv_pay_existante').update({ montant: 1 }));
+      await assertFails(db.doc('transactions/tx_grand_livre').delete());
+      await assertFails(db.doc('transactions/tx_grand_livre').get());
+
+      await assertFails(db.doc('transactions/inv_pay_depense').set({
+        groupId: 'assoA', source: 'facturation_gig', type: 'depense', montant: 50
+      }));
+      await assertFails(db.doc('transactions/inv_pay_source_libre').set({
+        groupId: 'assoA', source: 'manuel', type: 'recette', montant: 50
+      }));
+      await assertFails(db.doc('transactions/tx_cle_libre').set({
+        groupId: 'assoA', source: 'facturation_gig', type: 'recette', montant: 50
+      }));
+      await assertFails(db.doc('transactions/inv_pay_autre_asso').set({
+        groupId: 'assoB', source: 'facturation_gig', type: 'recette', montant: 50
+      }));
+      await assertFails(db.doc('transactions/inv_pay_etrangere').get());
+    });
+
+    it('4. Diffusion pur : options /events de prestation (create, levée d\'option, suppression) et refus sur réunion / cross-tenant', async () => {
+      const db = testEnv.authenticatedContext('diffusion_pur').firestore();
+
+      await assertSucceeds(db.doc('events/option_nouvelle').set({
+        groupId: 'assoA', type: 'prestation', isOption: true, gigId: 'gig_2', titre: '[OPTION] Carnaval'
+      }));
+      await assertSucceeds(db.doc('events/option_nouvelle').update({
+        isOption: false, titre: 'Carnaval confirmé', lieu: 'Place du Capitole'
+      }));
+      await assertSucceeds(db.doc('events/option_a').update({ horaire: '21:00' }));
+      await assertSucceeds(db.doc('events/option_a').delete());
+      await assertSucceeds(db.doc('events/option_nouvelle').delete());
+
+      // Prestation sans option ni dossier lié : suppression refusée
+      await assertFails(db.doc('events/prestation_libre_a').delete());
+
+      // Type réunion, détournement de type et cross-tenant : refusés
+      await assertFails(db.doc('events/reunion_creee').set({ groupId: 'assoA', type: 'reunion', titre: 'Interdit' }));
+      await assertFails(db.doc('events/reunion_a').update({ titre: 'Modifié' }));
+      await assertFails(db.doc('events/reunion_a').delete());
+      await assertFails(db.doc('events/prestation_libre_a').update({ type: 'reunion' }));
+      await assertFails(db.doc('events/prestation_libre_a').update({ groupId: 'assoB' }));
+      await assertFails(db.doc('events/option_b').update({ horaire: '22:00' }));
+      await assertFails(db.doc('events/option_b').delete());
+      await assertFails(db.doc('events/option_b_creee').set({
+        groupId: 'assoB', type: 'prestation', isOption: true, gigId: 'gig_b2'
+      }));
+
+      // Le pipeline Diffusion reste accessible
+      await assertSucceeds(db.doc('gigs_pipeline/gig_1').update({ status: '2_option' }));
+    });
+
+    it('5. Diffusion de l\'asso B : aucun accès cross-tenant sur les documents de l\'asso A', async () => {
+      const db = testEnv.authenticatedContext('diffusion_b').firestore();
+
+      await assertFails(db.doc('invoices/inv_gig_devis').update({ montantTTC: 1 }));
+      await assertFails(db.doc('invoices/inv_gig_devis').delete());
+      await assertFails(db.doc('invoices/inv_intrusion').set({ groupId: 'assoA', gigId: 'gig_1' }));
+      await assertFails(db.doc('associations/assoA/counters/billing_2026').get());
+      await assertFails(db.doc('associations/assoA/counters/billing_2026').set({ groupId: 'assoA', value: 9 }));
+      await assertFails(db.doc('transactions/inv_pay_existante').get());
+      await assertFails(db.doc('transactions/inv_pay_intrusion').set({
+        groupId: 'assoA', source: 'facturation_gig', type: 'recette', montant: 1
+      }));
+      await assertFails(db.doc('events/option_a').update({ horaire: '23:00' }));
+      await assertFails(db.doc('events/option_a').delete());
+      await assertSucceeds(db.doc('associations/assoB/counters/billing_2026').set({ groupId: 'assoB', value: 1 }));
+    });
+
+    it('6. Badge CA pur & simple membre : toujours refusés en écriture (invoices, transactions, counters, gigs_pipeline, events de prestation)', async () => {
+      for (const uid of ['ca_pur', 'membre_simple']) {
+        const db = testEnv.authenticatedContext(uid).firestore();
+
+        await assertFails(db.doc('invoices/inv_intrusion').set({ groupId: 'assoA', gigId: 'gig_1', montantTTC: 1 }));
+        await assertFails(db.doc('invoices/inv_gig_devis').update({ montantTTC: 1 }));
+        await assertFails(db.doc('invoices/inv_gig_devis').delete());
+
+        await assertFails(db.doc('transactions/inv_pay_intrusion').set({
+          groupId: 'assoA', source: 'facturation_gig', type: 'recette', montant: 1
+        }));
+        await assertFails(db.doc('transactions/tx_grand_livre').update({ montant: 1 }));
+        await assertFails(db.doc('transactions/tx_grand_livre').delete());
+
+        await assertFails(db.doc('associations/assoA/counters/billing_2026').set({ groupId: 'assoA', value: 1 }));
+        await assertFails(db.doc('associations/assoA/counters/billing_2026').get());
+        await assertFails(db.doc('associations/assoA/counters/billing_2026').delete());
+
+        await assertFails(db.doc('gigs_pipeline/gig_intrusion').set({ groupId: 'assoA', eventName: 'Intrus' }));
+        await assertFails(db.doc('gigs_pipeline/gig_1').update({ status: '9_annule' }));
+        await assertFails(db.doc('gigs_pipeline/gig_1').delete());
+
+        await assertFails(db.doc('events/prestation_intrusion').set({
+          groupId: 'assoA', type: 'prestation', isOption: true, gigId: 'gig_1'
+        }));
+        await assertFails(db.doc('events/option_a').update({ horaire: '20:00' }));
+        await assertFails(db.doc('events/option_a').delete());
+      }
+
+      // Garantie Palier 2C : la lecture consultative du CA est préservée, celle du simple membre non
+      const caDb = testEnv.authenticatedContext('ca_pur').firestore();
+      const membreDb = testEnv.authenticatedContext('membre_simple').firestore();
+      await assertSucceeds(caDb.doc('transactions/tx_grand_livre').get());
+      await assertSucceeds(caDb.doc('invoices/inv_gig_devis').get());
+      await assertFails(membreDb.doc('transactions/tx_grand_livre').get());
+      await assertFails(membreDb.doc('transactions/inv_pay_inexistante').get());
+    });
+
+    it('7. Tags Diffusion cohérents : Tourneur, Commercial, Chargé de diffusion et rôle booking autorisés ; Secrétaire, Logistique, CA et membre refusés', async () => {
+      const counterPath = 'associations/assoA/counters/billing_2026';
+      for (const uid of ['diffusion_pur', 'tourneur_pur', 'commercial_pur', 'charge_diffusion_pur', 'booking_role_pur']) {
+        const db = testEnv.authenticatedContext(uid).firestore();
+        await assertSucceeds(db.doc(counterPath).set({ groupId: 'assoA', value: 1 }));
+        await assertSucceeds(db.doc('gigs_pipeline/gig_1').update({ status: '3_confirme' }));
+      }
+      for (const uid of ['secretaire_pur', 'logistique_pur', 'ca_pur', 'membre_simple']) {
+        const db = testEnv.authenticatedContext(uid).firestore();
+        await assertFails(db.doc(counterPath).set({ groupId: 'assoA', value: 1 }));
+        await assertFails(db.doc('gigs_pipeline/gig_1').update({ status: '3_confirme' }));
+      }
+    });
+
+    it('8. Régression Trésorier : conserve la gestion complète des factures, du Grand Livre et du compteur', async () => {
+      const db = testEnv.authenticatedContext('tresorier_pur').firestore();
+
+      await assertSucceeds(db.doc('invoices/inv_sans_gig').update({ montantTTC: 130 }));
+      await assertSucceeds(db.doc('invoices/inv_gig_payee').delete());
+      await assertSucceeds(db.collection('transactions').where('groupId', '==', 'assoA').get());
+      await assertSucceeds(db.doc('transactions/tx_libre_tresorier').set({
+        groupId: 'assoA', type: 'depense', montant: 40, source: 'manuel'
+      }));
+      await assertSucceeds(db.doc('transactions/tx_grand_livre').delete());
+      await assertSucceeds(db.doc('associations/assoA/counters/billing_2026').set({ groupId: 'assoA', value: 4 }));
+      await assertFails(db.doc('associations/assoA/counters/billing_2026').delete());
+      await assertFails(db.doc('associations/assoB/counters/billing_2026').set({ groupId: 'assoB', value: 1 }));
+    });
+  });
 });
+
 
