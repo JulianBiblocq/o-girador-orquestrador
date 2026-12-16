@@ -1575,7 +1575,7 @@ service cloud.firestore {
         (
           diffKeys.hasOnly([
             'linkedProgramId', 'dancadorChoreoIds', 'dancadorStepsIds',
-            'costumeId', 'casting', 'updatedAt'
+            'costumeId', 'casting', 'dancadorPlacementPdfUrl', 'updatedAt'
           ]) &&
           isUserTrialActive(u) &&
           isUserDansadorEventWriter(u, rawTags, hasTags)
@@ -1977,6 +1977,12 @@ service cloud.firestore {
       allow write: if isSystemAdmin();
     }
 
+    // Réglages globaux d'apparence de l'écosystème (lecture publique, écriture Super-Admin uniquement)
+    match /ecosystem_settings/{settingId} {
+      allow read: if true;
+      allow write: if isSystemAdmin();
+    }
+
     match /users/{userId} {
       allow read: if isAuthenticated() && (
         request.auth.uid == userId ||
@@ -2085,7 +2091,18 @@ service cloud.firestore {
 
       match /repertoire/{pieceId} {
         allow read: if isMemberOfGroupId(assocId);
-        allow write: if canManageRepertoireForGroup(assocId);
+        allow create, delete: if canManageRepertoireForGroup(assocId);
+        allow update: if canManageRepertoireForGroup(assocId) || (
+          isAuthenticated() &&
+          hasCallerProfile() &&
+          isMemberOfGroupId(assocId) &&
+          isUserTrialActive(getUserData()) &&
+          hasDansadorWriteAccess(getUserData()) &&
+          request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+            'dancadorChoreoId', 'dancadorChoreoIds', 'dancadorStepIds', 'dancadorStepsIds',
+            'dancadorTrainingSessions', 'dancadorPlacementPdfUrl', 'updatedAt'
+          ])
+        );
       }
 
       match /varal/{varalId} {
@@ -2620,6 +2637,13 @@ service cloud.firestore {
       allow delete: if canDeleteDansadorDoc();
     }
 
+    match /dancador_signs/{signId} {
+      allow read: if canReadArtisticTenantDoc();
+      allow create: if isSystemAdmin() || canCreateDansadorDoc();
+      allow update: if isSystemAdmin() || canUpdateDansadorDoc();
+      allow delete: if isSystemAdmin() || canDeleteDansadorDoc();
+    }
+
     match /programs/{document} {
       allow read: if canReadArtisticTenantDoc();
       allow create: if canCreateDansadorDoc();
@@ -2702,6 +2726,56 @@ service cloud.firestore {
       allow create: if canCreateDansadorDoc();
       allow update: if canUpdateDansadorDoc();
       allow delete: if canDeleteDansadorDoc();
+    }
+
+    match /dancador_venues/{venueId} {
+      allow read: if canReadArtisticTenantDoc();
+      allow create: if canCreateDansadorDoc();
+      allow update: if canUpdateDansadorDoc();
+      allow delete: if canDeleteDansadorDoc();
+    }
+
+    match /carnet_aisance/{entryId} {
+      allow read: if isSystemAdmin() || (
+        resource != null && (
+          (isAuthenticated() && resource.data.get('userId', '') == request.auth.uid && isMemberOfGroupId(resource.data.get('groupId', ''))) ||
+          isDependentManagedByCaller(resource.data.get('userId', '')) ||
+          isAdminOrMestreOfGroup(resource.data.get('groupId', '')) ||
+          (
+            isAuthenticated() &&
+            hasCallerProfile() &&
+            isMemberOfGroupId(resource.data.get('groupId', '')) &&
+            hasDansadorWriteAccess(getUserData())
+          )
+        )
+      );
+      allow create: if isAuthenticated() &&
+        isMemberOfGroupId(request.resource.data.get('groupId', '')) &&
+        (
+          request.resource.data.get('userId', '') == request.auth.uid ||
+          isDependentManagedByCaller(request.resource.data.get('userId', ''))
+        ) &&
+        request.resource.data.get('discipline', '') in ['danse', 'percussion', 'chant'] &&
+        request.resource.data.get('niveauAisance', '') in ['a_decouvrir', 'a_retravailler', 'a_l_aise'];
+      allow update: if isSystemAdmin() || (
+        isAuthenticated() &&
+        isMemberOfGroupId(resource.data.get('groupId', '')) &&
+        (
+          resource.data.get('userId', '') == request.auth.uid ||
+          isDependentManagedByCaller(resource.data.get('userId', ''))
+        ) &&
+        request.resource.data.get('userId', '') == resource.data.get('userId', '') &&
+        safeLower(request.resource.data.get('groupId', '')) == safeLower(resource.data.get('groupId', '')) &&
+        request.resource.data.get('discipline', '') in ['danse', 'percussion', 'chant'] &&
+        request.resource.data.get('niveauAisance', '') in ['a_decouvrir', 'a_retravailler', 'a_l_aise']
+      );
+      allow delete: if isSystemAdmin() || (
+        resource != null && (
+          (isAuthenticated() && resource.data.get('userId', '') == request.auth.uid && isMemberOfGroupId(resource.data.get('groupId', ''))) ||
+          isDependentManagedByCaller(resource.data.get('userId', '')) ||
+          isAdminOrMestreOfGroup(resource.data.get('groupId', ''))
+        )
+      );
     }
 
     match /rhythms/{rhythm} {

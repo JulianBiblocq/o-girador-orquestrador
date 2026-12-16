@@ -575,13 +575,25 @@ service firebase.storage {
     // 3. DANÇADOR (Chorégraphies & Vidéos)
     // ==========================================
 
+    // PDF de placements générés par Dançador (cloisonnés par {groupId}, max 15 Mo)
+    match /exports_danse/{groupId}/pdfs/{allPaths=**} {
+      allow read: if isStorageSameGroup(groupId);
+      allow create, update: if isStorageDancadorWriter(groupId)
+        && request.resource.contentType == 'application/pdf'
+        && request.resource.size < 15 * 1024 * 1024;
+      allow delete: if isStorageDancadorWriter(groupId);
+    }
+
     // Extraits vidéo/audio chorégraphiques préfixés par {groupId} (ou 'tenant_local' / 'global')
     match /exports_danse/{groupId}/{allPaths=**} {
-      allow read: if safeStorageLower(groupId) in ['global', 'default', 'tenant_local'] || isStorageSameGroup(groupId);
-      allow create, update: if isStorageDancadorWriter(groupId)
+      allow read: if (resource == null || !resource.name.matches('(^|.*/)exports_danse/[^/]+/pdfs/.+'))
+        && (safeStorageLower(groupId) in ['global', 'default', 'tenant_local'] || isStorageSameGroup(groupId));
+      allow create, update: if (request.resource == null || !request.resource.name.matches('(^|.*/)exports_danse/[^/]+/pdfs/.+'))
+        && isStorageDancadorWriter(groupId)
         && (isVideo() || isAudio())
         && request.resource.size < 50 * 1024 * 1024;
-      allow delete: if isStorageDancadorWriter(groupId);
+      allow delete: if (resource == null || !resource.name.matches('(^|.*/)exports_danse/[^/]+/pdfs/.+'))
+        && isStorageDancadorWriter(groupId);
     }
 
     // Planches d'animation WebP (spritesheets) cloisonnées par {groupId}

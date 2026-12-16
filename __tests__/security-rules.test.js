@@ -2821,6 +2821,118 @@ describe('Sécurité Firestore — Isolation Multi-Tenant & Événements', () =>
       );
       await assertFails(membreBSt.ref('videos/capture_1.webm').delete());
     });
+
+    it('5. Collection /dancador_signs & Storage /spritesheets/{groupId}/vignettes/{assetId}.webp : CRUD mestra/canWriteDansador, lecture élève + public, refus élève/cross-tenant', async () => {
+      await testEnv.withSecurityRulesDisabled(async (context) => {
+        const db = context.firestore();
+        await db.doc('dancador_signs/sign_public').set({
+          nom: 'Appel Public Universel',
+          groupId: 'global',
+          tenantId: 'global',
+          visibility: 'public',
+          dureeMesures: 1,
+        });
+        await db.doc('dancador_signs/sign_asso_b').set({
+          nom: 'Signe Privé Asso B',
+          groupId: 'assoB',
+          tenantId: 'assoB',
+          visibility: 'private',
+          dureeMesures: 1,
+        });
+      });
+
+      const mestraDb = testEnv.authenticatedContext('mestra_a').firestore();
+      const writerFlagDb = testEnv.authenticatedContext('writer_flag_a').firestore();
+      const eleveDb = testEnv.authenticatedContext('eleve_a').firestore();
+      const membreBDb = testEnv.authenticatedContext('membre_b').firestore();
+
+      // CRUD autorisé pour mestra de dança et canWriteDansador sur leur groupId
+      const signMestraRef = mestraDb.doc('dancador_signs/sign_mestra_a');
+      await assertSucceeds(signMestraRef.set({
+        nom: 'Appel Virada',
+        groupId: 'assoA',
+        tenantId: 'assoA',
+        ownerId: 'mestra_a',
+        visibility: 'private',
+        dureeMesures: 1,
+      }));
+      await assertSucceeds(signMestraRef.update({
+        nom: 'Appel Virada v2',
+        groupId: 'assoA',
+        tenantId: 'assoA',
+      }));
+
+      const signFlagRef = writerFlagDb.doc('dancador_signs/sign_flag_a');
+      await assertSucceeds(signFlagRef.set({
+        nom: 'Préparation Salut',
+        groupId: 'assoA',
+        tenantId: 'assoA',
+        ownerId: 'writer_flag_a',
+        visibility: 'private',
+        dureeMesures: 1,
+      }));
+      await assertSucceeds(signFlagRef.update({ nom: 'Préparation Salut v2', groupId: 'assoA', tenantId: 'assoA' }));
+      await assertSucceeds(signFlagRef.delete());
+
+      // Lecture autorisée pour un élève du même groupId et sur un signe visibility: 'public'
+      await assertSucceeds(eleveDb.doc('dancador_signs/sign_mestra_a').get());
+      await assertSucceeds(eleveDb.doc('dancador_signs/sign_public').get());
+
+      // Refus d'écriture pour l'élève
+      await assertFails(eleveDb.doc('dancador_signs/sign_eleve_forged').set({
+        nom: 'Signe Interdit',
+        groupId: 'assoA',
+        tenantId: 'assoA',
+        ownerId: 'eleve_a',
+        visibility: 'private',
+      }));
+      await assertFails(eleveDb.doc('dancador_signs/sign_mestra_a').update({
+        nom: 'Modif Interdite',
+        groupId: 'assoA',
+        tenantId: 'assoA',
+      }));
+      await assertFails(eleveDb.doc('dancador_signs/sign_mestra_a').delete());
+
+      // Refus cross-tenant (lecture et écriture)
+      await assertFails(membreBDb.doc('dancador_signs/sign_mestra_a').get());
+      await assertFails(mestraDb.doc('dancador_signs/sign_asso_b').get());
+      await assertFails(mestraDb.doc('dancador_signs/sign_asso_b').update({
+        nom: 'Sabotage Cross-Tenant',
+        groupId: 'assoB',
+        tenantId: 'assoB',
+      }));
+      await assertFails(mestraDb.doc('dancador_signs/sign_cross_forged').set({
+        nom: 'Faux Signe B',
+        groupId: 'assoB',
+        tenantId: 'assoB',
+        ownerId: 'mestra_a',
+        visibility: 'private',
+      }));
+
+      // Suppression autorisée pour mestra_a
+      await assertSucceeds(signMestraRef.delete());
+
+      // Storage : upload vignette transparente sous /spritesheets/{groupId}/vignettes/{assetId}.webp
+      const mestraSt = testEnv.authenticatedContext('mestra_a').storage();
+      const eleveSt = testEnv.authenticatedContext('eleve_a').storage();
+      const membreBSt = testEnv.authenticatedContext('membre_b').storage();
+      const vignettePath = 'spritesheets/assoA/vignettes/sign-123.webp';
+
+      await assertSucceeds(
+        mestraSt.ref(vignettePath).putString('webp-vignette', 'raw', {
+          contentType: 'image/webp',
+          customMetadata: { ownerId: 'mestra_a', groupId: 'assoA' },
+        })
+      );
+      await assertSucceeds(eleveSt.ref(vignettePath).getDownloadURL());
+      await assertFails(
+        eleveSt.ref('spritesheets/assoA/vignettes/sign-eleve.webp').putString('hack', 'raw', {
+          contentType: 'image/webp',
+        })
+      );
+      await assertFails(membreBSt.ref(vignettePath).getDownloadURL());
+      await assertSucceeds(mestraSt.ref(vignettePath).delete());
+    });
   });
 
   describe('Budget CEL (< 1 000 expressions) & non-régression update /events/{event}', () => {
@@ -3208,6 +3320,279 @@ describe('Sécurité Firestore — Isolation Multi-Tenant & Événements', () =>
       );
       await assertFails(
         mestreBSt.ref('audios/assoA/hack.mp3').putString('mp3', 'raw', { contentType: 'audio/mpeg' })
+      );
+    });
+  });
+
+  describe('Sécurité Firestore — ecosystem_settings & papier peint P2', () => {
+    beforeEach(async () => {
+      await testEnv.withSecurityRulesDisabled(async (context) => {
+        const db = context.firestore();
+        await db.doc('users/eleve_wp').set({ groupId: 'asso_wp', role: 'membre' });
+        await db.doc('users/mestre_wp').set({ groupId: 'asso_wp', role: 'mestre' });
+        await db.doc('users/mestre_other').set({ groupId: 'asso_other', role: 'mestre' });
+        await db.doc('users/sysadmin_wp').set({ groupId: 'asso_wp', role: 'super-admin', isSystemAdmin: true });
+        await db.doc('associations/asso_wp').set({ nom: 'Asso WP', wallpaper: 'damas' });
+        await db.doc('ecosystem_settings/appearance').set({ wallpaper: 'damas' });
+      });
+    });
+
+    it('ecosystem_settings/appearance : lecture publique OK, écriture Super-Admin uniquement', async () => {
+      const anonDb = testEnv.unauthenticatedContext().firestore();
+      const eleveDb = testEnv.authenticatedContext('eleve_wp').firestore();
+      const mestreDb = testEnv.authenticatedContext('mestre_wp').firestore();
+      const adminDb = testEnv.authenticatedContext('sysadmin_wp', { isSystemAdmin: true }).firestore();
+
+      await assertSucceeds(anonDb.doc('ecosystem_settings/appearance').get());
+      await assertSucceeds(eleveDb.doc('ecosystem_settings/appearance').get());
+      await assertSucceeds(mestreDb.doc('ecosystem_settings/appearance').get());
+
+      await assertFails(anonDb.doc('ecosystem_settings/appearance').set({ wallpaper: 'rosace' }, { merge: true }));
+      await assertFails(eleveDb.doc('ecosystem_settings/appearance').set({ wallpaper: 'rosace' }, { merge: true }));
+      await assertFails(mestreDb.doc('ecosystem_settings/appearance').set({ wallpaper: 'rosace' }, { merge: true }));
+      await assertSucceeds(adminDb.doc('ecosystem_settings/appearance').set({ wallpaper: 'rosace' }, { merge: true }));
+    });
+
+    it('associations/{groupId}.wallpaper : écriture autorisée pour le Mestre du groupe, refusée aux élèves et tiers', async () => {
+      const eleveDb = testEnv.authenticatedContext('eleve_wp').firestore();
+      const mestreDb = testEnv.authenticatedContext('mestre_wp').firestore();
+      const otherMestreDb = testEnv.authenticatedContext('mestre_other').firestore();
+
+      await assertSucceeds(mestreDb.doc('associations/asso_wp').update({ wallpaper: 'gravure' }));
+      await assertFails(eleveDb.doc('associations/asso_wp').update({ wallpaper: 'rosace' }));
+      await assertFails(otherMestreDb.doc('associations/asso_wp').update({ wallpaper: 'none' }));
+    });
+  });
+
+  describe('Chantier 5B-1A — Ouverture SSOT Dançador (events PDF, repertoire, dancador_venues, carnet_aisance & Storage PDFs)', () => {
+    beforeEach(async () => {
+      await testEnv.withSecurityRulesDisabled(async (context) => {
+        const db = context.firestore();
+        await db.doc('users/mestre_danse_a').set({
+          groupId: 'assoA',
+          role: 'membre',
+          tags: ['Maître de danse'],
+          statutActuel: 'active',
+          onboardingCompleted: true,
+        });
+        await db.doc('users/mestre_a').set({
+          groupId: 'assoA',
+          role: 'mestre',
+          statutActuel: 'active',
+          onboardingCompleted: true,
+        });
+        await db.doc('users/eleve_a').set({
+          groupId: 'assoA',
+          role: 'membre',
+          statutActuel: 'active',
+          onboardingCompleted: true,
+        });
+        await db.doc('users/parent_a').set({
+          groupId: 'assoA',
+          role: 'membre',
+          statutActuel: 'active',
+          onboardingCompleted: true,
+        });
+        await db.doc('users/enfant_a').set({
+          groupId: 'assoA',
+          role: 'membre',
+          isDependent: true,
+          managedBy: 'parent_a',
+          statutActuel: 'active',
+          onboardingCompleted: true,
+        });
+        await db.doc('users/mestre_b').set({
+          groupId: 'assoB',
+          role: 'mestre',
+          tags: ['Maître de danse'],
+          statutActuel: 'active',
+          onboardingCompleted: true,
+        });
+
+        await db.doc('events/evt_a').set({
+          groupId: 'assoA',
+          title: 'Spectacle Douarnenez',
+          type: 'prestation',
+        });
+        await db.doc('associations/assoA/repertoire/piece_a').set({
+          groupId: 'assoA',
+          titre: 'Opanijé',
+        });
+        await db.doc('dancador_venues/venue_a').set({
+          nom: 'Scène Douarnenez',
+          groupId: 'assoA',
+          tenantId: 'assoA',
+          modeLieu: 'plateau',
+          largeurMetres: 10,
+          profondeurMetres: 8,
+        });
+        await db.doc('carnet_aisance/entry_eleve_a').set({
+          userId: 'eleve_a',
+          groupId: 'assoA',
+          discipline: 'danse',
+          niveauAisance: 'a_retravailler',
+        });
+        await db.doc('carnet_aisance/entry_enfant_a').set({
+          userId: 'enfant_a',
+          groupId: 'assoA',
+          discipline: 'chant',
+          niveauAisance: 'a_decouvrir',
+        });
+      });
+    });
+
+    it('1. events.dancadorPlacementPdfUrl : update OK pour Maître de danse du groupe, refus simple membre / champ hors whitelist / inter-groupe', async () => {
+      const mDanseDb = testEnv.authenticatedContext('mestre_danse_a').firestore();
+      const eleveDb = testEnv.authenticatedContext('eleve_a').firestore();
+      const otherDb = testEnv.authenticatedContext('mestre_b').firestore();
+
+      await assertSucceeds(mDanseDb.doc('events/evt_a').update({
+        dancadorPlacementPdfUrl: 'https://firebasestorage.googleapis.com/placement.pdf',
+      }));
+      await assertFails(mDanseDb.doc('events/evt_a').update({
+        title: 'Titre détourné',
+      }));
+      await assertFails(eleveDb.doc('events/evt_a').update({
+        dancadorPlacementPdfUrl: 'https://firebasestorage.googleapis.com/hack.pdf',
+      }));
+      await assertFails(otherDb.doc('events/evt_a').update({
+        dancadorPlacementPdfUrl: 'https://firebasestorage.googleapis.com/cross.pdf',
+      }));
+    });
+
+    it('2. associations/{assocId}/repertoire/{pieceId} : update whitelisté Dançador OK, create/delete/hors-whitelist/inter-groupe refusés', async () => {
+      const mDanseDb = testEnv.authenticatedContext('mestre_danse_a').firestore();
+      const eleveDb = testEnv.authenticatedContext('eleve_a').firestore();
+      const otherDb = testEnv.authenticatedContext('mestre_b').firestore();
+
+      await assertSucceeds(mDanseDb.doc('associations/assoA/repertoire/piece_a').update({
+        dancadorChoreoId: 'choreo_1',
+        dancadorStepIds: ['step_1', 'step_2'],
+        dancadorTrainingSessions: [],
+        dancadorPlacementPdfUrl: 'https://firebasestorage.googleapis.com/rep.pdf',
+      }));
+      await assertFails(mDanseDb.doc('associations/assoA/repertoire/piece_a').update({
+        titre: 'Piraté',
+      }));
+      await assertFails(mDanseDb.doc('associations/assoA/repertoire/piece_new').set({
+        titre: 'Création illégale',
+      }));
+      await assertFails(mDanseDb.doc('associations/assoA/repertoire/piece_a').delete());
+      await assertFails(eleveDb.doc('associations/assoA/repertoire/piece_a').update({
+        dancadorChoreoId: 'choreo_hack',
+      }));
+      await assertFails(otherDb.doc('associations/assoA/repertoire/piece_a').update({
+        dancadorChoreoId: 'choreo_cross',
+      }));
+    });
+
+    it('3. dancador_venues : lecture membre + CRUD Maître de danse du groupe OK, refus simple membre écriture & inter-groupe', async () => {
+      const mDanseDb = testEnv.authenticatedContext('mestre_danse_a').firestore();
+      const eleveDb = testEnv.authenticatedContext('eleve_a').firestore();
+      const otherDb = testEnv.authenticatedContext('mestre_b').firestore();
+
+      await assertSucceeds(eleveDb.doc('dancador_venues/venue_a').get());
+      await assertFails(eleveDb.doc('dancador_venues/venue_hack').set({
+        nom: 'Rue',
+        groupId: 'assoA',
+        tenantId: 'assoA',
+      }));
+      await assertSucceeds(mDanseDb.doc('dancador_venues/venue_new').set({
+        nom: 'Rue Auber',
+        groupId: 'assoA',
+        tenantId: 'assoA',
+        modeLieu: 'rue',
+        largeurMetres: 4.5,
+        profondeurMetres: 12,
+      }));
+      await assertSucceeds(mDanseDb.doc('dancador_venues/venue_a').update({ largeurMetres: 11 }));
+      await assertSucceeds(mDanseDb.doc('dancador_venues/venue_a').delete());
+
+      await assertFails(otherDb.doc('dancador_venues/venue_new').get());
+      await assertFails(otherDb.doc('dancador_venues/venue_new').update({ nom: 'Cross' }));
+    });
+
+    it('4. carnet_aisance : propriétaire/parent/encadrant même groupe OK, refus tiers/enums invalides/mutation groupId', async () => {
+      const eleveDb = testEnv.authenticatedContext('eleve_a').firestore();
+      const parentDb = testEnv.authenticatedContext('parent_a').firestore();
+      const mDanseDb = testEnv.authenticatedContext('mestre_danse_a').firestore();
+      const mestreDb = testEnv.authenticatedContext('mestre_a').firestore();
+      const otherDb = testEnv.authenticatedContext('mestre_b').firestore();
+
+      await assertSucceeds(eleveDb.doc('carnet_aisance/entry_eleve_a').get());
+      await assertSucceeds(eleveDb.doc('carnet_aisance/entry_eleve_a').update({
+        userId: 'eleve_a',
+        groupId: 'assoA',
+        discipline: 'danse',
+        niveauAisance: 'a_l_aise',
+      }));
+      await assertFails(eleveDb.doc('carnet_aisance/entry_eleve_a').update({
+        userId: 'eleve_a',
+        groupId: 'assoB',
+        discipline: 'danse',
+        niveauAisance: 'a_l_aise',
+      }));
+      await assertFails(eleveDb.doc('carnet_aisance/entry_bad').set({
+        userId: 'eleve_a',
+        groupId: 'assoA',
+        discipline: 'invalide',
+        niveauAisance: 'a_decouvrir',
+      }));
+      await assertSucceeds(eleveDb.doc('carnet_aisance/entry_new').set({
+        userId: 'eleve_a',
+        groupId: 'assoA',
+        discipline: 'percussion',
+        niveauAisance: 'a_decouvrir',
+      }));
+      await assertSucceeds(eleveDb.doc('carnet_aisance/entry_new').delete());
+
+      await assertSucceeds(parentDb.doc('carnet_aisance/entry_enfant_a').get());
+      await assertSucceeds(parentDb.doc('carnet_aisance/entry_enfant_a').update({
+        userId: 'enfant_a',
+        groupId: 'assoA',
+        discipline: 'chant',
+        niveauAisance: 'a_l_aise',
+      }));
+      await assertFails(parentDb.doc('carnet_aisance/entry_eleve_a').get());
+
+      await assertSucceeds(mDanseDb.doc('carnet_aisance/entry_eleve_a').get());
+      await assertSucceeds(mestreDb.doc('carnet_aisance/entry_eleve_a').get());
+      await assertFails(otherDb.doc('carnet_aisance/entry_eleve_a').get());
+    });
+
+    it('5. Storage /exports_danse/{groupId}/pdfs/** : PDF OK Maître de danse, lecture membre OK, refus MIME non-PDF & inter-groupe', async () => {
+      const mDanseSt = testEnv.authenticatedContext('mestre_danse_a').storage();
+      const eleveSt = testEnv.authenticatedContext('eleve_a').storage();
+      const otherSt = testEnv.authenticatedContext('mestre_b').storage();
+
+      await assertSucceeds(
+        mDanseSt.ref('exports_danse/assoA/pdfs/placement_evt_a.pdf').putString('%PDF-1.4', 'raw', {
+          contentType: 'application/pdf',
+        })
+      );
+      await assertFails(
+        mDanseSt.ref('exports_danse/assoA/pdfs/not_pdf.png').putString('png', 'raw', {
+          contentType: 'image/png',
+        })
+      );
+      await assertSucceeds(
+        eleveSt.ref('exports_danse/assoA/pdfs/placement_evt_a.pdf').getDownloadURL()
+      );
+      await assertFails(
+        eleveSt.ref('exports_danse/assoA/pdfs/hack.pdf').putString('%PDF-1.4', 'raw', {
+          contentType: 'application/pdf',
+        })
+      );
+      await assertFails(
+        otherSt.ref('exports_danse/assoA/pdfs/placement_evt_a.pdf').getDownloadURL()
+      );
+      await assertFails(
+        otherSt.ref('exports_danse/assoA/pdfs/cross.pdf').putString('%PDF-1.4', 'raw', {
+          contentType: 'application/pdf',
+        })
+      );
+      await assertSucceeds(
+        mDanseSt.ref('exports_danse/assoA/pdfs/placement_evt_a.pdf').delete()
       );
     });
   });
