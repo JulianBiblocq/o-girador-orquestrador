@@ -1,6 +1,8 @@
 // __tests__/security-rules.test.js
 import { describe, it, expect, beforeAll, afterAll, beforeEach } from 'vitest';
 import { initializeTestEnvironment, assertFails, assertSucceeds } from '@firebase/rules-unit-testing';
+import firebase from 'firebase/compat/app';
+import 'firebase/compat/firestore';
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
@@ -3594,6 +3596,539 @@ describe('Sécurité Firestore — Isolation Multi-Tenant & Événements', () =>
       await assertSucceeds(
         mDanseSt.ref('exports_danse/assoA/pdfs/placement_evt_a.pdf').delete()
       );
+    });
+  });
+
+  describe('Coffre-fort de Signatures Officielles (Firestore & Storage)', () => {
+    const deleteFieldValue = () => firebase.firestore.FieldValue.delete();
+
+    beforeEach(async () => {
+      await testEnv.withSecurityRulesDisabled(async (context) => {
+        const db = context.firestore();
+        await db.doc('associations/assoA').set({
+          nom: 'Baque Sol',
+          groupId: 'assoA',
+          signaturePresidentUrl: 'https://legacy.example.com/old-pres.png',
+          signatureTresorierUrl: 'https://legacy.example.com/old-tres.png',
+          permissionsMatrice: { diffusion: true },
+        });
+        await db.doc('associations/assoB').set({
+          nom: 'Baque Lua',
+          groupId: 'assoB',
+        });
+
+        await db.doc('users/copres_a').set({
+          groupId: 'assoA',
+          role: 'membre',
+          tags: ['Co-présidente'],
+          statutActuel: 'active',
+        });
+        await db.doc('users/tres_a').set({
+          groupId: 'assoA',
+          role: 'membre',
+          tags: ['Trésorière'],
+          statutActuel: 'active',
+        });
+        await db.doc('users/diff_a').set({
+          groupId: 'assoA',
+          role: 'membre',
+          tags: ['Diffusion'],
+          statutActuel: 'active',
+        });
+        await db.doc('users/admin_a').set({
+          groupId: 'assoA',
+          role: 'admin',
+          tags: [],
+          statutActuel: 'active',
+        });
+        await db.doc('users/membre_a').set({
+          groupId: 'assoA',
+          role: 'membre',
+          tags: [],
+          statutActuel: 'active',
+        });
+        await db.doc('users/sortant_a').set({
+          groupId: 'assoA',
+          role: 'membre',
+          tags: [],
+          statutActuel: 'active',
+        });
+        await db.doc('users/admin_b').set({
+          groupId: 'assoB',
+          role: 'admin',
+          tags: [],
+          statutActuel: 'active',
+        });
+        await db.doc('users/copres_b').set({
+          groupId: 'assoB',
+          role: 'membre',
+          tags: ['Co-présidente'],
+          statutActuel: 'active',
+        });
+
+        await db.doc('invoices/inv_a1').set({
+          groupId: 'assoA',
+          gigId: 'gig_a1',
+          type: 'facture',
+          numero: 'FAC-2026-001',
+          montantTTC: 1200,
+          statut: 'envoye',
+        });
+        await db.doc('gigs_pipeline/gig_a1').set({
+          groupId: 'assoA',
+          title: 'Festival Été',
+          status: '5_facture_emise',
+          amount: 1200,
+        });
+      });
+    });
+
+    it("1. private_signatures (Firestore + Storage) : dépôt/lecture OK titulaire membre+badge, rejet downloadUrl, lecture refusée Admin/tiers/anonyme/cross-tenant, delete Admin OK", async () => {
+      const copresDb = testEnv.authenticatedContext('copres_a').firestore();
+      const copresSt = testEnv.authenticatedContext('copres_a').storage();
+      const tresDb = testEnv.authenticatedContext('tres_a').firestore();
+      const tresSt = testEnv.authenticatedContext('tres_a').storage();
+      const adminDb = testEnv.authenticatedContext('admin_a').firestore();
+      const adminSt = testEnv.authenticatedContext('admin_a').storage();
+      const membreDb = testEnv.authenticatedContext('membre_a').firestore();
+      const membreSt = testEnv.authenticatedContext('membre_a').storage();
+      const anonDb = testEnv.unauthenticatedContext().firestore();
+      const anonSt = testEnv.unauthenticatedContext().storage();
+      const adminBDb = testEnv.authenticatedContext('admin_b').firestore();
+      const adminBSt = testEnv.authenticatedContext('admin_b').storage();
+
+      const presPath = 'associations/assoA/private_signatures/president/copres_a_signature.png';
+      const tresPath = 'associations/assoA/private_signatures/tresorier/tres_a_signature.png';
+
+      // Dépôt Storage + Firestore OK pour Co-présidente et Trésorière (role: 'membre' + badge)
+      await assertSucceeds(
+        copresSt.ref(presPath).putString('png-pres', 'raw', { contentType: 'image/png' })
+      );
+      await assertSucceeds(copresSt.ref(presPath).getDownloadURL());
+      await assertSucceeds(
+        copresDb.doc('associations/assoA/private_signatures/president').set({
+          groupId: 'assoA',
+          roleKey: 'president',
+          storagePath: presPath,
+          holderUid: 'copres_a',
+          holderName: 'Clara Silva',
+          holderTitle: 'Co-présidente',
+          updatedAt: '2026-12-18T00:00:00Z',
+        })
+      );
+      await assertSucceeds(copresDb.doc('associations/assoA/private_signatures/president').get());
+
+      await assertSucceeds(
+        tresSt.ref(tresPath).putString('png-tres', 'raw', { contentType: 'image/png' })
+      );
+      await assertSucceeds(
+        tresDb.doc('associations/assoA/private_signatures/tresorier').set({
+          groupId: 'assoA',
+          roleKey: 'tresorier',
+          storagePath: tresPath,
+          holderUid: 'tres_a',
+          holderName: 'Léo Costa',
+          holderTitle: 'Trésorière',
+          updatedAt: '2026-12-18T00:00:00Z',
+        })
+      );
+      await assertSucceeds(tresDb.doc('associations/assoA/private_signatures/tresorier').get());
+
+      // Rejet si downloadUrl est présent dans le document privé
+      await assertFails(
+        copresDb.doc('associations/assoA/private_signatures/president').set({
+          groupId: 'assoA',
+          roleKey: 'president',
+          storagePath: presPath,
+          holderUid: 'copres_a',
+          holderName: 'Clara Silva',
+          holderTitle: 'Co-présidente',
+          downloadUrl: 'https://public.example.com/leak.png',
+          updatedAt: '2026-12-18T00:00:00Z',
+        })
+      );
+
+      // Listage interdit même pour le titulaire et l'Admin
+      await assertFails(copresDb.collection('associations/assoA/private_signatures').get());
+      await assertFails(adminDb.collection('associations/assoA/private_signatures').get());
+
+      // Lecture Firestore (get) & Storage refusée à Admin, autre membre/signataire, anonyme et cross-tenant
+      await assertFails(adminDb.doc('associations/assoA/private_signatures/president').get());
+      await assertFails(adminSt.ref(presPath).getDownloadURL());
+      await assertFails(tresDb.doc('associations/assoA/private_signatures/president').get());
+      await assertFails(tresSt.ref(presPath).getDownloadURL());
+      await assertFails(membreDb.doc('associations/assoA/private_signatures/president').get());
+      await assertFails(membreSt.ref(presPath).getDownloadURL());
+      await assertFails(anonDb.doc('associations/assoA/private_signatures/president').get());
+      await assertFails(anonSt.ref(presPath).getDownloadURL());
+      await assertFails(adminBDb.doc('associations/assoA/private_signatures/president').get());
+      await assertFails(adminBSt.ref(presPath).getDownloadURL());
+
+      // Suppression refusée à un simple membre et en cross-tenant
+      await assertFails(membreDb.doc('associations/assoA/private_signatures/president').delete());
+      await assertFails(membreSt.ref(presPath).delete());
+      await assertFails(adminBDb.doc('associations/assoA/private_signatures/president').delete());
+      await assertFails(adminBSt.ref(presPath).delete());
+
+      // Suppression autorisée à l'Admin du groupe (role: 'admin', sans tags) pour purge changement de bureau
+      await assertSucceeds(adminDb.doc('associations/assoA/private_signatures/president').delete());
+      await assertSucceeds(adminSt.ref(presPath).delete());
+
+      // Auto-révocation (delete) autorisée au titulaire
+      await assertSucceeds(tresDb.doc('associations/assoA/private_signatures/tresorier').delete());
+      await assertSucceeds(tresSt.ref(tresPath).delete());
+    });
+
+    it("2. associations/{assocId} (officialSignaturesMeta) : maj + deleteField OK sur son poste, refus autre poste / autre champ, révocation dirigeant sortant & reset Admin OK", async () => {
+      const copresDb = testEnv.authenticatedContext('copres_a').firestore();
+      const tresDb = testEnv.authenticatedContext('tres_a').firestore();
+      const adminDb = testEnv.authenticatedContext('admin_a').firestore();
+      const sortantDb = testEnv.authenticatedContext('sortant_a').firestore();
+
+      // Mise à jour de son poste + purge deleteField des anciennes URLs OK pour Co-présidente
+      await assertSucceeds(
+        copresDb.doc('associations/assoA').update({
+          'officialSignaturesMeta.president': {
+            isConfigured: true,
+            holderUid: 'copres_a',
+            holderName: 'Clara Silva',
+            holderTitle: 'Co-présidente',
+            updatedAt: '2026-12-18T00:00:00Z',
+          },
+          signaturePresidentUrl: deleteFieldValue(),
+          signatureTresorierUrl: deleteFieldValue(),
+        })
+      );
+
+      // Rejet si tentative de réintroduire une URL publique de signature
+      await assertFails(
+        copresDb.doc('associations/assoA').update({
+          'officialSignaturesMeta.president': {
+            isConfigured: true,
+            holderUid: 'copres_a',
+            holderName: 'Clara Silva',
+            holderTitle: 'Co-présidente',
+            updatedAt: '2026-12-18T00:01:00Z',
+          },
+          signaturePresidentUrl: 'https://evil.example.com/sig.png',
+        })
+      );
+
+      // Refus si la Co-présidente tente d'écraser le poste trésorier ou un autre champ (nom, permissionsMatrice) — sans dépassement CEL
+      const expectDeniedNoCel = async (promise) => {
+        let caught = null;
+        try {
+          await promise;
+        } catch (err) {
+          caught = err;
+        }
+        expect(caught).not.toBeNull();
+        const msg = String(caught?.message || caught || '');
+        expect(msg).toContain('PERMISSION_DENIED');
+        expect(msg).not.toContain('1000 expressions');
+        expect(msg).not.toContain('Unable to evaluate');
+      };
+
+      await expectDeniedNoCel(
+        copresDb.doc('associations/assoA').update({
+          'officialSignaturesMeta.tresorier': {
+            isConfigured: true,
+            holderUid: 'copres_a',
+            holderName: 'Clara Silva',
+            holderTitle: 'Trésorière',
+            updatedAt: '2026-12-18T00:01:00Z',
+          },
+        })
+      );
+      await expectDeniedNoCel(copresDb.doc('associations/assoA').update({ nom: 'Piratage Nom' }));
+      await expectDeniedNoCel(copresDb.doc('associations/assoA').update({ permissionsMatrice: { all: true } }));
+
+      // Cloisonnement symétrique : la Trésorière configure son poste mais ne peut pas écraser la présidence
+      await assertSucceeds(
+        tresDb.doc('associations/assoA').update({
+          'officialSignaturesMeta.tresorier': {
+            isConfigured: true,
+            holderUid: 'tres_a',
+            holderName: 'Léo Costa',
+            holderTitle: 'Trésorière',
+            updatedAt: '2026-12-18T00:02:00Z',
+          },
+        })
+      );
+      await assertFails(
+        tresDb.doc('associations/assoA').update({
+          'officialSignaturesMeta.president': {
+            isConfigured: true,
+            holderUid: 'tres_a',
+            holderName: 'Léo Costa',
+            holderTitle: 'Président',
+            updatedAt: '2026-12-18T00:02:00Z',
+          },
+        })
+      );
+
+      // Dirigeant sortant (sans badge) enregistré comme holderUid peut révoquer (isConfigured: false), mais pas re-configurer
+      await testEnv.withSecurityRulesDisabled(async (context) => {
+        await context.firestore().doc('associations/assoA').update({
+          'officialSignaturesMeta.president': {
+            isConfigured: true,
+            holderUid: 'sortant_a',
+            holderName: 'Ex Président',
+            holderTitle: 'Présidence',
+            updatedAt: '2026-01-01T00:00:00Z',
+          },
+        });
+      });
+
+      await assertFails(
+        sortantDb.doc('associations/assoA').update({
+          'officialSignaturesMeta.president': {
+            isConfigured: true,
+            holderUid: 'sortant_a',
+            holderName: 'Ex Président',
+            holderTitle: 'Présidence',
+            updatedAt: '2026-12-18T00:03:00Z',
+          },
+        })
+      );
+      await assertSucceeds(
+        sortantDb.doc('associations/assoA').update({
+          'officialSignaturesMeta.president': {
+            isConfigured: false,
+            holderUid: null,
+            holderName: null,
+            holderTitle: null,
+            updatedAt: '2026-12-18T00:03:00Z',
+          },
+        })
+      );
+
+      // Admin peut réinitialiser le poste trésorier (changement de bureau) mais pas forger isConfigured: true
+      await assertFails(
+        adminDb.doc('associations/assoA').update({
+          'officialSignaturesMeta.tresorier': {
+            isConfigured: true,
+            holderUid: 'membre_a',
+            holderName: 'Forged',
+            holderTitle: 'Trésorier',
+            updatedAt: '2026-12-18T00:04:00Z',
+          },
+        })
+      );
+      await assertSucceeds(
+        adminDb.doc('associations/assoA').update({
+          'officialSignaturesMeta.tresorier': {
+            isConfigured: false,
+            holderUid: null,
+            holderName: null,
+            holderTitle: null,
+            updatedAt: '2026-12-18T00:04:00Z',
+          },
+        })
+      );
+    });
+
+    it("3. signature_requests + invoices / gigs_pipeline + signed_documents + notifications : workflow complet Diffusion <-> titulaire membre+badge, rejets anonyme & cross-tenant", async () => {
+      const diffDb = testEnv.authenticatedContext('diff_a').firestore();
+      const copresDb = testEnv.authenticatedContext('copres_a').firestore();
+      const copresSt = testEnv.authenticatedContext('copres_a').storage();
+      const membreDb = testEnv.authenticatedContext('membre_a').firestore();
+      const membreSt = testEnv.authenticatedContext('membre_a').storage();
+      const adminDb = testEnv.authenticatedContext('admin_a').firestore();
+      const anonSt = testEnv.unauthenticatedContext().storage();
+      const copresBDb = testEnv.authenticatedContext('copres_b').firestore();
+      const copresBSt = testEnv.authenticatedContext('copres_b').storage();
+
+      const reqRefPath = 'associations/assoA/signature_requests/req_1';
+
+      // Rédacteur Diffusion ne peut pas forcer status: 'signed' à la création
+      await assertFails(
+        diffDb.doc(reqRefPath).set({
+          groupId: 'assoA',
+          targetRole: 'president',
+          targetHolderUid: 'copres_a',
+          requestedByUid: 'diff_a',
+          status: 'signed',
+          docType: 'contrat',
+        })
+      );
+
+      // Création attente_signature par rédacteur Diffusion OK
+      await assertSucceeds(
+        diffDb.doc(reqRefPath).set({
+          groupId: 'assoA',
+          targetRole: 'president',
+          targetHolderUid: 'copres_a',
+          targetHolderName: 'Clara Silva',
+          requestedByUid: 'diff_a',
+          requestedByName: 'Marc Diffusion',
+          docType: 'contrat',
+          sourceCollection: 'gigs_pipeline',
+          sourceDocId: 'gig_a1',
+          status: 'attente_signature',
+          comment: '',
+          signedPdfPath: null,
+        })
+      );
+
+      // Suivi initial attente_signature sur invoices & gigs_pipeline + notifications vers titulaire membre+badge
+      await assertSucceeds(
+        diffDb.doc('invoices/inv_a1').update({
+          signatureStatus: 'attente_signature',
+          signatureRequestId: 'req_1',
+          signatureRole: 'president',
+          updatedAt: '2026-12-18T00:05:00Z',
+        })
+      );
+      await assertSucceeds(
+        diffDb.doc('gigs_pipeline/gig_a1').update({
+          signatureStatus: 'attente_signature',
+          signatureRequestId: 'req_1',
+          signatureRole: 'president',
+          updatedAt: '2026-12-18T00:05:00Z',
+        })
+      );
+      await assertSucceeds(
+        diffDb.collection('users/copres_a/in_app_notifications').add({
+          groupId: 'assoA',
+          type: 'signature_request',
+          title: 'Signature demandée',
+          message: 'Contrat Festival Été',
+          read: false,
+        })
+      );
+      await assertSucceeds(
+        diffDb.collection('notifications_queue').add({
+          groupId: 'assoA',
+          recipientId: 'copres_a',
+          title: 'Signature demandée',
+          body: 'Contrat Festival Été',
+        })
+      );
+
+      // Rédacteur Diffusion ne peut pas valider lui-même la demande
+      await assertFails(
+        diffDb.doc(reqRefPath).update({ status: 'signed' })
+      );
+
+      // Titulaire membre+badge lit ses demandes (get & query list) ; membre lambda et cross-tenant refusés
+      await assertSucceeds(copresDb.doc(reqRefPath).get());
+      await assertSucceeds(
+        copresDb
+          .collection('associations/assoA/signature_requests')
+          .where('targetHolderUid', '==', 'copres_a')
+          .get()
+      );
+      await assertFails(membreDb.doc(reqRefPath).get());
+      await assertFails(copresBDb.doc(reqRefPath).get());
+
+      // Demande de correction (changes_requested) + suivi signatureComment par la titulaire OK
+      await assertSucceeds(
+        copresDb.doc(reqRefPath).update({
+          status: 'changes_requested',
+          comment: 'Corriger le SIRET',
+          reviewedByUid: 'copres_a',
+        })
+      );
+      await assertSucceeds(
+        copresDb.doc('gigs_pipeline/gig_a1').update({
+          signatureStatus: 'changes_requested',
+          signatureRequestId: 'req_1',
+          signatureComment: 'Corriger le SIRET',
+          updatedAt: '2026-12-18T00:06:00Z',
+        })
+      );
+
+      // Upload PDF signé (Storage signed_documents) + validation signed + suivi invoices/gigs_pipeline + notif retour
+      const signedPdfPath = 'associations/assoA/signed_documents/req_1.pdf';
+      await assertFails(
+        copresSt.ref(signedPdfPath).putString('not-a-pdf', 'raw', { contentType: 'image/png' })
+      );
+      await assertSucceeds(
+        copresSt.ref(signedPdfPath).putString('%PDF-1.4 signed', 'raw', { contentType: 'application/pdf' })
+      );
+      await assertSucceeds(membreSt.ref(signedPdfPath).getDownloadURL());
+      await assertFails(anonSt.ref(signedPdfPath).getDownloadURL());
+      await assertFails(copresBSt.ref(signedPdfPath).getDownloadURL());
+      await assertFails(
+        copresBSt.ref('associations/assoA/signed_documents/cross.pdf').putString('%PDF-1.4', 'raw', {
+          contentType: 'application/pdf',
+        })
+      );
+
+      await assertSucceeds(
+        copresDb.doc(reqRefPath).update({
+          status: 'signed',
+          signedByUid: 'copres_a',
+          signedByName: 'Clara Silva',
+          signedPdfPath,
+          comment: '',
+        })
+      );
+      await assertSucceeds(
+        copresDb.doc('invoices/inv_a1').update({
+          signatureStatus: 'signed',
+          signatureRequestId: 'req_1',
+          signatureRole: 'president',
+          signedPdfPath,
+          signedByName: 'Clara Silva',
+          signedAt: '2026-12-18T00:07:00Z',
+          updatedAt: '2026-12-18T00:07:00Z',
+        })
+      );
+      await assertSucceeds(
+        copresDb.doc('gigs_pipeline/gig_a1').update({
+          signatureStatus: 'signed',
+          signatureRequestId: 'req_1',
+          signatureRole: 'president',
+          signedPdfPath,
+          signedByName: 'Clara Silva',
+          signedAt: '2026-12-18T00:07:00Z',
+          updatedAt: '2026-12-18T00:07:00Z',
+        })
+      );
+
+      // Refus si la titulaire tente de modifier un champ métier hors suivi sur invoices ou gigs_pipeline
+      await assertFails(copresDb.doc('invoices/inv_a1').update({ montantTTC: 9999 }));
+      await assertFails(copresDb.doc('gigs_pipeline/gig_a1').update({ amount: 9999 }));
+
+      // Notification retour de la titulaire vers le rédacteur Diffusion OK ; cross-tenant refusé
+      await assertSucceeds(
+        copresDb.collection('users/diff_a/in_app_notifications').add({
+          groupId: 'assoA',
+          type: 'signature_signed',
+          title: 'Document signé',
+          message: 'Contrat prêt',
+          read: false,
+        })
+      );
+      await assertFails(
+        copresBDb.collection('users/copres_a/in_app_notifications').add({
+          groupId: 'assoB',
+          type: 'signature_request',
+          title: 'Spam cross-tenant',
+        })
+      );
+
+      // Cas 2 : auto-signature directe par le titulaire + mise à jour signedPdfPath OK ; delete interdit aux non-super-admins
+      await assertSucceeds(
+        copresDb.doc('associations/assoA/signature_requests/req_self').set({
+          groupId: 'assoA',
+          targetRole: 'president',
+          targetHolderUid: 'copres_a',
+          requestedByUid: 'copres_a',
+          status: 'signed',
+          docType: 'contrat',
+          signedPdfPath: null,
+        })
+      );
+      await assertSucceeds(
+        copresDb.doc('associations/assoA/signature_requests/req_self').update({
+          signedPdfPath: 'associations/assoA/signed_documents/req_self.pdf',
+        })
+      );
+      await assertFails(adminDb.doc(reqRefPath).delete());
+      await assertFails(copresDb.doc(reqRefPath).delete());
     });
   });
 });
