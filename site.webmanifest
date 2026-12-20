@@ -1,5 +1,5 @@
 {
-  "name": "O Girador Orquestrador",
+  "name": "Orquestrador",
   "short_name": "Orquestrador",
   "icons": [
     { "src": "/icon-192-v2.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
