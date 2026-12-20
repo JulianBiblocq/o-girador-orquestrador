@@ -105,7 +105,7 @@ function AppContent() {
       {activeView === 'home' && (
         <main>
           <HeroSection activeUniverse={activeUniverse} onNavigate={handleNavigate} hubSettings={hubSettings} />
-          <TriptychSection />
+          <TriptychSection activeUniverse={activeUniverse} />
           <PilotAccessSection utmSource={demoArrival.utmSource} utmMedium={demoArrival.utmMedium} />
           {hubSettings.showPricing && (
             <PricingSynergySection onSelectPlan={(plan) => { setActivePlan(plan); handleNavigate('checkout'); }} />

@@ -7,10 +7,10 @@ import TriptychCardCantador from './TriptychCardCantador';
 import TriptychCardAfinador from './TriptychCardAfinador';
 import TriptychCardVitrine from './TriptychCardVitrine';
 
-export default function TriptychCard({ type }) {
+export default function TriptychCard({ type, activeUniverse = 'maracatu' }) {
   const { t } = useLanguage();
   if (type === 'cantador') return <TriptychCardCantador />;
-  if (type === 'afinador') return <TriptychCardAfinador />;
+  if (type === 'afinador') return <TriptychCardAfinador activeUniverse={activeUniverse} />;
   if (type === 'vitrine') return <TriptychCardVitrine />;
 
   const renderFeatures = (typeKey, styleClass) => (

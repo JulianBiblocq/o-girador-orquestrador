@@ -177,15 +177,28 @@ export default function HeroSection({
           {SHOW_AFINADOR && (
             <a
               href={getEcosystemUrl('afinador')}
-              onClick={(e) => handleAppLaunch(e, getEcosystemUrl('afinador'), 'afinador')}
-              title={getMetric('afinadorSub', 'hero.metrics.afinadorSub')}
-              className={`p-4 bg-white/75 rounded-lg xilo-border text-center flex flex-col items-center justify-start hover:bg-white transition-all hover:scale-105 cursor-pointer ${
+              onClick={(e) => {
+                if (currentUser) handleAppLaunch(e, getEcosystemUrl('afinador'), 'afinador');
+              }}
+              target={currentUser ? undefined : '_blank'}
+              rel={currentUser ? undefined : 'noopener noreferrer'}
+              title={activeUniverse === 'maracatu' ? getMetric('afinadorSub', 'hero.metrics.afinadorSub') : t(`hero.metrics.afinadorSubByUniverse.${activeUniverse}`)}
+              className={`p-4 bg-white/75 rounded-lg xilo-border text-center flex flex-col items-center justify-between hover:bg-white transition-all hover:scale-105 cursor-pointer ${
                 launchingApp === 'afinador' ? 'opacity-50 animate-pulse' : ''
               }`}
             >
-              <img src="/logos/afinador.png" alt="Afinador" className="w-14 h-14 mb-3 object-contain drop-shadow-md" />
-              <div className="text-xl font-black text-[#0f766e] font-cordel leading-tight">{getMetric('afinador', 'hero.metrics.afinador')}</div>
-              <div className="text-xs text-gray-700 mt-2">{getMetric('afinadorSub', 'hero.metrics.afinadorSub')}</div>
+              <div className="flex flex-col items-center">
+                <img src="/logos/afinador.png" alt="Afinador" className="w-14 h-14 mb-3 object-contain drop-shadow-md" />
+                <div className="text-xl font-black text-[#0f766e] font-cordel leading-tight">{getMetric('afinador', 'hero.metrics.afinador')}</div>
+                <div className="text-xs text-gray-700 mt-2">
+                  {activeUniverse === 'maracatu' ? getMetric('afinadorSub', 'hero.metrics.afinadorSub') : t(`hero.metrics.afinadorSubByUniverse.${activeUniverse}`)}
+                </div>
+              </div>
+              {!currentUser && (
+                <span className="mt-3 inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-[#0f766e]/10 text-[#0f766e] border border-[#0f766e]/30">
+                  {t('hero.afinadorFreeBadge')} ↗
+                </span>
+              )}
             </a>
           )}
 

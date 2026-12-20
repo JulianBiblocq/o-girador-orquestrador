@@ -212,7 +212,11 @@ export default function EspaceClient({ onNavigateHome }) {
           <CantadorView groupId={userData?.groupId || associationData?.groupId} onBack={() => setActiveTab('dashboard')} />
         )}
         {activeTab === 'afinador' && (
-          <AfinadorView associationData={associationData} onBack={() => setActiveTab('dashboard')} />
+          <AfinadorView
+            associationData={associationData}
+            groupId={userData?.groupId || associationData?.groupId || associationData?.id}
+            onBack={() => setActiveTab('dashboard')}
+          />
         )}
         {activeTab === 'manager' && (
           <OrganizadorView userData={userData} onBack={() => setActiveTab('dashboard')} />

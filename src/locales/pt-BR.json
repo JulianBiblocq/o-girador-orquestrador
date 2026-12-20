@@ -45,6 +45,7 @@
     "watchDemos": "Assistir Vídeos Demonstrativos",
     "equipGroupCta": "✨ Equipar meu grupo",
     "demoBadge": "Testar a demo",
+    "afinadorFreeBadge": "Acesso livre",
     "metrics": {
       "sequenceur": "🥁 Sequenciador",
       "sequenceurSub": "Micro-timing, Tone.js & Balanço",
@@ -57,6 +58,13 @@
       "cantadorSub": "Toadas, Cantos & Karaokê",
       "afinador": "🎯 Afinador",
       "afinadorSub": "Afinação & Identidade do Batuque",
+      "afinadorSubByUniverse": {
+        "maracatu": "Afinação & Identidade do Batuque",
+        "batucada": "Afinação de Surdos, Caixas & Agogô",
+        "sambareggae": "Escalonamento de Surdos, Timbais & Bacurinhas",
+        "samba": "Afinação de Surdos, Tamborins & Pandeiro",
+        "capoeira": "Afinação de Berimbaus, Atabaque & Roda"
+      },
       "dancador": "👣 Dançador",
       "dancadorSub": "Coreografias & Formações",
       "terreiro": "🎛️ Orquestrador",
@@ -91,6 +99,60 @@
       "feat3": "Consonância do Gonguê & Tambores: ajuste harmônico em oitava, quarta ou quinta sobre o gonguê referência e leitura de pele dupla.",
       "feat4": "Análise Acústica Percussiva: leitura espectral em tempo real dedicada aos graves de alfaia, caixas, agbê e mineiro.",
       "feat5": "Modo Batuque & Pessoal Offline: aplicativo PWA autônomo pronto para ensaios sem rede, com espaço pessoal livre para cada aluno.",
+      "freeBadge": "Acesso livre e gratuito",
+      "freePitch": "Pronto para usar sem conta: mais de 35 instrumentos de percussão brasileira, coroa de tirantes/cordas, afinação ao fogo e modo offline.",
+      "tryFreeBtn": "Experimentar o Afinador grátis ↗",
+      "bridgesTitle": "3 pontes nativas com a suíte O Girador",
+      "bridges": {
+        "organizadorLabel": "↔ Organizador",
+        "organizadorText": "acervo de instrumentos numerados, ficha de lutheria compartilhada (cm | \", tirantes/cordas) e naipe de cada aluno.",
+        "sequenciadorLabel": "→ Sequenciador",
+        "sequenciadorText": "afinação em 1 clique das percussões e da campana do sequenciador nas notas reais do grupo.",
+        "cantadorLabel": "→ Cantador",
+        "cantadorText": "alinhamento automático do canto ao diapasão real da campana (Lá = XXX,X Hz)."
+      },
+      "universes": {
+        "maracatu": {
+          "badge": "Afinação & Identidade do Batuque",
+          "description": "A bancada acústica de campo para registrar a identidade sonora do batuque, equilibrar cada corda ou tirante e harmonizar os naipes sobre o gonguê referência.",
+          "feat1": "Identidade & Diapasão do Mestre: notas oficiais por naipe e diapasão compartilhado do batuque.",
+          "feat2": "Coroa de Tirantes Interativa: giro guiado nas cordas de alfaia ou tirantes de caixa para equalizar a pele.",
+          "feat3": "Consonância Gonguê & Tambores: ajuste em oitava, quarta ou quinta sobre o gonguê referência e pele dupla.",
+          "feat4": "Análise Percussiva Offline: leitura espectral dos graves de alfaia, caixa, agbê e mineiro sem rede."
+        },
+        "batucada": {
+          "badge": "Afinação de Percussão de Rua",
+          "description": "Afinação na chave e equilíbrio dos tirantes para o coletivo: Surdos 1/2/3, Caixas, Repiniques, Tamborins, Timbal e Agogô multi-bocas.",
+          "feat1": "Escalonamento dos Surdos 1/2/3: terças, quartas ou quintas firmes entre os naipes graves do grupo.",
+          "feat2": "Coroa de Tirantes na Chave: equalização precisa tirante por tirante em caixas, repiniques, tamborins e timbal.",
+          "feat3": "Consonância Agogô Multi-Bocas: alinhamento dos tambores na campana referência e leitura de pele dupla.",
+          "feat4": "Ferramenta de Rua Offline: pronta para usar sem conta antes de cortejos ou ensaios sem rede."
+        },
+        "sambareggae": {
+          "badge": "Afinação de Bloco Afro",
+          "description": "Escalonamento firme dos Surdos (Fundo, Meio, Virado), alta tensão nos Repiques, Caixas, Timbais e Bacurinhas em torno do diapasão do conjunto.",
+          "feat1": "Base dos Surdos: separação clara entre Fundo, Meio e Virado para projeção cheia ao ar livre.",
+          "feat2": "Alta Tensão & Ataque: controle fino de repiques, caixas, timbais e bacurinhas tirante por tirante.",
+          "feat3": "Diapasão do Conjunto: referência compartilhada do coletivo e conferência rápida antes do palco.",
+          "feat4": "Autonomia Offline: leitura imediata em campo, ensaios ou festivais sem conexão."
+        },
+        "samba": {
+          "badge": "Afinação de Escola & Roda",
+          "description": "Precisão dos naipes cariocas: Surdos (Primeira, Segunda, Terceira), Caixas, Repiques, Tamborins, Pandeiros (couro ou nylon), Cuíca, Tantã e Agogô.",
+          "feat1": "Trio de Surdos & Tantã: ajuste claro das fundamentais e leitura dedicada pele batedeira / resposta.",
+          "feat2": "Naipes Agudos & Pandeiros: coroa de tirantes em caixas, repiques, tamborins e pandeiros couro ou nylon.",
+          "feat3": "Cuíca & Agogô: referência de altura para cuíca e consonância entre as bocas do agogô.",
+          "feat4": "Modo Coletivo & Offline: perfil da escola sincronizado ou afinação rápida na roda sem rede."
+        },
+        "capoeira": {
+          "badge": "Afinação da Roda",
+          "description": "Afinação dedicada à roda: trio de Berimbaus (Gunga, Médio, Viola — corda solta Solto & leitura Preso), Atabaque, Pandeiro, Agogô e perfil de Reco-reco.",
+          "feat1": "Trio de Berimbaus: leitura dedicada para Gunga, Médio e Viola com modo corda solta (Solto) e Preso.",
+          "feat2": "Atabaque & Pandeiro: guia em cordas/cunhas ou tirantes mecânicos e afinação ao fogo.",
+          "feat3": "Agogô & Reco-reco: conferência de intervalos entre bocas e identidade sonora do reco-reco.",
+          "feat4": "Disponível Offline: pronto para cada roda em sala, praça ou batizado sem conexão."
+        }
+      },
       "repo": "Código-Fonte",
       "openBtn": "Abrir"
     },
@@ -402,6 +464,77 @@
     "confirmBtn": "Confirmar",
     "cancelBtn": "Cancelar",
     "closeBtn": "Fechar"
+  },
+  "afinadorView": {
+    "backTitle": "Voltar ao painel",
+    "launchBtn": "Abrir no Afinador",
+    "diapasonPrefix": "Lá =",
+    "syncSummaryWithBell": "{bellLabel} referência medido ({bellHz} Hz) • {count} naipes calibrados prontos para {targets}.",
+    "syncSummarySectionsOnly": "{count} naipes calibrados prontos para {targets}.",
+    "syncSummaryDiapasonOnly": "Perfil de afinação ativo e sincronizado para {targets}.",
+    "syncReadyTargets": "Organizador, Sequenciador e Cantador",
+    "universes": {
+      "maracatu": {
+        "badge": "Afinação & Identidade do Batuque",
+        "subtitle": "Bancada acústica de campo conectada via SSO: diapasão do Mestre, coroa de tirantes e consonância do gonguê.",
+        "appLabel": "Afinador (Afinação do Batuque)",
+        "bellLabel": "Gonguê",
+        "card1Title": "Identidade & Diapasão do Mestre",
+        "card1Body": "Sincroniza automaticamente os naipes da sua associação e protege as notas oficiais do batuque (edição reservada ao Mestre).",
+        "card2Title": "Coroa de Tirantes & Peles",
+        "card2Body": "Giro guiado tirante por tirante nas cordas de alfaia ou parafusos de caixa, com leitura de pele batedeira e resposta.",
+        "card3Title": "Consonância Gonguê & Offline",
+        "card3Body": "Calibre os tambores em oitava, quarta ou quinta sobre o gonguê referência, mesmo em ensaios sem conexão de rede."
+      },
+      "batucada": {
+        "badge": "Afinação da Batucada",
+        "subtitle": "Bancada acústica conectada via SSO: diapasão do grupo, equilíbrio dos tirantes e consonância no agogô.",
+        "appLabel": "Afinador (Afinação Batucada)",
+        "bellLabel": "Agogô",
+        "card1Title": "Diapasão & Naipes do Grupo",
+        "card1Body": "Sincroniza as notas de referência de Surdos 1/2/3, Caixas, Repiniques, Tamborins e Timbal (edição reservada ao Mestre).",
+        "card2Title": "Coroa de Tirantes na Chave",
+        "card2Body": "Giro guiado tirante por tirante para equalizar a pele de cada tambor, com leitura de pele batedeira e resposta.",
+        "card3Title": "Consonância Agogô & Offline",
+        "card3Body": "Harmonize o conjunto em torno do agogô multi-bocas referência, mesmo em ensaios ou cortejos sem rede."
+      },
+      "sambareggae": {
+        "badge": "Afinação do Bloco Afro",
+        "subtitle": "Bancada acústica conectada via SSO: escalonamento dos Surdos, alta tensão e diapasão do conjunto.",
+        "appLabel": "Afinador (Afinação Samba-Reggae)",
+        "bellLabel": "Campana referência",
+        "card1Title": "Diapasão & Base do Bloco",
+        "card1Body": "Sincroniza as metas oficiais de Surdos (Fundo, Meio, Virado), Repiques, Caixas, Timbais e Bacurinhas.",
+        "card2Title": "Equilíbrio & Alta Tensão",
+        "card2Body": "Guia visual tirante por tirante para estabilizar peles de alta tensão e garantir projeção ao ar livre.",
+        "card3Title": "Coesão do Conjunto & Offline",
+        "card3Body": "Consulte as notas de afinação do coletivo antes de cada ensaio ou apresentação, mesmo sem internet."
+      },
+      "samba": {
+        "badge": "Afinação de Escola & Roda",
+        "subtitle": "Bancada acústica conectada via SSO: precisão dos naipes, couro ou nylon e consonância no agogô.",
+        "appLabel": "Afinador (Afinação Samba)",
+        "bellLabel": "Agogô",
+        "card1Title": "Diapasão & Naipes Oficiais",
+        "card1Body": "Sincroniza as metas de Surdos (Primeira, Segunda, Terceira), Caixas, Repiques, Tamborins, Cuíca e Tantã.",
+        "card2Title": "Tirantes, Pandeiros & Pele Dupla",
+        "card2Body": "Equalização fina tirante por tirante em tambores e pandeiros (couro ou nylon), com pele batedeira e resposta.",
+        "card3Title": "Consonância Agogô & Offline",
+        "card3Body": "Alinhe os naipes sobre o agogô referência e mantenha suas notas salvas mesmo na roda sem rede."
+      },
+      "capoeira": {
+        "badge": "Afinação da Roda",
+        "subtitle": "Bancada acústica conectada via SSO: trio de Berimbaus, Atabaque, Pandeiro e instrumentos da roda.",
+        "appLabel": "Afinador (Afinação Capoeira)",
+        "bellLabel": "Agogô",
+        "card1Title": "Trio de Berimbaus (Solto / Preso)",
+        "card1Body": "Define e compartilha as notas de Gunga, Médio e Viola com leitura de corda solta (Solto) e nota presa (Preso).",
+        "card2Title": "Atabaque, Cunhas & Pandeiro",
+        "card2Body": "Guia em cordas/cunhas ou tirantes mecânicos para estabilizar o atabaque e o pandeiro antes da roda.",
+        "card3Title": "Agogô, Reco-reco & Offline",
+        "card3Body": "Confira os intervalos do agogô e a identidade do reco-reco em sala ou ao ar livre sem conexão."
+      }
+    }
   },
   "admin": {
     "badge": "Painel do Administrador Privado",

@@ -45,6 +45,7 @@
     "watchDemos": "Voir les démos vidéo",
     "equipGroupCta": "✨ Équiper mon groupe",
     "demoBadge": "Tester la démo",
+    "afinadorFreeBadge": "Accès libre",
     "metrics": {
       "sequenceur": "🥁 Sequenciador",
       "sequenceurSub": "Micro-timing, Tone.js & Balanço",
@@ -57,6 +58,13 @@
       "cantadorSub": "Toadas, Chants & Karaoké",
       "afinador": "🎯 Afinador",
       "afinadorSub": "Empreinte & Accordage du Batuque",
+      "afinadorSubByUniverse": {
+        "maracatu": "Empreinte & Accordage du Batuque",
+        "batucada": "Accordage Surdos, Caixas & Agogô",
+        "sambareggae": "Étagement Surdos, Timbais & Bacurinhas",
+        "samba": "Accordage Surdos, Tamborins & Pandeiro",
+        "capoeira": "Accordage Berimbaus, Atabaque & Roda"
+      },
       "dancador": "👣 Dançador",
       "dancadorSub": "Chorégraphies & Formations",
       "terreiro": "🎛️ Orquestrador",
@@ -91,6 +99,60 @@
       "feat3": "Consonance Gonguê & Fûts : calage harmonique à l'octave, quarte ou quinte sur le gonguê étalon et lecture double peau frappe/résonance.",
       "feat4": "Traitement Acoustique Percussif : analyse spectrale temps réel dédiée aux transitoires graves d'alfaia, timbres de caixa, agbê et mineiro.",
       "feat5": "Atelier Troupe & Perso Hors-Ligne : application PWA autonome utilisable en cave ou en rue, avec mode personnel déverrouillé pour chaque élève.",
+      "freeBadge": "Accès libre & gratuit",
+      "freePitch": "Utilisable immédiatement sans compte : plus de 35 instruments de percussions brésiliennes, couronne de tirants/cordes, accordage au feu et mode hors-ligne.",
+      "tryFreeBtn": "Essayer Afinador gratuitement ↗",
+      "bridgesTitle": "3 ponts natifs avec la suite O Girador",
+      "bridges": {
+        "organizadorLabel": "↔ Organizador",
+        "organizadorText": "parc d'instruments numérotés, fiche de lutherie partagée (cm | \", tirants/cordes) et pupitre de chaque élève.",
+        "sequenciadorLabel": "→ Sequenciador",
+        "sequenciadorText": "accordage en 1 clic des percussions et de la cloche du séquenceur aux vraies notes du groupe.",
+        "cantadorLabel": "→ Cantador",
+        "cantadorText": "alignement automatique du chant sur le diapason réel de la cloche (La = XXX,X Hz)."
+      },
+      "universes": {
+        "maracatu": {
+          "badge": "Empreinte & Accordage du Batuque",
+          "description": "Le banc acoustique de terrain pour sceller l'empreinte sonore du batuque, équilibrer chaque corde ou tirant et harmoniser les pupitres autour du gonguê étalon.",
+          "feat1": "Empreinte & Diapason du Mestre : cibles officielles par pupitre et diapason partagé du batuque.",
+          "feat2": "Couronne de Tirants Interactive : tour guidé sur cordes d'alfaia ou tirants de caixa pour égaliser la peau.",
+          "feat3": "Consonance Gonguê & Fûts : calage à l'octave, quarte ou quinte sur le gonguê étalon et lecture double peau.",
+          "feat4": "Analyse Percussive Hors-Ligne : suivi spectral des graves d'alfaia, caixa, agbê et mineiro même sans réseau."
+        },
+        "batucada": {
+          "badge": "Accordage Percussions de Rue",
+          "description": "Accordage à la clé et équilibrage des tirants pour votre collectif : Surdos 1/2/3, Caixas, Répiniques, Tamborins, Timbal et Agogô multi-cloches.",
+          "feat1": "Étagement des Surdos 1/2/3 : tierces, quartes ou quintes stables entre les pupitres graves de la troupe.",
+          "feat2": "Couronne de Tirants à la Clé : égalisation précise tirant par tirant sur caixas, répiniques, tamborins et timbal.",
+          "feat3": "Consonance Agogô Multi-Cloches : alignement des fûts sur la cloche de référence et lecture double peau.",
+          "feat4": "Outil de Rue Hors-Ligne : utilisable sans compte avant un défilé ou en répétition sans réseau."
+        },
+        "sambareggae": {
+          "badge": "Accordage Bloco Afro",
+          "description": "Étagement puissant des Surdos (Fundo, Meio, Virado), tension haute des Repiques, Caixas, Timbais et Bacurinhas autour du diapason d'ensemble.",
+          "feat1": "Assise des Surdos : séparation nette entre Fundo, Meio et Virado pour une projection ample en extérieur.",
+          "feat2": "Tension Haute & Attaque : contrôle fin des repiques, caixas, timbais et bacurinhas tirant par tirant.",
+          "feat3": "Diapason d'Ensemble : référence partagée du collectif et contrôle rapide avant la montée sur scène.",
+          "feat4": "Autonomie Hors-Ligne : mesure immédiate sur le terrain, en répétition ou en festival sans connexion."
+        },
+        "samba": {
+          "badge": "Accordage Escola & Roda",
+          "description": "Précision des naipes cariocas : Surdos (Primeira, Segunda, Terceira), Caixas, Repiques, Tamborins, Pandeiros (peau ou nylon), Cuíca, Tantã et Agogô.",
+          "feat1": "Trio de Surdos & Tantã : réglage clair des fondamentales et lecture dédiée peau de frappe / résonance.",
+          "feat2": "Naipes Aigus & Pandeiros : couronne de tirants sur caixas, repiques, tamborins et pandeiros peau ou nylon.",
+          "feat3": "Cuíca & Agogô : repère de hauteur pour la cuíca et consonance entre les cloches de l'agogô.",
+          "feat4": "Mode Collectif & Hors-Ligne : profil d'escola synchronisé ou accordage rapide en roda sans réseau."
+        },
+        "capoeira": {
+          "badge": "Accordage de la Roda",
+          "description": "Accordage dédié à la roda : trio de Berimbaus (Gunga, Médio, Viola — corde libre Solto & lecture Preso), Atabaque, Pandeiro, Agogô et empreinte Reco-reco.",
+          "feat1": "Trio de Berimbaus : mesure dédiée Gunga, Médio et Viola avec mode corde libre (Solto) et lecture Preso.",
+          "feat2": "Atabaque & Pandeiro : guidage sur cordes/cunhas ou tirants mécaniques et accordage au feu.",
+          "feat3": "Agogô & Reco-reco : contrôle des intervalles entre cloches et empreinte sonore du reco-reco.",
+          "feat4": "Disponible Hors-Ligne : prêt pour chaque roda en salle, en parc ou en événement sans connexion."
+        }
+      },
       "repo": "Code Source",
       "openBtn": "Ouvrir"
     },
@@ -402,6 +464,77 @@
     "confirmBtn": "Confirmer",
     "cancelBtn": "Annuler",
     "closeBtn": "Fermer"
+  },
+  "afinadorView": {
+    "backTitle": "Retour au tableau de bord",
+    "launchBtn": "Ouvrir dans Afinador",
+    "diapasonPrefix": "La =",
+    "syncSummaryWithBell": "{bellLabel} étalon mesuré ({bellHz} Hz) • {count} pupitres calibrés prêts pour {targets}.",
+    "syncSummarySectionsOnly": "{count} pupitres calibrés prêts pour {targets}.",
+    "syncSummaryDiapasonOnly": "Profil d'accordage actif et synchronisé pour {targets}.",
+    "syncReadyTargets": "Organizador, Sequenciador et Cantador",
+    "universes": {
+      "maracatu": {
+        "badge": "Empreinte & Accordage du Batuque",
+        "subtitle": "Banc acoustique de terrain connecté via SSO : diapason du Mestre, couronne de tirants et consonance du gonguê.",
+        "appLabel": "Afinador (Accordage du Batuque)",
+        "bellLabel": "Gonguê",
+        "card1Title": "Empreinte & Diapason du Mestre",
+        "card1Body": "Synchronise automatiquement les pupitres de votre association et protège les notes officielles du batuque (édition réservée au Mestre).",
+        "card2Title": "Couronne de Tirants & Peaux",
+        "card2Body": "Tour guidé tirant par tirant sur cordes d'alfaia ou tirants de caixa, avec lecture dédiée peau de frappe et peau de résonance.",
+        "card3Title": "Consonance Gonguê & Hors-Ligne",
+        "card3Body": "Calibrez les fûts à l'octave, quarte ou quinte sur le gonguê étalon, même en répétition hors-ligne grâce au cache local PWA."
+      },
+      "batucada": {
+        "badge": "Accordage de la Batucada",
+        "subtitle": "Banc acoustique connecté via SSO : diapason du groupe, équilibrage des tirants et consonance sur agogô.",
+        "appLabel": "Afinador (Accordage Batucada)",
+        "bellLabel": "Agogô",
+        "card1Title": "Diapason & Pupitres du Groupe",
+        "card1Body": "Synchronise les notes de référence de vos Surdos 1/2/3, Caixas, Répiniques, Tamborins et Timbal (édition réservée au Mestre).",
+        "card2Title": "Couronne de Tirants à la Clé",
+        "card2Body": "Tour guidé tirant par tirant pour égaliser la tension de peau de chaque fût, avec lecture peau de frappe et résonance.",
+        "card3Title": "Consonance Agogô & Hors-Ligne",
+        "card3Body": "Accordez l'ensemble autour de l'agogô multi-cloches de référence, même en répétition ou en défilé sans réseau."
+      },
+      "sambareggae": {
+        "badge": "Accordage du Bloco Afro",
+        "subtitle": "Banc acoustique connecté via SSO : étagement des Surdos, tension haute et diapason d'ensemble.",
+        "appLabel": "Afinador (Accordage Samba-Reggae)",
+        "bellLabel": "Cloche de référence",
+        "card1Title": "Diapason & Assise du Bloco",
+        "card1Body": "Synchronise les cibles officielles des Surdos (Fundo, Meio, Virado), Repiques, Caixas, Timbais et Bacurinhas.",
+        "card2Title": "Équilibrage & Tension Haute",
+        "card2Body": "Guidage visuel tirant par tirant pour stabiliser les peaux à forte tension et préserver la projection en extérieur.",
+        "card3Title": "Cohérence d'Ensemble & Hors-Ligne",
+        "card3Body": "Retrouvez les notes d'accordage du collectif avant chaque répétition ou concert, même sans connexion internet."
+      },
+      "samba": {
+        "badge": "Accordage Escola & Roda",
+        "subtitle": "Banc acoustique connecté via SSO : précision des naipes, peaux ou nylon et consonance agogô.",
+        "appLabel": "Afinador (Accordage Samba)",
+        "bellLabel": "Agogô",
+        "card1Title": "Diapason & Naipes Officiels",
+        "card1Body": "Synchronise les cibles de vos Surdos (Primeira, Segunda, Terceira), Caixas, Repiques, Tamborins, Cuíca et Tantã.",
+        "card2Title": "Tirants, Pandeiros & Double Peau",
+        "card2Body": "Équilibrage fin tirant par tirant sur fûts et pandeiros (peau naturelle ou nylon), avec lecture frappe et résonance.",
+        "card3Title": "Consonance Agogô & Hors-Ligne",
+        "card3Body": "Calez les naipes sur votre agogô de référence et conservez vos repères même en roda sans réseau."
+      },
+      "capoeira": {
+        "badge": "Accordage de la Roda",
+        "subtitle": "Banc acoustique connecté via SSO : trio de Berimbaus, Atabaque, Pandeiro et instruments de roda.",
+        "appLabel": "Afinador (Accordage Capoeira)",
+        "bellLabel": "Agogô",
+        "card1Title": "Trio de Berimbaus (Solto / Preso)",
+        "card1Body": "Définit et partage les repères du Gunga, Médio et Viola avec lecture corde libre (Solto) et note pressée (Preso).",
+        "card2Title": "Atabaque, Cunhas & Pandeiro",
+        "card2Body": "Guidage sur cordes/cunhas ou tirants mécaniques pour stabiliser l'atabaque et le pandeiro avant la roda.",
+        "card3Title": "Agogô, Reco-reco & Hors-Ligne",
+        "card3Body": "Contrôlez les intervalles de l'agogô et l'empreinte du reco-reco en salle ou en extérieur sans connexion."
+      }
+    }
   },
   "admin": {
     "badge": "Back-Office Administrateur Privé",

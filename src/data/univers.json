@@ -100,6 +100,13 @@
           "url": "https://organizador.o-girador.com"
         },
         {
+          "id": "afinador",
+          "name": "O Girador - Afinador",
+          "description": "Accordage à la clé et équilibrage des tirants (Surdos 1/2/3, Caixas, Répiniques, Tamborins, Timbal), consonance sur Agogô multi-cloches et synchronisation avec la troupe.",
+          "badge": "Disponible",
+          "url": "https://afinador.o-girador.com"
+        },
+        {
           "id": "dancador",
           "name": "O Girador - Dançador",
           "description": "Studio chorégraphique interactif pour les défilés et évolutions de rue.",
@@ -142,6 +149,13 @@
           "description": "Plateforme complète pour administrer votre bloco afro et site vitrine.",
           "badge": "Disponible",
           "url": "https://organizador.o-girador.com"
+        },
+        {
+          "id": "afinador",
+          "name": "O Girador - Afinador",
+          "description": "Étagement des Surdos (Fundo, Meio, Virado), tension haute des Repiques, Caixas, Timbais et Bacurinhas, et diapason d'ensemble hors-ligne.",
+          "badge": "Disponible",
+          "url": "https://afinador.o-girador.com"
         },
         {
           "id": "dancador",
@@ -193,6 +207,13 @@
           "description": "Atelier vocal pour Sambas-Enredo, Puxadores et chœurs.",
           "badge": "Disponible",
           "url": "https://cantador.o-girador.com"
+        },
+        {
+          "id": "afinador",
+          "name": "O Girador - Afinador",
+          "description": "Accordage précis des Surdos (Primeira, Segunda, Terceira), Caixas, Repiques, Tamborins, Pandeiros (peau ou nylon), Cuíca, Tantã et Agogô.",
+          "badge": "Disponible",
+          "url": "https://afinador.o-girador.com"
         }
       ]
     },
@@ -228,6 +249,13 @@
           "description": "Carnet vocal interactif pour Ladainhas, Chulas et Corridos.",
           "badge": "Disponible",
           "url": "https://cantador.o-girador.com"
+        },
+        {
+          "id": "afinador",
+          "name": "O Girador - Afinador",
+          "description": "Accordage de la roda : trio de Berimbaus (Gunga, Médio, Viola — corde libre Solto & lecture Preso), Atabaque (cordes/cunhas ou tirants), Pandeiro, Agogô et empreinte Reco-reco.",
+          "badge": "Disponible",
+          "url": "https://afinador.o-girador.com"
         },
         {
           "id": "dancador",

@@ -5,7 +5,7 @@ import { useLanguage } from '../hooks/useLanguage';
 import { SHOW_AFINADOR, SHOW_DANCADOR, SHOW_TERREIRO } from '../constants/featureFlags';
 import { scrollToPilotAccess } from '../utils/pilotNavigation';
 
-export default function TriptychSection() {
+export default function TriptychSection({ activeUniverse = 'maracatu' }) {
   const { t } = useLanguage();
 
   return (
@@ -28,7 +28,7 @@ export default function TriptychSection() {
           <TriptychCard type="vitrine" />
           <TriptychCard type="sequenceur" />
           <TriptychCard type="cantador" />
-          {SHOW_AFINADOR && <TriptychCard type="afinador" />}
+          {SHOW_AFINADOR && <TriptychCard type="afinador" activeUniverse={activeUniverse} />}
           {SHOW_DANCADOR && <TriptychCard type="dancador" />}
           {SHOW_TERREIRO && <TriptychCard type="terreiro" />}
         </div>
