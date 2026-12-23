@@ -34,13 +34,60 @@ assert.equal(SHOW_TERREIRO, false, 'SHOW_TERREIRO doit être false');
 assert.equal(SHOW_DANCADOR, false, 'SHOW_DANCADOR doit être false');
 assert.equal(SHOW_AFINADOR, true, 'SHOW_AFINADOR doit être true');
 
+/**
+ * Neutralise les commentaires et le contenu des littéraux de chaînes tout en préservant
+ * les expressions `${...}` des template literals, afin d'éviter les faux positifs sur
+ * des fixtures HTML/XSS sans masquer de vrais appels `alert()` ou `confirm()`.
+ */
+function stripCommentsAndStrings(code) {
+  let out = '';
+  let state = 'normal';
+  const exprDepths = [];
+  for (let i = 0; i < code.length; i++) {
+    const ch = code[i];
+    const next = code[i + 1];
+    if (state === 'normal') {
+      if (ch === '/' && next === '/') { state = 'line'; i++; continue; }
+      if (ch === '/' && next === '*') { state = 'block'; i++; continue; }
+      if (ch === "'") { state = 'single'; out += ' '; continue; }
+      if (ch === '"') { state = 'double'; out += ' '; continue; }
+      if (ch === '`') { state = 'template'; out += ' '; continue; }
+      if (exprDepths.length > 0) {
+        if (ch === '{') exprDepths[exprDepths.length - 1]++;
+        else if (ch === '}') {
+          exprDepths[exprDepths.length - 1]--;
+          if (exprDepths[exprDepths.length - 1] === 0) { exprDepths.pop(); state = 'template'; continue; }
+        }
+      }
+      out += ch;
+    } else if (state === 'line') {
+      if (ch === '\n') { state = 'normal'; out += '\n'; }
+    } else if (state === 'block') {
+      if (ch === '*' && next === '/') { state = 'normal'; i++; }
+      else if (ch === '\n') out += '\n';
+    } else if (state === 'single') {
+      if (ch === '\\') { i++; }
+      else if (ch === "'") { state = 'normal'; out += ' '; }
+    } else if (state === 'double') {
+      if (ch === '\\') { i++; }
+      else if (ch === '"') { state = 'normal'; out += ' '; }
+    } else if (state === 'template') {
+      if (ch === '\\') { i++; }
+      else if (ch === '$' && next === '{') { exprDepths.push(1); state = 'normal'; i++; out += ' '; }
+      else if (ch === '`') { state = 'normal'; out += ' '; }
+      else if (ch === '\n') out += '\n';
+    }
+  }
+  return out;
+}
+
 // 2. Zéro alert() et zéro window.confirm()/confirm() sur 100 % de src/
 const allCodeFiles = walkFiles(srcRoot).filter((f) => /\.(js|jsx|ts|tsx)$/.test(f));
 for (const file of allCodeFiles) {
-  const txt = fs.readFileSync(file, 'utf8');
+  const codeOnly = stripCommentsAndStrings(fs.readFileSync(file, 'utf8'));
   const rel = path.relative(repoRoot, file);
-  assert.equal(/\balert\s*\(/.test(txt), false, `alert() interdit détecté dans ${rel}`);
-  assert.equal(/\b(?:window\.)?confirm\s*\(/.test(txt), false, `confirm() interdit détecté dans ${rel}`);
+  assert.equal(/\balert\s*\(/.test(codeOnly), false, `alert() interdit détecté dans ${rel}`);
+  assert.equal(/\b(?:window\.)?confirm\s*\(/.test(codeOnly), false, `confirm() interdit détecté dans ${rel}`);
 }
 
 // 3. Règle 0 & zéro Samambaia dans les composants publics / URLs / locales

@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Save, Plus, X, Trophy, Globe, Flame } from 'lucide-react';
+import { Save, Plus, X, Trophy, BarChart3, Flame } from 'lucide-react';
 import { notify } from '../../utils/feedbackBus';
 
 const UNIVERSES = [

@@ -16,6 +16,9 @@ export default function LeaveReviewModal({ isOpen, onClose, userEmail, groupId, 
 
   if (!isOpen) return null;
 
+  const globalRating = Math.round((featuresRating + designRating + usabilityRating) / 3);
+  const isNegativeRating = globalRating <= 2;
+
   const appOptions = [
     'Plateforme Globale',
     'Organizador (Gestion)',
@@ -30,11 +33,8 @@ export default function LeaveReviewModal({ isOpen, onClose, userEmail, groupId, 
     
     setIsSubmitting(true);
     try {
-      // Calculate global average rating, rounded to nearest whole number
-      const globalRating = Math.round((featuresRating + designRating + usabilityRating) / 3);
-
       await submitReview({
-        rating: globalRating, // Keep for backward compatibility with existing simple reviews
+        rating: globalRating, // Conservation pour compatibilité avec les avis simples existants
         featuresRating,
         designRating,
         usabilityRating,
@@ -139,25 +139,18 @@ export default function LeaveReviewModal({ isOpen, onClose, userEmail, groupId, 
                 {renderStarSelector("💡 Facilité d'utilisation", usabilityRating, setUsabilityRating)}
               </div>
 
-              {(() => {
-                const globalRating = Math.round((featuresRating + designRating + usabilityRating) / 3);
-                const isNegative = globalRating <= 2;
-                
-                return (
-                  <div>
-                    <label className="block text-sm font-bold text-[#4a2e1b] mb-2">
-                      {isNegative ? "Dites-nous ce qui n'a pas fonctionné" : "Commentaire / Suggestions"}
-                    </label>
-                    <textarea
-                      required
-                      value={comment}
-                      onChange={(e) => setComment(e.target.value)}
-                      placeholder={isNegative ? "Aidez-nous à comprendre le problème..." : "Qu'avez-vous le plus aimé ? Qu'est-ce qui pourrait être amélioré ?"}
-                      className="w-full bg-white border border-[#4a2e1b]/20 rounded-xl px-4 py-3 text-gray-700 focus:outline-none focus:ring-2 focus:ring-[#8b4513] focus:border-transparent resize-none min-h-[100px]"
-                    ></textarea>
-                  </div>
-                );
-              })()}
+              <div>
+                <label className="block text-sm font-bold text-[#4a2e1b] mb-2">
+                  {isNegativeRating ? "Dites-nous ce qui n'a pas fonctionné" : "Commentaire / Suggestions"}
+                </label>
+                <textarea
+                  required
+                  value={comment}
+                  onChange={(e) => setComment(e.target.value)}
+                  placeholder={isNegativeRating ? "Aidez-nous à comprendre le problème..." : "Qu'avez-vous le plus aimé ? Qu'est-ce qui pourrait être amélioré ?"}
+                  className="w-full bg-white border border-[#4a2e1b]/20 rounded-xl px-4 py-3 text-gray-700 focus:outline-none focus:ring-2 focus:ring-[#8b4513] focus:border-transparent resize-none min-h-[100px]"
+                ></textarea>
+              </div>
 
               <button
                 type="submit"
@@ -172,7 +165,7 @@ export default function LeaveReviewModal({ isOpen, onClose, userEmail, groupId, 
                 ) : (
                   <>
                     <Send className="w-5 h-5" />
-                    {Math.round((featuresRating + designRating + usabilityRating) / 3) <= 2 ? 'Envoyer ma suggestion' : 'Envoyer mon avis'}
+                    {isNegativeRating ? 'Envoyer ma suggestion' : 'Envoyer mon avis'}
                   </>
                 )}
               </button>

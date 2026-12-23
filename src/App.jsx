@@ -1,5 +1,6 @@
 import React, { useState, lazy, Suspense } from 'react';
-import { AuthProvider } from './context/AuthContext';
+import { AuthProvider, useAuth } from './context/AuthContext';
+import AdminRouteGate from './components/admin/AdminRouteGate';
 import { LanguageProvider } from './context/LanguageContext';
 import { CartProvider } from './context/CartContext';
 import { CurrencyProvider } from './context/CurrencyContext';
@@ -35,6 +36,7 @@ const AdminDashboard = lazy(() => import('./components/admin/AdminDashboard'));
 
 function AppContent() {
   useAppUpdate();
+  const { currentUser, isAdmin } = useAuth();
   const { t, language } = useLanguage();
   const { settings: hubSettings } = useHubDisplaySettings();
   const {
@@ -112,16 +114,20 @@ function AppContent() {
 
       {activeView === 'admin' && (
         <main>
-          <Suspense
-            fallback={
-              <div className="min-h-[60vh] flex flex-col items-center justify-center gap-3 text-[#8b4513]">
-                <Loader2 className="w-10 h-10 animate-spin text-[#8b4513]" />
-                <p className="font-bold text-xs uppercase tracking-wider">{t('app.loadingAdmin')}</p>
-              </div>
-            }
-          >
-            <AdminDashboard onNavigateHome={() => handleNavigate('home')} />
-          </Suspense>
+          {currentUser && isAdmin ? (
+            <Suspense
+              fallback={
+                <div className="min-h-[60vh] flex flex-col items-center justify-center gap-3 text-[#8b4513]">
+                  <Loader2 className="w-10 h-10 animate-spin text-[#8b4513]" />
+                  <p className="font-bold text-xs uppercase tracking-wider">{t('app.loadingAdmin')}</p>
+                </div>
+              }
+            >
+              <AdminDashboard onNavigateHome={() => handleNavigate('home')} />
+            </Suspense>
+          ) : (
+            <AdminRouteGate onNavigateHome={() => handleNavigate('home')} />
+          )}
         </main>
       )}
 

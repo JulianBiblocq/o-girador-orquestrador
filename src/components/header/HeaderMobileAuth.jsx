@@ -1,14 +1,16 @@
 import React from 'react';
-import { User, LogIn } from 'lucide-react';
+import { LogIn } from 'lucide-react';
 import { getEcosystemUrl } from '../../constants/ecosystemUrls';
 import { SHOW_AFINADOR, SHOW_DANCADOR } from '../../constants/featureFlags';
 import { useLanguage } from '../../hooks/useLanguage';
+import UserAvatar from '../ui/UserAvatar';
 
 /**
  * Bloc d'authentification et liens apps pour le tiroir mobile.
  */
 export default function HeaderMobileAuth({
   currentUser,
+  userData,
   onLogin,
   onLogout,
   onNavigate,
@@ -46,7 +48,7 @@ export default function HeaderMobileAuth({
         }}
         className="text-left py-1.5 text-[#4a2e1b] text-xs font-bold flex items-center gap-1.5 cursor-pointer"
       >
-        <User className="w-4 h-4 text-[#8b4513]" />
+        <UserAvatar userData={userData} currentUser={currentUser} size="sm" />
         <span>{t('header.accessSpace')}</span>
       </button>
       <a href={getEcosystemUrl('organizador')} onClick={(e) => onAppLaunch(e, getEcosystemUrl('organizador'), 'organizador')} className="text-left py-1 text-[#4a2e1b] text-xs font-semibold">

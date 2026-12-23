@@ -480,6 +480,16 @@
     "cancelBtn": "Annuler",
     "closeBtn": "Fermer"
   },
+  "cart": {
+    "title": "Votre Panier",
+    "empty": "Votre panier est vide.",
+    "removeItem": "Retirer l'article",
+    "total": "Total",
+    "checkoutCta": "Activer via l'accès pilote",
+    "pilotNoticeTitle": "Activation accompagnée (HelloAsso / Pilote)",
+    "pilotNoticeBody": "Le paiement en ligne direct est temporairement désactivé. L'ouverture de votre espace et l'activation des packs se font avec notre équipe via le formulaire pilote accompagné.",
+    "goToPilotCta": "Rejoindre l'accès pilote accompagné"
+  },
   "afinadorView": {
     "backTitle": "Retour au tableau de bord",
     "launchBtn": "Ouvrir dans Afinador",

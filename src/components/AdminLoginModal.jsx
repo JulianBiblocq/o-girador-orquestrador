@@ -87,10 +87,17 @@ export default function AdminLoginModal({ isOpen, onClose }) {
         {/* Already Logged In View */}
         {currentUser ? (
           <div className="bg-white/80 p-4 rounded-lg border-2 border-[#8b4513]/30 space-y-4 text-center">
-            <div className="flex items-center justify-center gap-2 text-green-700 font-bold text-sm">
-              <ShieldCheck className="w-5 h-5" />
-              <span>Connecté en tant qu'Administrateur</span>
-            </div>
+            {isAdmin ? (
+              <div className="flex items-center justify-center gap-2 text-green-700 font-bold text-sm">
+                <ShieldCheck className="w-5 h-5" />
+                <span>Connecté en tant qu'Administrateur</span>
+              </div>
+            ) : (
+              <div className="flex items-center justify-center gap-2 text-red-700 font-bold text-sm">
+                <AlertCircle className="w-5 h-5 shrink-0" />
+                <span>Accès réservé aux administrateurs</span>
+              </div>
+            )}
             <div className="text-xs text-gray-700 font-mono bg-gray-100 p-2 rounded">
               {currentUser.email}
             </div>

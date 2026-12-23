@@ -18,6 +18,7 @@ export default function HeaderMobileDrawer({
   onNavigate,
   hubSettings,
   currentUser,
+  userData,
   onLogin,
   onLogout,
   onOpenReview,
@@ -116,6 +117,7 @@ export default function HeaderMobileDrawer({
         <div className="pt-4 border-t border-[#4a2e1b]/20 space-y-3">
           <HeaderMobileAuth
             currentUser={currentUser}
+            userData={userData}
             onLogin={onLogin}
             onLogout={onLogout}
             onNavigate={onNavigate}

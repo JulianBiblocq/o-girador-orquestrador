@@ -7,9 +7,8 @@ import {
   signOut,
   signInWithCustomToken 
 } from 'firebase/auth';
-import { doc, getDoc } from 'firebase/firestore';
-import { getFunctions, httpsCallable } from 'firebase/functions';
-import { auth, googleProvider, db, app } from '../services/firebase';
+import { doc, onSnapshot } from 'firebase/firestore';
+import { auth, googleProvider, db } from '../services/firebase';
 
 const AuthContext = createContext(null);
 
@@ -18,7 +17,7 @@ export function AuthProvider({ children }) {
   const [userData, setUserData] = useState(null);
   const [isAdmin, setIsAdmin] = useState(false);
   const [loading, setLoading] = useState(true);
-  const [isProvisioning, setIsProvisioning] = useState(false);
+  const isProvisioning = false;
 
   useEffect(() => {
     // Détection et traitement du SSO Custom Token (tolérance ssoToken et token)
@@ -57,55 +56,51 @@ export function AuthProvider({ children }) {
       }
     }
 
-    const unsubscribe = onAuthStateChanged(auth, async (user) => {
+    let unsubscribeUserDoc = null;
+
+    const cleanupUserListener = () => {
+      if (unsubscribeUserDoc) {
+        unsubscribeUserDoc();
+        unsubscribeUserDoc = null;
+      }
+    };
+
+    const unsubscribeAuth = onAuthStateChanged(auth, (user) => {
+      cleanupUserListener();
       setCurrentUser(user);
+
       if (user) {
-        try {
-          // Vérification si l'utilisateur existe dans Firestore
-          const userDocRef = doc(db, 'users', user.uid);
-          const userDocSnap = await getDoc(userDocRef);
-          
-          if (!userDocSnap.exists()) {
-            // -- NOUVEL UTILISATEUR : PROVISIONING VIA CLOUD FUNCTION --
-            setIsProvisioning(true);
-            try {
-              const functions = getFunctions(app);
-              const provisionNewMestre = httpsCallable(functions, 'provisionNewMestre');
-              const result = await provisionNewMestre({});
-              
-              if (result.data && result.data.success) {
-                console.log("Provisioning via Cloud Function réussi. GroupId:", result.data.groupId);
-                setUserData({
-                  uid: user.uid,
-                  email: user.email,
-                  role: 'mestre',
-                  groupId: result.data.groupId
-                });
-                setIsAdmin(false);
-              } else {
-                console.error("Échec du provisioning via Cloud Function", result.data);
-                setIsAdmin(false);
-              }
-            } catch (err) {
-              console.error("Erreur lors de l'appel à la Cloud Function provisionNewMestre:", err);
+        const userDocRef = doc(db, 'users', user.uid);
+        // Écoute temps réel pour refléter immédiatement la photo SSOT d'Organizador
+        unsubscribeUserDoc = onSnapshot(
+          userDocRef,
+          (userDocSnap) => {
+            if (!userDocSnap.exists()) {
+              // Aucun appel à une Cloud Function inexistante : état minimal non-admin en lecture seule
+              setUserData({
+                uid: user.uid,
+                email: user.email || '',
+                displayName: user.displayName || '',
+                role: 'guest',
+                groupId: null,
+                isUnprovisioned: true,
+              });
               setIsAdmin(false);
-            } finally {
-              setIsProvisioning(false);
-            }
-          } else {
-            // -- UTILISATEUR EXISTANT --
-            const data = userDocSnap.data();
-            setUserData(data);
-            if (data.role === 'admin' || data.isAdmin || data.canWriteOrchestrador === true) {
-              setIsAdmin(true);
             } else {
-              setIsAdmin(false);
+              const data = userDocSnap.data();
+              setUserData(data);
+              const hasAdminRole =
+                data.role === 'admin' || data.isAdmin || data.canWriteOrchestrador === true;
+              setIsAdmin(Boolean(hasAdminRole));
             }
+            setLoading(false);
+          },
+          (err) => {
+            console.warn("Erreur lors de l'écoute Firestore utilisateur :", err);
+            setIsAdmin(false);
+            setLoading(false);
           }
-        } catch (e) {
-          console.warn("Erreur lors du provisioning Firestore :", e);
-          setIsAdmin(false);
-        }
+        );
       } else {
         setUserData(null);
         setIsAdmin(false);
@@ -113,12 +108,12 @@ export function AuthProvider({ children }) {
           setLoading(false);
         }
       }
-      if (user) {
-        setLoading(false);
-      }
     });
 
-    return () => unsubscribe();
+    return () => {
+      cleanupUserListener();
+      unsubscribeAuth();
+    };
   }, []);
 
   const login = (email, password) => {

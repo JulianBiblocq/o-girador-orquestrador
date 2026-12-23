@@ -12,6 +12,8 @@ import presetsDump from '../../../presets_dump.json';
 import { launchCrossApp } from '../../../utils/crossAppAuth';
 import { getEcosystemUrl } from '../../../constants/ecosystemUrls';
 import { isLegacySamambaiaGroup, buildGroupQueryVariants } from '../../../utils/tenantGroupHelpers';
+import HealthRhythmsModal from './HealthRhythmsModal';
+import HealthChoreosModal from './HealthChoreosModal';
 export default function GlobalHealthStats({ userData, associationData }) {
   const [rhythmToDelete, setRhythmToDelete] = useState(null);
   const [isDeletingRhythm, setIsDeletingRhythm] = useState(false);
@@ -76,9 +78,7 @@ export default function GlobalHealthStats({ userData, associationData }) {
   const isMestreOrAdmin = Boolean(
     isAdmin ||
     userData?.role === 'mestre' ||
-    associationData?.mestreId === userData?.uid ||
-    userData?.uid === 'iA0SweEHyOPzAPGIDVZdeKAV2mk1' ||
-    userData?.mestreId === 'iA0SweEHyOPzAPGIDVZdeKAV2mk1'
+    (userData?.uid && associationData?.mestreId === userData.uid)
   );
   const toggleItemSelection = (item) => {
     setSelectedPackItems(prev => {
@@ -424,7 +424,7 @@ export default function GlobalHealthStats({ userData, associationData }) {
 
     const canonicalGroupId = rawGroupId ? String(rawGroupId).trim().toLowerCase() : '';
     const isSamambaia = isLegacySamambaiaGroup(canonicalGroupId);
-    const effectiveMestreId = userData?.mestreId || (isSamambaia ? 'iA0SweEHyOPzAPGIDVZdeKAV2mk1' : null);
+    const effectiveMestreId = userData?.mestreId || associationData?.mestreId || null;
     const groupVariants = buildGroupQueryVariants(rawGroupId);
 
     const unsubs = [];
@@ -516,7 +516,7 @@ export default function GlobalHealthStats({ userData, associationData }) {
         const isCreatedByMe = Boolean(uid && (data.ownerId === uid || data.mestreId === uid));
         const isGroupDoc = Boolean(
           (data.groupId && groupVariants.includes(String(data.groupId).toLowerCase())) ||
-          (data.mestreId && (data.mestreId === effectiveMestreId || (isSamambaia && data.mestreId === 'iA0SweEHyOPzAPGIDVZdeKAV2mk1'))) ||
+          (data.mestreId && effectiveMestreId && data.mestreId === effectiveMestreId) ||
           isCreatedByMe
         );
         const isExternal = !isGroupDoc || isPlatformGlobal;
@@ -1352,353 +1352,44 @@ export default function GlobalHealthStats({ userData, associationData }) {
       )}
 
       {/* Modal Rythmes Audio */}
-      {isRhythmsModalOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/40 backdrop-blur-sm animate-in fade-in duration-200">
-          <div className="bg-white rounded-2xl w-full max-w-md shadow-2xl flex flex-col max-h-[85vh] animate-in zoom-in-95 duration-200">
-            <div className="flex items-center justify-between p-5 border-b border-gray-100">
-              <h3 className="text-lg font-bold text-[#4a2e1b] flex items-center gap-2">
-                <Music className="w-5 h-5 text-purple-600" />
-                Rythmes Audio
-              </h3>
-              <div className="flex items-center gap-3">
-                {isAdmin && selectedPackItems.length > 0 && selectedPackItems.some(i => i.type === 'rhythm' || i.type === 'section') && (
-                  <button 
-                    onClick={() => handleOpenCreatePack('rhythms')}
-                    className="bg-amber-600 hover:bg-amber-700 text-white px-3 py-1.5 rounded-lg text-sm font-bold flex items-center gap-2 transition-colors shadow-sm"
-                  >
-                    <Store className="w-4 h-4" />
-                    Créer Pack ({selectedPackItems.filter(i => i.type === 'rhythm' || i.type === 'section').length})
-                  </button>
-                )}
-                <button 
-                  onClick={() => { setIsRhythmsModalOpen(false); setSelectedPackItems([]); }}
-                  className="p-1 text-gray-400 hover:text-gray-600 hover:bg-gray-100 rounded-lg transition-colors"
-                >
-                  <X className="w-5 h-5" />
-                </button>
-              </div>
-            </div>
-            
-            <div className="flex border-b border-gray-100 bg-gray-50 px-2">
-              <button 
-                onClick={() => setActiveRhythmTab('rhythm')}
-                className={`flex-1 py-3 text-xs font-bold border-b-2 transition-colors ${activeRhythmTab === 'rhythm' ? 'border-purple-600 text-purple-700' : 'border-transparent text-gray-500 hover:text-gray-700'}`}
-              >
-                Catalogue O-Girador (Public) ({stats.latestRhythms.filter(r => r.type === 'rhythm').length})
-              </button>
-              <button 
-                onClick={() => setActiveRhythmTab('section')}
-                className={`flex-1 py-3 text-xs font-bold border-b-2 transition-colors ${activeRhythmTab === 'section' ? 'border-purple-600 text-purple-700' : 'border-transparent text-gray-500 hover:text-gray-700'}`}
-              >
-                Catalogue {associationData?.name || associationData?.nom || 'Local'} (Privé) ({stats.latestRhythms.filter(r => r.type === 'section').length})
-              </button>
-              <button 
-                onClick={() => setActiveRhythmTab('storage')}
-                className={`flex-1 py-3 text-xs font-bold border-b-2 transition-colors ${activeRhythmTab === 'storage' ? 'border-purple-600 text-purple-700' : 'border-transparent text-gray-500 hover:text-gray-700'}`}
-              >
-                Fichiers audio ({stats.latestRhythms.filter(r => r.type === 'storage').length})
-              </button>
-            </div>
-            
-            <div className="p-5 overflow-y-auto flex-1 bg-white">
-              {(() => {
-                const filteredList = stats.latestRhythms.filter(r => r.type === activeRhythmTab);
-                if (filteredList.length === 0) {
-                  return (
-                    <div className="text-center py-8 text-gray-500">
-                      Aucun rythme dans cette catégorie.
-                    </div>
-                  );
-                }
-                return (
-                  <div className="space-y-3">
-                    {filteredList.map((item, idx) => {
-                      const isSelected = selectedPackItems.some(i => i.id === item.id);
-                      return (
-                        <div key={idx} className={`p-3 rounded-lg border flex items-center justify-between group transition-colors ${isSelected ? 'bg-amber-50 border-amber-200' : 'bg-gray-50 border-gray-100 hover:border-purple-200'}`}>
-                          <div className="flex-1 mr-2 min-w-0 flex items-center gap-3">
-                            {isAdmin && (item.type === 'rhythm' || item.type === 'section') && (
-                              <input 
-                                type="checkbox" 
-                                checked={isSelected}
-                                onChange={() => toggleItemSelection(item)}
-                                className="w-4 h-4 text-amber-600 rounded border-gray-300 focus:ring-amber-500 cursor-pointer"
-                              />
-                            )}
-                            <div>
-                              {(item.type === 'rhythm' || item.type === 'section') ? (
-                                <div className="flex items-center gap-2">
-                                  <a 
-                                    href={getEcosystemUrl('sequenciador', `/app?loadPreset=${item.id}`)}
-                                    onClick={(e) => {
-                                      e.preventDefault();
-                                      launchCrossApp(getEcosystemUrl('sequenciador', `/app?loadPreset=${item.id}`), { appKey: 'sequenciador', appLabel: 'le Séquenceur' });
-                                    }}
-                                    target="_blank"
-                                    rel="noreferrer"
-                                    className="font-medium text-gray-800 line-clamp-1 hover:text-purple-600 transition-colors cursor-pointer"
-                                    title="Ouvrir dans le séquenceur"
-                                  >
-                                    {item.label}
-                                  </a>
-                                  {item.audioUrl && (
-                                    <a href={item.audioUrl} target="_blank" rel="noreferrer" className="text-[10px] font-bold bg-purple-100 text-purple-700 px-2 py-0.5 rounded hover:bg-purple-200 transition-colors flex items-center gap-1" onClick={e => e.stopPropagation()}>
-                                      Écouter
-                                    </a>
-                                  )}
-                                </div>
-                              ) : (
-                                <div className="flex items-center gap-2">
-                                  <span className="font-medium text-gray-800 line-clamp-1">{item.label}</span>
-                                  {item.audioUrl && (
-                                    <a href={item.audioUrl} target="_blank" rel="noreferrer" className="text-[10px] font-bold bg-purple-100 text-purple-700 px-2 py-0.5 rounded hover:bg-purple-200 transition-colors flex items-center gap-1" onClick={e => e.stopPropagation()}>
-                                      Écouter
-                                    </a>
-                                  )}
-                                </div>
-                              )}
-                              {item.date > 0 && <span className="text-xs text-gray-400 block mt-1">{new Date(item.date).toLocaleDateString()}</span>}
-                            </div>
-                          </div>
-                          <div className="flex items-center gap-1">
-                          {(activeRhythmTab === 'rhythm' || activeRhythmTab === 'section') && (!item.isExternal || isMestreOrAdmin) && (
-                            <div className="flex flex-col opacity-0 group-hover:opacity-100 transition-opacity mr-2">
-                              <button 
-                                onClick={(e) => { e.stopPropagation(); moveRhythmItem(idx, -1, filteredList); }}
-                                disabled={idx === 0}
-                                className="p-0.5 text-gray-400 hover:text-gray-700 disabled:opacity-30 disabled:cursor-not-allowed"
-                              >
-                                <ArrowUp className="w-4 h-4" />
-                              </button>
-                              <button 
-                                onClick={(e) => { e.stopPropagation(); moveRhythmItem(idx, 1, filteredList); }}
-                                disabled={idx === filteredList.length - 1}
-                                className="p-0.5 text-gray-400 hover:text-gray-700 disabled:opacity-30 disabled:cursor-not-allowed"
-                              >
-                                <ArrowDown className="w-4 h-4" />
-                              </button>
-                            </div>
-                          )}
-                          
-                          {/* Statut & Publication */}
-                          {activeRhythmTab === 'rhythm' ? (
-                            <div 
-                              className="flex items-center justify-center p-2 rounded-lg text-blue-500 bg-blue-50" 
-                              title={item.isPlatformGlobal ? "Catalogue Global (Rythme officiel)" : `Publié dans le Terreiro (Par ${item.authorName || 'la communauté'})`}
-                            >
-                              <Globe className="w-4 h-4" />
-                            </div>
-                          ) : activeRhythmTab === 'section' ? (
-                            item.isPublic ? (
-                              <div className="flex items-center justify-center p-2 rounded-lg text-green-600 bg-green-50" title="Déjà publié dans le Terreiro">
-                                <Globe className="w-4 h-4" />
-                              </div>
-                            ) : (isMestreOrAdmin || item.ownerId === uid) ? (
-                              <button 
-                                onClick={() => handlePublishRhythm(item)}
-                                className="flex items-center justify-center p-2 rounded-lg text-gray-400 hover:text-amber-600 hover:bg-amber-50 transition-colors"
-                                title="Publier dans le Terreiro"
-                              >
-                                <Globe className="w-4 h-4" />
-                              </button>
-                            ) : (
-                              <div className="flex items-center justify-center p-2 rounded-lg text-amber-600/70 bg-amber-50" title={`Morceau privé du groupe (par ${item.authorName || 'un membre'})`}>
-                                <Lock className="w-4 h-4" />
-                              </div>
-                            )
-                          ) : null}
-
-                          {/* Cadenas Mestre (Verrouillage contre modification / suppression) */}
-                          {activeRhythmTab === 'section' && (
-                            isMestreOrAdmin ? (
-                              <button
-                                onClick={(e) => { e.stopPropagation(); handleToggleLock(item); }}
-                                className={`flex items-center justify-center p-2 rounded-lg transition-colors ${item.isLocked ? 'text-amber-700 bg-amber-100 hover:bg-amber-200' : 'text-gray-400 hover:text-amber-700 hover:bg-amber-50'}`}
-                                title={item.isLocked ? "Morceau verrouillé par le Mestre (cliquer pour déverrouiller)" : "Verrouiller le morceau (protéger contre modifications/écrasement)"}
-                              >
-                                {item.isLocked ? <Lock className="w-4 h-4" /> : <Unlock className="w-4 h-4" />}
-                              </button>
-                            ) : item.isLocked ? (
-                              <div className="flex items-center justify-center p-2 text-amber-700 bg-amber-50 rounded-lg" title="Morceau verrouillé par le Mestre">
-                                <Lock className="w-4 h-4" />
-                              </div>
-                            ) : null
-                          )}
-
-                          {/* Bouton Supprimer */}
-                          {(() => {
-                            const canDeleteItem = userData?.isSystemAdmin || 
-                              (item.isPlatformGlobal ? false : (item.ownerId === uid || isMestreOrAdmin || activeRhythmTab === 'storage'));
-                            
-                            if (!canDeleteItem) return null;
-                            return (
-                              <button
-                                onClick={(e) => { e.stopPropagation(); requestDeleteRhythm(item); }}
-                                className="p-2 text-gray-400 hover:text-red-500 hover:bg-red-50 rounded-lg transition-colors ml-1 opacity-0 group-hover:opacity-100"
-                                title="Supprimer"
-                              >
-                                <Trash2 className="w-4 h-4" />
-                              </button>
-                            );
-                          })()}
-                        </div>
-                      </div>
-                    );
-                  })}
-                  </div>
-                );
-              })()}
-            </div>
-          </div>
-        </div>
-      )}
+      <HealthRhythmsModal
+        isOpen={isRhythmsModalOpen}
+        onClose={() => { setIsRhythmsModalOpen(false); setSelectedPackItems([]); }}
+        currentUid={userData?.uid}
+        userData={userData}
+        associationData={associationData}
+        stats={stats}
+        isAdmin={isAdmin}
+        isMestreOrAdmin={isMestreOrAdmin}
+        activeRhythmTab={activeRhythmTab}
+        setActiveRhythmTab={setActiveRhythmTab}
+        selectedPackItems={selectedPackItems}
+        toggleItemSelection={toggleItemSelection}
+        handleOpenCreatePack={handleOpenCreatePack}
+        moveRhythmItem={moveRhythmItem}
+        handlePublishRhythm={handlePublishRhythm}
+        handleToggleLock={handleToggleLock}
+        requestDeleteRhythm={requestDeleteRhythm}
+      />
 
       {/* Modal Chorégraphies */}
-      {isChoreosModalOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/40 backdrop-blur-sm animate-in fade-in duration-200">
-          <div className="bg-white rounded-2xl w-full max-w-2xl max-h-[90vh] shadow-2xl flex flex-col overflow-hidden animate-in zoom-in-95 duration-200">
-            <div className="flex items-center justify-between p-5 border-b border-gray-100 bg-pink-50">
-              <h3 className="text-lg font-bold text-pink-900 flex items-center gap-2">
-                <Activity className="w-6 h-6 text-pink-600" />
-                Chorégraphies & Danse
-              </h3>
-              <div className="flex items-center gap-3">
-                {isAdmin && selectedPackItems.length > 0 && selectedPackItems.some(i => i.type === 'choreo') && (
-                  <button 
-                    onClick={() => handleOpenCreatePack('choreos')}
-                    className="bg-amber-600 hover:bg-amber-700 text-white px-3 py-1.5 rounded-lg text-sm font-bold flex items-center gap-2 transition-colors shadow-sm"
-                  >
-                    <Store className="w-4 h-4" />
-                    Créer Pack ({selectedPackItems.filter(i => i.type === 'choreo').length})
-                  </button>
-                )}
-                <button 
-                  onClick={() => { setIsChoreosModalOpen(false); setSelectedPackItems([]); }}
-                  className="p-1 text-pink-400 hover:text-pink-700 hover:bg-pink-100 rounded-lg transition-colors"
-                >
-                  <X className="w-5 h-5" />
-                </button>
-              </div>
-            </div>
-            
-            <div className="flex border-b bg-gray-50">
-              <button 
-                onClick={() => setActiveChoreoTab('choreo')}
-                className={`flex-1 py-3 text-xs font-bold border-b-2 transition-colors ${activeChoreoTab === 'choreo' ? 'border-pink-600 text-pink-700' : 'border-transparent text-gray-500 hover:text-gray-700'}`}
-              >
-                Catalogue O-Girador (Public) ({stats.latestChoreos.filter(r => r.type === 'choreo').length})
-              </button>
-              <button 
-                onClick={() => setActiveChoreoTab('section')}
-                className={`flex-1 py-3 text-xs font-bold border-b-2 transition-colors ${activeChoreoTab === 'section' ? 'border-pink-600 text-pink-700' : 'border-transparent text-gray-500 hover:text-gray-700'}`}
-              >
-                Catalogue {associationData?.name || associationData?.nom || 'Local'} (Privé) ({stats.latestChoreos.filter(r => r.type === 'section').length})
-              </button>
-            </div>
-            
-            <div className="p-5 overflow-y-auto flex-1 bg-white">
-              {(() => {
-                const filteredList = stats.latestChoreos.filter(r => r.type === activeChoreoTab);
-                if (filteredList.length === 0) {
-                  return (
-                    <div className="text-center py-8 text-gray-500">
-                      Aucune donnée dans cette catégorie.
-                    </div>
-                  );
-                }
-                return (
-                  <div className="space-y-3">
-                    {filteredList.map((item, idx) => {
-                      const isSelected = selectedPackItems.some(i => i.id === item.id);
-                      return (
-                        <div key={idx} className={`p-3 rounded-lg border flex items-center justify-between group transition-colors ${isSelected ? 'bg-amber-50 border-amber-200' : 'bg-gray-50 border-gray-100 hover:border-pink-200'}`}>
-                          <div className="flex-1 mr-2 min-w-0 flex items-center gap-3">
-                            {isAdmin && (item.type === 'choreo' || item.type === 'section') && (
-                              <input 
-                                type="checkbox" 
-                                checked={isSelected}
-                                onChange={() => toggleItemSelection(item)}
-                                className="w-4 h-4 text-amber-600 rounded border-gray-300 focus:ring-amber-500 cursor-pointer"
-                              />
-                            )}
-                            <div>
-                              <div className="flex items-center gap-2">
-                                <h4 className="font-bold text-gray-800 truncate">{item.label}</h4>
-                                {item.audioUrl && (
-                                  <a href={item.audioUrl} target="_blank" rel="noreferrer" className="text-[10px] font-bold bg-pink-100 text-pink-700 px-2 py-0.5 rounded hover:bg-pink-200 transition-colors flex items-center gap-1" onClick={e => e.stopPropagation()}>
-                                    Écouter
-                                  </a>
-                                )}
-                              </div>
-                              <div className="flex items-center gap-2 mt-1">
-                                <span className="text-xs text-gray-500">
-                                  {item.date && typeof item.date !== 'number' ? new Date(item.date.seconds * 1000).toLocaleDateString('fr-FR') : (item.date ? new Date(item.date).toLocaleDateString('fr-FR') : 'Date inconnue')}
-                                </span>
-                                {item.isGlobal && (
-                                  <span className="text-[10px] font-bold text-blue-600 bg-blue-100 px-2 py-0.5 rounded-full">
-                                    Par {item.authorName}
-                                  </span>
-                                )}
-                              </div>
-                            </div>
-                          </div>
-                          
-                          <div className="flex items-center">
-                          {/* Statut & Publication */}
-                          {activeChoreoTab === 'choreo' ? (
-                            <div 
-                              className="flex items-center justify-center p-2 rounded-lg text-pink-600 bg-pink-50" 
-                              title={item.isGlobal ? "Chorégraphie publique partagée" : "Publié dans le Terreiro"}
-                            >
-                              <Globe className="w-4 h-4" />
-                            </div>
-                          ) : activeChoreoTab === 'section' ? (
-                            item.isPublic ? (
-                              <div className="flex items-center justify-center p-2 rounded-lg text-pink-600 bg-pink-50" title="Déjà publié">
-                                <Globe className="w-4 h-4" />
-                              </div>
-                            ) : (isMestreOrAdmin || item.ownerId === uid) ? (
-                              <button 
-                                onClick={() => handlePublishChoreo(item)}
-                                className="flex items-center justify-center p-2 rounded-lg text-gray-400 hover:text-pink-600 hover:bg-pink-50 transition-colors"
-                                title="Publier dans le Terreiro"
-                              >
-                                <Globe className="w-4 h-4" />
-                              </button>
-                            ) : (
-                              <div className="flex items-center justify-center p-2 rounded-lg text-pink-600/70 bg-pink-50" title={`Chorégraphie privée (par ${item.authorName || 'un membre'})`}>
-                                <Lock className="w-4 h-4" />
-                              </div>
-                            )
-                          ) : null}
-
-                          {/* Bouton Supprimer */}
-                          {(() => {
-                            const canDeleteItem = userData?.isSystemAdmin || 
-                              (item.isGlobal && !isMestreOrAdmin ? false : (item.ownerId === uid || isMestreOrAdmin));
-                            
-                            if (!canDeleteItem) return null;
-                            return (
-                              <button
-                                onClick={(e) => { e.stopPropagation(); requestDeleteChoreo(item); }}
-                                className="p-2 text-gray-400 hover:text-red-500 hover:bg-red-50 rounded-lg transition-colors ml-1 opacity-0 group-hover:opacity-100"
-                                title="Supprimer"
-                              >
-                                <Trash2 className="w-4 h-4" />
-                              </button>
-                            );
-                          })()}
-                        </div>
-                      </div>
-                    );
-                  })}
-                  </div>
-                );
-              })()}
-            </div>
-          </div>
-        </div>
-      )}
+      <HealthChoreosModal
+        isOpen={isChoreosModalOpen}
+        onClose={() => { setIsChoreosModalOpen(false); setSelectedPackItems([]); }}
+        currentUid={userData?.uid}
+        userData={userData}
+        associationData={associationData}
+        stats={stats}
+        isAdmin={isAdmin}
+        isMestreOrAdmin={isMestreOrAdmin}
+        activeChoreoTab={activeChoreoTab}
+        setActiveChoreoTab={setActiveChoreoTab}
+        selectedPackItems={selectedPackItems}
+        toggleItemSelection={toggleItemSelection}
+        handleOpenCreatePack={handleOpenCreatePack}
+        handlePublishChoreo={handlePublishChoreo}
+        requestDeleteChoreo={requestDeleteChoreo}
+      />
 
       {/* Culture Modal */}
       {isCultureModalOpen && (

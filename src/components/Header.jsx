@@ -1,18 +1,16 @@
 import React, { useState } from 'react';
-import { Menu, ChevronDown, Compass, PlayCircle, User, LogIn, ShoppingBag } from 'lucide-react';
+import { Menu, ChevronDown, Compass } from 'lucide-react';
 import universData from '../data/univers.json';
 import { useLanguage } from '../hooks/useLanguage';
 import { useAuth } from '../hooks/useAuth';
 import { useCart } from '../context/CartContext';
-import AxePointsBadge from './AxePointsBadge';
 import LeaveReviewModal from './espace-client/LeaveReviewModal';
 import OrquestradorStamp from './common/OrquestradorStamp';
 import LanguageSwitcher from './common/LanguageSwitcher';
-import HeaderUserMenu from './header/HeaderUserMenu';
+import HeaderDesktopNav from './header/HeaderDesktopNav';
 import HeaderMobileDrawer from './header/HeaderMobileDrawer';
 import { launchCrossApp } from '../utils/crossAppAuth';
 import { ECOSYSTEM_APPS_REGISTRY } from '../constants/ecosystemUrls';
-import { scrollToPilotAccess } from '../utils/pilotNavigation';
 
 export default function Header({
   activeUniverse,
@@ -128,105 +126,23 @@ export default function Header({
               )}
             </div>
 
-            <nav className="hidden lg:flex items-center gap-4 text-[13px] font-bold text-[#4a2e1b]">
-              <a href="#triptyque" onClick={(e) => scrollToHomeAnchor(e, 'triptyque')} className="hover:text-[#d2691e] transition-colors">
-                {t('header.applications')}
-              </a>
-              <a href="#avis" onClick={(e) => scrollToHomeAnchor(e, 'avis')} className="hover:text-[#d2691e] transition-colors">
-                {t('header.reviews')}
-              </a>
-              {hubSettings?.showAddons && (
-                <a href="#boutique" onClick={(e) => scrollToHomeAnchor(e, 'boutique')} className="hover:text-[#e67e22] transition-colors cursor-pointer">
-                  {t('header.shop')}
-                </a>
-              )}
-              {hubSettings?.showPricing && (
-                <a href="#tarifs" onClick={(e) => scrollToHomeAnchor(e, 'tarifs')} className="hover:text-[#d2691e] transition-colors">
-                  {t('header.pricing')}
-                </a>
-              )}
-
-              <a
-                href="#equiper-mon-groupe"
-                onClick={(e) => {
-                  e.preventDefault();
-                  scrollToPilotAccess(activeView, onNavigate);
-                }}
-                className="px-3 py-1.5 bg-[#8b4513] hover:bg-[#6e370f] text-[#fdf6e7] rounded-lg text-xs font-extrabold border border-[#4a2e1b] shadow-sm transition-colors whitespace-nowrap"
-              >
-                {t('header.equipGroup')}
-              </a>
-
-              <LanguageSwitcher />
-
-              {hubSettings?.showTutorials && (
-                <button
-                  type="button"
-                  onClick={() => onNavigate('tutos')}
-                  className="hover:text-[#d2691e] transition-colors flex items-center justify-center p-1.5 rounded-full hover:bg-[#f4e8cf] cursor-pointer"
-                  title={t('header.nav.tutos')}
-                >
-                  <PlayCircle className="w-4 h-4 text-[#8b4513]" />
-                </button>
-              )}
-
-              {!currentUser ? (
-                <button
-                  type="button"
-                  onClick={handleLogin}
-                  className="flex items-center gap-1.5 px-3 py-1.5 bg-[#4a2e1b] text-[#fdf6e7] rounded-lg text-xs font-bold hover:bg-[#2c1d11] transition-colors cursor-pointer shadow-sm whitespace-nowrap"
-                >
-                  <LogIn className="w-3.5 h-3.5" />
-                  <span>{t('header.login')}</span>
-                </button>
-              ) : (
-                <div className="relative flex items-center gap-2">
-                  <AxePointsBadge />
-                  <button
-                    type="button"
-                    onClick={toggleCart}
-                    className="relative flex items-center justify-center p-2 rounded-full hover:bg-[#f4e8cf] transition-colors cursor-pointer"
-                    title={t('header.viewCart')}
-                  >
-                    <ShoppingBag className="w-5 h-5 text-[#8b4513]" />
-                    {cartItems.length > 0 && (
-                      <span className="absolute top-0 right-0 -mt-1 -mr-1 bg-red-500 text-white text-[10px] font-bold px-1.5 py-0.5 rounded-full min-w-[16px] text-center">
-                        {cartItems.length}
-                      </span>
-                    )}
-                  </button>
-
-                  <button
-                    type="button"
-                    onClick={() => setUserDropdownOpen(!userDropdownOpen)}
-                    className="flex items-center gap-1.5 px-3 py-1.5 bg-[#f4e8cf] text-[#4a2e1b] border border-[#8b4513] rounded-lg text-xs font-bold hover:bg-[#ebd8b3] transition-colors cursor-pointer shadow-sm"
-                  >
-                    <User className="w-4 h-4 text-[#8b4513]" />
-                    <span>{t('header.mySpace')}</span>
-                    <ChevronDown className="w-3 h-3 text-[#8b4513]" />
-                  </button>
-
-                  {userDropdownOpen && (
-                    <HeaderUserMenu
-                      launchingApp={launchingApp}
-                      onAppLaunch={handleAppLaunch}
-                      onNavigateSpace={() => {
-                        onNavigate('espace-client');
-                        setUserDropdownOpen(false);
-                      }}
-                      onOpenReview={() => {
-                        setShowReviewModal(true);
-                        setUserDropdownOpen(false);
-                      }}
-                      onLogout={() => {
-                        logout();
-                        setUserDropdownOpen(false);
-                      }}
-                    />
-                  )}
-                </div>
-              )}
-            </nav>
+            <HeaderDesktopNav
+              hubSettings={hubSettings}
+              activeView={activeView}
+              onNavigate={onNavigate}
+              scrollToHomeAnchor={scrollToHomeAnchor}
+              currentUser={currentUser}
+              userData={userData}
+              handleLogin={handleLogin}
+              cartItems={cartItems}
+              toggleCart={toggleCart}
+              userDropdownOpen={userDropdownOpen}
+              setUserDropdownOpen={setUserDropdownOpen}
+              launchingApp={launchingApp}
+              handleAppLaunch={handleAppLaunch}
+              setShowReviewModal={setShowReviewModal}
+              logout={logout}
+            />
 
             <div className="flex lg:hidden items-center gap-2 shrink-0">
               <LanguageSwitcher />
@@ -253,6 +169,7 @@ export default function Header({
         onNavigate={onNavigate}
         hubSettings={hubSettings}
         currentUser={currentUser}
+        userData={userData}
         onLogin={handleLogin}
         onLogout={logout}
         onOpenReview={() => setShowReviewModal(true)}

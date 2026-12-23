@@ -67,6 +67,9 @@ export function useAppRoutingAndSeo(locale) {
         window.history.replaceState(null, '', window.location.pathname + window.location.hash);
       }
     }
+    if (view !== 'admin' && window.location.pathname === '/admin') {
+      window.history.replaceState(null, '', '/');
+    }
     setActiveView(view);
     if (view === 'admin') window.location.hash = 'admin';
     else if (view === 'espace-client') window.location.hash = 'espace-client';

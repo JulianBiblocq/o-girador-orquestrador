@@ -480,6 +480,16 @@
     "cancelBtn": "Cancelar",
     "closeBtn": "Fechar"
   },
+  "cart": {
+    "title": "Seu Carrinho",
+    "empty": "Seu carrinho está vazio.",
+    "removeItem": "Remover item",
+    "total": "Total",
+    "checkoutCta": "Ativar pelo acesso piloto",
+    "pilotNoticeTitle": "Ativação acompanhada (HelloAsso / Piloto)",
+    "pilotNoticeBody": "O pagamento online direto está temporariamente desativado. A abertura do espaço e a liberação dos pacotes são feitas com nossa equipe pelo formulário piloto acompanhado.",
+    "goToPilotCta": "Acessar o formulário piloto"
+  },
   "afinadorView": {
     "backTitle": "Voltar ao painel",
     "launchBtn": "Abrir no Afinador",
