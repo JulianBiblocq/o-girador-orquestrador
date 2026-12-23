@@ -1,10 +1,12 @@
 import React, { useState, useEffect } from 'react';
-import { X, Save, Shield, Calendar, ToggleLeft, ToggleRight, Sparkles, Building2, HardDrive, Crown, KeyRound, Lock, CheckCircle2, ExternalLink } from 'lucide-react';
+import { X, Save, Calendar, ToggleLeft, ToggleRight, Sparkles, Building2, HardDrive, Crown, KeyRound, Lock, CheckCircle2, ExternalLink } from 'lucide-react';
 import { doc, setDoc, getDoc, serverTimestamp } from 'firebase/firestore';
 import { db } from '../../services/firebase';
 import { slugifyAssociationId } from '../../utils/slugUtils';
 import { sanitizePitchHz } from '../../utils/pitchHzContract';
 import { DEFAULT_ECOSYSTEM_ACCESS } from '../../constants/ecosystemUrls';
+import { buildInitialModalQuotas } from '../../utils/associationQuotasHelper';
+import AssociationQuotasSection from './AssociationQuotasSection';
 
 const formatBytes = (bytes) => {
   if (bytes == null) return '0 Go';
@@ -33,11 +35,7 @@ export default function AssociationModal({ isOpen, initialData, onClose, onSave,
     referencePitchHz: 440,
     appAccess: { sequenceur: true, manager: true, vitrine: true, cantador: true, afinador: Boolean(DEFAULT_ECOSYSTEM_ACCESS.afinador), dancador: false },
     universeAccess: { maracatu: true, batucada: false, sambareggae: false, samba: false, capoeira: false },
-    quotas: {
-      sequenciador: null,
-      dansador: null,
-      orchestrador: null
-    },
+    quotas: buildInitialModalQuotas(),
     storage: {
       usedBytes: 0,
       quotaBytes: null
@@ -72,7 +70,7 @@ export default function AssociationModal({ isOpen, initialData, onClose, onSave,
           sequenceur: Boolean(initialData.appAccess?.sequenceur ?? true),
           manager: Boolean(initialData.appAccess?.manager ?? true),
           vitrine: Boolean(initialData.appAccess?.vitrine ?? true),
-          cantador: Boolean(initialData.appAccess?.cantador ?? DEFAULT_ECOSYSTEM_ACCESS.cantador),
+          cantador: Boolean(initialData.appAccess?.cantador ?? initialData.ecosystemAccess?.cantador ?? DEFAULT_ECOSYSTEM_ACCESS.cantador),
           afinador: Boolean(initialData.appAccess?.afinador ?? initialData.ecosystemAccess?.afinador ?? DEFAULT_ECOSYSTEM_ACCESS.afinador),
           dancador: Boolean(initialData.appAccess?.dancador ?? false)
         },
@@ -83,11 +81,7 @@ export default function AssociationModal({ isOpen, initialData, onClose, onSave,
           samba: Boolean(initialData.universeAccess?.samba ?? false),
           capoeira: Boolean(initialData.universeAccess?.capoeira ?? false)
         },
-        quotas: {
-          sequenciador: initialData.quotas?.sequenciador ?? null,
-          dansador: initialData.quotas?.dansador ?? null,
-          orchestrador: initialData.quotas?.orchestrador ?? null
-        },
+        quotas: buildInitialModalQuotas(initialData.quotas),
         storage: {
           usedBytes: initialData.storage?.usedBytes ?? 0,
           quotaBytes: initialData.storage?.quotaBytes ?? null
@@ -105,11 +99,7 @@ export default function AssociationModal({ isOpen, initialData, onClose, onSave,
         membersCount: 20, universeId: 'maracatu', referencePitchHz: 440,
         appAccess: { sequenceur: true, manager: true, vitrine: true, cantador: true, afinador: Boolean(DEFAULT_ECOSYSTEM_ACCESS.afinador), dancador: true },
         universeAccess: { maracatu: true, batucada: false, sambareggae: false, samba: false, capoeira: false },
-        quotas: {
-          sequenciador: null,
-          dansador: null,
-          orchestrador: null
-        },
+        quotas: buildInitialModalQuotas(),
         storage: {
           usedBytes: 0,
           quotaBytes: null
@@ -703,6 +693,16 @@ export default function AssociationModal({ isOpen, initialData, onClose, onSave,
 
                 <div className="flex items-center justify-between p-2 bg-[#fdf6e7] rounded border border-gray-200">
                   <div className="flex items-center gap-2">
+                    <img src="/logos/cantador.png" alt="Cantador" className="w-5 h-5 object-contain drop-shadow-sm" />
+                    <span className="font-semibold text-gray-800">Cantador</span>
+                  </div>
+                  <button type="button" onClick={() => toggleApp('cantador')} className="cursor-pointer">
+                    {formData.appAccess.cantador !== false ? <ToggleRight className="w-7 h-7 text-green-700" /> : <ToggleLeft className="w-7 h-7 text-gray-400" />}
+                  </button>
+                </div>
+
+                <div className="flex items-center justify-between p-2 bg-[#fdf6e7] rounded border border-gray-200">
+                  <div className="flex items-center gap-2">
                     <img src="/logos/afinador.png" alt="Afinador" className="w-5 h-5 object-contain drop-shadow-sm" />
                     <span className="font-semibold text-gray-800">Afinador</span>
                   </div>
@@ -809,66 +809,15 @@ export default function AssociationModal({ isOpen, initialData, onClose, onSave,
           </div>
 
           {/* Quotas Matrix */}
-          <div className="bg-white/80 p-4 rounded-lg border-2 border-[#8b4513]/20 space-y-4">
-            <h3 className="text-xs font-bold text-[#4a2e1b] uppercase flex items-center gap-1.5">
-              <Shield className="w-4 h-4 text-[#8b4513]" />
-              Quotas Badges Administrateur
-            </h3>
-            
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-              <div>
-                <label className="block text-[11px] font-semibold text-gray-700 mb-1">
-                  Mestre Sequenciador
-                </label>
-                <input
-                  type="number"
-                  min="0"
-                  value={formData.quotas?.sequenciador === null || formData.quotas?.sequenciador === undefined ? '' : formData.quotas?.sequenciador}
-                  onChange={e => setFormData({ 
-                    ...formData, 
-                    quotas: { ...formData.quotas, sequenciador: e.target.value === '' ? null : parseInt(e.target.value, 10) }
-                  })}
-                  placeholder="Illimité"
-                  className="w-full px-3 py-2 bg-[#fdf6e7] text-xs font-mono rounded border border-[#8b4513]"
-                />
-              </div>
-
-              <div>
-                <label className="block text-[11px] font-semibold text-gray-700 mb-1">
-                  Mestre Dançador
-                </label>
-                <input
-                  type="number"
-                  min="0"
-                  value={formData.quotas?.dansador === null || formData.quotas?.dansador === undefined ? '' : formData.quotas?.dansador}
-                  onChange={e => setFormData({ 
-                    ...formData, 
-                    quotas: { ...formData.quotas, dansador: e.target.value === '' ? null : parseInt(e.target.value, 10) }
-                  })}
-                  placeholder="Illimité"
-                  className="w-full px-3 py-2 bg-[#fdf6e7] text-xs font-mono rounded border border-[#8b4513]"
-                />
-              </div>
-
-              <div>
-                <label className="block text-[11px] font-semibold text-gray-700 mb-1">
-                  Mestre Orquestrador
-                </label>
-                <input
-                  type="number"
-                  min="0"
-                  value={formData.quotas?.orchestrador === null || formData.quotas?.orchestrador === undefined ? '' : formData.quotas?.orchestrador}
-                  onChange={e => setFormData({ 
-                    ...formData, 
-                    quotas: { ...formData.quotas, orchestrador: e.target.value === '' ? null : parseInt(e.target.value, 10) }
-                  })}
-                  placeholder="Illimité"
-                  className="w-full px-3 py-2 bg-[#fdf6e7] text-xs font-mono rounded border border-[#8b4513]"
-                />
-              </div>
-            </div>
-            <p className="text-[10px] text-gray-500 italic">Laissez vide pour un accès "Illimité". Mettez 0 pour bloquer l'accès.</p>
-          </div>
+          <AssociationQuotasSection
+            quotas={formData.quotas}
+            onChangeQuota={(key, nextValue) =>
+              setFormData((prev) => ({
+                ...prev,
+                quotas: { ...prev.quotas, [key]: nextValue }
+              }))
+            }
+          />
 
           {/* Cloud Storage */}
           <div className="bg-white/80 p-4 rounded-lg border-2 border-[#8b4513]/20 space-y-4">

@@ -16,7 +16,7 @@ export const AXE_TIERS = Object.freeze({
     id: 'lutherie',
     label: 'Lutherie (Tuto, plan de fabrication)',
     cost: 15,
-    initialReward: 20,
+    initialReward: 25,
     dividend: 5
   }),
   sequence: Object.freeze({

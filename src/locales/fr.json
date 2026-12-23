@@ -375,8 +375,23 @@
       "rhythm": "Rythme",
       "choreography": "Chorégraphie",
       "culture": "Culture",
-      "fabrication": "Modèle"
+      "fabrication": "Modèle",
+      "lutherieDoc": "Fiche lutherie"
     },
+    "readSheetBtn": "Consulter la fiche lutherie",
+    "authorCreditPrefix": "Partagée par",
+    "materialsHeading": "Matériel type",
+    "toolsHeading": "Outils",
+    "stepsHeading": "Étapes & Chapitres",
+    "partsHeading": "Pièces du modèle",
+    "lexiqueHeading": "Lexique d'atelier",
+    "downloadPatternBtn": "Télécharger le patron",
+    "watchMediaBtn": "Voir le média de référence",
+    "tuneInAfinadorBtn": "Accorder dans Afinador",
+    "manageInOrganizadorBtn": "Gérer mon atelier dans Organizador",
+    "closeReaderBtn": "Fermer la fiche",
+    "recipeNotFound": "Cette fiche de lutherie est introuvable ou n'est plus publiée.",
+    "backToCatalogueBtn": "Voir tout le catalogue",
     "noDescription": "Aucune description fournie pour cette création.",
     "importBtn": "Importer",
     "importHint": "Connectez-vous à votre espace pour utiliser ce morceau",
@@ -547,6 +562,16 @@
       "simulator": "🧪 Simulateur Soft Lock",
       "bugs": "🐞 Bugs & Stabilité",
       "analytics": "📊 Métriques"
+    },
+    "quotas": {
+      "title": "Quotas Badges Administrateur",
+      "sequenciador": "Mestre Sequenciador",
+      "dansador": "Mestre Dançador",
+      "orquestrador": "Mestre Orquestrador",
+      "cantador": "Mestre Cantador",
+      "afinador": "Référent Afinador",
+      "defaultLabel": "Défaut",
+      "helperText": "Laissez vide pour appliquer la valeur par défaut (Cantador : 10, Afinador : 5). Mettez 0 pour bloquer l'accès."
     }
   }
 }

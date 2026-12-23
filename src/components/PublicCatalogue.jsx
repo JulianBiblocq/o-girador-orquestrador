@@ -1,63 +1,57 @@
 import React, { useState, useEffect } from 'react';
-import { db } from '../services/firebase';
-import { collection, query, where, getDocs } from 'firebase/firestore';
-import { ArrowLeft, Music, Activity, Star, Search, ChevronDown, ChevronUp, Users, BookOpen, Hammer } from 'lucide-react';
-import LZString from 'lz-string';
+import { ArrowLeft, Music, Activity, Star, Search, BookOpen, Hammer } from 'lucide-react';
 import { useLanguage } from '../hooks/useLanguage';
-import PublicCatalogueCard from './catalogue/PublicCatalogueCard';
+import { normalizeLutherieRecipe } from '../utils/lutherieRecipeNormalizer';
+import PublicCatalogueAuthorGroup from './catalogue/PublicCatalogueAuthorGroup';
+import PublicCatalogueNotFoundBanner from './catalogue/PublicCatalogueNotFoundBanner';
+import LutheriePublicReaderModal from './catalogue/LutheriePublicReaderModal';
+import { usePublicCatalogueData } from './catalogue/usePublicCatalogueData';
 
-export default function PublicCatalogue({ onNavigateHome }) {
+export default function PublicCatalogue({ onNavigateHome, initialLutherieParam = null, onActiveLutherieChange }) {
   const { t } = useLanguage();
-  const [items, setItems] = useState([]);
-  const [loading, setLoading] = useState(true);
-  const [activeFilter, setActiveFilter] = useState('all');
+  const { items, loading, deepLinkRecipe, recipeNotFound } = usePublicCatalogueData(initialLutherieParam);
+  const [activeFilter, setActiveFilter] = useState(initialLutherieParam ? 'fabrication' : 'all');
   const [expandedAuthors, setExpandedAuthors] = useState({});
+  const [selectedRecipe, setSelectedRecipe] = useState(null);
+  const [notFoundDismissed, setNotFoundDismissed] = useState(false);
+
+  useEffect(() => {
+    setNotFoundDismissed(false);
+  }, [initialLutherieParam]);
+
+  useEffect(() => {
+    if (deepLinkRecipe) {
+      setSelectedRecipe(deepLinkRecipe);
+      setActiveFilter('fabrication');
+    }
+  }, [deepLinkRecipe]);
+
+  useEffect(() => {
+    if (typeof onActiveLutherieChange === 'function') onActiveLutherieChange(selectedRecipe);
+  }, [selectedRecipe, onActiveLutherieChange]);
 
   const toggleAuthor = (authorName) => {
     setExpandedAuthors((prev) => ({ ...prev, [authorName]: !prev[authorName] }));
   };
 
-  useEffect(() => {
-    const fetchPublicItems = async () => {
-      try {
-        const [presetsSnap, choroSnap, docsSnap, modelsSnap] = await Promise.all([
-          getDocs(query(collection(db, 'presets'), where('visibility', 'in', ['admin_global', 'public']))),
-          getDocs(query(collection(db, 'choreographies'), where('isPublic', '==', true))),
-          getDocs(query(collection(db, 'documents'), where('isPublic', '==', true))),
-          getDocs(query(collection(db, 'instrument_models'), where('isPublic', '==', true))),
-        ]);
+  const handleOpenLutherie = (item) => {
+    const recipe = normalizeLutherieRecipe(item, item.sourceKind === 'model' ? 'model' : 'doc');
+    setSelectedRecipe(recipe);
+    if (typeof window !== 'undefined') {
+      window.history.replaceState(null, '', `/?lutherie=${encodeURIComponent(recipe.queryKey)}#catalogue-public`);
+    }
+  };
 
-        const allItems = [];
-        presetsSnap.forEach((docSnap) => {
-          const data = docSnap.data();
-          let parsedData = data;
-          if (data.data) {
-            try {
-              parsedData = JSON.parse(LZString.decompressFromBase64(data.data));
-            } catch {}
-          }
-          allItems.push({ id: docSnap.id, itemType: 'rhythm', ...data, title: data.name || data.title, originalData: parsedData });
-        });
-        choroSnap.forEach((docSnap) => allItems.push({ id: docSnap.id, itemType: 'choreography', ...docSnap.data() }));
-        docsSnap.forEach((docSnap) => {
-          const data = docSnap.data();
-          allItems.push({ id: docSnap.id, itemType: 'culture', ...data, title: data.titre || data.nom || 'Document', dateCreation: data.createdAt || data.dateAjout });
-        });
-        modelsSnap.forEach((docSnap) => {
-          const data = docSnap.data();
-          allItems.push({ id: docSnap.id, itemType: 'fabrication', ...data, title: data.nom || 'Model', dateCreation: data.createdAt });
-        });
+  const handleCloseLutherie = () => {
+    setSelectedRecipe(null);
+    if (typeof window !== 'undefined') window.history.replaceState(null, '', '/#catalogue-public');
+  };
 
-        allItems.sort((a, b) => (b.dateCreation?.toMillis?.() || b.dateCreation || 0) - (a.dateCreation?.toMillis?.() || a.dateCreation || 0));
-        setItems(allItems);
-      } catch (error) {
-        console.error('Erreur fetch catalogue public:', error);
-      } finally {
-        setLoading(false);
-      }
-    };
-    fetchPublicItems();
-  }, []);
+  const handleResetNotFound = () => {
+    setNotFoundDismissed(true);
+    setActiveFilter('all');
+    if (typeof window !== 'undefined') window.history.replaceState(null, '', '/#catalogue-public');
+  };
 
   const filteredItems = items.filter((item) => activeFilter === 'all' || item.itemType === activeFilter);
   const groupedItems = filteredItems.reduce((acc, item) => {
@@ -105,6 +99,10 @@ export default function PublicCatalogue({ onNavigateHome }) {
       </div>
 
       <div className="max-w-6xl mx-auto px-4 py-12">
+        {!loading && recipeNotFound && !notFoundDismissed && !selectedRecipe && (
+          <PublicCatalogueNotFoundBanner onReset={handleResetNotFound} />
+        )}
+
         <div className="flex flex-wrap gap-3 mb-10">
           {filterBtn('all', t('publicCatalogue.filters.all'))}
           {filterBtn('rhythm', t('publicCatalogue.filters.rhythm'), <Music className="w-4 h-4" />)}
@@ -122,36 +120,13 @@ export default function PublicCatalogue({ onNavigateHome }) {
         ) : groupedArray.length > 0 ? (
           <div className="space-y-6">
             {groupedArray.map((group) => (
-              <div key={group.authorName} className="bg-white rounded-2xl shadow-sm border border-[#e6d5c3] overflow-hidden">
-                <button
-                  type="button"
-                  onClick={() => toggleAuthor(group.authorName)}
-                  className="w-full px-6 py-4 flex items-center justify-between bg-amber-50/50 hover:bg-amber-50 transition-colors text-left cursor-pointer"
-                >
-                  <div className="flex items-center gap-4">
-                    <div className="w-12 h-12 bg-gradient-to-br from-[#8b4513] to-[#b05819] text-white rounded-full flex items-center justify-center font-black text-xl shadow-inner">
-                      {group.authorName.charAt(0).toUpperCase()}
-                    </div>
-                    <div>
-                      <h3 className="text-xl font-bold text-[#4a2e1b]">{group.authorName}</h3>
-                      <p className="text-sm text-[#8b4513] font-medium flex items-center gap-1.5 mt-0.5">
-                        <Users className="w-4 h-4" />
-                        {group.items.length} {group.items.length > 1 ? t('publicCatalogue.countPlural') : t('publicCatalogue.countSingular')}
-                      </p>
-                    </div>
-                  </div>
-                  <div className="text-[#8b4513] bg-amber-100/50 p-2 rounded-full">
-                    {expandedAuthors[group.authorName] ? <ChevronUp className="w-5 h-5" /> : <ChevronDown className="w-5 h-5" />}
-                  </div>
-                </button>
-                {expandedAuthors[group.authorName] && (
-                  <div className="p-6 border-t border-[#e6d5c3] bg-gray-50/50 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                    {group.items.map((item) => (
-                      <PublicCatalogueCard key={item.id} item={item} />
-                    ))}
-                  </div>
-                )}
-              </div>
+              <PublicCatalogueAuthorGroup
+                key={group.authorName}
+                group={group}
+                isExpanded={Boolean(expandedAuthors[group.authorName])}
+                onToggle={() => toggleAuthor(group.authorName)}
+                onReadLutherie={handleOpenLutherie}
+              />
             ))}
           </div>
         ) : (
@@ -162,6 +137,8 @@ export default function PublicCatalogue({ onNavigateHome }) {
           </div>
         )}
       </div>
+
+      <LutheriePublicReaderModal recipe={selectedRecipe} onClose={handleCloseLutherie} />
     </div>
   );
 }

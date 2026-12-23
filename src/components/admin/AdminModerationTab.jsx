@@ -5,9 +5,10 @@
 import React, { useState, useEffect } from 'react';
 import { db } from '../../services/firebase.js';
 import { collection, getDocs } from 'firebase/firestore';
-import { CheckCircle2, AlertTriangle, XCircle, Clock, ShieldCheck, Loader2, Sparkles, Filter } from 'lucide-react';
+import { CheckCircle2, Clock, Loader2 } from 'lucide-react';
 import { approveResource, requestResourceRevision, rejectResource } from '../../services/resourceService.js';
 import { inferDefaultTier } from '../../utils/axeTiers.js';
+import { resolveModerationStatus } from '../../utils/moderationFilterHelper.js';
 import EditorialReviewModal from './EditorialReviewModal.jsx';
 import { notify, confirmDialog } from '../../utils/feedbackBus';
 
@@ -37,17 +38,16 @@ export default function AdminModerationTab() {
         const colName = collections[idx];
         snap.forEach(docSnap => {
           const d = docSnap.data();
-          const pubStatus = d.publicationStatus || (d.isPublic ? 'published' : 'pending_review');
+          const pubStatus = resolveModerationStatus(colName, d);
+          if (pubStatus === 'private') return;
           fetched.push({
             id: docSnap.id,
             collection: colName,
             title: d.title || d.titre || d.nom || d.name || 'Sans titre',
             authorName: d.authorName || 'Inconnu',
-            authorGroupId: d.authorGroupId || d.groupId,
             tier: d.tier || inferDefaultTier(colName, d.type),
             publicationStatus: pubStatus,
             isPublic: Boolean(d.isPublic),
-            rewardClaimed: Boolean(d.rewardClaimed),
             createdAt: d.createdAt?.toMillis ? d.createdAt.toMillis() : Date.now()
           });
         });

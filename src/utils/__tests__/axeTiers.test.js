@@ -25,9 +25,9 @@ describe('Matrice des Paliers d\'Axé (axeTiers)', () => {
     assert.equal(AXE_TIERS.varal.initialReward, 10);
     assert.equal(AXE_TIERS.varal.dividend, 2);
 
-    // 'lutherie' : cost = 15, initialReward = 20, dividend = 5
+    // 'lutherie' : cost = 15, initialReward = 25, dividend = 5
     assert.equal(AXE_TIERS.lutherie.cost, 15);
-    assert.equal(AXE_TIERS.lutherie.initialReward, 20);
+    assert.equal(AXE_TIERS.lutherie.initialReward, 25);
     assert.equal(AXE_TIERS.lutherie.dividend, 5);
 
     // 'sequence' : cost = 20, initialReward = 25, dividend = 5
@@ -74,7 +74,7 @@ describe('Matrice des Paliers d\'Axé (axeTiers)', () => {
 
   it('calculateReward retourne la récompense initiale exacte', () => {
     assert.equal(calculateReward('varal'), 10);
-    assert.equal(calculateReward('lutherie'), 20);
+    assert.equal(calculateReward('lutherie'), 25);
     assert.equal(calculateReward('sequence'), 25);
     assert.equal(calculateReward('combo'), 40);
     assert.equal(calculateReward('bundle'), 60);

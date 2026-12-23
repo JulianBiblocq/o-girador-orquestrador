@@ -1,10 +1,11 @@
 import React, { useState, useEffect } from 'react';
-import { Search, Edit3, Trash2, HardDrive, Crown } from 'lucide-react';
+import { Search, Edit3, Trash2, Crown } from 'lucide-react';
 import { calculateSubscriptionStatus, getAccessRights } from '../../utils/subscriptionRights';
 import { db } from '../../services/firebase';
 import { collection, query, where, getDocs } from 'firebase/firestore';
 import TenantUsageSummaryBadge from '../usage/TenantUsageSummaryBadge';
 import TenantUsageDetailModal from '../usage/TenantUsageDetailModal';
+import AssociationAppBadges from './AssociationAppBadges';
 
 const formatBytes = (bytes) => {
   if (bytes == null) return '0 Go';
@@ -173,13 +174,7 @@ export default function AssociationTable({
                   </td>
 
                   <td className="p-3 text-center">
-                    <div className="flex items-center justify-center gap-1 text-[10px] font-bold">
-                      <span className={`px-1.5 py-0.5 rounded ${assoc.appAccess?.sequenceur ? 'bg-amber-700 text-white' : 'bg-gray-200 text-gray-400'}`}>SEQ {assoc.quotas?.sequenciador != null ? `(${assoc.quotas.sequenciador})` : ''}</span>
-                      <span className={`px-1.5 py-0.5 rounded ${assoc.appAccess?.manager ? 'bg-amber-700 text-white' : 'bg-gray-200 text-gray-400'}`}>ORG {assoc.quotas?.orchestrador != null ? `(${assoc.quotas.orchestrador})` : ''}</span>
-                      <span className={`px-1.5 py-0.5 rounded ${assoc.appAccess?.dancador ? 'bg-amber-700 text-white' : 'bg-gray-200 text-gray-400'}`}>DAN {assoc.quotas?.dansador != null ? `(${assoc.quotas.dansador})` : ''}</span>
-                      <span className={`px-1.5 py-0.5 rounded ${assoc.appAccess?.vitrine !== false ? 'bg-amber-700 text-white' : 'bg-gray-200 text-gray-400'}`}>MOS</span>
-                      <span className={`px-1.5 py-0.5 rounded ${assoc.appAccess?.afinador !== false ? 'bg-teal-700 text-white' : 'bg-gray-200 text-gray-400'}`}>AFI</span>
-                    </div>
+                    <AssociationAppBadges assoc={assoc} />
                   </td>
                   <td className="p-3 text-right">
                     <div className="flex items-center justify-end gap-1.5">

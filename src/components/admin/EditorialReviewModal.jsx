@@ -14,7 +14,7 @@ const REASON_CATEGORIES = [
 ];
 
 const SUGGESTED_TIERS = [
-  { id: 'lutherie', label: 'Lutherie (15 Axé - prime 20)' },
+  { id: 'lutherie', label: 'Lutherie (15 Axé - prime 25)' },
   { id: 'sequence', label: 'Séquence (20 Axé - prime 25)' },
   { id: 'combo', label: 'Combo (35 Axé - prime 40)' },
   { id: 'bundle', label: 'Bundle (50 Axé - prime 60)' }

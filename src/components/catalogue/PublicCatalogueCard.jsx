@@ -29,7 +29,7 @@ function renderTypeIcon(itemType, large = false) {
 /**
  * Carte d'une création publique du Catalogue Ouvert.
  */
-export default function PublicCatalogueCard({ item }) {
+export default function PublicCatalogueCard({ item, onReadLutherie }) {
   const { t } = useLanguage();
   const gradient = UNIVERSE_GRADIENTS[item.universeId] || 'from-gray-600 to-gray-900';
   const badgeCls = UNIVERSE_BADGES[item.universeId] || 'bg-gray-100 text-gray-800';
@@ -65,7 +65,17 @@ export default function PublicCatalogueCard({ item }) {
           {item.description || t('publicCatalogue.noDescription')}
         </p>
 
-        <div className="pt-4 border-t border-gray-100">
+        <div className="pt-4 border-t border-gray-100 space-y-2">
+          {item.itemType === 'fabrication' && typeof onReadLutherie === 'function' && (
+            <button
+              type="button"
+              onClick={() => onReadLutherie(item)}
+              className="w-full flex items-center justify-center gap-2 bg-[#4a2e1b] hover:bg-[#362113] text-[#fdf6e7] py-2.5 px-4 rounded-xl font-black text-xs uppercase tracking-wide transition-all shadow-sm cursor-pointer"
+            >
+              <BookOpen className="w-4 h-4" />
+              <span>{t('publicCatalogue.readSheetBtn')}</span>
+            </button>
+          )}
           <button
             type="button"
             onClick={() => {

@@ -375,8 +375,23 @@
       "rhythm": "Ritmo",
       "choreography": "Coreografia",
       "culture": "Cultura",
-      "fabrication": "Modelo"
+      "fabrication": "Modelo",
+      "lutherieDoc": "Ficha de luthieria"
     },
+    "readSheetBtn": "Consultar ficha de luthieria",
+    "authorCreditPrefix": "Compartilhada por",
+    "materialsHeading": "Materiais indicados",
+    "toolsHeading": "Ferramentas",
+    "stepsHeading": "Etapas & Capítulos",
+    "partsHeading": "Peças do modelo",
+    "lexiqueHeading": "Léxico de oficina",
+    "downloadPatternBtn": "Baixar molde / gabarito",
+    "watchMediaBtn": "Ver mídia de referência",
+    "tuneInAfinadorBtn": "Afinar no Afinador",
+    "manageInOrganizadorBtn": "Gerir minha oficina no Organizador",
+    "closeReaderBtn": "Fechar ficha",
+    "recipeNotFound": "Esta ficha de luthieria não foi encontrada ou não está mais publicada.",
+    "backToCatalogueBtn": "Ver todo o catálogo",
     "noDescription": "Nenhuma descrição informada para esta criação.",
     "importBtn": "Importar",
     "importHint": "Entre no seu espaço para utilizar este material",
@@ -547,6 +562,16 @@
       "simulator": "🧪 Simulador Soft Lock",
       "bugs": "🐞 Bugs & Estabilidade",
       "analytics": "📊 Métricas"
+    },
+    "quotas": {
+      "title": "Cotas de Selos Administrativos",
+      "sequenciador": "Mestre Sequenciador",
+      "dansador": "Mestre Dançador",
+      "orquestrador": "Mestre Orquestrador",
+      "cantador": "Mestre Cantador",
+      "afinador": "Referente Afinador",
+      "defaultLabel": "Padrão",
+      "helperText": "Deixe vazio para aplicar o valor padrão (Cantador: 10, Afinador: 5). Defina 0 para bloquear o acesso."
     }
   }
 }

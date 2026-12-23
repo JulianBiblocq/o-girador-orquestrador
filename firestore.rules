@@ -894,6 +894,16 @@ service cloud.firestore {
       );
     }
 
+    function canUpdateInventoryLutherieAsAfinadorReferent() {
+      return isAuthenticated() &&
+        hasCallerProfile() &&
+        resource != null &&
+        matchesUserGroupValue(getUserData(), resource.data.get('groupId', '')) &&
+        getUserData().get('canWriteAfinador', false) == true &&
+        request.resource.data.get('groupId', '') == resource.data.get('groupId', '') &&
+        request.resource.data.diff(resource.data).affectedKeys().hasOnly(['lutherieSpec']);
+    }
+
     function canManageTreasuryForProfile() {
       let u = getUserData();
       return isUserMapSystemAdmin(u) || (
@@ -1646,7 +1656,7 @@ service cloud.firestore {
         'paymentStatus', 'isNew', 'pending', 'statutActuel', 'statut', 'status',
         'isArchived', 'archived', 'canViewAll', 'cotisationAjour', 'isCotisationExoneree',
         'adhesionBase', 'selectedOptions', 'cotisation',
-        'hasAccessLogistique', 'canWriteSequenciador', 'canWriteDansador', 'canWriteCantador', 'canWriteOrchestrador'
+        'hasAccessLogistique', 'canWriteSequenciador', 'canWriteDansador', 'canWriteCantador', 'canWriteAfinador', 'canWriteOrchestrador'
       ]);
     }
 
@@ -1668,6 +1678,7 @@ service cloud.firestore {
         d.get('canWriteDansador', false) in [false, null] &&
         d.get('canWriteCantador', false) in [false, null] &&
         d.get('canWriteOrchestrador', false) in [false, null] &&
+        d.get('canWriteAfinador', false) == false &&
         (!d.keys().hasAny(['selectedOptions']) || d.selectedOptions == null || (d.selectedOptions is list && d.selectedOptions.size() == 0));
     }
 
@@ -1719,7 +1730,7 @@ service cloud.firestore {
             !diffKeys.hasAny([
               'role', 'roleOfficiel', 'tags', 'isSystemAdmin', 'groupId',
               'canViewAll', 'hasAccessLogistique',
-              'canWriteSequenciador', 'canWriteDansador', 'canWriteCantador', 'canWriteOrchestrador'
+              'canWriteSequenciador', 'canWriteDansador', 'canWriteCantador', 'canWriteAfinador', 'canWriteOrchestrador'
             ])
           )
         )
@@ -2602,7 +2613,8 @@ service cloud.firestore {
 
     match /inventory/{item} {
       allow read: if canReadGroupData();
-      allow write: if canManageInventory();
+      allow create, delete: if canManageInventory();
+      allow update: if canManageInventory() || canUpdateInventoryLutherieAsAfinadorReferent();
     }
 
     match /collective_kits/{kitId} {
@@ -2661,7 +2673,7 @@ service cloud.firestore {
     }
 
     match /instrument_models/{item} {
-      allow read: if canReadGroupData();
+      allow read: if (resource != null && resource.data.get('isPublic', false) == true) || canReadGroupData();
       allow write: if canManageInventory();
     }
 
@@ -3359,7 +3371,19 @@ service cloud.firestore {
         (hasCallerProfile() && matchesUserGroupValue(getUserData(), groupId)) ||
         (!hasCallerProfile() && safeLower(groupId) != '' && request.auth.token != null && safeLower(request.auth.token.get('groupId', '')) == safeLower(groupId))
       );
-      allow create, update, delete: if isAuthenticated() && (
+      allow create, update: if isAuthenticated() && (
+        isSystemAdmin() ||
+        (
+          hasCallerProfile() &&
+          matchesUserGroupValue(getUserData(), groupId) &&
+          (
+            safeLower(getUserData().get('role', '')) in ['mestre', 'admin'] ||
+            getUserData().get('canWriteAfinador', false) == true
+          )
+        ) ||
+        isTokenAdminForGroup(groupId)
+      );
+      allow delete: if isAuthenticated() && (
         isSystemAdmin() ||
         (
           hasCallerProfile() &&
@@ -3381,7 +3405,10 @@ service cloud.firestore {
         (
           hasCallerProfile() &&
           matchesUserGroupValue(getUserData(), groupId) &&
-          safeLower(getUserData().get('role', '')) in ['mestre', 'admin']
+          (
+            safeLower(getUserData().get('role', '')) in ['mestre', 'admin'] ||
+            getUserData().get('canWriteAfinador', false) == true
+          )
         ) ||
         isTokenAdminForGroup(groupId) ||
         (
@@ -3403,7 +3430,10 @@ service cloud.firestore {
         (
           hasCallerProfile() &&
           matchesUserGroupValue(getUserData(), groupId) &&
-          safeLower(getUserData().get('role', '')) in ['mestre', 'admin']
+          (
+            safeLower(getUserData().get('role', '')) in ['mestre', 'admin'] ||
+            getUserData().get('canWriteAfinador', false) == true
+          )
         ) ||
         isTokenAdminForGroup(groupId)
       );

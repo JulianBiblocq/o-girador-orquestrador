@@ -1,4 +1,4 @@
-import React, { useState, useEffect, lazy, Suspense } from 'react';
+import React, { useState, lazy, Suspense } from 'react';
 import { AuthProvider } from './context/AuthContext';
 import { LanguageProvider } from './context/LanguageContext';
 import { CartProvider } from './context/CartContext';
@@ -28,62 +28,27 @@ import FeedbackHost from './components/common/FeedbackHost';
 import { Loader2 } from 'lucide-react';
 import { useAppUpdate } from './hooks/useAppUpdate';
 import { useHubDisplaySettings } from './hooks/useHubDisplaySettings';
+import { useAppRoutingAndSeo } from './hooks/useAppRoutingAndSeo';
 import { detectDemoArrival, scrollToPilotAccess } from './utils/pilotNavigation';
 
 const AdminDashboard = lazy(() => import('./components/admin/AdminDashboard'));
 
 function AppContent() {
   useAppUpdate();
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
   const { settings: hubSettings } = useHubDisplaySettings();
+  const {
+    activeView,
+    initialLutherieParam,
+    setActiveLutherieRecipe,
+    handleNavigate,
+  } = useAppRoutingAndSeo(language);
   const [activeUniverse, setActiveUniverse] = useState('maracatu');
-  const [activeView, setActiveView] = useState('home');
   const [activePlan, setActivePlan] = useState(null);
   const [teaserModalUniverse, setTeaserModalUniverse] = useState(null);
   const [adminModalOpen, setAdminModalOpen] = useState(false);
   const [demoArrival] = useState(() => detectDemoArrival(window.location.search));
   const [bannerDismissed, setBannerDismissed] = useState(false);
-
-  useEffect(() => {
-    const handleRoute = () => {
-      const hash = window.location.hash;
-      if (window.location.pathname === '/admin' || hash.startsWith('#admin')) {
-        setActiveView('admin');
-      } else if (hash.startsWith('#espace-client')) {
-        setActiveView('espace-client');
-      } else if (hash.startsWith('#catalogue-public')) {
-        setActiveView('catalogue-public');
-      } else if (hash.startsWith('#legal')) {
-        setActiveView('legal');
-      } else if (hash.startsWith('#inscription-gratuite') || hash.startsWith('#equiper-mon-groupe')) {
-        setActiveView('home');
-        setTimeout(() => {
-          document.getElementById('equiper-mon-groupe')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        }, 80);
-      } else if (!hash) {
-        setActiveView('home');
-      }
-    };
-    handleRoute();
-    window.addEventListener('hashchange', handleRoute);
-    return () => window.removeEventListener('hashchange', handleRoute);
-  }, []);
-
-  const handleNavigate = (view) => {
-    if (view === 'free-signup') {
-      scrollToPilotAccess(activeView, setActiveView);
-      return;
-    }
-    setActiveView(view);
-    if (view === 'admin') window.location.hash = 'admin';
-    else if (view === 'espace-client') window.location.hash = 'espace-client';
-    else if (view === 'catalogue-public') window.location.hash = 'catalogue-public';
-    else if (view === 'legal') window.location.hash = 'legal';
-    else if (['#admin', '#espace-client', '#catalogue-public', '#legal', '#inscription-gratuite'].includes(window.location.hash)) {
-      window.location.hash = '';
-    }
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  };
 
   return (
     <div className="min-h-screen bg-[#fdf6e7] text-[#2c1d11] font-sans selection:bg-[#8b4513] selection:text-white">
@@ -174,7 +139,11 @@ function AppContent() {
 
       {activeView === 'catalogue-public' && (
         <main>
-          <PublicCatalogue onNavigateHome={() => handleNavigate('home')} />
+          <PublicCatalogue
+            onNavigateHome={() => handleNavigate('home')}
+            initialLutherieParam={initialLutherieParam}
+            onActiveLutherieChange={setActiveLutherieRecipe}
+          />
         </main>
       )}
 
