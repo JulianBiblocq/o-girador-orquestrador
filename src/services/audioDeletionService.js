@@ -9,16 +9,54 @@ import { ref, deleteObject } from 'firebase/storage';
 import { db, storage } from './firebase.js';
 
 /**
- * Supprime de manière résiliente un fichier audio de Storage et son entrée Firestore.
- * 
- * @param {Object} item - L'élément à supprimer (id, storagePath, audioUrl, etc.)
+ * Résout une référence Storage canonique `{ key, ref }` depuis un chemin relatif ou une URL Firebase.
+ */
+function resolveStorageTarget(storageInstance, pathOrUrl, options, makeRef) {
+  if (typeof pathOrUrl !== 'string') return null;
+  const trimmed = pathOrUrl.trim();
+  if (!trimmed) return null;
+
+  const isUrl = /^https?:\/\//i.test(trimmed);
+  if (!isUrl) {
+    return { key: trimmed, ref: makeRef(storageInstance, trimmed) };
+  }
+
+  let canonicalKey = trimmed;
+  if (trimmed.includes('/o/')) {
+    const match = trimmed.match(/\/o\/([^?]+)/);
+    if (match && match[1]) {
+      try {
+        canonicalKey = decodeURIComponent(match[1]);
+      } catch {
+        canonicalKey = match[1];
+      }
+    }
+  }
+
+  try {
+    if (typeof storageInstance?.refFromURL === 'function') {
+      return { key: canonicalKey, ref: storageInstance.refFromURL(trimmed) };
+    }
+    if (typeof options._refFromURL === 'function') {
+      return { key: canonicalKey, ref: options._refFromURL(storageInstance, trimmed) };
+    }
+    if (trimmed.includes('/o/') && canonicalKey !== trimmed) {
+      return { key: canonicalKey, ref: makeRef(storageInstance, canonicalKey) };
+    }
+    return { key: canonicalKey, ref: makeRef(storageInstance, trimmed) };
+  } catch (urlErr) {
+    console.warn("[audioDeletionService] Impossible de créer la référence depuis l'URL :", urlErr?.message || urlErr);
+    return null;
+  }
+}
+
+/**
+ * Supprime de manière résiliente un fichier audio principal (et son éventuel stem `_baque`)
+ * de Firebase Storage, puis garantit la suppression du document dans Firestore.
+ *
+ * @param {Object} item - L'élément à supprimer (id, storagePath, audioUrl, baqueStoragePath, baqueAudioUrl, etc.)
  * @param {Object} [options] - Options de configuration
- * @param {string} [options.collection] - Nom de la collection cible ('presets' ou 'rhythms')
- * @param {string} [options.collectionName] - Alias pour la collection cible
- * @param {string} [options.groupId] - Identifiant du groupe (pour déduire le storagePath)
- * @param {Object} [options.dbInstance] - Instance Firestore injectée (tests)
- * @param {Object} [options.storageInstance] - Instance Storage injectée (tests)
- * @returns {Promise<{ success: boolean, storageDeleted: boolean, firestoreDeleted: boolean, collection: string, id: string }>}
+ * @returns {Promise<{ success: boolean, storageDeleted: boolean, baqueStorageDeleted: boolean, firestoreDeleted: boolean, collection: string, id: string }>}
  */
 export async function deleteAudioResource(item, options = {}) {
   if (!item || !item.id) {
@@ -33,53 +71,47 @@ export async function deleteAudioResource(item, options = {}) {
   const makeDoc = options._doc || doc;
 
   let storageDeleted = false;
+  let baqueStorageDeleted = false;
   let firestoreDeleted = false;
 
-  // 1. GESTION STORAGE RÉSILIENTE
-  let storageRef = null;
-
-  try {
-    if (item.storagePath) {
-      // Chemin explicite de stockage
-      storageRef = makeRef(storageInstance, item.storagePath);
-    } else if (item.audioUrl) {
-      // URL de téléchargement publique
-      try {
-        if (typeof storageInstance.refFromURL === 'function') {
-          storageRef = storageInstance.refFromURL(item.audioUrl);
-        } else if (typeof options._refFromURL === 'function') {
-          storageRef = options._refFromURL(storageInstance, item.audioUrl);
-        } else if (item.audioUrl.includes('/o/')) {
-          const match = item.audioUrl.match(/\/o\/([^?]+)/);
-          if (match) {
-            storageRef = makeRef(storageInstance, decodeURIComponent(match[1]));
-          } else {
-            storageRef = makeRef(storageInstance, item.audioUrl);
-          }
-        } else {
-          storageRef = makeRef(storageInstance, item.audioUrl);
-        }
-      } catch (urlErr) {
-        console.warn("[audioDeletionService] Impossible de créer la référence depuis audioUrl :", urlErr?.message || urlErr);
-      }
-    } else if (item.type === 'storage' || item.source === 'storage' || /\.(mp3|wav|ogg|m4a|aac|json)$/i.test(item.id)) {
-      // Ancien fichier Storage du répertoire Séquenceur
-      const effectiveGroupId = options.groupId || item.groupId;
-      if (effectiveGroupId) {
-        storageRef = makeRef(storageInstance, `documents/${effectiveGroupId}/sequencer/${item.id}`);
-      }
+  // 1. GESTION STORAGE RÉSILIENTE (principal + stem instrumental `_baque` dédupliqués)
+  let mainCandidate = item.storagePath || item.audioUrl || null;
+  if (!mainCandidate && (item.type === 'storage' || item.source === 'storage' || /\.(mp3|wav|ogg|m4a|aac|json)$/i.test(item.id))) {
+    const effectiveGroupId = options.groupId || item.groupId;
+    if (effectiveGroupId) {
+      mainCandidate = `documents/${effectiveGroupId}/sequencer/${item.id}`;
     }
+  }
+  const baqueCandidate = item.baqueStoragePath || item.baqueAudioUrl || null;
 
-    if (storageRef) {
-      await delObject(storageRef);
-      storageDeleted = true;
+  const mainTarget = resolveStorageTarget(storageInstance, mainCandidate, options, makeRef);
+  const baqueTarget = resolveStorageTarget(storageInstance, baqueCandidate, options, makeRef);
+  const deletedByKey = new Map();
+
+  const removeOne = async (target, label) => {
+    if (!target) return false;
+    if (deletedByKey.has(target.key)) {
+      return deletedByKey.get(target.key);
     }
-  } catch (storageError) {
-    // Si la suppression Storage échoue (404, ancien format), intercepte sans bloquer
-    console.warn(
-      "[audioDeletionService] Fichier Storage absent ou déjà supprimé (continuation normale) :",
-      storageError?.code || storageError?.message || storageError
-    );
+    try {
+      await delObject(target.ref);
+      deletedByKey.set(target.key, true);
+      return true;
+    } catch (storageError) {
+      console.warn(
+        `[audioDeletionService] Fichier Storage ${label} absent ou déjà supprimé (continuation normale) :`,
+        storageError?.code || storageError?.message || storageError
+      );
+      deletedByKey.set(target.key, false);
+      return false;
+    }
+  };
+
+  if (mainTarget) {
+    storageDeleted = await removeOne(mainTarget, 'principal');
+  }
+  if (baqueTarget) {
+    baqueStorageDeleted = await removeOne(baqueTarget, 'baque');
   }
 
   // 2. SUPPRESSION FIRESTORE GARANTIE
@@ -111,6 +143,7 @@ export async function deleteAudioResource(item, options = {}) {
   return {
     success: true,
     storageDeleted,
+    baqueStorageDeleted,
     firestoreDeleted,
     collection: targetCollection,
     id: item.id

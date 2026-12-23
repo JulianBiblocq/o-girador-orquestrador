@@ -162,4 +162,83 @@ describe('Service de Suppression Résiliente Audio (audioDeletionService)', () =
     assert.strictEqual(result.firestoreDeleted, true);
     assert.strictEqual(fallbackUpdateCalled, true);
   });
+
+  it('supprime le fichier principal ET le stem baqueStoragePath en double bounce', async () => {
+    const deletedPaths = [];
+    const mockItem = {
+      id: 'preset_double_bounce',
+      storagePath: 'bounces/presets/preset_double_bounce.wav',
+      baqueStoragePath: 'bounces/presets/preset_double_bounce_baque.wav'
+    };
+
+    const result = await deleteAudioResource(mockItem, {
+      collection: 'presets',
+      _ref: (_storage, path) => ({ path }),
+      _deleteObject: async (refObj) => {
+        deletedPaths.push(refObj.path);
+      },
+      _deleteDoc: async () => {}
+    });
+
+    assert.strictEqual(result.success, true);
+    assert.strictEqual(result.storageDeleted, true);
+    assert.strictEqual(result.baqueStorageDeleted, true);
+    assert.strictEqual(result.firestoreDeleted, true);
+    assert.deepStrictEqual(deletedPaths, [
+      'bounces/presets/preset_double_bounce.wav',
+      'bounces/presets/preset_double_bounce_baque.wav'
+    ]);
+  });
+
+  it('déduplique lorsque storagePath et baqueStoragePath pointent vers le même objet', async () => {
+    const deletedPaths = [];
+    const mockItem = {
+      id: 'preset_same_path',
+      storagePath: 'bounces/presets/preset_same_path.wav',
+      baqueStoragePath: 'bounces/presets/preset_same_path.wav'
+    };
+
+    const result = await deleteAudioResource(mockItem, {
+      _ref: (_storage, path) => ({ path }),
+      _deleteObject: async (refObj) => {
+        deletedPaths.push(refObj.path);
+      },
+      _deleteDoc: async () => {}
+    });
+
+    assert.strictEqual(result.storageDeleted, true);
+    assert.strictEqual(result.baqueStorageDeleted, true);
+    assert.strictEqual(deletedPaths.length, 1);
+  });
+
+  it('supprime via audioUrl et baqueAudioUrl (parsing /o/) avec résilience 404 sur _baque', async () => {
+    const deletedPaths = [];
+    const mockItem = {
+      id: 'preset_urls',
+      audioUrl: 'https://firebasestorage.googleapis.com/v0/b/bucket/o/bounces%2Fpresets%2Fp1.wav?alt=media',
+      baqueAudioUrl: 'https://firebasestorage.googleapis.com/v0/b/bucket/o/bounces%2Fpresets%2Fp1_baque.wav?alt=media'
+    };
+
+    const result = await deleteAudioResource(mockItem, {
+      _ref: (_storage, path) => ({ path }),
+      _deleteObject: async (refObj) => {
+        deletedPaths.push(refObj.path);
+        if (refObj.path.includes('_baque')) {
+          const err = new Error('storage/object-not-found');
+          err.code = 'storage/object-not-found';
+          throw err;
+        }
+      },
+      _deleteDoc: async () => {}
+    });
+
+    assert.strictEqual(result.success, true);
+    assert.strictEqual(result.storageDeleted, true);
+    assert.strictEqual(result.baqueStorageDeleted, false);
+    assert.strictEqual(result.firestoreDeleted, true);
+    assert.deepStrictEqual(deletedPaths, [
+      'bounces/presets/p1.wav',
+      'bounces/presets/p1_baque.wav'
+    ]);
+  });
 });
