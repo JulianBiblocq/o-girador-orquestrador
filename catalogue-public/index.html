@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/icon-192-v2.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="apple-mobile-web-app-title" content="Orquestrador" />
+    <title>Catalogue Ouvert &amp; Fiches de Lutherie — O Girador Orquestrador</title>
+    <meta name="description" content="Découvrez les rythmes, chorégraphies, fiches culturelles et recettes de lutherie partagés par les associations O Girador." />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://o-girador.com/catalogue-public" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Catalogue Ouvert &amp; Fiches de Lutherie — O Girador Orquestrador" />
+    <meta property="og:description" content="Découvrez les rythmes, chorégraphies, fiches culturelles et recettes de lutherie partagés par les associations O Girador." />
+    <meta property="og:url" content="https://o-girador.com/catalogue-public" />
+    <!-- Google Fonts for Cordel Aesthetics -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Inter:wght@400;500;600;700&family=Special+Elite&display=swap" rel="stylesheet">
+    <script>
+      (function(l) {
+        if (l.search[1] === '/' ) {
+          var decoded = l.search.slice(1).split('&').map(function(s) { 
+            return s.replace(/~and~/g, '&')
+          }).join('?');
+          window.history.replaceState(null, null,
+              l.pathname.slice(0, -1) + decoded + l.hash
+          );
+        }
+      }(window.location))
+    </script>
+    <script type="module" crossorigin src="/assets/index-DMnODj3k.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/rolldown-runtime-XKyaHtl9.js">
+    <link rel="modulepreload" crossorigin href="/assets/vendor-react-C1iE8mnY.js">
+    <link rel="modulepreload" crossorigin href="/assets/vendor-firebase-6zxKnWZe.js">
+    <link rel="modulepreload" crossorigin href="/assets/vendor-ui-CJlo854W.js">
+    <link rel="modulepreload" crossorigin href="/assets/presets-dump-C27nrMAc.js">
+    <link rel="stylesheet" crossorigin href="/assets/vendor-ui-vh-t_kPv.css">
+    <link rel="stylesheet" crossorigin href="/assets/index-CcCbF8Wk.css">
+    <link rel="sitemap" type="application/xml" title="Sitemap" href="/sitemap.xml">
+  </head>
+  <body class="bg-[#fdf6e7] text-[#2c1d11] antialiased min-h-screen">
+    <div id="root"></div>
+    <!-- Filtre SVG Linogravure / Xylogravure pour effet tampon écaillé -->
+    <svg width="0" height="0" class="hidden" style="position:absolute;width:0;height:0;overflow:hidden;pointer-events:none;" aria-hidden="true" focusable="false">
+      <defs>
+        <filter id="lino-filter" x="-10%" y="-10%" width="120%" height="120%">
+          <feTurbulence type="fractalNoise" baseFrequency="0.04 0.09" numOctaves="3" result="noise" />
+          <feDisplacementMap in="SourceGraphic" in2="noise" scale="1.4" xChannelSelector="R" yChannelSelector="G" />
+        </filter>
+      </defs>
+    </svg>
+  </body>
+</html>
