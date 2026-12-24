@@ -52,7 +52,7 @@ describe('Lot E3 — 7 Fiches Complètes, Articles 18 & 19 Cantador, Mode Clair,
         for (const card of pole.cards) {
           assert.ok(card.title.fr && card.title.pt);
           assert.ok(card.steps.fr.length >= 3 && card.steps.pt.length >= 3);
-          if (slug !== 'sequenciador' && slug !== 'cantador') {
+          if (slug !== 'sequenciador' && slug !== 'cantador' && slug !== 'dancador') {
             assert.strictEqual(card.media, null, `Média factice interdit sur ${slug}/${card.id}`);
           }
         }

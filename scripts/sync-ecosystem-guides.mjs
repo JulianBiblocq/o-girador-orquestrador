@@ -12,6 +12,7 @@ import { syncOrganizadorPoles } from './guide-sync/syncOrganizadorPoles.mjs';
 import { syncBulaNotationCarnet } from './guide-sync/syncBulaNotationCarnet.mjs';
 import { syncCantadorCarnet } from './guide-sync/syncCantadorCarnet.mjs';
 import { syncCantadorGuide } from './guide-sync/syncCantadorGuide.mjs';
+import { syncDancadorGuide } from './guide-sync/syncDancadorGuide.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -50,6 +51,10 @@ async function runSync() {
       orquestradorRoot: ORQUESTRADOR_ROOT,
       server,
     });
+    const dancadorGuideStats = await syncDancadorGuide({
+      orquestradorRoot: ORQUESTRADOR_ROOT,
+      server,
+    });
 
     console.log(
       `[sync:guides] Afinador : ${afinadorStats.articleCount} articles (${afinadorStats.tuningCount} accordage + ${afinadorStats.lutherieCount} lutherie | Chaulage ${afinadorStats.chaulageSteps} étapes, ${afinadorStats.chaulagePhotos} photos) -> ${afinadorStats.outputRel}`
@@ -65,6 +70,9 @@ async function runSync() {
     );
     console.log(
       `[sync:guides] Cantador Guide : ${cantadorGuideStats.poleCount} pôles, ${cantadorGuideStats.cardCount} fiches, ${cantadorGuideStats.verifiedMediaCount} médias HD vérifiés, ${cantadorGuideStats.bridgeCount} ponts -> ${cantadorGuideStats.outputRel}`
+    );
+    console.log(
+      `[sync:guides] Dançador Guide : ${dancadorGuideStats.poleCount} pôles, ${dancadorGuideStats.cardCount} fiches, ${dancadorGuideStats.verifiedMediaCount} médias HD vérifiés, ${dancadorGuideStats.bridgeCount} ponts -> ${dancadorGuideStats.outputRel}`
     );
   } finally {
     await server.close();

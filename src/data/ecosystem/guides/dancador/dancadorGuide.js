@@ -1,15 +1,13 @@
 /**
- * Fiche complète à 2 niveaux de l'application O Girador Dançador (Lot E3).
+ * Fiche complète à 2 niveaux de l'application O Girador Dançador.
  * Accès direct ouvert vers `https://dancador.o-girador.com` (décision produit validée).
- * - Niveau 1 : Panorama + Schéma SVG scénique 1 m² + 4 pôles / 12 fiches (Option A)
+ * - Niveau 1 : Panorama + Schéma SVG scénique 1 m² (`dancador-stage-orientation`) +
+ *   5 pôles / 16 fiches synchronisés depuis `o-girador-dancador` (`dancadorSourceGuide.json`,
+ *   médias HD distants Mode Clair uniquement)
  * - Niveau 2 : Accordéons `<details><summary>` sur l'orientation, `audio_masters` et le pont SSO.
  */
 
-import { DANCADOR_POLE_0_PANORAMA } from './dancadorPole0Panorama.js';
-import { DANCADOR_POLE_1 } from './dancadorPole1.js';
-import { DANCADOR_POLE_2 } from './dancadorPole2.js';
-import { DANCADOR_POLE_3 } from './dancadorPole3.js';
-import { DANCADOR_POLE_4 } from './dancadorPole4.js';
+import dancadorSourceGuide from '../generated/dancadorSourceGuide.json' with { type: 'json' };
 import { DANCADOR_DEEP_REFERENCE_GROUPS } from './dancadorDeepReferences.js';
 
 export const DANCADOR_GUIDE = Object.freeze({
@@ -60,7 +58,7 @@ export const DANCADOR_GUIDE = Object.freeze({
     Object.freeze({ fr: 'Accès direct ouvert', pt: 'Acesso direto aberto' }),
   ]),
   ctaUrlKey: 'dancador',
-  panorama: DANCADOR_POLE_0_PANORAMA,
+  panorama: Object.freeze(dancadorSourceGuide.panorama),
   baseHighlights: Object.freeze([]),
   deepReferenceGroups: DANCADOR_DEEP_REFERENCE_GROUPS,
   platforms: Object.freeze([
@@ -71,12 +69,7 @@ export const DANCADOR_GUIDE = Object.freeze({
         pt: 'Estúdio & Área do Aluno',
       }),
       status: 'ready',
-      poles: Object.freeze([
-        DANCADOR_POLE_1,
-        DANCADOR_POLE_2,
-        DANCADOR_POLE_3,
-        DANCADOR_POLE_4,
-      ]),
+      poles: Object.freeze(dancadorSourceGuide.poles),
     }),
   ]),
 });

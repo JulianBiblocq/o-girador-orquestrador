@@ -1,0 +1,1011 @@
+{
+  "panorama": {
+    "id": "panorama",
+    "num": "00",
+    "title": {
+      "fr": "Panorama Dançador",
+      "pt": "Panorama Dançador"
+    },
+    "subtitle": {
+      "fr": "Vue d’ensemble du studio chorégraphique autonome & connecté, de ses 4 piliers et de ses 2 parcours.",
+      "pt": "Visão geral do estúdio coreográfico autônomo e conectado, seus 4 pilares e 2 percursos."
+    },
+    "promise": {
+      "fr": "Dançador réunit la composition chorégraphique multi-pistes, le placement scénique au mètre carré, la captation caméra de pas et l’entraînement autonome des élèves — utilisable hors-ligne en démo et relié en un clic à Sequenciador, Organizador et Orquestrador.",
+      "pt": "O Dançador reúne composição coreográfica multipista, mapa de palco em escala real, captação de passos em vídeo e treino autônomo dos alunos — pronto para uso offline em demonstração e conectado em um clique ao Sequenciador, Organizador e Orquestrador."
+    },
+    "pillars": [
+      {
+        "id": "table-signaux",
+        "icon": "layers",
+        "title": {
+          "fr": "Table Chorégraphique & Signaux",
+          "pt": "Mesa Coreográfica & Sinais"
+        },
+        "description": {
+          "fr": "Disposez vos pistes par rôle sur les mesures réelles, affichez les signaux Mestre/Danse et basculez Mix ↔ Percussions seules à chaud.",
+          "pt": "Organize pistas por papel sobre os compassos reais, visualize sinais do Mestre/Dança e alterne Mix ↔ Percussão solo ao vivo."
+        }
+      },
+      {
+        "id": "formations-catalogue",
+        "icon": "grid",
+        "title": {
+          "fr": "Formations 1 m² & Catalogue",
+          "pt": "Formações 1 m² & Catálogo"
+        },
+        "description": {
+          "fr": "Placez votre troupe autour de la zone Batuque, interpolez les transitions, gérez le casting et exportez le PDF de scène.",
+          "pt": "Posicione o grupo ao redor da área do Batuque, interpole transições, defina o elenco e exporte o PDF de palco."
+        }
+      },
+      {
+        "id": "studio-camera",
+        "icon": "video",
+        "title": {
+          "fr": "Studio Caméra & Spritesheets",
+          "pt": "Estúdio Câmera & Spritesheets"
+        },
+        "description": {
+          "fr": "Filmez un pas calé sur le tempo, alignez le Temps 1, recadrez en carré 1:1 et générez vignette et spritesheet légères.",
+          "pt": "Grave um passo alinhado ao andamento, marque o Tempo 1, recorte em 1:1 e gere miniatura e spritesheet leves."
+        }
+      },
+      {
+        "id": "eleve-ponts",
+        "icon": "users",
+        "title": {
+          "fr": "Espace Élève & Ponts O Girador",
+          "pt": "Espaço Aluno & Pontes O Girador"
+        },
+        "description": {
+          "fr": "Ralenti 0.25x–1.0x, Mode Miroir, Speed Trainer Danse, Carnet d’aisance hors-ligne et ponts SSO vers toute la suite.",
+          "pt": "Câmera lenta 0.25x–1.0x, Modo Espelho, Speed Trainer Dança, Caderno de Domínio offline e pontes SSO com toda a suíte."
+        }
+      }
+    ],
+    "tracks": [
+      {
+        "id": "mestre",
+        "badge": {
+          "fr": "Parcours Mestre / Chorégraphe",
+          "pt": "Percurso Mestre / Coreógrafo"
+        },
+        "title": {
+          "fr": "Composer une chorégraphie complète, filmer les pas et préparer la scène",
+          "pt": "Compor uma coreografia completa, gravar os passos e preparar o palco"
+        },
+        "points": {
+          "fr": [
+            "Glissez un master Sequenciador sur la Table : BPM variable, sections et signaux du Mestre apparaissent automatiquement.",
+            "Assemblez vos pistes de danse, ajustez la piste Vidéo Témoin et créez vos paliers Speed Trainer.",
+            "Enrichissez le catalogue au Studio Caméra (recadrage 1:1, spritesheet, fiche culturelle et voix coach).",
+            "Dessinez vos formations 1 m² avec zone Batuque, liez le programme à un événement Organizador et exportez le PDF."
+          ],
+          "pt": [
+            "Arraste um master do Sequenciador para a Mesa: andamento variável, seções e sinais do Mestre aparecem automaticamente.",
+            "Monte as pistas de dança, alinhe o Vídeo Testemunha e configure os patamares do Speed Trainer.",
+            "Alimente o catálogo no Estúdio Câmera (recorte 1:1, spritesheet, ficha cultural e voz guia).",
+            "Desenhe formações em 1 m² com área do Batuque, vincule o roteiro ao evento do Organizador e exporte o PDF."
+          ]
+        }
+      },
+      {
+        "id": "eleve",
+        "badge": {
+          "fr": "Parcours Danseur / Élève",
+          "pt": "Percurso Dançarino / Aluno"
+        },
+        "title": {
+          "fr": "Mémoriser les déplacements, les signaux et les pas à son propre rythme",
+          "pt": "Memorizar deslocamentos, sinais e passos no seu próprio ritmo"
+        },
+        "points": {
+          "fr": [
+            "Ouvrez votre chorégraphie ou votre événement : scène interpolée, timeline et lecteur média restent synchronisés.",
+            "Ralentissez entre 0.25x et 1.0x sans altérer la hauteur musicale et basculez entre Mix complet et Percussions seules.",
+            "Travaillez un passage délicat au Speed Trainer Danse puis décortiquez un pas isolé en Mode Miroir avec repères pieds.",
+            "Mettez la séance en cache hors-ligne et suivez vos progrès dans Mon Carnet d’aisance."
+          ],
+          "pt": [
+            "Abra a coreografia ou o evento: palco interpolado, linha do tempo e vídeo mantêm sincronia contínua.",
+            "Desacelere entre 0.25x e 1.0x sem distorcer a afinação e alterne entre Mix completo e Percussão solo.",
+            "Treine trechos exigentes no Speed Trainer Dança e estude cada passo isolado no Modo Espelho com guias de pés.",
+            "Salve a coreografia em cache offline e acompanhe sua evolução no Caderno de Domínio."
+          ]
+        }
+      }
+    ]
+  },
+  "poles": [
+    {
+      "id": "pole-1",
+      "num": "01",
+      "title": {
+        "fr": "Table Chorégraphique & Signaux",
+        "pt": "Mesa Coreográfica & Sinais"
+      },
+      "subtitle": {
+        "fr": "Timeline multi-pistes, signaux du Mestre, bascule Mix ↔ Percussions seules et Vidéo Témoin.",
+        "pt": "Linha do tempo multipista, sinais do Mestre, alternância Mix ↔ Percussão solo e Vídeo Testemunha."
+      },
+      "cards": [
+        {
+          "id": "da-01",
+          "code": "DA-01",
+          "orquestradorId": null,
+          "poleId": "pole-1",
+          "level": "mestre",
+          "shortcut": {
+            "fr": "Ctrl+Z / Ctrl+Y",
+            "pt": "Ctrl+Z / Ctrl+Y"
+          },
+          "title": {
+            "fr": "Composer sur la Table Chorégraphique multi-pistes",
+            "pt": "Compor na Mesa Coreográfica multipista"
+          },
+          "goal": {
+            "fr": "Assembler visuellement les pas de chaque pupitre de danse sur une grille calée au tempo réel.",
+            "pt": "Montar visualmente os passos de cada ala de dança em uma grade alinhada ao andamento real."
+          },
+          "context": {
+            "fr": "La Table Chorégraphique aligne au pixel près la règle de mesures, les sections du morceau, la piste Audio Master, les Formations, les Signes et vos pistes par rôle (Baianas, Caboclos, Reine…).",
+            "pt": "A Mesa Coreográfica alinha com precisão a régua de compassos, seções da música, Áudio Master, Formações, Sinais e pistas por papel (Baianas, Caboclos, Rainha…)."
+          },
+          "steps": {
+            "fr": [
+              "Glissez un audio depuis la palette inférieure (onglet Audio) sur la piste Audio Master.",
+              "Ajoutez ou renommez vos pistes par rôle dans la colonne gauche puis glissez vos pas sur les mesures cibles.",
+              "Étirez les poignées gauche ou droite d’un bloc pour ajuster sa durée et ses répétitions sans chevauchement.",
+              "Utilisez l’historique Annuler/Rétablir et cliquez sur « Enregistrer » pour sauvegarder ou publier."
+            ],
+            "pt": [
+              "Arraste um áudio da paleta inferior (aba Áudio) para a pista Áudio Master.",
+              "Crie ou renomeie pistas por papel na coluna esquerda e solte os passos nos compassos desejados.",
+              "Puxe as alças laterais de cada bloco para ajustar duração e repetições sem sobreposição.",
+              "Use Desfazer/Refazer e clique em « Salvar » para gravar o rascunho ou publicar a coreografia."
+            ]
+          },
+          "tip": {
+            "fr": "Un clic droit sur n’importe quel bloc ou cellule ouvre le menu contextuel rapide (dupliquer, prévisualiser, créer une session Speed Trainer).",
+            "pt": "Clique com o botão direito em qualquer bloco ou célula para abrir o menu rápido (duplicar, pré-visualizar ou criar treino Speed Trainer)."
+          },
+          "diagramId": null,
+          "bridgeId": null,
+          "sourceBridgeId": null,
+          "audioSampleUrl": null,
+          "media": {
+            "kind": "video",
+            "urlLight": "https://dancador.o-girador.com/guide/da-01-light.webm",
+            "preferredTheme": "light",
+            "alt": {
+              "fr": "Composition multi-pistes en glisser-déposer sur la Table Chorégraphique",
+              "pt": "Composição multipista com arrastar-e-soltar na Mesa Coreográfica"
+            }
+          }
+        },
+        {
+          "id": "da-02",
+          "code": "DA-02",
+          "orquestradorId": null,
+          "poleId": "pole-1",
+          "level": "mestre",
+          "shortcut": null,
+          "title": {
+            "fr": "Lire les Signaux Mestre (`sinaisDoMestre`) & Signaux Danse",
+            "pt": "Ler Sinais do Mestre (`sinaisDoMestre`) & Sinais de Dança"
+          },
+          "goal": {
+            "fr": "Visualiser sans décalage tous les appels musicaux du Mestre aux côtés des signes chorégraphiques.",
+            "pt": "Visualizar sem deslocamento todos os sinais musicais do Mestre junto aos sinais coreográficos."
+          },
+          "context": {
+            "fr": "Les `sinaisDoMestre` issus de Sequenciador (indexés en base 0) sont convertis exactement en mesures 1..N et affichés dans un badge ambre distinct des signes Danse, avec miniature `imageUrl` au survol ou au clic.",
+            "pt": "Os `sinaisDoMestre` vindos do Sequenciador (base 0) são convertidos com exatidão para compassos 1..N em selo âmbar distinto dos sinais de Dança, com miniatura `imageUrl` ao passar o mouse ou clicar."
+          },
+          "steps": {
+            "fr": [
+              "Chargez une piste Sequenciador contenant des appels du Mestre : la piste Signes se déplie automatiquement.",
+              "Repérez les badges ambre « Signal Mestre » (main) et les badges accentués « Signal Danse » (pas).",
+              "Survolez ou cliquez sur un badge pour afficher la miniature visuelle (`imageUrl`) et la note du Mestre.",
+              "Complétez la piste en glissant vos propres signes personnalisés depuis l’onglet Signes."
+            ],
+            "pt": [
+              "Carregue uma faixa do Sequenciador com chamadas do Mestre: a pista Sinais se expande automaticamente.",
+              "Diferencie os selos âmbar « Sinal do Mestre » (mão) dos selos destacados « Sinal de Dança » (passos).",
+              "Passe o mouse ou clique sobre o selo para ver a miniatura visual (`imageUrl`) e a observação do Mestre.",
+              "Complete a linha arrastando seus próprios sinais personalizados da aba Sinais."
+            ]
+          },
+          "tip": {
+            "fr": "Les mêmes badges Mestre et Danse apparaissent aussi dans la timeline du Lecteur Élève pour un alignement total en répétition.",
+            "pt": "Os mesmos selos Mestre e Dança aparecem também na linha do tempo do Leitor do Aluno para alinhamento total."
+          },
+          "diagramId": null,
+          "bridgeId": null,
+          "sourceBridgeId": null,
+          "audioSampleUrl": null,
+          "media": {
+            "kind": "image",
+            "urlLight": "https://dancador.o-girador.com/guide/da-02-light.webp",
+            "preferredTheme": "light",
+            "alt": {
+              "fr": "Piste Signes distinguant Signaux Mestre avec aperçu imageUrl et Signaux Danse",
+              "pt": "Pista Sinais diferenciando Sinais do Mestre com miniatura imageUrl e Sinais de Dança"
+            }
+          }
+        },
+        {
+          "id": "da-03",
+          "code": "DA-03",
+          "orquestradorId": null,
+          "poleId": "pole-1",
+          "level": "mestre",
+          "shortcut": null,
+          "title": {
+            "fr": "Basculer à chaud Mix ↔ Percussions seules & boucles `/sections`",
+            "pt": "Alternar ao vivo Mix ↔ Percussão solo & loops `/sections`"
+          },
+          "goal": {
+            "fr": "Entendre le batuque pur sans la voix ni interrompre la lecture, et boucler une section sans couper la résonance.",
+            "pt": "Ouvir o batuque puro sem a voz e sem pausar a reprodução, e repetir uma seção sem cortar a ressonância."
+          },
+          "context": {
+            "fr": "Lorsque le master dispose d’un stem `baqueAudioUrl`, le sélecteur bascule à chaud en conservant la position exacte et la vitesse (`preservesPitch = true`). Les boucles `/sections` utilisent le relais double-platine (+3 s de résonance).",
+            "pt": "Quando o master possui trilha `baqueAudioUrl`, o seletor alterna ao vivo preservando posição e velocidade (`preservesPitch = true`). Loops `/sections` usam o revezamento duplo-deck (+3 s de cauda)."
+          },
+          "steps": {
+            "fr": [
+              "Lancez la lecture sur un master comportant des pistes vocales et percussions.",
+              "Cliquez sur la pastille « Mix complet / Percussions seules » dans l’en-tête de la piste Audio Master.",
+              "La lecture continue au même instant sans saut à 0 s ni changement de tempo.",
+              "Pour un travail en boucle, déposez une section d’atelier `/sections` : la résonance des tambours se prolonge naturellement."
+            ],
+            "pt": [
+              "Inicie a reprodução em um master que combine vozes e percussão.",
+              "Clique na pílula « Mix completo / Percussão solo » no cabeçalho da pista Áudio Master.",
+              "A reprodução segue no mesmo instante sem voltar a 0 s nem alterar o andamento.",
+              "Para ensaio em ciclo, arraste uma seção `/sections`: a ressonância dos tambores se prolonga sem corte seco."
+            ]
+          },
+          "tip": {
+            "fr": "En répétition de groupe, basculez en « Percussions seules » pour tester les entrées de danse sur le seul appel d’alfaia.",
+            "pt": "No ensaio com o grupo, mude para « Percussão solo » para testar as entradas de dança apenas pelo chamado da alfaia."
+          },
+          "diagramId": null,
+          "bridgeId": null,
+          "sourceBridgeId": null,
+          "audioSampleUrl": null,
+          "media": {
+            "kind": "image",
+            "urlLight": "https://dancador.o-girador.com/guide/da-03-light.webp",
+            "preferredTheme": "light",
+            "alt": {
+              "fr": "Bascule à chaud Mix complet et Percussions seules sur la piste Audio Master",
+              "pt": "Alternância ao vivo entre Mix completo e Percussão solo na pista Áudio Master"
+            }
+          }
+        },
+        {
+          "id": "da-04",
+          "code": "DA-04",
+          "orquestradorId": null,
+          "poleId": "pole-1",
+          "level": "mestre",
+          "shortcut": null,
+          "title": {
+            "fr": "Caler une Vidéo Témoin & enregistrer un Enchaînement (Combo)",
+            "pt": "Alinhar um Vídeo Testemunha & salvar uma Sequência (Combo)"
+          },
+          "goal": {
+            "fr": "Synchroniser une vidéo de répétition sur la timeline et réutiliser un bloc multi-pistes d’une chorégraphie à l’autre.",
+            "pt": "Sincronizar um vídeo de ensaio na linha do tempo e reutilizar blocos multipista em outras coreografias."
+          },
+          "context": {
+            "fr": "La piste Vidéo Témoin affiche les mesures couvertes par votre prise globale, tandis que la sélection multi-mesures permet d’extraire un enchaînement réutilisable.",
+            "pt": "A pista Vídeo Testemunha mostra os compassos cobertos pela gravação geral, e a seleção multicompasso permite salvar combinações reutilizáveis."
+          },
+          "steps": {
+            "fr": [
+              "Importez une vidéo de répétition dans la piste Vidéo Témoin et vérifiez l’alignement sur les mesures.",
+              "Sélectionnez plusieurs blocs sur la grille à la souris (ou Shift+clic) puis ouvrez le menu contextuel.",
+              "Choisissez « Enregistrer comme enchaînement » pour créer un combo réutilisable dans la bibliothèque.",
+              "Déployez ce combo en un glisser-déposer dans toute nouvelle chorégraphie de votre troupe."
+            ],
+            "pt": [
+              "Importe um vídeo de ensaio na pista Vídeo Testemunha e confirme o alinhamento pelos compassos.",
+              "Selecione vários blocos na grade com o mouse (ou Shift+clique) e abra o menu contextual.",
+              "Escolha « Salvar como sequência » para criar um combo reutilizável na biblioteca.",
+              "Aplique esse combo com arrastar-e-soltar em qualquer nova coreografia do grupo."
+            ]
+          },
+          "tip": {
+            "fr": "Ouvrez aussi la modale Speed Trainer depuis la barre d’outils pour définir des paliers de répétition ciblés sur une section.",
+            "pt": "Abra também o modal Speed Trainer na barra superior para criar treinos progressivos focados em uma seção."
+          },
+          "diagramId": null,
+          "bridgeId": null,
+          "sourceBridgeId": null,
+          "audioSampleUrl": null,
+          "media": {
+            "kind": "video",
+            "urlLight": "https://dancador.o-girador.com/guide/da-04-light.webm",
+            "preferredTheme": "light",
+            "alt": {
+              "fr": "Démonstration vidéo de la piste Vidéo Témoin et de la création de combos",
+              "pt": "Demonstração em vídeo da pista Vídeo Testemunha e criação de combos"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "pole-2",
+      "num": "02",
+      "title": {
+        "fr": "Catalogue, Formations & Programmes",
+        "pt": "Catálogo, Formações & Roteiros"
+      },
+      "subtitle": {
+        "fr": "Bibliothèque culturelle des pas, scène métrique 1 m² avec zone Batuque, casting et PDF de placement.",
+        "pt": "Biblioteca cultural de passos, palco métrico 1 m² com área do Batuque, elenco e PDF de palco."
+      },
+      "cards": [
+        {
+          "id": "da-05",
+          "code": "DA-05",
+          "orquestradorId": null,
+          "poleId": "pole-2",
+          "level": "mestre",
+          "shortcut": null,
+          "title": {
+            "fr": "Enrichir le Catalogue des Pas, Signes & Coaching vocal",
+            "pt": "Enriquecer o Catálogo de Passos, Sinais & Voz Guia"
+          },
+          "goal": {
+            "fr": "Structurer la mémoire gestuelle du groupe par dossiers avec sens culturel et consignes vocales.",
+            "pt": "Estruturar a memória gestual do grupo em pastas com contexto cultural e instruções em voz."
+          },
+          "context": {
+            "fr": "Dans l’onglet Bibliothèque, chaque pas ou signe combine média vidéo/spritesheet, durée en mesures, prise de vue (face/dos), fiche culturelle (Orixá, geste clé) et coaching audio/sous-titres.",
+            "pt": "Na aba Biblioteca, cada passo ou sinal reúne vídeo/spritesheet, duração em compassos, ângulo (frente/costas), ficha cultural (Orixá, gesto-chave) e voz guia com legendas."
+          },
+          "steps": {
+            "fr": [
+              "Ouvrez l’onglet « Bibliothèque » et classez vos pas et signes dans des dossiers thématiques (Base, Tour, Cortège…).",
+              "Éditez une fiche pour renseigner le thème culturel, le geste clé et la signification traditionnelle.",
+              "Enregistrez un court mémo vocal de coaching et/ou des sous-titres synchronisés pour guider les élèves.",
+              "Filtrez d’un clic les éléments « À retravailler » remontés par le Carnet d’aisance des danseurs."
+            ],
+            "pt": [
+              "Abra a aba « Biblioteca » e organize passos e sinais em pastas temáticas (Base, Giro, Cortejo…).",
+              "Edite uma ficha para registrar o tema cultural, gesto-chave e significado tradicional.",
+              "Grave um áudio curto de voz guia e/ou legendas sincronizadas para orientar os alunos.",
+              "Filtre em um clique os itens marcados como « A revisar » no Caderno de Domínio do grupo."
+            ]
+          },
+          "tip": {
+            "fr": "Indiquez toujours si la captation a été filmée de face ou de dos afin que le Mode Miroir s’initialise correctement chez l’élève.",
+            "pt": "Informe sempre se o vídeo foi gravado de frente ou de costas para o Modo Espelho iniciar no ajuste certo."
+          },
+          "diagramId": null,
+          "bridgeId": null,
+          "sourceBridgeId": null,
+          "audioSampleUrl": null,
+          "media": {
+            "kind": "image",
+            "urlLight": "https://dancador.o-girador.com/guide/da-05-light.webp",
+            "preferredTheme": "light",
+            "alt": {
+              "fr": "Catalogue des pas par dossiers avec fiche culturelle et badge coaching vocal",
+              "pt": "Catálogo de passos em pastas com ficha cultural e selo de voz guia"
+            }
+          }
+        },
+        {
+          "id": "da-06",
+          "code": "DA-06",
+          "orquestradorId": null,
+          "poleId": "pole-2",
+          "level": "mestre",
+          "shortcut": null,
+          "title": {
+            "fr": "Dessiner les Formations sur la grille `1 m²` & zone Batuque",
+            "pt": "Desenhar Formações na grade `1 m²` & área do Batuque"
+          },
+          "goal": {
+            "fr": "Planifier les déplacements à l’échelle réelle et vérifier que chaque danseur dispose d’assez d’espace.",
+            "pt": "Planejar deslocamentos em escala real e garantir espaço suficiente para cada integrante."
+          },
+          "context": {
+            "fr": "L’éditeur scénique calcule la surface réelle (Scène standard, Cortège rue, Salle réduite), réserve la zone Batuque et interpole en continu les trajets d’une formation à l’autre.",
+            "pt": "O editor de palco calcula a área real (Palco padrão, Cortejo rua, Sala reduzida), reserva a área do Batuque e interpola suavemente os trajetos entre formações."
+          },
+          "steps": {
+            "fr": [
+              "Dépliez la piste Formations sur la Table et ouvrez l’éditeur spatial sur grille 1 m².",
+              "Configurez les dimensions de la scène, la position de la zone Batuque et l’orientation du public.",
+              "Positionnez vos danseurs (Ligne, Quinconce, Cercle…) puis choisissez une transition linéaire ou courbe.",
+              "Lancez la lecture : la mini-carte anime les déplacements en temps réel sur la musique."
+            ],
+            "pt": [
+              "Expanda a pista Formações na Mesa e abra o editor espacial na grade de 1 m².",
+              "Configure as dimensões do palco, a posição da área do Batuque e o lado do público.",
+              "Posicione os dançarinos (Linha, Quincôncio, Roda…) e escolha a transição linear ou curva.",
+              "Inicie a reprodução: o minimapa anima os deslocamentos em tempo real com a música."
+            ]
+          },
+          "tip": {
+            "fr": "Utilisez les variantes d’espace (Standard / Rue / Réduit) pour adapter une même chorégraphie à un festival ou à un défilé.",
+            "pt": "Use as variantes de espaço (Padrão / Rua / Reduzido) para adaptar a mesma coreografia a um palco ou cortejo."
+          },
+          "diagramId": "dancador-stage-orientation",
+          "bridgeId": null,
+          "sourceBridgeId": null,
+          "audioSampleUrl": null,
+          "media": {
+            "kind": "image",
+            "urlLight": "https://dancador.o-girador.com/guide/da-06-light.webp",
+            "preferredTheme": "light",
+            "alt": {
+              "fr": "Éditeur de formations sur grille métrique 1 m² avec zone Batuque et trajets interpolés",
+              "pt": "Editor de formações em grade métrica 1 m² com área do Batuque e trajetos interpolados"
+            }
+          }
+        },
+        {
+          "id": "da-07",
+          "code": "DA-07",
+          "orquestradorId": null,
+          "poleId": "pole-2",
+          "level": "mestre",
+          "shortcut": null,
+          "title": {
+            "fr": "Assembler les Programmes, Casting & PDF de Placement",
+            "pt": "Montar Roteiros, Elenco & PDF de Posicionamento"
+          },
+          "goal": {
+            "fr": "Préparer le fil conducteur d’une sortie ou répétition et distribuer la feuille de scène prête à imprimer.",
+            "pt": "Preparar a ordem de apresentação de um evento ou ensaio e gerar o mapa de palco pronto para impressão."
+          },
+          "context": {
+            "fr": "L’onglet Scènes & Programmes réunit vos chorégraphies et pas en setlists ordonnées, les assigne à un événement Organizador et génère le PDF de placement scénique.",
+            "pt": "A aba Palcos & Roteiros ordena coreografias e passos em sequências, vincula-as a um evento do Organizador e gera o PDF de posicionamento."
+          },
+          "steps": {
+            "fr": [
+              "Ouvrez l’onglet « Scènes & Programmes » et créez un programme en ordonnant chorégraphies et pas clés.",
+              "Associez le programme à un événement de votre association puis attribuez les rôles au casting nominatif.",
+              "Vérifiez l’aperçu des formations retenues pour la date et générez le PDF de placement scénique.",
+              "Partagez le PDF sur l’événement pour que chaque membre retrouve sa place dès son arrivée."
+            ],
+            "pt": [
+              "Abra a aba « Palcos & Roteiros » e monte um roteiro ordenando coreografias e passos principais.",
+              "Vincule o roteiro a um evento da associação e distribua os papéis no elenco nominativo.",
+              "Revise as formações previstas para a data e gere o PDF de posicionamento em palco.",
+              "Anexe o PDF ao evento para que cada integrante encontre seu lugar assim que chegar."
+            ]
+          },
+          "tip": {
+            "fr": "En mettant à jour un programme déjà lié, la liste des chorégraphies de l’événement se synchronise automatiquement.",
+            "pt": "Ao atualizar um roteiro já vinculado, a lista de coreografias do evento sincroniza automaticamente."
+          },
+          "diagramId": null,
+          "bridgeId": null,
+          "sourceBridgeId": null,
+          "audioSampleUrl": null,
+          "media": {
+            "kind": "image",
+            "urlLight": "https://dancador.o-girador.com/guide/da-07-light.webp",
+            "preferredTheme": "light",
+            "alt": {
+              "fr": "Éditeur de programmes, assignation d’événement et export PDF de placement",
+              "pt": "Editor de roteiros, vínculo com evento e exportação de PDF de posicionamento"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "pole-3",
+      "num": "03",
+      "title": {
+        "fr": "Studio Caméra & Spritesheets",
+        "pt": "Estúdio Câmera & Spritesheets"
+      },
+      "subtitle": {
+        "fr": "Captation vidéo guidée sur tempo, calage Temps 1, recadrage carré 1:1 et génération locale de spritesheet.",
+        "pt": "Gravação guiada pelo andamento, alinhamento no Tempo 1, recorte quadrado 1:1 e geração local de spritesheet."
+      },
+      "cards": [
+        {
+          "id": "da-08",
+          "code": "DA-08",
+          "orquestradorId": null,
+          "poleId": "pole-3",
+          "level": "mestre",
+          "shortcut": null,
+          "title": {
+            "fr": "Filmer un pas au Studio Caméra avec pré-compte & audio maître",
+            "pt": "Gravar um passo no Estúdio Câmera com pré-contagem & áudio mestre"
+          },
+          "goal": {
+            "fr": "Enregistrer directement depuis mobile ou ordinateur un pas proprement calé sur la musique du groupe.",
+            "pt": "Gravar direto pelo celular ou computador um passo já encaixado na música do grupo."
+          },
+          "context": {
+            "fr": "Le Studio Caméra accède à la caméra frontale ou dorsale, joue la piste audio choisie (ou le métronome) avec décompte visuel 3-2-1 et enregistre la prise prête à découper.",
+            "pt": "O Estúdio Câmera usa a câmera frontal ou traseira, toca o áudio selecionado (ou metrônomo) com contagem 3-2-1 e grava a tomada pronta para edição."
+          },
+          "steps": {
+            "fr": [
+              "Ouvrez l’onglet « Studio Caméra » et choisissez si vous filmez un Pas ou un Signe, de face ou de dos.",
+              "Sélectionnez la piste audio de référence (ou le BPM cible) et la durée en mesures à capturer.",
+              "Activez la caméra, cadrez le danseur des pieds à la tête puis lancez la captation avec pré-compte.",
+              "Arrêtez ou laissez finir la séquence : la prise passe automatiquement dans l’atelier de relecture."
+            ],
+            "pt": [
+              "Abra a aba « Estúdio Câmera » e defina se está gravando um Passo ou um Sinal, de frente ou de costas.",
+              "Selecione a faixa de áudio de referência (ou o BPM alvo) e a duração em compassos.",
+              "Ative a câmera, enquadre o dançarino dos pés à cabeça e inicie a gravação com pré-contagem.",
+              "Ao concluir o trecho, a tomada abre automaticamente na tela de revisão."
+            ]
+          },
+          "tip": {
+            "fr": "Un contraste net entre la tenue et le fond rend la lecture des appuis de pieds beaucoup plus claire sur smartphone.",
+            "pt": "Um bom contraste entre o figurino e o fundo deixa a leitura dos apoios de pés muito mais nítida no celular."
+          },
+          "diagramId": null,
+          "bridgeId": null,
+          "sourceBridgeId": null,
+          "audioSampleUrl": null,
+          "media": {
+            "kind": "image",
+            "urlLight": "https://dancador.o-girador.com/guide/da-08-light.webp",
+            "preferredTheme": "light",
+            "alt": {
+              "fr": "Studio Caméra avec sélection audio maître, pré-compte et paramètres du pas",
+              "pt": "Estúdio Câmera com seleção de áudio mestre, pré-contagem e ajustes do passo"
+            }
+          }
+        },
+        {
+          "id": "da-09",
+          "code": "DA-09",
+          "orquestradorId": null,
+          "poleId": "pole-3",
+          "level": "mestre",
+          "shortcut": null,
+          "title": {
+            "fr": "Caler le Temps 1, recadrer `1:1` & générer la spritesheet",
+            "pt": "Alinhar o Tempo 1, recortar `1:1` & gerar a spritesheet"
+          },
+          "goal": {
+            "fr": "Produire une boucle vidéo parfaitement cyclique et une spritesheet légère jouable hors-ligne.",
+            "pt": "Produzir um loop de vídeo cíclico perfeito e uma spritesheet leve pronta para uso offline."
+          },
+          "context": {
+            "fr": "L’écran de relecture (`VideoReviewer`) permet de glisser l’ancre Temps 1 sur la règle musicale, d’ajuster le cadrage carré 1:1, de capturer la vignette et d’exporter la spritesheet.",
+            "pt": "A tela de revisão (`VideoReviewer`) permite ajustar o marco do Tempo 1 na régua musical, enquadrar o recorte quadrado 1:1, capturar a miniatura e exportar a spritesheet."
+          },
+          "steps": {
+            "fr": [
+              "Vérifiez la boucle en lecture synchronisée et ajustez le point de départ sur le Temps 1 exact.",
+              "Déplacez la fenêtre de recadrage carré 1:1 pour centrer le danseur sans couper les bras ni les pieds.",
+              "Choisissez l’instant de vignette représentatif puis validez l’enregistrement vers le catalogue.",
+              "Dançador génère localement la vignette et la spritesheet animée utilisable même à faible débit."
+            ],
+            "pt": [
+              "Confira o loop sincronizado e ajuste o ponto de início exatamente no Tempo 1.",
+              "Posicione o recorte quadrado 1:1 para centralizar o corpo sem cortar braços nem pés.",
+              "Escolha o quadro da miniatura principal e confirme o salvamento no catálogo.",
+              "O Dançador gera localmente a miniatura e a spritesheet animada para leitura leve mesmo com sinal fraco."
+            ]
+          },
+          "tip": {
+            "fr": "Si vous avez lancé le Studio depuis la Table Chorégraphique, la validation vous ramène automatiquement sur votre montage.",
+            "pt": "Se você abriu o Estúdio a partir da Mesa Coreográfica, ao salvar você retorna automaticamente à montagem."
+          },
+          "diagramId": null,
+          "bridgeId": null,
+          "sourceBridgeId": null,
+          "audioSampleUrl": null,
+          "media": {
+            "kind": "image",
+            "urlLight": "https://dancador.o-girador.com/guide/da-09-light.webp",
+            "preferredTheme": "light",
+            "alt": {
+              "fr": "Relecture VideoReviewer avec calage Temps 1, recadrage carré 1:1 et spritesheet",
+              "pt": "Revisão VideoReviewer com ajuste do Tempo 1, recorte 1:1 e spritesheet"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "pole-4",
+      "num": "04",
+      "title": {
+        "fr": "Espace Élève & Entraînement",
+        "pt": "Espaço Aluno & Treinamento"
+      },
+      "subtitle": {
+        "fr": "Lecteur chorégraphique 3 panneaux, Speed Trainer Danse, Mode Miroir, Carnet d’aisance et cache hors-ligne.",
+        "pt": "Leitor coreográfico 3 painéis, Speed Trainer Dança, Modo Espelho, Caderno de Domínio e cache offline."
+      },
+      "cards": [
+        {
+          "id": "da-10",
+          "code": "DA-10",
+          "orquestradorId": null,
+          "poleId": "pole-4",
+          "level": "eleve",
+          "shortcut": null,
+          "title": {
+            "fr": "Répéter dans le Lecteur Chorégraphique (Scène + Timeline + Vidéo)",
+            "pt": "Ensaiar no Leitor Coreográfico (Palco + Timeline + Vídeo)"
+          },
+          "goal": {
+            "fr": "Suivre simultanément sa position sur scène, les signaux Mestre/Danse et le pas filmé au ralenti.",
+            "pt": "Acompanhar ao mesmo tempo sua posição no palco, sinais do Mestre/Dança e o vídeo em câmera lenta."
+          },
+          "context": {
+            "fr": "L’espace pédagogique élève synchronise la mini-carte scénique interpolée, la grille des pistes et signaux (`sinaisDoMestre` + `sinaisDeDanca`), et le lecteur média `1:1` avec ralenti `0.25x–1.0x` et bascule Mix ↔ Percussions seules.",
+            "pt": "O espaço pedagógico sincroniza o minimapa de palco interpolado, a grade de pistas e sinais (`sinaisDoMestre` + `sinaisDeDanca`) e o vídeo `1:1` com câmera lenta `0.25x–1.0x` e alternância Mix ↔ Percussão solo."
+          },
+          "steps": {
+            "fr": [
+              "Ouvrez une chorégraphie depuis l’onglet Chorégraphies ou depuis votre fiche d’événement.",
+              "Lancez la lecture et ajustez la vitesse dans la barre inférieure (0.25x, 0.5x, 0.75x, 1.0x) sans changer la hauteur audio.",
+              "Basculez entre « Mix complet » et « Percussions seules » en cours de lecture pour écouter le batuque seul.",
+              "Agrandissez d’un clic la scène ou la zone pas/vidéo en plein écran selon ce que vous travaillez."
+            ],
+            "pt": [
+              "Abra uma coreografia na aba Coreografias ou dentro do evento agendado.",
+              "Inicie a reprodução e regule a velocidade na barra inferior (0.25x, 0.5x, 0.75x, 1.0x) sem alterar o tom.",
+              "Alterne entre « Mix completo » e « Percussão solo » com a música rodando para focar no batuque.",
+              "Expanda o palco ou a área de passos/vídeo em tela cheia conforme o foco do estudo."
+            ]
+          },
+          "tip": {
+            "fr": "Si vous êtes Mestre, le bouton « Voir en élève » de l’en-tête vous permet de vérifier le rendu exact perçu par votre troupe.",
+            "pt": "Se você for Mestre, o botão « Ver como aluno » no topo permite conferir exatamente o que o grupo visualiza."
+          },
+          "diagramId": null,
+          "bridgeId": null,
+          "sourceBridgeId": null,
+          "audioSampleUrl": null,
+          "media": {
+            "kind": "video",
+            "urlLight": "https://dancador.o-girador.com/guide/da-10-light.webm",
+            "preferredTheme": "light",
+            "alt": {
+              "fr": "Démonstration du Lecteur Chorégraphique élève : scène animée, signaux et ralenti",
+              "pt": "Demonstração do Leitor Coreográfico do aluno: palco animado, sinais e câmera lenta"
+            }
+          }
+        },
+        {
+          "id": "da-11",
+          "code": "DA-11",
+          "orquestradorId": null,
+          "poleId": "pole-4",
+          "level": "eleve",
+          "shortcut": null,
+          "title": {
+            "fr": "Progresser avec le Speed Trainer Danse & la boucle régionale",
+            "pt": "Evoluir com o Speed Trainer Dança & o loop de trecho"
+          },
+          "goal": {
+            "fr": "Automatiser un enchaînement difficile en montant progressivement de tempo avec pré-compte.",
+            "pt": "Automatizar uma passagem exigente subindo o andamento aos poucos com pré-contagem."
+          },
+          "context": {
+            "fr": "Le Speed Trainer Danse boucle une section ou une plage libre de mesures, compte les tours de consolidation et augmente le BPM par palier jusqu’à la vitesse cible.",
+            "pt": "O Speed Trainer Dança repete uma seção ou faixa livre de compassos, conta voltas de consolidação e eleva o BPM por patamar até o andamento final."
+          },
+          "steps": {
+            "fr": [
+              "Sélectionnez une session Speed Trainer préparée par le Mestre ou choisissez une section / plage rapide.",
+              "Activez le pré-compte pour démarrer sereinement sur le Temps 1 puis lancez la boucle.",
+              "Verrouillez un palier (cadenas) si vous souhaitez répéter davantage à un tempo intermédiaire.",
+              "Atteignez le BPM cible : votre réussite est enregistrée automatiquement dans votre Carnet d’aisance."
+            ],
+            "pt": [
+              "Selecione um treino Speed Trainer criado pelo Mestre ou escolha uma seção / faixa livre de compassos.",
+              "Ative a pré-contagem para entrar com segurança no Tempo 1 e inicie o loop.",
+              "Trave um patamar (cadeado) se quiser fazer mais voltas em um andamento intermediário.",
+              "Ao alcançar o BPM alvo, sua conquista é salva automaticamente no Caderno de Domínio."
+            ]
+          },
+          "tip": {
+            "fr": "Commencez autour de 70–75 % du BPM réel : deux tours propres à vitesse lente ancrent mieux le geste que dix essais précipités.",
+            "pt": "Comece perto de 70–75 % do BPM real: duas voltas limpas devagar fixam melhor o gesto do que dez tentativas apressadas."
+          },
+          "diagramId": null,
+          "bridgeId": null,
+          "sourceBridgeId": null,
+          "audioSampleUrl": null,
+          "media": {
+            "kind": "video",
+            "urlLight": "https://dancador.o-girador.com/guide/da-11-light.webm",
+            "preferredTheme": "light",
+            "alt": {
+              "fr": "Démonstration du Speed Trainer Danse par paliers BPM avec pré-compte",
+              "pt": "Demonstração do Speed Trainer Dança por patamares de BPM com pré-contagem"
+            }
+          }
+        },
+        {
+          "id": "da-12",
+          "code": "DA-12",
+          "orquestradorId": null,
+          "poleId": "pole-4",
+          "level": "eleve",
+          "shortcut": null,
+          "title": {
+            "fr": "Décortiquer un pas isolé (Miroir, Repères Pieds & Halo)",
+            "pt": "Estudar um passo isolado (Espelho, Guias de Pés & Halo)"
+          },
+          "goal": {
+            "fr": "Comprendre chaque appui gauche/droit, le sens du geste et les conseils vocaux du Mestre.",
+            "pt": "Entender cada apoio esquerdo/direito, o sentido do gesto e as dicas de voz do Mestre."
+          },
+          "context": {
+            "fr": "Le lecteur de pas isolé (`StepPlayer`) combine le Mode Miroir, les repères visuels Pied Gauche / Pied Droit (`StepFootOrientationOverlay`), le halo rythmique (`BeatPulseOverlay`), la voix coach et les sous-titres.",
+            "pt": "O leitor de passo isolado (`StepPlayer`) combina Modo Espelho, guias visuais Pé Esquerdo / Pé Direito (`StepFootOrientationOverlay`), halo rítmico (`BeatPulseOverlay`), voz guia e legendas."
+          },
+          "steps": {
+            "fr": [
+              "Ouvrez un pas depuis l’onglet Dictionnaire ou depuis une fiche d’événement.",
+              "Activez ou inversez le Mode Miroir selon que le pas est filmé de face ou de dos, et observez les badges Pied G / Pied D.",
+              "Ralentissez à 0.5x ou 0.75x et activez le halo rythmique pour visualiser le Temps 1.",
+              "Écoutez le coaching vocal, affichez les sous-titres et consultez l’encart culturel (Orixá & geste clé)."
+            ],
+            "pt": [
+              "Abra um passo na aba Dicionário ou a partir de um evento.",
+              "Ative ou inverta o Modo Espelho conforme a filmagem (frente ou costas) e confira os selos Pé E / Pé D.",
+              "Reduza para 0.5x ou 0.75x e ative o halo rítmico para enxergar o Tempo 1.",
+              "Ouça a voz guia, exiba as legendas e leia o quadro cultural (Orixá e gesto-chave)."
+            ]
+          },
+          "tip": {
+            "fr": "Si votre connexion est faible, basculez vers le rendu Spritesheet pour conserver une animation fluide en boucle.",
+            "pt": "Se o sinal de internet estiver fraco, alterne para o modo Spritesheet para manter a animação fluida."
+          },
+          "diagramId": null,
+          "bridgeId": null,
+          "sourceBridgeId": null,
+          "audioSampleUrl": null,
+          "media": {
+            "kind": "image",
+            "urlLight": "https://dancador.o-girador.com/guide/da-12-light.webp",
+            "preferredTheme": "light",
+            "alt": {
+              "fr": "Lecteur de pas isolé avec Mode Miroir, repères Pied Gauche/Droit et halo rythmique",
+              "pt": "Leitor de passo isolado com Modo Espelho, guias Pé Esquerdo/Direito e halo rítmico"
+            }
+          }
+        },
+        {
+          "id": "da-13",
+          "code": "DA-13",
+          "orquestradorId": null,
+          "poleId": "pole-4",
+          "level": "eleve",
+          "shortcut": null,
+          "title": {
+            "fr": "Suivre son Carnet d’aisance & activer le cache hors-ligne",
+            "pt": "Acompanhar o Caderno de Domínio & ativar o cache offline"
+          },
+          "goal": {
+            "fr": "Cibler vos révisions avant la répétition et pouvoir consulter chorégraphies et médias sans réseau.",
+            "pt": "Focar suas revisões antes do ensaio e acessar coreografias e mídias mesmo sem internet."
+          },
+          "context": {
+            "fr": "Le Carnet d’aisance classe chaque pas, chorégraphie et session en 3 états (`À découvrir`, `À retravailler`, `À l’aise`), tandis que le bouton Hors-ligne met l’audio et les médias en cache local.",
+            "pt": "O Caderno de Domínio classifica passos, coreografias e treinos em 3 níveis (`A descobrir`, `A revisar`, `Dominado`), e o botão Offline salva áudios e mídias no dispositivo."
+          },
+          "steps": {
+            "fr": [
+              "Marquez votre niveau d’aisance directement sous un pas ou dans la barre supérieure du lecteur chorégraphique.",
+              "Retrouvez tous les éléments « À retravailler » regroupés dans l’onglet « Mon Carnet » de l’espace Élève.",
+              "Cliquez sur le bouton « Hors-ligne » dans l’en-tête d’une chorégraphie pour télécharger ses médias en cache.",
+              "Répétez dans le métro ou en extérieur sans connexion : vos pas et votre audio restent disponibles."
+            ],
+            "pt": [
+              "Marque seu nível de domínio logo abaixo de um passo ou na barra superior do leitor coreográfico.",
+              "Encontre todos os itens « A revisar » reunidos na aba « Meu Caderno » do espaço Aluno.",
+              "Clique no botão « Offline » no cabeçalho de uma coreografia para guardar áudios e vídeos no aparelho.",
+              "Ensaie no transporte ou ao ar livre sem rede: seus passos e áudios continuam acessíveis."
+            ]
+          },
+          "tip": {
+            "fr": "Les éléments marqués « À retravailler » remontent aussi en synthèse anonyme au Mestre pour préparer la répétition suivante.",
+            "pt": "Os itens marcados como « A revisar » também aparecem em resumo para o Mestre planejar o próximo ensaio."
+          },
+          "diagramId": null,
+          "bridgeId": null,
+          "sourceBridgeId": null,
+          "audioSampleUrl": null,
+          "media": {
+            "kind": "image",
+            "urlLight": "https://dancador.o-girador.com/guide/da-13-light.webp",
+            "preferredTheme": "light",
+            "alt": {
+              "fr": "Onglet Mon Carnet d’aisance et bouton de mise en cache hors-ligne",
+              "pt": "Aba Meu Caderno de Domínio e botão de salvamento em cache offline"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "pole-5",
+      "num": "05",
+      "title": {
+        "fr": "Ponts avec l’Écosystème O Girador",
+        "pt": "Pontes com o Ecossistema O Girador"
+      },
+      "subtitle": {
+        "fr": "Ce que Dançador reçoit et envoie concrètement avec Sequenciador, Organizador et Orquestrador.",
+        "pt": "O que o Dançador recebe e envia concretamente com Sequenciador, Organizador e Orquestrador."
+      },
+      "cards": [
+        {
+          "id": "da-14",
+          "code": "DA-14",
+          "orquestradorId": null,
+          "poleId": "pole-5",
+          "level": "mestre",
+          "shortcut": null,
+          "title": {
+            "fr": "Recevoir Masters, Signaux & Boucles depuis Sequenciador",
+            "pt": "Receber Masters, Sinais & Loops do Sequenciador"
+          },
+          "goal": {
+            "fr": "Chorégraphier directement sur les vrais morceaux du groupe avec tempo variable, signaux et double stem.",
+            "pt": "Coreografar diretamente sobre as músicas reais do grupo com andamento variável, sinais e duplo stem."
+          },
+          "context": {
+            "fr": "Reçoit : `audio_masters`, `presets`, `/sections` (`musicalDurationSec` + `tailDurationSec`), `measureBpms`, `sinaisDoMestre` (base 0 → 1) et `baqueAudioUrl`. Envoie : retour SSO 1 clic vers `?loadPreset=...` dans Sequenciador.",
+            "pt": "Recebe: `audio_masters`, `presets`, `/sections` (`musicalDurationSec` + `tailDurationSec`), `measureBpms`, `sinaisDoMestre` (base 0 → 1) e `baqueAudioUrl`. Envia: retorno SSO em 1 clique para `?loadPreset=...` no Sequenciador."
+          },
+          "steps": {
+            "fr": [
+              "Exportez ou publiez un morceau (ou une boucle `/sections`) depuis Sequenciador pour votre association.",
+              "Dans Dançador, ouvrez la palette Audio : la piste apparaît automatiquement avec ses sections et signaux Mestre.",
+              "Déposez-la sur la piste Audio Master pour profiter du ralenti sans perte de hauteur et de la bascule Mix ↔ Percussions seules.",
+              "Cliquez sur le bouton « Sequenciador » de l’en-tête piste pour rouvrir immédiatement le preset source en SSO."
+            ],
+            "pt": [
+              "Exporte ou publique uma música (ou loop `/sections`) no Sequenciador para a sua associação.",
+              "No Dançador, abra a paleta Áudio: a faixa aparece automaticamente com seções e sinais do Mestre.",
+              "Arraste-a para o Áudio Master para usar câmera lenta sem perder o tom e alternar Mix ↔ Percussão solo.",
+              "Clique no botão « Sequenciador » no cabeçalho da pista para reabrir o preset original via SSO."
+            ]
+          },
+          "tip": {
+            "fr": "Un lien direct `?mode=edit&presetId=...` ouvert depuis Sequenciador prépare automatiquement la Table Chorégraphique.",
+            "pt": "Um link direto `?mode=edit&presetId=...` aberto do Sequenciador prepara automaticamente a Mesa Coreográfica."
+          },
+          "diagramId": null,
+          "bridgeId": "pont-sequenciador-dancador",
+          "sourceBridgeId": "pont-sequenciador-dancador",
+          "audioSampleUrl": null,
+          "media": {
+            "kind": "image",
+            "urlLight": "https://dancador.o-girador.com/guide/da-14-light.webp",
+            "preferredTheme": "light",
+            "alt": {
+              "fr": "Pont Sequenciador ↔ Dançador : masters audio, sinaisDoMestre et retour SSO",
+              "pt": "Ponte Sequenciador ↔ Dançador: áudios master, sinaisDoMestre e retorno SSO"
+            }
+          }
+        },
+        {
+          "id": "da-15",
+          "code": "DA-15",
+          "orquestradorId": null,
+          "poleId": "pole-5",
+          "level": "mestre",
+          "shortcut": null,
+          "title": {
+            "fr": "Relier Chorégraphies, Répertoire & Événements avec Organizador",
+            "pt": "Conectar Coreografias, Repertório & Eventos com o Organizador"
+          },
+          "goal": {
+            "fr": "Éviter toute double gestion entre le répertoire associatif, les dates de sorties et les répétitions danse.",
+            "pt": "Evitar retrabalho entre o repertório da associação, a agenda de apresentações e os ensaios de dança."
+          },
+          "context": {
+            "fr": "Reçoit : événements (`events`), membres inscrits au casting, costumes et ouverture contextuelle `?mode=edit|student`. Envoie : liaison `repertoirePieceId`, assignation de programme (`dancadorChoreoIds`) et PDF de placement scénique.",
+            "pt": "Recebe: eventos (`events`), integrantes para o elenco, figurinos e abertura contextual `?mode=edit|student`. Envia: vínculo `repertoirePieceId`, roteiro de dança (`dancadorChoreoIds`) e PDF de posicionamento."
+          },
+          "steps": {
+            "fr": [
+              "Depuis la barre d’outils de la Table Chorégraphique, liez votre chorégraphie à sa fiche morceau du Répertoire (`repertoirePieceId`).",
+              "Dans « Scènes & Programmes », assignez votre programme à une date Organizador et répartissez le casting.",
+              "Les élèves convoqués retrouvent immédiatement l’événement et les chorégraphies à réviser dans leur espace.",
+              "Le bouton retour Organizador ramène en un clic sur la fiche morceau correspondante sans reconnexion."
+            ],
+            "pt": [
+              "Pela barra superior da Mesa Coreográfica, vincule sua coreografia à ficha musical do Repertório (`repertoirePieceId`).",
+              "Em « Palcos & Roteiros », atribua o roteiro a uma data do Organizador e distribua o elenco.",
+              "Os alunos convocados visualizam imediatamente o evento e as coreografias de revisão no painel.",
+              "O botão de retorno ao Organizador leva em um clique de volta à ficha da música sem novo login."
+            ]
+          },
+          "tip": {
+            "fr": "Les liens ouverts par un élève depuis Organizador redirigent automatiquement vers le Lecteur Élève sécurisé.",
+            "pt": "Links abertos por alunos a partir do Organizador direcionam automaticamente ao Leitor do Aluno."
+          },
+          "diagramId": null,
+          "bridgeId": "pont-dancador-organizador",
+          "sourceBridgeId": "pont-organizador-dancador",
+          "audioSampleUrl": null,
+          "media": {
+            "kind": "image",
+            "urlLight": "https://dancador.o-girador.com/guide/da-15-light.webp",
+            "preferredTheme": "light",
+            "alt": {
+              "fr": "Pont Dançador ↔ Organizador : liaison Répertoire, événements et casting",
+              "pt": "Ponte Dançador ↔ Organizador: vínculo Repertório, eventos e elenco"
+            }
+          }
+        },
+        {
+          "id": "da-16",
+          "code": "DA-16",
+          "orquestradorId": null,
+          "poleId": "pole-5",
+          "level": "eleve",
+          "shortcut": null,
+          "title": {
+            "fr": "Naviguer en SSO 1 clic & afficher le sceau de troupe via Orquestrador",
+            "pt": "Navegar em SSO 1 clique & exibir o selo do grupo via Orquestrador"
+          },
+          "goal": {
+            "fr": "Basculer sans ressaisir ses identifiants vers les 5 applications sœurs et conserver l’identité de la troupe.",
+            "pt": "Alternar sem digitar senha entre os 5 aplicativos irmãos mantendo a identidade visual do grupo."
+          },
+          "context": {
+            "fr": "Reçoit : jeton SSO (`getCrossAppAuthToken`), sceau `combinedLogoUrl`, thème Cordel Clair/Sombre et droits Mestre/Élève. Envoie : saut SSO 1 clic depuis le menu Suite vers Orquestrador, Organizador, Afinador, Sequenciador et Cantador.",
+            "pt": "Recebe: token SSO (`getCrossAppAuthToken`), selo `combinedLogoUrl`, tema Cordel Claro/Escuro e papéis Mestre/Aluno. Envia: salto SSO em 1 clique pelo menu Suíte para Orquestrador, Organizador, Afinador, Sequenciador e Cantador."
+          },
+          "steps": {
+            "fr": [
+              "Connectez-vous une seule fois dans la suite O Girador : Dançador applique le thème, le sceau et votre rôle.",
+              "Ouvrez le menu « Suite » dans la barre supérieure pour sauter en 1 clic vers Orquestrador, Organizador, Afinador, Sequenciador ou Cantador.",
+              "Basculez entre Mode Clair et Mode Sombre ou entre FR et PT-BR : votre préférence reste cohérente.",
+              "Sans compte, utilisez « Explorer la démo interactive » dès l’écran de connexion pour découvrir toute l’app hors-ligne."
+            ],
+            "pt": [
+              "Entre uma única vez na suíte O Girador: o Dançador aplica o tema, o selo do grupo e seu papel.",
+              "Abra o menu « Suíte » na barra superior para saltar em 1 clique para Orquestrador, Organizador, Afinador, Sequenciador ou Cantador.",
+              "Alterne entre Modo Claro e Escuro ou entre FR e PT-BR mantendo sua preferência.",
+              "Sem conta, clique em « Explorar a demonstração interativa » na tela de login para testar tudo offline."
+            ]
+          },
+          "tip": {
+            "fr": "En Mode Démo hors-ligne, le menu Suite ouvre proprement les pages de découverte sans déclencher d’appel SSO.",
+            "pt": "No Modo Demonstração offline, o menu Suíte abre diretamente as páginas de apresentação sem chamada SSO."
+          },
+          "diagramId": null,
+          "bridgeId": "pont-orquestrador-sso-axe",
+          "sourceBridgeId": "pont-orquestrador-sso",
+          "audioSampleUrl": null,
+          "media": {
+            "kind": "image",
+            "urlLight": "https://dancador.o-girador.com/guide/da-16-light.webp",
+            "preferredTheme": "light",
+            "alt": {
+              "fr": "Menu Suite O Girador (SSO 5 applications) et sceau multi-tenant dans la barre supérieure",
+              "pt": "Menu Suíte O Girador (SSO 5 aplicativos) e selo do grupo na barra superior"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

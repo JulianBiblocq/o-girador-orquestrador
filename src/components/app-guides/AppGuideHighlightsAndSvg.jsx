@@ -7,8 +7,11 @@ import {
   Gauge,
   Hammer,
   Layers,
+  LayoutGrid,
   Mic,
   Music,
+  Users,
+  Video,
   Waves,
 } from 'lucide-react';
 import { useLanguage } from '../../hooks/useLanguage.js';
@@ -23,6 +26,9 @@ const PILLAR_ICONS = Object.freeze({
   cloud: Cloud,
   mic: Mic,
   music: Music,
+  grid: LayoutGrid,
+  video: Video,
+  users: Users,
 });
 
 /**
@@ -130,7 +136,7 @@ export default function AppGuideHighlightsAndSvg({ guide }) {
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
             {panorama.tracks.map((track) => {
               const points = getGuideLocalizedText(track.points, language) || [];
-              const isStudio = track.id === 'studio';
+              const isStudio = track.id === 'studio' || track.id === 'mestre';
               return (
                 <article
                   key={track.id}
