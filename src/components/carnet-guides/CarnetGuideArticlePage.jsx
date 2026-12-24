@@ -2,6 +2,7 @@ import React from 'react';
 import { AlertTriangle, ArrowLeft, ArrowRight, ExternalLink, Eye, Globe, UserCheck } from 'lucide-react';
 import { useLanguage } from '../../hooks/useLanguage.js';
 import { getEcosystemUrl } from '../../constants/ecosystemUrls.js';
+import { ECOSYSTEM_NODES_BY_SLUG } from '../../data/ecosystem/index.js';
 import { isModifiedLinkClick } from '../../utils/routeMatcher.js';
 import {
   getArticleDisplayLocale,
@@ -27,7 +28,19 @@ export default function CarnetGuideArticlePage({
   const displayLocale = getArticleDisplayLocale(article, routeLocale || language);
   const isMonolingual = isCarnetArticleMonolingual(article);
   const indexPath = displayLocale === 'pt' ? '/guides/pt' : '/guides';
-  const afinadorUrl = getEcosystemUrl('afinador');
+  const primarySlug = ECOSYSTEM_NODES_BY_SLUG[article.relatedAppSlug]
+    ? article.relatedAppSlug
+    : 'afinador';
+  const secondarySlug =
+    article.secondaryAppSlug && ECOSYSTEM_NODES_BY_SLUG[article.secondaryAppSlug]
+      ? article.secondaryAppSlug
+      : null;
+  const primaryUrl = getEcosystemUrl(primarySlug);
+  const primaryGuidePath = `/applications/${primarySlug}`;
+  const secondaryGuidePath = secondarySlug ? `/applications/${secondarySlug}` : null;
+  const ctaBaseKey = ['afinador', 'organizador', 'sequenciador'].includes(primarySlug)
+    ? `carnet.appCta.${primarySlug}`
+    : 'carnet.appCta.afinador';
 
   const handleSpaNav = (path) => (event) => {
     if (isModifiedLinkClick(event)) return;
@@ -113,29 +126,41 @@ export default function CarnetGuideArticlePage({
 
         <footer className="rounded-2xl bg-gradient-to-br from-[#78350f] via-[#92400e] to-[#b45309] text-[#fef3c7] border-2 border-[#451a03] p-6 sm:p-8 flex flex-col md:flex-row md:items-center justify-between gap-5 shadow-md">
           <div className="space-y-1.5">
-            <h2 className="text-xl sm:text-2xl font-black font-cordel">{t('carnet.afinadorCtaTitle')}</h2>
+            <h2 className="text-xl sm:text-2xl font-black font-cordel">{t(`${ctaBaseKey}.title`)}</h2>
             <p className="text-xs sm:text-sm text-amber-100 leading-relaxed max-w-xl">
-              {t('carnet.afinadorCtaBody')}
+              {t(`${ctaBaseKey}.body`)}
             </p>
           </div>
           <div className="flex flex-wrap gap-2.5 shrink-0">
             <a
-              href={afinadorUrl}
+              href={primaryUrl}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-amber-300 hover:bg-amber-200 text-[#451a03] font-black text-xs uppercase tracking-wider border-2 border-amber-100 shadow-sm transition-colors"
             >
-              <span>{t('carnet.afinadorCtaButton')}</span>
+              <span>{t(`${ctaBaseKey}.openButton`)}</span>
               <ExternalLink className="w-4 h-4" />
             </a>
             <a
-              href="/applications/afinador"
-              onClick={handleSpaNav('/applications/afinador')}
+              href={primaryGuidePath}
+              onClick={handleSpaNav(primaryGuidePath)}
               className="inline-flex items-center gap-2 px-4 py-3 rounded-xl bg-amber-950/45 hover:bg-amber-950/65 text-amber-100 font-bold text-xs border-2 border-amber-300/40 transition-colors"
             >
-              <span>{t('carnet.openAfinadorGuide')}</span>
+              <span>{t(`${ctaBaseKey}.guideButton`)}</span>
               <ArrowRight className="w-4 h-4" />
             </a>
+            {secondarySlug && secondaryGuidePath && (
+              <a
+                href={secondaryGuidePath}
+                onClick={handleSpaNav(secondaryGuidePath)}
+                className="inline-flex items-center gap-2 px-4 py-3 rounded-xl bg-[#2c1d11]/60 hover:bg-[#2c1d11]/85 text-amber-100 font-bold text-xs border-2 border-amber-300/35 transition-colors"
+              >
+                <span>
+                  {t('carnet.openSecondaryAppGuide')} {ECOSYSTEM_NODES_BY_SLUG[secondarySlug].name}
+                </span>
+                <ArrowRight className="w-4 h-4" />
+              </a>
+            )}
           </div>
         </footer>
       </article>

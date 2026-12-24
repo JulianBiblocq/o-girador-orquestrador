@@ -13,7 +13,7 @@ import { renderAppGuideHtml, renderStaticShellHtml } from './staticRoutePreRende
 import { buildCarnetShellDefinitions } from './carnetShellDefinitions.js';
 
 const STATIC_VIEW_KEYS = ['ecosysteme', 'a-propos', 'tutos', 'catalogue-public', 'legal'];
-const SOFTWARE_APP_JSONLD_SLUGS = new Set(['afinador', 'sequenciador']);
+const SOFTWARE_APP_JSONLD_SLUGS = new Set(['afinador', 'sequenciador', 'organizador', 'mostrador']);
 
 export function buildStaticShellDefinitions(articles = CARNET_ARTICLES) {
   const shells = [];

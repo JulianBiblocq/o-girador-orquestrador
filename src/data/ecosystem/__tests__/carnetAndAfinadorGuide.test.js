@@ -23,16 +23,22 @@ const RULE0_FORBIDDEN_RE = /\b(?:O[\x27\u2019\u02BC\s-]*)?(?:Organizad|S[e\u00e9
 
 describe('Lot E1 — Carnet d’Atelier bilingue, Chaulage 24 photos & /applications/afinador', () => {
   it('synchronise les 16 articles Afinador (9 accordage + 7 lutherie) avec parité FR | PT-BR et Règle 0', () => {
-    assert.strictEqual(CARNET_ARTICLES.length, 16);
-    const tuningCount = CARNET_ARTICLES.filter((a) => a.category === 'tuning').length;
-    const lutherieCount = CARNET_ARTICLES.filter((a) => a.category === 'lutherie').length;
+    const afinadorArticles = CARNET_ARTICLES.filter((a) => a.relatedAppSlug === 'afinador');
+    assert.strictEqual(CARNET_ARTICLES.length, 17);
+    assert.strictEqual(afinadorArticles.length, 16);
+    const tuningCount = afinadorArticles.filter((a) => a.category === 'tuning').length;
+    const lutherieCount = afinadorArticles.filter((a) => a.category === 'lutherie').length;
     assert.strictEqual(tuningCount, 9);
     assert.strictEqual(lutherieCount, 7);
-    assert.deepStrictEqual(getActiveCarnetCategories(CARNET_ARTICLES), ['tuning', 'lutherie']);
+    assert.deepStrictEqual(getActiveCarnetCategories(CARNET_ARTICLES), [
+      'tuning',
+      'lutherie',
+      'notation',
+    ]);
 
     const frSlugs = new Set();
     const ptSlugs = new Set();
-    for (const art of CARNET_ARTICLES) {
+    for (const art of afinadorArticles) {
       assert.strictEqual(art.relatedAppSlug, 'afinador');
       assert.deepStrictEqual(art.locales, ['fr', 'pt-BR']);
       assert.strictEqual(art.seoVerified, true);

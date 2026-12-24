@@ -7,10 +7,11 @@ import {
   BellFilingLipDiagramSvg,
   ZabumbaMalletsDiagramSvg,
 } from './AfinadorCraftDiagramsSvg.jsx';
+import BulaNotationDiagramSvg from './BulaNotationDiagramSvg.jsx';
 
 /**
- * Aiguilleur unique des 4 schémas techniques d'atelier Afinador.
- * Réutilisé dans `/applications/afinador`, le Carnet `/guides` et l'accordéon Niveau 2.
+ * Aiguilleur unique des schémas techniques d'atelier (Afinador & Bula percussions).
+ * Réutilisé dans `/applications/afinador`, `/applications/organizador`, le Carnet `/guides` et l'accordéon Niveau 2.
  */
 export default function AfinadorDiagramSwitch({
   diagramId,
@@ -29,6 +30,8 @@ export default function AfinadorDiagramSwitch({
     diagram = <ZabumbaMalletsDiagramSvg locale={locale} />;
   } else if (diagramId === 'bell_filing_lip') {
     diagram = <BellFilingLipDiagramSvg locale={locale} />;
+  } else if (diagramId === 'bula-percussion-staff') {
+    diagram = <BulaNotationDiagramSvg locale={locale} />;
   }
 
   if (!diagram) return null;

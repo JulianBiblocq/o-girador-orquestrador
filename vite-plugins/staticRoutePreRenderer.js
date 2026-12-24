@@ -65,7 +65,20 @@ export function renderAppGuideHtml(guide, lang = 'fr') {
     .map((group) => {
       const gTitle = escapeHtmlText(group.title?.[lang] || '');
       const items = (group.articles || [])
-        .map((art) => `<details><summary>${escapeHtmlText(art.title?.[lang] || art.title?.fr || '')}</summary><p>${escapeHtmlText(art.summary?.[lang] || art.summary?.fr || '')}</p></details>`)
+        .map((art) => {
+          const aTitle = escapeHtmlText(art.title?.[lang] || art.title?.fr || '');
+          const aSum = escapeHtmlText(art.summary?.[lang] || art.summary?.fr || '');
+          const member = art.memberView?.summary?.[lang]
+            ? `<p>${escapeHtmlText(art.memberView.summary[lang])}</p>`
+            : '';
+          const manager = art.managerView?.summary?.[lang]
+            ? `<p>${escapeHtmlText(art.managerView.summary[lang])}</p>`
+            : '';
+          const link = art.slugs?.[lang]
+            ? `<p><a href="${escapeHtmlAttr(lang === 'pt' ? `/guides/pt/${art.slugs.pt}` : `/guides/${art.slugs.fr}`)}">${aTitle}</a></p>`
+            : '';
+          return `<details><summary>${aTitle}</summary><p>${aSum}</p>${member}${manager}${link}</details>`;
+        })
         .join('');
       return `<section><h2>${gTitle}</h2>${items}</section>`;
     })

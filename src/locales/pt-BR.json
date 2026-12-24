@@ -725,6 +725,9 @@
     "deepAccordionSubtitle": "Abra um resumo aqui mesmo ou acesse a ficha ilustrada completa no Caderno de Oficina bilíngue.",
     "openCarnetIndexCta": "Abrir todo o Caderno de Oficina",
     "readFullIllustratedGuide": "Ler o guia completo ilustrado",
+    "deepMemberViewLabel": "Visão Integrante & Músico",
+    "deepManagerViewLabel": "Visão Diretoria & Mestre",
+    "deepDoubleViewBadge": "Dupla visão",
     "themeDark": "Escuro",
     "themeLight": "Claro",
     "zoomImage": "Ampliar captura",
@@ -758,7 +761,7 @@
       "tuning": "Afinação",
       "lutherie": "Luthieria",
       "vocal-culture": "Cultura Vocal",
-      "notation": "Notação",
+      "notation": "Notação e Bula",
       "terreiro-topic": "Terreiro"
     },
     "searchPlaceholder": "Buscar (ex. alfaia, cal, gonguê, berimbau, cuíca)...",
@@ -778,6 +781,27 @@
     "afinadorCtaTitle": "Colocar em prática no Afinador →",
     "afinadorCtaBody": "Abra o afinador acústico O Girador Afinador para medir seus tambores em sala movimentada, equilibrar tirantes em estrela e registrar o diapasão.",
     "afinadorCtaButton": "Abrir Afinador",
+    "openSecondaryAppGuide": "Ver também",
+    "appCta": {
+      "afinador": {
+        "title": "Colocar em prática no Afinador →",
+        "body": "Abra o afinador acústico O Girador Afinador para medir seus tambores em sala movimentada, equilibrar tirantes em estrela e registrar o diapasão.",
+        "openButton": "Abrir Afinador",
+        "guideButton": "Ficha O Girador Afinador"
+      },
+      "organizador": {
+        "title": "Colocar em prática no Organizador →",
+        "body": "Explore o Repertório, as partituras Bula dinâmicas, o Varal e os 12 polos associativos do O Girador Organizador.",
+        "openButton": "Abrir Organizador",
+        "guideButton": "Ficha O Girador Organizador"
+      },
+      "sequenciador": {
+        "title": "Colocar em prática no Sequenciador →",
+        "body": "Pratique os mesmos símbolos rítmicos em tempo real na Roda 360° e no editor multifaixa do O Girador Sequenciador.",
+        "openButton": "Abrir Sequenciador",
+        "guideButton": "Ficha O Girador Sequenciador"
+      }
+    },
     "notFoundTitle": "Guia não encontrado",
     "notFoundBody": "Este guia de oficina não existe ou foi movido no Caderno O Girador."
   }

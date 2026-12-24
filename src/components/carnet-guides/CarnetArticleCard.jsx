@@ -1,5 +1,5 @@
 import React from 'react';
-import { ArrowRight, Camera, Hammer, Music } from 'lucide-react';
+import { ArrowRight, BookOpen, Camera, Hammer, Music } from 'lucide-react';
 import { useLanguage } from '../../hooks/useLanguage.js';
 import { isModifiedLinkClick } from '../../utils/routeMatcher.js';
 import {
@@ -18,6 +18,12 @@ export default function CarnetArticleCard({ article, effectiveLocale, onNavigate
     0
   );
   const isTuning = article.category === 'tuning';
+  const isNotation = article.category === 'notation';
+  const badgeClasses = isTuning
+    ? 'bg-emerald-50 text-emerald-900 border-emerald-300'
+    : isNotation
+      ? 'bg-indigo-50 text-indigo-950 border-indigo-300'
+      : 'bg-amber-50 text-amber-950 border-amber-400';
 
   const handleOpen = (event) => {
     if (isModifiedLinkClick(event)) return;
@@ -30,13 +36,15 @@ export default function CarnetArticleCard({ article, effectiveLocale, onNavigate
       <div className="space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <span
-            className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-extrabold border ${
-              isTuning
-                ? 'bg-emerald-50 text-emerald-900 border-emerald-300'
-                : 'bg-amber-50 text-amber-950 border-amber-400'
-            }`}
+            className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-extrabold border ${badgeClasses}`}
           >
-            {isTuning ? <Music className="w-3 h-3" /> : <Hammer className="w-3 h-3" />}
+            {isTuning ? (
+              <Music className="w-3 h-3" />
+            ) : isNotation ? (
+              <BookOpen className="w-3 h-3" />
+            ) : (
+              <Hammer className="w-3 h-3" />
+            )}
             <span>{t(`carnet.categories.${article.category}`)}</span>
           </span>
           {photoCount > 0 && (

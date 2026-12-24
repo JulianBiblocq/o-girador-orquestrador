@@ -15,10 +15,14 @@ import {
 } from './guideSchemaHelpers.js';
 import { SEQUENCIADOR_GUIDE } from './sequenciador/sequenciadorGuide.js';
 import { AFINADOR_GUIDE } from './afinador/afinadorGuide.js';
+import { ORGANIZADOR_GUIDE } from './organizador/organizadorGuide.js';
+import { MOSTRADOR_GUIDE } from './mostrador/mostradorGuide.js';
 
 const COMPLETE_GUIDES_BY_SLUG = Object.freeze({
   sequenciador: SEQUENCIADOR_GUIDE,
   afinador: AFINADOR_GUIDE,
+  organizador: ORGANIZADOR_GUIDE,
+  mostrador: MOSTRADOR_GUIDE,
 });
 
 export const APP_GUIDES_BY_SLUG = Object.freeze(
@@ -40,6 +44,8 @@ export function getAppGuideBySlug(slug) {
 
 export {
   AFINADOR_GUIDE,
+  MOSTRADOR_GUIDE,
+  ORGANIZADOR_GUIDE,
   SEQUENCIADOR_GUIDE,
   SEQUENCIADOR_MEDIA_BASE_URL,
   buildBaseAppGuide,

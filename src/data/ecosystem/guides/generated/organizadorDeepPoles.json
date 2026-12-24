@@ -1,0 +1,3512 @@
+[
+  {
+    "id": "pole-agenda",
+    "title": {
+      "fr": "Agenda, Messagerie & Espace Membre",
+      "pt": "Programação, Fórum & Espaço do Integrante"
+    },
+    "articles": [
+      {
+        "id": "agenda",
+        "title": {
+          "fr": "📅 Agenda, Sondages & Événements",
+          "pt": "📅 Programação, Enquetes & Eventos"
+        },
+        "summary": {
+          "fr": "Consulte le calendrier de la troupe, vote aux sondages d’ateliers, déclare tes présences et organise tes trajets.",
+          "pt": "Consulte o calendário da trupe, vote nas enquetes de oficinas, confirme sua presença e organize suas caronas."
+        },
+        "steps": [
+          {
+            "id": "agenda-step-1",
+            "title": {
+              "fr": "Création, format et statut de la date : Crée une Répétition, Prestation, Réunion ou un Atelier (date fixe ou sondage multi-créneaux) et garde le statut « Option » tant que l’engagement n’est pas validé.",
+              "pt": "Criação, formato e status da data : Crie um Ensaio, Apresentação, Reunião ou Oficina (data fixa ou enquete com várias datas) e mantenha em « Opção » até a confirmação final."
+            }
+          },
+          {
+            "id": "agenda-step-2",
+            "title": {
+              "fr": "Sondage matriciel Dates × Pupitres & validation en entonnoir : Analyse la matrice Dates × Pupitres et la proposition automatique de répartition optimale, clique sur une cellule pour surcharger un créneau, déplie les tiroirs Indispo / Sans réponse, lance une relance ciblée en 1 clic puis valide les ateliers retenus par pupitre.",
+              "pt": "Matriz Datas × Naipes & confirmação por naipe : Analise a matriz Datas × Naipes e a sugestão automática de alocação ideal, clique em qualquer célula para ajustar um horário, abra as gavetas Indisponíveis / Sem resposta, dispare um lembrete direcionado em 1 clique e confirme as oficinas por naipe."
+            }
+          },
+          {
+            "id": "agenda-step-3",
+            "title": {
+              "fr": "Lieu GPS, horaires et programme artistique : Associe une salle habituelle ou une adresse GPS, fixe les horaires de rassemblement et rattache les pièces du Répertoire reliées à Sequenciador, Cantador et Dançador.",
+              "pt": "Local GPS, horários e repertório artístico : Vincule um local habitual ou endereço GPS, defina horários de concentração e anexe as peças do Repertório conectadas a Sequenciador, Cantador e Dançador."
+            }
+          },
+          {
+            "id": "agenda-step-4",
+            "title": {
+              "fr": "Logistique, malles régie et commissions : Active le covoiturage passagers/matériel, sélectionne les malles collectives à embarquer et désigne les référents de commissions.",
+              "pt": "Logística, malas técnicas e comissões : Ative a carona de integrantes e instrumentos, selecione as malas coletivas e defina os responsáveis pelas comissões."
+            }
+          },
+          {
+            "id": "agenda-step-5",
+            "title": {
+              "fr": "Publication, pointage et feuille de route PDF : Publie l’événement, contrôle l’équilibre des pupitres en direct et exporte la feuille de route PDF complète pour le jour J.",
+              "pt": "Publicação, chamada e roteiro em PDF : Publique o evento, acompanhe o equilíbrio dos naipes em tempo real e exporte o roteiro completo em PDF para o dia da saída."
+            }
+          }
+        ],
+        "memberView": {
+          "title": {
+            "fr": "Comment utiliser l’Agenda et les sondages ?",
+            "pt": "Como utilizar a Programação e as enquetes?"
+          },
+          "summary": {
+            "fr": "Déclare tes présences, réponds aux sondages de dates par pupitre, prépare tes trajets et révise les morceaux.",
+            "pt": "Confirme suas presenças, responda às enquetes de datas por naipe, organize suas caronas e pratique o repertório."
+          },
+          "sections": [
+            {
+              "heading": {
+                "fr": "1. Répondre aux convocations & consulter la feuille de route",
+                "pt": "1. Confirmar presença (RSVP) & consultar o roteiro"
+              },
+              "text": {
+                "fr": "Indique « Présent », « Absent » ou « À confirmer » sur chaque événement pour équilibrer les pupitres, et retrouve l’horaire précis, le lien GPS et la tenue demandée.",
+                "pt": "Indique « Presente », « Ausente » ou « A confirmar » em cada data para equilibrar os naipes, conferindo horário exato, localização GPS e figurino."
+              }
+            },
+            {
+              "heading": {
+                "fr": "2. Sondages d’ateliers & Musiciens avec second instrument",
+                "pt": "2. Enquetes de oficinas & Músicos com segundo instrumento"
+              },
+              "text": {
+                "fr": "Vote « Dispo » ou « Indispo » sur chaque créneau proposé. Si tu joues d’un instrument secondaire : pendant le sondage, ta réponse compte dans le quota de ton pupitre principal (pour éviter tout double comptage d’effectif) tout en t’affichant en renfort disponible sur ton second instrument pour éclairer le choix du Mestre. Rassure-toi : une fois la date de l’atelier officiellement confirmée, tu pourras tout à fait t’y inscrire en choisissant ton second instrument !",
+                "pt": "Vote « Disponível » ou « Indisponível » em cada data sugerida. Se você toca um instrumento secundário: durante a enquete, sua resposta entra na cota do seu naipe principal (evitando contagem dupla de efetivo) e também exibe você como reforço disponível no segundo instrumento para orientar a escolha do Mestre. Fique tranquilo: assim que a data da oficina for oficialmente confirmada, você poderá se inscrever escolhendo normalmente o seu segundo instrumento!"
+              }
+            },
+            {
+              "heading": {
+                "fr": "3. Covoiturage solidaire & transport d’instruments",
+                "pt": "3. Carona solidária & transporte de instrumentos"
+              },
+              "text": {
+                "fr": "Propose des places ou rejoins un véhicule. Renseigne ta voiture dans ton profil pour pré-remplir automatiquement tes places passagers et ta capacité de coffre.",
+                "pt": "Ofereça vagas ou entre em um veículo. Cadastre seu carro no perfil para preencher automaticamente lugares de passageiros e espaço para instrumentos."
+              }
+            },
+            {
+              "heading": {
+                "fr": "4. Réviser le programme musical",
+                "pt": "4. Revisar o programa musical"
+              },
+              "text": {
+                "fr": "Ouvre les morceaux rattachés à la sortie pour réviser les paroles avec Cantador, les chorégraphies avec Dançador ou t’entraîner au tempo dans Sequenciador.",
+                "pt": "Abra as músicas vinculadas ao evento para revisar letras com Cantador, coreografias com Dançador ou treinar o andamento no Sequenciador."
+              }
+            }
+          ]
+        },
+        "managerView": {
+          "title": {
+            "fr": "Piloter les sondages matriciels et les événements",
+            "pt": "Coordenar enquetes matriciais e eventos"
+          },
+          "roleBadge": {
+            "fr": "Secrétariat • Mestre • Logistique",
+            "pt": "Secretaria • Mestre • Logística"
+          },
+          "summary": {
+            "fr": "Planification des sorties, arbitrage matriciel Dates × Pupitres des ateliers, logistique de convoi et feuille de route.",
+            "pt": "Planejamento de eventos, arbitragem matricial Datas × Naipes das oficinas, logística de comboio e roteiro final."
+          },
+          "workflowSteps": [
+            {
+              "step": 1,
+              "title": {
+                "fr": "Création, format et statut de la date",
+                "pt": "Criação, formato e status da data"
+              },
+              "desc": {
+                "fr": "Crée une Répétition, Prestation, Réunion ou un Atelier (date fixe ou sondage multi-créneaux) et garde le statut « Option » tant que l’engagement n’est pas validé.",
+                "pt": "Crie um Ensaio, Apresentação, Reunião ou Oficina (data fixa ou enquete com várias datas) e mantenha em « Opção » até a confirmação final."
+              }
+            },
+            {
+              "step": 2,
+              "title": {
+                "fr": "Sondage matriciel Dates × Pupitres & validation en entonnoir",
+                "pt": "Matriz Datas × Naipes & confirmação por naipe"
+              },
+              "desc": {
+                "fr": "Analyse la matrice Dates × Pupitres et la proposition automatique de répartition optimale, clique sur une cellule pour surcharger un créneau, déplie les tiroirs Indispo / Sans réponse, lance une relance ciblée en 1 clic puis valide les ateliers retenus par pupitre.",
+                "pt": "Analise a matriz Datas × Naipes e a sugestão automática de alocação ideal, clique em qualquer célula para ajustar um horário, abra as gavetas Indisponíveis / Sem resposta, dispare um lembrete direcionado em 1 clique e confirme as oficinas por naipe."
+              }
+            },
+            {
+              "step": 3,
+              "title": {
+                "fr": "Lieu GPS, horaires et programme artistique",
+                "pt": "Local GPS, horários e repertório artístico"
+              },
+              "desc": {
+                "fr": "Associe une salle habituelle ou une adresse GPS, fixe les horaires de rassemblement et rattache les pièces du Répertoire reliées à Sequenciador, Cantador et Dançador.",
+                "pt": "Vincule um local habitual ou endereço GPS, defina horários de concentração e anexe as peças do Repertório conectadas a Sequenciador, Cantador e Dançador."
+              }
+            },
+            {
+              "step": 4,
+              "title": {
+                "fr": "Logistique, malles régie et commissions",
+                "pt": "Logística, malas técnicas e comissões"
+              },
+              "desc": {
+                "fr": "Active le covoiturage passagers/matériel, sélectionne les malles collectives à embarquer et désigne les référents de commissions.",
+                "pt": "Ative a carona de integrantes e instrumentos, selecione as malas coletivas e defina os responsáveis pelas comissões."
+              }
+            },
+            {
+              "step": 5,
+              "title": {
+                "fr": "Publication, pointage et feuille de route PDF",
+                "pt": "Publicação, chamada e roteiro em PDF"
+              },
+              "desc": {
+                "fr": "Publie l’événement, contrôle l’équilibre des pupitres en direct et exporte la feuille de route PDF complète pour le jour J.",
+                "pt": "Publique o evento, acompanhe o equilíbrio dos naipes em tempo real e exporte o roteiro completo em PDF para o dia da saída."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "id": "forum",
+        "title": {
+          "fr": "📢 Le Zap, Porte-Voix & Messagerie",
+          "pt": "📢 O Zap, Porta-Voz & Mensagens"
+        },
+        "summary": {
+          "fr": "Échange en direct sur Le Zap, participe aux salons thématiques du Porte-Voix, discute en groupe ou en privé et retrouve tout message via la recherche unifiée.",
+          "pt": "Converse ao vivo no O Zap, participe das salas temáticas do Porta-Voz, troque mensagens privadas ou em grupo e localize qualquer conversa pela busca unificada."
+        },
+        "steps": [
+          {
+            "id": "forum-step-1",
+            "title": {
+              "fr": "Hiérarchie des salons et sous-dossiers : Ouvre « ⚙️ Gérer » dans le Porte-Voix pour organiser les salons thématiques et sous-dossiers par pupitre, commission ou projet.",
+              "pt": "Hierarquia de salas e subpastas : Abra « ⚙️ Gerenciar » no Porta-Voz para organizar salas temáticas e subpastas por naipe, comissão ou projeto."
+            }
+          },
+          {
+            "id": "forum-step-2",
+            "title": {
+              "fr": "Droits d’accès Lecture & Écriture par badge : Définis finement quels badges peuvent lire ou publier dans chaque salon (annonces officielles en lecture seule, salon privé du Bureau).",
+              "pt": "Permissões de Leitura & Escrita por insígnia : Defina quais insígnias podem ler ou publicar em cada sala (avisos oficiais em somente leitura, canal restrito da Diretoria)."
+            }
+          },
+          {
+            "id": "forum-step-3",
+            "title": {
+              "fr": "Articulation entre Le Zap et les Salons : Encourage la spontanéité quotidienne sur Le Zap et déplace ou épingle les décisions durables dans les salons dédiés du Porte-Voix.",
+              "pt": "Equilíbrio entre O Zap e as Salas : Incentive a troca rápida no O Zap e mova ou fixe decisões permanentes nas salas temáticas do Porta-Voz."
+            }
+          },
+          {
+            "id": "forum-step-4",
+            "title": {
+              "fr": "Consultations et sondages thématiques : Associe un sondage à vote unique lors de l’ouverture d’un sujet pour trancher démocratiquement un choix artistique ou associatif.",
+              "pt": "Consultas e enquetes temáticas : Adicione uma enquete de voto único ao criar um tópico para deliberar escolhas artísticas ou associativas."
+            }
+          },
+          {
+            "id": "forum-step-5",
+            "title": {
+              "fr": "Modération et archivage serein : Épingle les annonces prioritaires, reclasse les sujets égarés et veille au respect de la charte relationnelle de l’association.",
+              "pt": "Moderação e organização contínua : Fixe comunicados prioritários, reorganize tópicos fora de lugar e zele pela convivência respeitosa do grupo."
+            }
+          }
+        ],
+        "memberView": {
+          "title": {
+            "fr": "Comment échanger dans Le Zap et le Porte-Voix ?",
+            "pt": "Como conversar no O Zap e no Porta-Voz?"
+          },
+          "summary": {
+            "fr": "Un espace complet réunissant tchat instantané associatif, salons classés par thématique, groupes fermés, messages privés et recherche globale.",
+            "pt": "Um espaço completo reunindo bate-papo instantâneo da associação, salas por tema, grupos fechados, mensagens diretas e busca global."
+          },
+          "sections": [
+            {
+              "heading": {
+                "fr": "1. Le duo 💬 Le Zap & 📢 Le Porte-Voix",
+                "pt": "1. A dupla 💬 O Zap & 📢 Porta-Voz"
+              },
+              "text": {
+                "fr": "Utilise « 💬 Le Zap » (accessible dès l’Accueil et épinglé en haut) pour le tchat instantané commun à toute l’association, et « 📢 Le Porte-Voix » pour les sujets durables rangés dans les salons et sous-dossiers accessibles selon tes rôles et badges.",
+                "pt": "Use « 💬 O Zap » (acessível no Início e fixado no topo) para o bate-papo rápido de toda a associação, e o « 📢 Porta-Voz » para discussões estruturadas em salas e pastas conforme seus cargos e insígnias."
+              }
+            },
+            {
+              "heading": {
+                "fr": "2. 👥 Groupes fermés & ✉️ Messages privés",
+                "pt": "2. 👥 Grupos fechados & ✉️ Mensagens privadas"
+              },
+              "text": {
+                "fr": "Discute en tête-à-tête dans « Messages privés » avec suivi de lecture, ou crée un groupe fermé dédié à une commission, un atelier ou un covoiturage sans alourdir Le Zap.",
+                "pt": "Converse individualmente em « Mensagens privadas » com confirmação de leitura, ou crie um grupo fechado para comissões, oficinas ou caronas sem sobrecarregar O Zap."
+              }
+            },
+            {
+              "heading": {
+                "fr": "3. Bouton « + » : photos, documents, dictée vocale (15 s) & sondages",
+                "pt": "3. Botão « + »: fotos, documentos, ditado por voz (15 s) & enquetes"
+              },
+              "text": {
+                "fr": "Depuis le bouton « + » de la barre d’écriture, envoie une photo automatiquement compressée, joins un document PDF, utilise la dictée vocale (15 s) ou réponds aux sondages collectifs.",
+                "pt": "Pelo botão « + » da barra de mensagem, envie fotos com compressão automática, anexe documentos PDF, utilize o ditado por voz (15 s) ou vote nas enquetes do grupo."
+              }
+            },
+            {
+              "heading": {
+                "fr": "4. Recherche unifiée 🔍 par mot-clé ou par auteur",
+                "pt": "4. Busca unificada 🔍 por palavra-chave ou autor"
+              },
+              "text": {
+                "fr": "Saisis un mot-clé ou le nom d’un membre dans la barre « 🔍 » (ou clique sur la loupe d’un tchat) pour fouiller simultanément Le Zap, tes Salons autorisés, tes Groupes et tes MP, filtrer par catégorie et sauter directement au message surligné.",
+                "pt": "Digite uma palavra-chave ou o nome de um integrante na barra « 🔍 » (ou toque na lupa dentro de um chat) para pesquisar simultaneamente no O Zap, nas Salas autorizadas, nos Grupos e nas MPs, filtrando por categoria e indo direto à mensagem destacada."
+              }
+            }
+          ]
+        },
+        "managerView": {
+          "title": {
+            "fr": "Structurer et modérer les canaux de communication",
+            "pt": "Estruturar e moderar os canais de comunicação"
+          },
+          "roleBadge": {
+            "fr": "Modération • Bureau • Conseil d’Administration",
+            "pt": "Moderação • Diretoria • Conselho"
+          },
+          "summary": {
+            "fr": "Architecture des salons et sous-dossiers, droits de lecture/écriture par badge, épinglage et animation collective.",
+            "pt": "Arquitetura de salas e subpastas, permissões de leitura/escrita por insígnia, fixação de avisos e mediação coletiva."
+          },
+          "workflowSteps": [
+            {
+              "step": 1,
+              "title": {
+                "fr": "Hiérarchie des salons et sous-dossiers",
+                "pt": "Hierarquia de salas e subpastas"
+              },
+              "desc": {
+                "fr": "Ouvre « ⚙️ Gérer » dans le Porte-Voix pour organiser les salons thématiques et sous-dossiers par pupitre, commission ou projet.",
+                "pt": "Abra « ⚙️ Gerenciar » no Porta-Voz para organizar salas temáticas e subpastas por naipe, comissão ou projeto."
+              }
+            },
+            {
+              "step": 2,
+              "title": {
+                "fr": "Droits d’accès Lecture & Écriture par badge",
+                "pt": "Permissões de Leitura & Escrita por insígnia"
+              },
+              "desc": {
+                "fr": "Définis finement quels badges peuvent lire ou publier dans chaque salon (annonces officielles en lecture seule, salon privé du Bureau).",
+                "pt": "Defina quais insígnias podem ler ou publicar em cada sala (avisos oficiais em somente leitura, canal restrito da Diretoria)."
+              }
+            },
+            {
+              "step": 3,
+              "title": {
+                "fr": "Articulation entre Le Zap et les Salons",
+                "pt": "Equilíbrio entre O Zap e as Salas"
+              },
+              "desc": {
+                "fr": "Encourage la spontanéité quotidienne sur Le Zap et déplace ou épingle les décisions durables dans les salons dédiés du Porte-Voix.",
+                "pt": "Incentive a troca rápida no O Zap e mova ou fixe decisões permanentes nas salas temáticas do Porta-Voz."
+              }
+            },
+            {
+              "step": 4,
+              "title": {
+                "fr": "Consultations et sondages thématiques",
+                "pt": "Consultas e enquetes temáticas"
+              },
+              "desc": {
+                "fr": "Associe un sondage à vote unique lors de l’ouverture d’un sujet pour trancher démocratiquement un choix artistique ou associatif.",
+                "pt": "Adicione uma enquete de voto único ao criar um tópico para deliberar escolhas artísticas ou associativas."
+              }
+            },
+            {
+              "step": 5,
+              "title": {
+                "fr": "Modération et archivage serein",
+                "pt": "Moderação e organização contínua"
+              },
+              "desc": {
+                "fr": "Épingle les annonces prioritaires, reclasse les sujets égarés et veille au respect de la charte relationnelle de l’association.",
+                "pt": "Fixe comunicados prioritários, reorganize tópicos fora de lugar e zele pela convivência respeitosa do grupo."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "id": "mon-parcours",
+        "title": {
+          "fr": "🎯 Défis : Quiz, Réflexes & Blind-test",
+          "pt": "🎯 Desafios: Quizzes, Reflexos & Blind-test"
+        },
+        "summary": {
+          "fr": "Entraîne-toi sur les morceaux du répertoire de la saison et teste tes connaissances en solo ou en direct avec la troupe.",
+          "pt": "Treine as músicas do repertório da temporada e teste seus conhecimentos no modo solo ou ao vivo com a trupe."
+        },
+        "steps": [
+          {
+            "id": "mon-parcours-step-1",
+            "title": {
+              "fr": "Suis tes statistiques de parties en direct dans le bandeau Roda Quiz (les salons multijoueurs se lancent depuis le bouton vert En ligne).",
+              "pt": "Acompanhe suas estatísticas de partidas ao vivo no painel Roda Quiz (as salas multijogador abrem pelo botão verde Online)."
+            }
+          },
+          {
+            "id": "mon-parcours-step-2",
+            "title": {
+              "fr": "Choisis un morceau de la prochaine répétition ou du répertoire pour lancer les défis disponibles : Quiz par morceau, Défi Réflexe Temps 1 ou Conducteur des signaux.",
+              "pt": "Escolha uma música do próximo ensaio ou do repertório para iniciar os desafios disponíveis: Quiz por música, Desafio Reflexo Tempo 1 ou Condutor de sinais."
+            }
+          },
+          {
+            "id": "mon-parcours-step-3",
+            "title": {
+              "fr": "Explore les cartes thématiques solo : Portugais & Paroles, Culture & Traditions, Blind-test Audio et Pas & Postures Dançador.",
+              "pt": "Explore os cartões temáticos solo: Português & Letras, Cultura & Tradições, Blind-test de Áudio e Passos & Posturas do Dançador."
+            }
+          }
+        ]
+      },
+      {
+        "id": "atelier",
+        "title": {
+          "fr": "🛠️ Mon Atelier : Lutherie, Couture & Artisanat",
+          "pt": "🛠️ Minha Oficina: Luthieria, Costura & Artesanato"
+        },
+        "summary": {
+          "fr": "Espace pratique pour suivre la fabrication de ton instrument, préparer ta tenue de scène ou de défilé et consulter les tutoriels d’artisanat.",
+          "pt": "Espaço prático para acompanhar a montagem do seu instrumento, confeccionar seu figurino de apresentação e consultar os tutoriais."
+        },
+        "steps": [
+          {
+            "id": "atelier-step-1",
+            "title": {
+              "fr": "Repère l’en-tête de ton atelier personnel et reviens facilement vers ton espace principal.",
+              "pt": "Identifique o cabeçalho da sua oficina pessoal e retorne facilmente ao seu espaço principal."
+            }
+          },
+          {
+            "id": "atelier-step-2",
+            "title": {
+              "fr": "Navigue entre les sous-onglets Instruments, Vestiaire & Costumes et Artisanat selon les pôles actifs de la troupe.",
+              "pt": "Navegue entre as abas Instrumentos, Figurino & Costura e Artesanato conforme os módulos ativos do grupo."
+            }
+          },
+          {
+            "id": "atelier-step-3",
+            "title": {
+              "fr": "Suis tes étapes d’assemblage ou de couture pas à pas et soumets tes réalisations à la validation des référents d’atelier.",
+              "pt": "Acompanhe cada etapa de montagem ou costura passo a passo e envie suas peças para validação dos responsáveis da oficina."
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "pole-pedagogie",
+    "title": {
+      "fr": "Pédagogie, Répertoire & Varal",
+      "pt": "Pedagogia, Repertório & Varal"
+    },
+    "articles": [
+      {
+        "id": "pedagogy",
+        "title": {
+          "fr": "🎶 Pédagogie, Répertoire & Entraînement",
+          "pt": "🎶 Pedagogia, Repertório & Treinamento"
+        },
+        "summary": {
+          "fr": "Explore les morceaux de la saison, travaille tes pupitres avec Sequenciador, Cantador et Dançador, et consolide ton niveau d’aisance.",
+          "pt": "Explore o repertório da temporada, pratique seus naipes com Sequenciador, Cantador e Dançador, e fortaleça seu nível de conforto musical."
+        },
+        "steps": [
+          {
+            "id": "pedagogy-step-1",
+            "title": {
+              "fr": "Structuration du Répertoire & passerelles O Girador : Relie chaque pièce de la saison à son arrangement Sequenciador, son pack vocal Cantador et sa chorégraphie Dançador.",
+              "pt": "Estruturação do Repertório & conexões O Girador : Vincule cada peça da temporada ao seu arranjo no Sequenciador, pacote vocal no Cantador e coreografia no Dançador."
+            }
+          },
+          {
+            "id": "pedagogy-step-2",
+            "title": {
+              "fr": "Fiches culturelles & supports du Varal : Publie sur le Varal les livrets de Cordel, relevés rythmiques, fiches historiques et supports audio classés par visibilité.",
+              "pt": "Fichas culturais & materiais do Varal : Publique no Varal os livretos de Cordel, grades rítmicas, fichas históricas e áudios de estudo organizados por acesso."
+            }
+          },
+          {
+            "id": "pedagogy-step-3",
+            "title": {
+              "fr": "Suivi des paliers d’entraînement & points chauds : Observe dans le Tableau de bord Pédagogique l’aisance par pupitre, les paliers de tempo validés dans Sequenciador et les demandes de révision des élèves.",
+              "pt": "Monitoramento dos níveis de treino & pontos críticos : Acompanhe no Painel Pedagógico o conforto por naipe, os níveis de andamento validados no Sequenciador e os pedidos de revisão dos alunos."
+            }
+          },
+          {
+            "id": "pedagogy-step-4",
+            "title": {
+              "fr": "Préparation ciblée de la prochaine répétition : Épingle les morceaux et transitions fragiles dans le bloc-notes de répétition afin de concentrer le travail collectif sur l’essentiel.",
+              "pt": "Preparação direcionada do próximo ensaio : Fixe as músicas e viradas mais frágeis na pauta de ensaio para focar o treino coletivo no que mais precisa."
+            }
+          },
+          {
+            "id": "pedagogy-step-5",
+            "title": {
+              "fr": "Pilotage des Défis, Signaux & Inspecteur de questions : Active les cartes visibles dans l’onglet Défis, inspecte ou personnalise les questions générées, gère les signaux du Mestre et la banque de leurres.",
+              "pt": "Gestão dos Desafios, Sinais & Inspetor de perguntas : Ative os cartões visíveis na aba Desafios, inspecione ou personalize as perguntas geradas, gerencie os sinais do Mestre e o banco de distratores."
+            }
+          }
+        ],
+        "memberView": {
+          "title": {
+            "fr": "Comment travailler le répertoire et progresser ?",
+            "pt": "Como estudar o repertório e evoluir?"
+          },
+          "summary": {
+            "fr": "Retrouve les morceaux, progresse par paliers dans Sequenciador, travaille le chant ou la danse et relève les défis rythmiques.",
+            "pt": "Acesse as peças, evolua por níveis no Sequenciador, estude canto ou dança e encare os desafios rítmicos."
+          },
+          "sections": [
+            {
+              "heading": {
+                "fr": "1. Explorer les fiches morceaux, Cantador & Dançador",
+                "pt": "1. Explorar as músicas, Cantador & Dançador"
+              },
+              "text": {
+                "fr": "Déplie chaque pièce du Répertoire pour consulter ses paroles, sa fiche culturelle, travailler la prononciation et la mélodie dans Cantador ou réviser les pas dans Dançador.",
+                "pt": "Abra cada música do Repertório para ler a letra e o contexto cultural, praticar melodia e pronúncia no Cantador ou revisar a coreografia no Dançador."
+              }
+            },
+            {
+              "heading": {
+                "fr": "2. Sequenciador & Paliers de tempo progressifs",
+                "pt": "2. Sequenciador & Níveis progressivos de andamento"
+              },
+              "text": {
+                "fr": "Lance Sequenciador depuis la fiche d’un morceau pour isoler ton instrument dans l’ensemble et valider un par un tes paliers de tempo progressifs jusqu’à la cadence cible.",
+                "pt": "Inicie o Sequenciador direto da ficha da música para isolar seu instrumento no conjunto e validar etapa por etapa os níveis progressivos de andamento até a velocidade final."
+              }
+            },
+            {
+              "heading": {
+                "fr": "3. Défi Réflexe & Conducteur à trous",
+                "pt": "3. Desafio Reflexo & Condutor com lacunas"
+              },
+              "text": {
+                "fr": "Entraîne ta réactivité sur les appels et gestes du Mestre avec le Défi Réflexe, et vérifie ta maîtrise de la structure complète du morceau grâce au Conducteur à trous.",
+                "pt": "Treine sua reação às chamadas e gestos do Mestre no Desafio Reflexo e teste seu domínio da estrutura completa da música no Condutor com lacunas."
+              }
+            },
+            {
+              "heading": {
+                "fr": "4. Auto-évaluation d’aisance & demandes de révision dans le Répertoire",
+                "pt": "4. Autoavaliação de conforto & pedidos de revisão no Repertório"
+              },
+              "text": {
+                "fr": "Indique ton ressenti directement sur chaque fiche du Répertoire et coche « Révision souhaitée » en un clic pour signaler au Mestre les passages à retravailler en répétition.",
+                "pt": "Registre seu nível de conforto diretamente em cada ficha do Repertório e marque « Revisão desejada » em um clique para indicar ao Mestre os trechos a reforçar no ensaio."
+              }
+            }
+          ]
+        },
+        "managerView": {
+          "title": {
+            "fr": "Piloter la progression pédagogique et artistique",
+            "pt": "Coordenar a evolução pedagógica e artística"
+          },
+          "roleBadge": {
+            "fr": "Mestre • Direction Artistique • Formateurs",
+            "pt": "Mestre • Direção Artística • Instrutores"
+          },
+          "summary": {
+            "fr": "Structuration du Varal, calibrage des Défis, suivi collectif d’aisance et préparation des répétitions.",
+            "pt": "Organização do Varal, calibração dos Desafios, acompanhamento coletivo de conforto e preparação dos ensaios."
+          },
+          "workflowSteps": [
+            {
+              "step": 1,
+              "title": {
+                "fr": "Structuration du Répertoire & passerelles O Girador",
+                "pt": "Estruturação do Repertório & conexões O Girador"
+              },
+              "desc": {
+                "fr": "Relie chaque pièce de la saison à son arrangement Sequenciador, son pack vocal Cantador et sa chorégraphie Dançador.",
+                "pt": "Vincule cada peça da temporada ao seu arranjo no Sequenciador, pacote vocal no Cantador e coreografia no Dançador."
+              }
+            },
+            {
+              "step": 2,
+              "title": {
+                "fr": "Fiches culturelles & supports du Varal",
+                "pt": "Fichas culturais & materiais do Varal"
+              },
+              "desc": {
+                "fr": "Publie sur le Varal les livrets de Cordel, relevés rythmiques, fiches historiques et supports audio classés par visibilité.",
+                "pt": "Publique no Varal os livretos de Cordel, grades rítmicas, fichas históricas e áudios de estudo organizados por acesso."
+              }
+            },
+            {
+              "step": 3,
+              "title": {
+                "fr": "Suivi des paliers d’entraînement & points chauds",
+                "pt": "Monitoramento dos níveis de treino & pontos críticos"
+              },
+              "desc": {
+                "fr": "Observe dans le Tableau de bord Pédagogique l’aisance par pupitre, les paliers de tempo validés dans Sequenciador et les demandes de révision des élèves.",
+                "pt": "Acompanhe no Painel Pedagógico o conforto por naipe, os níveis de andamento validados no Sequenciador e os pedidos de revisão dos alunos."
+              }
+            },
+            {
+              "step": 4,
+              "title": {
+                "fr": "Préparation ciblée de la prochaine répétition",
+                "pt": "Preparação direcionada do próximo ensaio"
+              },
+              "desc": {
+                "fr": "Épingle les morceaux et transitions fragiles dans le bloc-notes de répétition afin de concentrer le travail collectif sur l’essentiel.",
+                "pt": "Fixe as músicas e viradas mais frágeis na pauta de ensaio para focar o treino coletivo no que mais precisa."
+              }
+            },
+            {
+              "step": 5,
+              "title": {
+                "fr": "Pilotage des Défis, Signaux & Inspecteur de questions",
+                "pt": "Gestão dos Desafios, Sinais & Inspetor de perguntas"
+              },
+              "desc": {
+                "fr": "Active les cartes visibles dans l’onglet Défis, inspecte ou personnalise les questions générées, gère les signaux du Mestre et la banque de leurres.",
+                "pt": "Ative os cartões visíveis na aba Desafios, inspecione ou personalize as perguntas geradas, gerencie os sinais do Mestre e o banco de distratores."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "id": "varal-manager",
+        "title": {
+          "fr": "📌 Varal Pédagogique, Chants & Supports",
+          "pt": "📌 Varal Pedagógico, Cantos & Materiais"
+        },
+        "summary": {
+          "fr": "Bibliothèque centrale des livrets de Cordel, fiches de chants, relevés rythmiques, fiches culturelles (dont Nations et Mestres) et supports audio.",
+          "pt": "Biblioteca central de livretos de Cordel, letras de cantos, grades rítmicas, fichas culturais (incluindo Nações e Mestres) e áudios de estudo."
+        },
+        "steps": [
+          {
+            "id": "varal-manager-step-1",
+            "title": {
+              "fr": "Ajoutez ou éditez les fiches de chants, livrets de Cordel et notices culturelles du Varal (avec le thème Nations et Mestres).",
+              "pt": "Adicione ou edite fichas de cantos, livretos de Cordel e notas culturais no Varal (incluindo o tema Nações e Mestres)."
+            }
+          },
+          {
+            "id": "varal-manager-step-2",
+            "title": {
+              "fr": "Masquez ou publiez une fiche en 1 clic grâce au badge 🙈 Masqué et au bouton rapide 👁️/🙈 dans le tableau des fiches culturelles.",
+              "pt": "Oculte ou publique uma ficha em 1 clique usando o selo 🙈 Oculto e o botão rápido 👁️/🙈 na tabela de fichas culturais."
+            }
+          },
+          {
+            "id": "varal-manager-step-3",
+            "title": {
+              "fr": "Associez les enregistrements témoins et reliez les morceaux aux ressources de Sequenciador et Cantador.",
+              "pt": "Vincule áudios de referência e conecte as músicas aos recursos do Sequenciador e do Cantador."
+            }
+          }
+        ]
+      },
+      {
+        "id": "mestre-pedagogy-qcm",
+        "title": {
+          "fr": "🎯 Pilotage des Défis, Questions & Signaux",
+          "pt": "🎯 Gestão dos Desafios, Perguntas & Sinais"
+        },
+        "summary": {
+          "fr": "Activation des cartes de l’espace Défis, réglages des sessions, inspecteur vivant des questions générées, catalogue des signaux du Mestre et banque de leurres.",
+          "pt": "Ativação dos cartões do espaço Desafios, ajustes das sessões, inspetor ao vivo das perguntas geradas, catálogo de sinais do Mestre e banco de distratores."
+        },
+        "steps": [
+          {
+            "id": "mestre-pedagogy-qcm-step-1",
+            "title": {
+              "fr": "Activez ou masquez les 5 familles de cartes de l’onglet Défis et réglez la difficulté, la longueur et les axes des questions.",
+              "pt": "Ative ou oculte as 5 famílias de cartões da aba Desafios e ajuste a dificuldade, a quantidade e os eixos das perguntas."
+            }
+          },
+          {
+            "id": "mestre-pedagogy-qcm-step-2",
+            "title": {
+              "fr": "Inspectez en direct les questions générées en FR ou PT-BR, personnalisez un énoncé ou ajoutez vos propres questions sur les fiches Répertoire, Chants et Culture.",
+              "pt": "Inspecione ao vivo as perguntas geradas em FR ou PT-BR, personalize enunciados ou adicione perguntas próprias nas fichas de Repertório, Cantos e Cultura."
+            }
+          },
+          {
+            "id": "mestre-pedagogy-qcm-step-3",
+            "title": {
+              "fr": "Maintenez le catalogue des signaux du Mestre et la banque de leurres utilisés dans les défis.",
+              "pt": "Mantenha o catálogo de sinais do Mestre e o banco de distratores utilizados nos desafios."
+            }
+          }
+        ]
+      },
+      {
+        "id": "mestre-pedagogy-dashboard",
+        "title": {
+          "fr": "📊 Suivi & Analyse Pédagogique de la Troupe",
+          "pt": "📊 Acompanhamento & Análise Pedagógica da Trupe"
+        },
+        "summary": {
+          "fr": "Vue consolidée de l’aisance déclarée, des paliers de tempo franchis dans Sequenciador, des scores aux défis et des demandes de révision.",
+          "pt": "Visão consolidada do conforto declarado, níveis de andamento concluídos no Sequenciador, pontuações nos desafios e pedidos de revisão."
+        },
+        "steps": [
+          {
+            "id": "mestre-pedagogy-dashboard-step-1",
+            "title": {
+              "fr": "Examinez les jauges d’aisance par morceau et par pupitre ainsi que les paliers progressifs validés.",
+              "pt": "Analise os indicadores de conforto por música e por naipe, além dos níveis progressivos validados."
+            }
+          },
+          {
+            "id": "mestre-pedagogy-dashboard-step-2",
+            "title": {
+              "fr": "Repérez les demandes de révision cochées par les musiciens et les notions les plus souvent manquées en quiz.",
+              "pt": "Identifique os pedidos de revisão marcados pelos integrantes e os pontos com mais erros nos quizzes."
+            }
+          },
+          {
+            "id": "mestre-pedagogy-dashboard-step-3",
+            "title": {
+              "fr": "Épinglez les priorités identifiées dans votre programme de répétition pour cibler le prochain atelier.",
+              "pt": "Fixe as prioridades encontradas na pauta de ensaio para direcionar a próxima oficina."
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "pole-mestre",
+    "title": {
+      "fr": "Mestria & Direction Artistique",
+      "pt": "Mestria & Direção Artística"
+    },
+    "articles": [
+      {
+        "id": "mestre",
+        "title": {
+          "fr": "🎭 Pôle Mestria & Direction Artistique",
+          "pt": "🎭 Polo Mestria & Direção Artística"
+        },
+        "summary": {
+          "fr": "Pilotage artistique de la troupe : Classeur du Répertoire relié à Sequenciador, Cantador et Dançador, orientation des pupitres, plans de scène et directives.",
+          "pt": "Direção artística do grupo: Fichário do Repertório conectado a Sequenciador, Cantador e Dançador, equilíbrio de naipes, mapas de palco e comunicados."
+        },
+        "steps": [
+          {
+            "id": "mestre-step-1",
+            "title": {
+              "fr": "Structurez les pièces de la saison et leurs passerelles vers Sequenciador, Cantador et Dançador.",
+              "pt": "Estruture as peças da temporada e suas conexões com Sequenciador, Cantador e Dançador."
+            }
+          },
+          {
+            "id": "mestre-step-2",
+            "title": {
+              "fr": "Équilibrez les pupitres et validez les souhaits d’évolution instrumentale des membres.",
+              "pt": "Equilibre os naipes e valide os pedidos de evolução instrumental dos integrantes."
+            }
+          },
+          {
+            "id": "mestre-step-3",
+            "title": {
+              "fr": "Concevez les plans de scène et diffusez les consignes artistiques prioritaires.",
+              "pt": "Monte os mapas de palco e publique as orientações artísticas prioritárias."
+            }
+          }
+        ]
+      },
+      {
+        "id": "mestre-repertoire",
+        "title": {
+          "fr": "📜 Classeur du Répertoire Unifié",
+          "pt": "📜 Fichário Unificado do Repertório"
+        },
+        "summary": {
+          "fr": "Référentiel central des morceaux et rythmes reliant Sequenciador, les entraînements progressifs, les packs vocaux Cantador, les chorégraphies Dançador et les arbitrages de signaux du Mestre.",
+          "pt": "Referência central das músicas e ritmos integrando Sequenciador, treinos progressivos de andamento, pacotes vocais do Cantador, coreografias do Dançador e ajustes de sinais do Mestre."
+        },
+        "steps": [
+          {
+            "id": "mestre-repertoire-step-1",
+            "title": {
+              "fr": "Ajoutez ou mettez à jour les pièces de la saison active et des archives avec leur niveau de maturité.",
+              "pt": "Cadastre ou atualize as peças da temporada ativa e do acervo com seu nível de maturidade."
+            }
+          },
+          {
+            "id": "mestre-repertoire-step-2",
+            "title": {
+              "fr": "Reliez chaque morceau à son arrangement Sequenciador (et ses paliers de tempo progressifs), son chant Cantador, sa chorégraphie Dançador et vos ajustements de signaux.",
+              "pt": "Vincule cada música ao arranjo no Sequenciador (com seus níveis progressivos de andamento), canto no Cantador, coreografia no Dançador e ajustes de sinais de regência."
+            }
+          },
+          {
+            "id": "mestre-repertoire-step-3",
+            "title": {
+              "fr": "Rattachez les fiches culturelles du Varal et injectez les morceaux dans le programme des répétitions et prestations.",
+              "pt": "Conecte as fichas culturais do Varal e inclua as peças no programa de ensaios e apresentações."
+            }
+          }
+        ]
+      },
+      {
+        "id": "mestre-orientation",
+        "title": {
+          "fr": "🎯 Orientation & Casting des Pupitres",
+          "pt": "🎯 Orientação & Escalada dos Naipes"
+        },
+        "summary": {
+          "fr": "Suivi de l’équilibre de l’ensemble instrumental et de la danse, arbitrage des vœux d’évolution et affectation des instruments principal et secondaire.",
+          "pt": "Controle do equilíbrio do conjunto instrumental e da dança, análise dos pedidos de evolução e definição de instrumento principal e secundário."
+        },
+        "steps": [
+          {
+            "id": "mestre-orientation-step-1",
+            "title": {
+              "fr": "Contrôlez les jauges d’effectifs et les quotas par pupitre.",
+              "pt": "Verifique os indicadores de efetivo e as cotas por naipe."
+            }
+          },
+          {
+            "id": "mestre-orientation-step-2",
+            "title": {
+              "fr": "Examinez la table des souhaits d’orientation et d’instruments secondaires des adhérents.",
+              "pt": "Analise a tabela de desejos de orientação e segundo instrumento dos integrantes."
+            }
+          },
+          {
+            "id": "mestre-orientation-step-3",
+            "title": {
+              "fr": "Validez les affectations officielles de pupitres pour la saison.",
+              "pt": "Confirme as alocações oficiais de naipes para a temporada."
+            }
+          }
+        ]
+      },
+      {
+        "id": "mestre-stage-layout",
+        "title": {
+          "fr": "📐 Plans de Scène & Disposition Défilé",
+          "pt": "📐 Mapas de Palco & Formação de Desfile"
+        },
+        "summary": {
+          "fr": "Conception visuelle de l’implantation scénique et de l’ordre de passage à partir des musiciens et danseurs confirmés.",
+          "pt": "Criação visual do posicionamento de palco e da formação de desfile a partir dos músicos e dançarinos confirmados."
+        },
+        "steps": [
+          {
+            "id": "mestre-stage-layout-step-1",
+            "title": {
+              "fr": "Ouvrez la grille scénique d’une prestation pour dimensionner les rangs instrumentaux et l’avant-scène danse.",
+              "pt": "Abra a grade cênica de uma apresentação para ajustar as fileiras instrumentais e a frente de dança."
+            }
+          },
+          {
+            "id": "mestre-stage-layout-step-2",
+            "title": {
+              "fr": "Placez les membres confirmés depuis la liste latérale en équilibrant les voix et les pupitres.",
+              "pt": "Posicione os integrantes confirmados a partir da lista lateral equilibrando vozes e naipes."
+            }
+          },
+          {
+            "id": "mestre-stage-layout-step-3",
+            "title": {
+              "fr": "Ajustez l’alignement ou le quinconce sur la grille puis exportez le plan final.",
+              "pt": "Ajuste o alinhamento na grade cênica e exporte o mapa final da apresentação."
+            }
+          }
+        ]
+      },
+      {
+        "id": "mestre-mot-mestre",
+        "title": {
+          "fr": "📣 Annonces & Directives du Mestre",
+          "pt": "📣 Comunicados & Diretrizes do Mestre"
+        },
+        "summary": {
+          "fr": "Canal éditorial direct de la direction artistique vers la troupe pour partager la vision musicale et les priorités de travail.",
+          "pt": "Canal direto da direção artística para compartilhar a visão musical e os focos de estudo com todo o grupo."
+        },
+        "steps": [
+          {
+            "id": "mestre-mot-mestre-step-1",
+            "title": {
+              "fr": "Rédigez un message d’orientation artistique ou un rappel d’écoute collective.",
+              "pt": "Escreva uma mensagem de orientação artística ou lembrete de escuta coletiva."
+            }
+          },
+          {
+            "id": "mestre-mot-mestre-step-2",
+            "title": {
+              "fr": "Mettez en avant les morceaux à consolider dans Sequenciador et Cantador avant la prochaine échéance.",
+              "pt": "Destaque as peças prioritárias para praticar no Sequenciador e no Cantador antes do próximo compromisso."
+            }
+          },
+          {
+            "id": "mestre-mot-mestre-step-3",
+            "title": {
+              "fr": "Archivez ou actualisez les consignes précédentes au fil de la saison.",
+              "pt": "Arquive ou atualize as orientações anteriores ao longo da temporada."
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "pole-gouvernance",
+    "title": {
+      "fr": "Gouvernance & Conseil d’Administration",
+      "pt": "Governança & Conselho Diretor"
+    },
+    "articles": [
+      {
+        "id": "gouvernance",
+        "title": {
+          "fr": "🏛️ Pôle Gouvernance & Conseil d’Administration",
+          "pt": "🏛️ Polo Governança & Conselho Diretor"
+        },
+        "summary": {
+          "fr": "Espace délibératif et stratégique réservé aux élus du Conseil d’Administration et du Bureau.",
+          "pt": "Espaço deliberativo e estratégico dedicado aos membros eleitos do Conselho e da Diretoria."
+        },
+        "steps": [
+          {
+            "id": "gouvernance-step-1",
+            "title": {
+              "fr": "Convoquez les séances de CA et d’AG, structurez l’ordre du jour et publiez les procès-verbaux.",
+              "pt": "Convoque reuniões do Conselho e AG, estruture a pauta e publique as atas oficiais."
+            }
+          },
+          {
+            "id": "gouvernance-step-2",
+            "title": {
+              "fr": "Consolidez les bilans annuels moraux, artistiques et territoriaux pour l’Assemblée Générale.",
+              "pt": "Consolide os balanços anuais institucionais, artísticos e territoriais para a Assembleia Geral."
+            }
+          },
+          {
+            "id": "gouvernance-step-3",
+            "title": {
+              "fr": "Supervisez le registre statutaire, la santé financière globale et les engagements de concerts.",
+              "pt": "Supervisione o registro estatutário, a saúde financeira global e os compromissos de apresentações."
+            }
+          }
+        ]
+      },
+      {
+        "id": "ca-reunions",
+        "title": {
+          "fr": "📝 Réunions, Ordres du Jour & Procès-Verbaux",
+          "pt": "📝 Reuniões, Pautas & Atas Oficiais"
+        },
+        "summary": {
+          "fr": "Planification des séances du CA et de l’AG, saisie des délibérations, collèges de validation et archivage officiel.",
+          "pt": "Planejamento das reuniões do Conselho e da AG, registro de deliberações, validação colegiada e arquivamento."
+        },
+        "steps": [
+          {
+            "id": "ca-reunions-step-1",
+            "title": {
+              "fr": "Créez une nouvelle séance (Conseil d’Administration, Bureau, AG Ordinaire ou Extraordinaire).",
+              "pt": "Crie uma nova sessão (Conselho, Diretoria, Assembleia Ordinária ou Extraordinária)."
+            }
+          },
+          {
+            "id": "ca-reunions-step-2",
+            "title": {
+              "fr": "Renseignez l’ordre du jour, les présents et les décisions soumises au vote.",
+              "pt": "Registre os pontos de pauta, a lista de presença e as decisões votadas."
+            }
+          },
+          {
+            "id": "ca-reunions-step-3",
+            "title": {
+              "fr": "Soumettez le compte-rendu à validation puis archivez le procès-verbal officiel.",
+              "pt": "Envie o relato para validação e arquive a ata oficial consolidada."
+            }
+          }
+        ]
+      },
+      {
+        "id": "ca-reports",
+        "title": {
+          "fr": "📊 Bilans Consolidés & Rapports d’Assemblée Générale",
+          "pt": "📊 Balanços Consolidados & Relatórios da Assembleia Geral"
+        },
+        "summary": {
+          "fr": "Synthèse annuelle des indicateurs associatifs, artistiques, bénévoles (valorisation Cerfa) et financiers prête à projeter ou exporter pour l’AG.",
+          "pt": "Síntese anual dos indicadores associativos, artísticos, horas de voluntariado e finanças pronta para projetar ou exportar na AG."
+        },
+        "steps": [
+          {
+            "id": "ca-reports-step-1",
+            "title": {
+              "fr": "Sélectionnez la saison associative de référence ou la période d’analyse souhaitée.",
+              "pt": "Selecione a temporada associativa de referência ou o período personalizado de análise."
+            }
+          },
+          {
+            "id": "ca-reports-step-2",
+            "title": {
+              "fr": "Examinez les blocs consolidés (adhérents, ancrage territorial, sorties, ateliers, bénévolat, Mostrador et finances dédoublonnées entre Trésorerie et événements liés, hors annulés et options).",
+              "pt": "Analise os blocos consolidados (membros, alcance territorial, apresentações, oficinas, voluntariado, Mostrador e finanças sem contagem dupla entre Tesouraria e eventos vinculados, excluindo cancelados e opções)."
+            }
+          },
+          {
+            "id": "ca-reports-step-3",
+            "title": {
+              "fr": "Lancez la présentation plein écran pour l’AG ou exportez le rapport complet en tableur et PDF.",
+              "pt": "Inicie a apresentação em tela cheia para a AG ou exporte o relatório completo em planilha e PDF."
+            }
+          }
+        ]
+      },
+      {
+        "id": "ca-documents",
+        "title": {
+          "fr": "📂 Registre Statutaire, Statuts & Actes Officiels",
+          "pt": "📂 Registro Estatutário, Estatuto & Documentos Oficiais"
+        },
+        "summary": {
+          "fr": "Conservation sécurisée des statuts déposés, du règlement intérieur, des récépissés préfectoraux et des attestations d’assurance.",
+          "pt": "Guarda segura do estatuto social, regimento interno, certidões públicas e apólices de seguro da associação."
+        },
+        "steps": [
+          {
+            "id": "ca-documents-step-1",
+            "title": {
+              "fr": "Vérifiez la version en vigueur des statuts et du règlement intérieur de l’association.",
+              "pt": "Confira a versão vigente do estatuto social e do regimento interno da associação."
+            }
+          },
+          {
+            "id": "ca-documents-step-2",
+            "title": {
+              "fr": "Contrôlez la validité annuelle de l’assurance Responsabilité Civile et des autorisations.",
+              "pt": "Verifique a validade anual do seguro de responsabilidade civil e das licenças."
+            }
+          },
+          {
+            "id": "ca-documents-step-3",
+            "title": {
+              "fr": "Archivez les récépissés officiels et actes adoptés en Assemblée Générale.",
+              "pt": "Arquive certidões oficiais e documentos aprovados em Assembleia Geral."
+            }
+          }
+        ]
+      },
+      {
+        "id": "ca-finances",
+        "title": {
+          "fr": "🪙 Synthèse Financière & Santé Budgétaire",
+          "pt": "🪙 Síntese Financeira & Saúde Orçamentária"
+        },
+        "summary": {
+          "fr": "Lecture stratégique des soldes bancaires, de la répartition des charges et produits et de l’équilibre d’exploitation de la saison.",
+          "pt": "Visão estratégica dos saldos bancários, distribuição de receitas e despesas e equilíbrio financeiro da temporada."
+        },
+        "steps": [
+          {
+            "id": "ca-finances-step-1",
+            "title": {
+              "fr": "Consultez la position consolidée des comptes bancaires et de la trésorerie disponible.",
+              "pt": "Consulte a posição consolidada das contas bancárias e do caixa disponível."
+            }
+          },
+          {
+            "id": "ca-finances-step-2",
+            "title": {
+              "fr": "Analysez les grands postes de recettes et de dépenses de l’exercice en cours.",
+              "pt": "Analise as principais categorias de receitas e despesas do exercício atual."
+            }
+          },
+          {
+            "id": "ca-finances-step-3",
+            "title": {
+              "fr": "Veillez au respect des orientations budgétaires votées par le Conseil.",
+              "pt": "Acompanhe o cumprimento das diretrizes orçamentárias aprovadas pelo Conselho."
+            }
+          }
+        ]
+      },
+      {
+        "id": "ca-prestations",
+        "title": {
+          "fr": "🎷 Dates & Engagements Stratégiques de la Troupe",
+          "pt": "🎷 Datas & Compromissos Estratégicos da Trupe"
+        },
+        "summary": {
+          "fr": "Supervision du carnet d’engagements extérieurs, des devis émis et des contrats signés au nom de l’association.",
+          "pt": "Supervisão da agenda de apresentações externas, propostas enviadas e contratos assinados pela associação."
+        },
+        "steps": [
+          {
+            "id": "ca-prestations-step-1",
+            "title": {
+              "fr": "Passez en revue le calendrier des concerts confirmés et des options en négociation.",
+              "pt": "Acompanhe o calendário de shows confirmados e opções em negociação."
+            }
+          },
+          {
+            "id": "ca-prestations-step-2",
+            "title": {
+              "fr": "Consultez les conditions financières et logistiques engagées auprès des organisateurs.",
+              "pt": "Verifique as condições financeiras e logísticas acordadas com os contratantes."
+            }
+          },
+          {
+            "id": "ca-prestations-step-3",
+            "title": {
+              "fr": "Veillez à l’adéquation entre les engagements pris et la mobilisation de la troupe.",
+              "pt": "Garanta o equilíbrio entre os compromissos assumidos e a disponibilidade da trupe."
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "pole-secretariat",
+    "title": {
+      "fr": "Secrétariat & Annuaire",
+      "pt": "Secretaria & Cadastro"
+    },
+    "articles": [
+      {
+        "id": "secretariat",
+        "title": {
+          "fr": "🏛️ Pôle Secrétariat & Administration",
+          "pt": "🏛️ Polo Secretaria & Administração"
+        },
+        "summary": {
+          "fr": "Gestion de l’annuaire des adhérents, du registre des dates, des documents officiels et des chartes, consentements santé et liens partagés.",
+          "pt": "Gestão do cadastro de integrantes, registro de datas, documentos oficiais e termos de compromisso, saúde e links compartilhados."
+        },
+        "steps": [
+          {
+            "id": "secretariat-step-1",
+            "title": {
+              "fr": "Annuaire adhérents & exports administratifs : Dans « Annuaire & Exports », valide les fiches des membres, vérifie les pupitres et badges attribués, et exporte les listes CSV/Excel pour les assurances ou mairies.",
+              "pt": "Cadastro de membros & exportações administrativas : Em « Cadastro & Exportações », valide fichas de integrantes, confira naipes e insígnias atribuídas e exporte planilhas CSV/Excel para seguros ou órgãos públicos."
+            }
+          },
+          {
+            "id": "secretariat-step-2",
+            "title": {
+              "fr": "Registre des dates & convocations : Dans « Registre des dates », planifie les répétitions, ateliers, concerts et réunions, puis suis l’état des présences et relances.",
+              "pt": "Registro de datas & convocações : Em « Registro de datas », agende ensaios, oficinas, apresentações e reuniões, acompanhando confirmações de presença e lembretes."
+            }
+          },
+          {
+            "id": "secretariat-step-3",
+            "title": {
+              "fr": "Documents officiels & procès-verbaux : Dans « Documents officiels », classe les actes permanents (statuts, assurances, récépissés) et les procès-verbaux validés avec filtrage par badge.",
+              "pt": "Documentos oficiais & atas : Em « Documentos oficiais », arquive documentos permanentes (estatuto, seguros, certidões) e atas aprovadas com controle de acesso por insígnia."
+            }
+          },
+          {
+            "id": "secretariat-step-4",
+            "title": {
+              "fr": "Chartes, Santé & Liens Cloud partagés : Dans « Chartes, Santé & Liens », mets à jour les modèles de droit à l’image et d’aptitude médicale, et configure les espaces externes de dépôt photo.",
+              "pt": "Termos, Saúde & Links Cloud compartilhados : Em « Termos, Saúde & Links », atualize modelos de direito de imagem e aptidão médica, e configure os links externos de envio de fotos."
+            }
+          }
+        ],
+        "memberView": {
+          "title": {
+            "fr": "Consulter ses documents administratifs et ses consentements",
+            "pt": "Consultar documentos administrativos e autorizações"
+          },
+          "summary": {
+            "fr": "Accède aux statuts et chartes du groupe, télécharge tes attestations et gère tes préférences de confidentialité.",
+            "pt": "Acesse estatuto e termos da trupe, baixe declarações de filiação e configure suas preferências de privacidade."
+          },
+          "sections": [
+            {
+              "heading": {
+                "fr": "1. Statuts, règlement & chartes associatives",
+                "pt": "1. Estatuto, regimento & termos da associação"
+              },
+              "text": {
+                "fr": "Consulte à tout moment les statuts à jour, le règlement intérieur et les chartes de vie associative mis à disposition par le secrétariat.",
+                "pt": "Consulte a qualquer momento o estatuto atualizado, o regimento interno e os termos de convivência disponibilizados pela secretaria."
+              }
+            },
+            {
+              "heading": {
+                "fr": "2. Attestations d’adhésion & justificatifs",
+                "pt": "2. Declarações de filiação & comprovantes"
+              },
+              "text": {
+                "fr": "Récupère ton attestation annuelle d’adhésion pour ton employeur, ton comité d’entreprise ou tes aides aux pratiques culturelles.",
+                "pt": "Baixe sua declaração anual de vínculo associativo para comprovação institucional ou benefícios culturais."
+              }
+            },
+            {
+              "heading": {
+                "fr": "3. Confidentialité, droit à l’image & aptitude santé",
+                "pt": "3. Privacidade, direito de imagem & aptidão física"
+              },
+              "text": {
+                "fr": "Contrôle la visibilité de tes coordonnées dans le trombinoscope et mets à jour tes consentements RGPD, droit à l’image et questionnaire de santé.",
+                "pt": "Controle a visibilidade dos seus contatos na lista do grupo e atualize suas autorizações de direito de imagem e declaração de saúde."
+              }
+            }
+          ]
+        },
+        "managerView": {
+          "title": {
+            "fr": "Piloter l’annuaire, le registre des dates et les chartes",
+            "pt": "Gerenciar cadastro, agenda geral e termos oficiais"
+          },
+          "roleBadge": {
+            "fr": "Secrétariat • Bureau • Conseil d’Administration",
+            "pt": "Secretaria • Diretoria • Conselho"
+          },
+          "summary": {
+            "fr": "Organisation opérationnelle autour des 4 onglets du Secrétariat : Annuaire, Registre des dates, Documents officiels et Chartes/Liens.",
+            "pt": "Rotina operacional estruturada nas 4 abas da Secretaria: Cadastro, Registro de datas, Documentos oficiais e Termos/Links."
+          },
+          "workflowSteps": [
+            {
+              "step": 1,
+              "title": {
+                "fr": "Annuaire adhérents & exports administratifs",
+                "pt": "Cadastro de membros & exportações administrativas"
+              },
+              "desc": {
+                "fr": "Dans « Annuaire & Exports », valide les fiches des membres, vérifie les pupitres et badges attribués, et exporte les listes CSV/Excel pour les assurances ou mairies.",
+                "pt": "Em « Cadastro & Exportações », valide fichas de integrantes, confira naipes e insígnias atribuídas e exporte planilhas CSV/Excel para seguros ou órgãos públicos."
+              }
+            },
+            {
+              "step": 2,
+              "title": {
+                "fr": "Registre des dates & convocations",
+                "pt": "Registro de datas & convocações"
+              },
+              "desc": {
+                "fr": "Dans « Registre des dates », planifie les répétitions, ateliers, concerts et réunions, puis suis l’état des présences et relances.",
+                "pt": "Em « Registro de datas », agende ensaios, oficinas, apresentações e reuniões, acompanhando confirmações de presença e lembretes."
+              }
+            },
+            {
+              "step": 3,
+              "title": {
+                "fr": "Documents officiels & procès-verbaux",
+                "pt": "Documentos oficiais & atas"
+              },
+              "desc": {
+                "fr": "Dans « Documents officiels », classe les actes permanents (statuts, assurances, récépissés) et les procès-verbaux validés avec filtrage par badge.",
+                "pt": "Em « Documentos oficiais », arquive documentos permanentes (estatuto, seguros, certidões) e atas aprovadas com controle de acesso por insígnia."
+              }
+            },
+            {
+              "step": 4,
+              "title": {
+                "fr": "Chartes, Santé & Liens Cloud partagés",
+                "pt": "Termos, Saúde & Links Cloud compartilhados"
+              },
+              "desc": {
+                "fr": "Dans « Chartes, Santé & Liens », mets à jour les modèles de droit à l’image et d’aptitude médicale, et configure les espaces externes de dépôt photo.",
+                "pt": "Em « Termos, Saúde & Links », atualize modelos de direito de imagem e aptidão médica, e configure os links externos de envio de fotos."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "id": "export-annu",
+        "title": {
+          "fr": "📄 Annuaire Adhérents, Validation 1 Clic & Exports",
+          "pt": "📄 Cadastro de Integrantes, Aprovação 1 Clique & Exportações"
+        },
+        "summary": {
+          "fr": "Registre central des membres actifs, en attente et archivés avec validation d’inscription en 1 clic, filtres multicritères, édition rapide et exports.",
+          "pt": "Registro central de membros ativos, pendentes e arquivados com aprovação em 1 clique, filtros combinados, edição rápida e exportação em planilha."
+        },
+        "steps": [
+          {
+            "id": "export-annu-step-1",
+            "title": {
+              "fr": "Validez en 1 clic les nouvelles inscriptions en attente et filtrez les membres par statut, pupitre, niveau ou badge.",
+              "pt": "Aprove em 1 clique novas inscrições pendentes e filtre integrantes por status, naipe, nível ou insígnia."
+            }
+          },
+          {
+            "id": "export-annu-step-2",
+            "title": {
+              "fr": "Ouvrez une fiche pour compléter ses coordonnées, son pupitre ou ses justificatifs.",
+              "pt": "Abra uma ficha para atualizar contatos, naipe atribuído ou comprovantes."
+            }
+          },
+          {
+            "id": "export-annu-step-3",
+            "title": {
+              "fr": "Exportez la sélection en CSV ou Excel pour vos démarches d’assurance et de préfecture.",
+              "pt": "Exporte a seleção em CSV ou Excel para seguros e formalidades administrativas."
+            }
+          }
+        ]
+      },
+      {
+        "id": "studio-events",
+        "title": {
+          "fr": "📅 Registre des Dates & Convocations",
+          "pt": "📅 Registro de Datas & Convocações"
+        },
+        "summary": {
+          "fr": "Vue tabulaire et chronologique de toutes les dates de la saison pour piloter les convocations, sondages d’ateliers et feuilles de route.",
+          "pt": "Visão cronológica de todos os eventos da temporada para coordenar convocações, enquetes de oficinas e roteiros."
+        },
+        "steps": [
+          {
+            "id": "studio-events-step-1",
+            "title": {
+              "fr": "Programmez une répétition, une prestation, un sondage d’atelier ou une réunion.",
+              "pt": "Agende um ensaio, apresentação, enquete de oficina ou reunião."
+            }
+          },
+          {
+            "id": "studio-events-step-2",
+            "title": {
+              "fr": "Contrôlez d’un coup d’œil le taux de réponse et l’équilibre des pupitres inscrits.",
+              "pt": "Acompanhe rapidamente a taxa de confirmação e o equilíbrio dos naipes inscritos."
+            }
+          },
+          {
+            "id": "studio-events-step-3",
+            "title": {
+              "fr": "Ouvrez une date pour relancer les retardataires ou ajuster sa feuille de route.",
+              "pt": "Abra qualquer data para enviar lembretes ou ajustar o roteiro completo."
+            }
+          }
+        ]
+      },
+      {
+        "id": "varal-secretariat",
+        "title": {
+          "fr": "🗂️ Documents Officiels & Procès-Verbaux",
+          "pt": "🗂️ Documentos Oficiais & Atas"
+        },
+        "summary": {
+          "fr": "Classement structuré des actes administratifs permanents de l’association et des comptes-rendus officiels de réunions.",
+          "pt": "Arquivamento estruturado dos documentos institucionais permanentes da associação e das atas oficiais de reuniões."
+        },
+        "steps": [
+          {
+            "id": "varal-secretariat-step-1",
+            "title": {
+              "fr": "Consultez et mettez à jour la table des actes permanents (statuts, assurances, récépissés).",
+              "pt": "Consulte e atualize a tabela de documentos permanentes (estatuto, apólices, certidões)."
+            }
+          },
+          {
+            "id": "varal-secretariat-step-2",
+            "title": {
+              "fr": "Archivez et partagez les procès-verbaux de réunions et d’Assemblées Générales selon les badges.",
+              "pt": "Arquive e compartilhe atas de reuniões e Assembleias Gerais conforme as insígnias de acesso."
+            }
+          }
+        ]
+      },
+      {
+        "id": "secretariat-documents",
+        "title": {
+          "fr": "📁 Chartes, Santé & Liens Cloud Partagés",
+          "pt": "📁 Termos, Saúde & Links Cloud Compartilhados"
+        },
+        "summary": {
+          "fr": "Paramétrage des documents d’adhésion obligatoires (droit à l’image, aptitude médicale) et des espaces Cloud externes de collecte photo.",
+          "pt": "Configuração dos documentos de inscrição (direito de imagem, aptidão médica) e dos espaços externos de envio de fotos."
+        },
+        "steps": [
+          {
+            "id": "secretariat-documents-step-1",
+            "title": {
+              "fr": "Basculez entre l’onglet des Chartes & Santé et celui des Liens de stockage partagés.",
+              "pt": "Alterne entre a aba de Termos & Saúde e a aba de Links de armazenamento compartilhado."
+            }
+          },
+          {
+            "id": "secretariat-documents-step-2",
+            "title": {
+              "fr": "Téléversez vos formulaires officiels RGPD/santé ou renseignez vos liens Dropbox, Framaspace ou Drive.",
+              "pt": "Envie os modelos oficiais de imagem/saúde ou informe seus links Dropbox, Framaspace ou Drive."
+            }
+          },
+          {
+            "id": "secretariat-documents-step-3",
+            "title": {
+              "fr": "Enregistrez vos modifications pour mettre immédiatement à jour l’inscription et les QR codes d’événements.",
+              "pt": "Salve as alterações para atualizar imediatamente o formulário de adesão e os QR codes dos eventos."
+            }
+          }
+        ]
+      },
+      {
+        "id": "diffusion",
+        "title": {
+          "fr": "🎷 Pôle Diffusion & Relations Organisateurs",
+          "pt": "🎷 Polo Difusão & Contratação de Shows"
+        },
+        "summary": {
+          "fr": "Pilotage complet de la prospection culturelle : suivi multi-saisons des spectacles, saisie rétroactive des dates passées (date réelle ou hors Trésorerie + rattachement Agenda silencieux), signatures contrôlées avec envoi direct des PDF signés, mémoire tarifaire, carnet enrichi (CSV, Annuaires publics & Archives mail .mbox) et vagues Brevo.",
+          "pt": "Gestão completa da prospecção cultural: acompanhamento multitemporada de apresentações, registro retroativo de datas passadas (data real ou fora da Tesouraria + vínculo silencioso na Programação), assinaturas controladas com envio direto dos PDFs assinados, memória de cachês, caderno enriquecido (CSV, Diretórios públicos e Arquivos de e-mail .mbox) e ondas Brevo."
+        },
+        "steps": [
+          {
+            "id": "diffusion-step-1",
+            "title": {
+              "fr": "Suivez chaque demande de prestation sur la saison en cours ou passée, choisissez la date réelle de règlement (ou le mode Hors trésorerie / solde initial) et rattachez les dates passées silencieusement aux archives de l’Agenda pour vos bilans d’AG.",
+              "pt": "Acompanhe cada proposta na temporada atual ou em temporadas passadas, escolha a data real de pagamento (ou o modo Fora da tesouraria / saldo inicial) e vincule datas passadas silenciosamente aos arquivos da Programação para os relatórios da assembleia."
+            }
+          },
+          {
+            "id": "diffusion-step-2",
+            "title": {
+              "fr": "Alimentez le carnet de prospection par saisie manuelle, import/export CSV non destructif, Annuaires publics Open Data ou via « Archives mail (.mbox) » (import local multi-fichiers sans envoi sur serveur, guide d’export messagerie intégré et passerelle condensé .json pour analyse externe).",
+              "pt": "Alimente o caderno de prospecção manualmente, por importação/exportação CSV não destrutiva, pelos Diretórios públicos de Dados Abertos ou por « Arquivos de e-mail (.mbox) » (análise local de vários arquivos sem envio para servidor, guia integrado de exportação de e-mail e resumo .json para análise externa)."
+            }
+          },
+          {
+            "id": "diffusion-step-3",
+            "title": {
+              "fr": "Qualifiez vos structures grâce aux voyants à 4 états, aux filtres d’antériorité (Nouveaux prospects, Déjà échangé, Déjà joué), au Mois cible récurrent (01–12), au filtre « À vérifier ⚠️ » (changements de responsables en mairie, bouton ✓) et au blocage Ne pas relancer.",
+              "pt": "Qualifique cada instituição com indicadores de 4 estados, filtros de anterioridade (Novos prospects, Já trocado, Já tocou), Mês-alvo recorrente (01–12), filtro « A verificar ⚠️ » (trocas de responsáveis em prefeituras, botão ✓) e bloqueio Não retornar."
+            }
+          },
+          {
+            "id": "diffusion-step-4",
+            "title": {
+              "fr": "Cochez vos contacts, cliquez sur « Préparer l’envoi » pour découper vos tranches (Mar–Jeu ou Lun–Ven) avec alerte de Mois cible et cumul quotidien ; les attributs Brevo HISTORIQUE_RELATION et ANNEES_HISTORIQUE adaptent vos présentations selon la relation existante.",
+              "pt": "Marque seus contatos, clique em « Preparar envio » para dividir os lotes (Ter–Qui ou Seg–Sex) com alerta de Mês-alvo e volume diário; os atributos Brevo HISTORIQUE_RELATION e ANNEES_HISTORIQUE adaptam as mensagens conforme o relacionamento prévio."
+            }
+          },
+          {
+            "id": "diffusion-step-5",
+            "title": {
+              "fr": "Préparez vos devis, contrats et factures grâce au bandeau Mémoire tarifaire, demandez la signature de la Présidence ou de la Trésorerie, puis téléchargez ou envoyez directement les PDF signés depuis la fiche du dossier (suivi isolé par pièce).",
+              "pt": "Prepare orçamentos, contratos e faturas com o aviso Memória de cachês, solicite a assinatura da Presidência ou Tesouraria e baixe ou envie diretamente os PDFs assinados pela ficha da proposta (acompanhamento isolado por documento)."
+            }
+          }
+        ]
+      },
+      {
+        "id": "gigs-pipeline",
+        "title": {
+          "fr": "📊 Suivi des prestations (Kanban, Devis) & Carnet de prospection",
+          "pt": "📊 Acompanhamento de apresentações (Kanban, Orçamentos) & Caderno de prospecção"
+        },
+        "summary": {
+          "fr": "Espace unifié regroupant le tableau Kanban filtré par saison, le rattrapage de dates passées, le suivi des signatures contrôlées (devis/contrats/factures) et le carnet de prospection des diffuseurs.",
+          "pt": "Espaço unificado reunindo o quadro Kanban filtrado por temporada, o registro retroativo de datas passadas, o acompanhamento de assinaturas controladas (orçamentos/contratos/faturas) e o caderno de prospecção de contratantes."
+        },
+        "steps": [
+          {
+            "id": "gigs-pipeline-step-1",
+            "title": {
+              "fr": "Basculez librement entre le Suivi des prestations et le Carnet de contacts.",
+              "pt": "Alterne livremente entre o Acompanhamento de apresentações e o Caderno de contatos."
+            }
+          },
+          {
+            "id": "gigs-pipeline-step-2",
+            "title": {
+              "fr": "Filtrez par saison (« Saison en cours & à venir » par défaut, saison courante seule, saisons précédentes ou historique complet) pour garder les chiffres clés lisibles.",
+              "pt": "Filtre por temporada (« Temporada atual e próximas » por padrão, temporada atual, temporadas anteriores ou histórico completo) para manter os indicadores claros."
+            }
+          },
+          {
+            "id": "gigs-pipeline-step-3",
+            "title": {
+              "fr": "Créez un dossier récent ou passé : la Mémoire tarifaire affiche le dernier tarif connu. Pour une prestation déjà jouée, renseignez les numéros externes, la date réelle de règlement (ou « Hors trésorerie / solde initial »), l’ajout au Carnet et le rattachement silencieux à l’Agenda.",
+              "pt": "Crie uma proposta atual ou passada: a Memória de cachês exibe o último valor conhecido. Para apresentações já realizadas, informe referências externas, data real de pagamento (ou « Fora da tesouraria / saldo inicial »), adição ao Caderno e vínculo silencioso na Programação."
+            }
+          },
+          {
+            "id": "gigs-pipeline-step-4",
+            "title": {
+              "fr": "Faites progresser vos dossiers sur le Kanban et gérez devis, contrats et factures : demandez la signature de la Présidence ou de la Trésorerie, puis téléchargez ou envoyez directement les PDF signés depuis la fiche du dossier (suivi isolé par pièce).",
+              "pt": "Avance cada proposta no quadro Kanban e gerencie orçamentos, contratos e faturas: solicite a assinatura da Presidência ou Tesouraria e baixe ou envie diretamente os PDFs assinados pela ficha da proposta (acompanhamento isolado por documento)."
+            }
+          }
+        ]
+      },
+      {
+        "id": "diffusion-contacts",
+        "title": {
+          "fr": "📇 Carnet de prospection, Archives mail (.mbox), Vagues Brevo & Relances",
+          "pt": "📇 Caderno de prospecção, Arquivos (.mbox), Ondas Brevo & Retornos"
+        },
+        "summary": {
+          "fr": "Répertoire qualifié des programmateurs, festivals, mairies et partenaires culturels avec historique relationnel, import local d’archives mail (.mbox), filtres de vérification, planification par tranches et suivi Brevo.",
+          "pt": "Cadastro qualificado de curadores, festivais, prefeituras e parceiros culturais com histórico de relacionamento, importação local de arquivos de e-mail (.mbox), filtros de revisão, agendamento em lotes e acompanhamento Brevo."
+        },
+        "steps": [
+          {
+            "id": "diffusion-contacts-step-1",
+            "title": {
+              "fr": "Import / Export : alimentez le carnet via CSV non destructif, Annuaires publics Open Data ou « Archives mail (.mbox) » (import local multi-fichiers depuis Gmail Takeout, Thunderbird IMAP OVH ou Apple Mail, guide intégré et passerelle condensé .json).",
+              "pt": "Importar / Exportar: alimente o caderno por CSV não destrutivo, Diretórios públicos ou « Arquivos de e-mail (.mbox) » (importação local de vários arquivos via Gmail Takeout, Thunderbird IMAP OVH ou Apple Mail, guia integrado e resumo .json)."
+            }
+          },
+          {
+            "id": "diffusion-contacts-step-2",
+            "title": {
+              "fr": "Ajout manuel : créez une fiche qualifiée avec relation antérieure, années de jeu, dernier tarif et mois cible.",
+              "pt": "Cadastro manual: crie uma ficha qualificada com histórico da relação, anos de atuação, último cachê e mês-alvo."
+            }
+          },
+          {
+            "id": "diffusion-contacts-step-3",
+            "title": {
+              "fr": "Filtres & « À vérifier ⚠️ » : distinguez Nouveaux prospects, Déjà échangé et Déjà joué, puis arbitrez les changements de responsables en mairie (permutation vers le contact principal, bouton ✓) et les tarifs à compléter.",
+              "pt": "Filtros e « A verificar ⚠️ »: separe Novos prospects, Já trocado e Já tocou, depois revise trocas de responsáveis em prefeituras (promoção para contato principal, botão ✓) e cachês pendentes."
+            }
+          },
+          {
+            "id": "diffusion-contacts-step-4",
+            "title": {
+              "fr": "Voyants & Vagues Brevo : cliquez sur le voyant (Non contacté → 1er contact → 2e relance → Intéressé N+1), cochez vos contacts puis cliquez sur « Préparer l’envoi » pour découper les tranches quotidiennes (attributs HISTORIQUE_RELATION et ANNEES_HISTORIQUE inclus).",
+              "pt": "Indicadores e Ondas Brevo: clique no indicador (Não contatado → 1º contato → 2º retorno → Interessado N+1), marque seus contatos e clique em « Preparar envio » para dividir os lotes diários (atributos HISTORIQUE_RELATION e ANNEES_HISTORIQUE incluídos)."
+            }
+          },
+          {
+            "id": "diffusion-contacts-step-5",
+            "title": {
+              "fr": "Suivi & Relances : consultez le bandeau récapitulatif, « Actualiser les envois & stats » (synchro quotidienne à 07h30), « Réglages relances » et « Relances prêtes » en 1 clic.",
+              "pt": "Acompanhamento e Retornos: confira o painel resumido, « Atualizar envios e estatísticas » (sincronização diária às 07h30), « Ajustes de retorno » e « Retornos prontos » em 1 clique."
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "pole-diffusion",
+    "title": {
+      "fr": "Diffusion & Prospection Concerts",
+      "pt": "Difusão & Contratação de Shows"
+    },
+    "articles": [
+      {
+        "id": "diffusion",
+        "title": {
+          "fr": "🎷 Pôle Diffusion & Relations Organisateurs",
+          "pt": "🎷 Polo Difusão & Contratação de Shows"
+        },
+        "summary": {
+          "fr": "Pilotage complet de la prospection culturelle : suivi multi-saisons des spectacles, saisie rétroactive des dates passées (date réelle ou hors Trésorerie + rattachement Agenda silencieux), signatures contrôlées avec envoi direct des PDF signés, mémoire tarifaire, carnet enrichi (CSV, Annuaires publics & Archives mail .mbox) et vagues Brevo.",
+          "pt": "Gestão completa da prospecção cultural: acompanhamento multitemporada de apresentações, registro retroativo de datas passadas (data real ou fora da Tesouraria + vínculo silencioso na Programação), assinaturas controladas com envio direto dos PDFs assinados, memória de cachês, caderno enriquecido (CSV, Diretórios públicos e Arquivos de e-mail .mbox) e ondas Brevo."
+        },
+        "steps": [
+          {
+            "id": "diffusion-step-1",
+            "title": {
+              "fr": "Suivez chaque demande de prestation sur la saison en cours ou passée, choisissez la date réelle de règlement (ou le mode Hors trésorerie / solde initial) et rattachez les dates passées silencieusement aux archives de l’Agenda pour vos bilans d’AG.",
+              "pt": "Acompanhe cada proposta na temporada atual ou em temporadas passadas, escolha a data real de pagamento (ou o modo Fora da tesouraria / saldo inicial) e vincule datas passadas silenciosamente aos arquivos da Programação para os relatórios da assembleia."
+            }
+          },
+          {
+            "id": "diffusion-step-2",
+            "title": {
+              "fr": "Alimentez le carnet de prospection par saisie manuelle, import/export CSV non destructif, Annuaires publics Open Data ou via « Archives mail (.mbox) » (import local multi-fichiers sans envoi sur serveur, guide d’export messagerie intégré et passerelle condensé .json pour analyse externe).",
+              "pt": "Alimente o caderno de prospecção manualmente, por importação/exportação CSV não destrutiva, pelos Diretórios públicos de Dados Abertos ou por « Arquivos de e-mail (.mbox) » (análise local de vários arquivos sem envio para servidor, guia integrado de exportação de e-mail e resumo .json para análise externa)."
+            }
+          },
+          {
+            "id": "diffusion-step-3",
+            "title": {
+              "fr": "Qualifiez vos structures grâce aux voyants à 4 états, aux filtres d’antériorité (Nouveaux prospects, Déjà échangé, Déjà joué), au Mois cible récurrent (01–12), au filtre « À vérifier ⚠️ » (changements de responsables en mairie, bouton ✓) et au blocage Ne pas relancer.",
+              "pt": "Qualifique cada instituição com indicadores de 4 estados, filtros de anterioridade (Novos prospects, Já trocado, Já tocou), Mês-alvo recorrente (01–12), filtro « A verificar ⚠️ » (trocas de responsáveis em prefeituras, botão ✓) e bloqueio Não retornar."
+            }
+          },
+          {
+            "id": "diffusion-step-4",
+            "title": {
+              "fr": "Cochez vos contacts, cliquez sur « Préparer l’envoi » pour découper vos tranches (Mar–Jeu ou Lun–Ven) avec alerte de Mois cible et cumul quotidien ; les attributs Brevo HISTORIQUE_RELATION et ANNEES_HISTORIQUE adaptent vos présentations selon la relation existante.",
+              "pt": "Marque seus contatos, clique em « Preparar envio » para dividir os lotes (Ter–Qui ou Seg–Sex) com alerta de Mês-alvo e volume diário; os atributos Brevo HISTORIQUE_RELATION e ANNEES_HISTORIQUE adaptam as mensagens conforme o relacionamento prévio."
+            }
+          },
+          {
+            "id": "diffusion-step-5",
+            "title": {
+              "fr": "Préparez vos devis, contrats et factures grâce au bandeau Mémoire tarifaire, demandez la signature de la Présidence ou de la Trésorerie, puis téléchargez ou envoyez directement les PDF signés depuis la fiche du dossier (suivi isolé par pièce).",
+              "pt": "Prepare orçamentos, contratos e faturas com o aviso Memória de cachês, solicite a assinatura da Presidência ou Tesouraria e baixe ou envie diretamente os PDFs assinados pela ficha da proposta (acompanhamento isolado por documento)."
+            }
+          }
+        ]
+      },
+      {
+        "id": "gigs-pipeline",
+        "title": {
+          "fr": "📊 Suivi des prestations (Kanban, Devis) & Carnet de prospection",
+          "pt": "📊 Acompanhamento de apresentações (Kanban, Orçamentos) & Caderno de prospecção"
+        },
+        "summary": {
+          "fr": "Espace unifié regroupant le tableau Kanban filtré par saison, le rattrapage de dates passées, le suivi des signatures contrôlées (devis/contrats/factures) et le carnet de prospection des diffuseurs.",
+          "pt": "Espaço unificado reunindo o quadro Kanban filtrado por temporada, o registro retroativo de datas passadas, o acompanhamento de assinaturas controladas (orçamentos/contratos/faturas) e o caderno de prospecção de contratantes."
+        },
+        "steps": [
+          {
+            "id": "gigs-pipeline-step-1",
+            "title": {
+              "fr": "Basculez librement entre le Suivi des prestations et le Carnet de contacts.",
+              "pt": "Alterne livremente entre o Acompanhamento de apresentações e o Caderno de contatos."
+            }
+          },
+          {
+            "id": "gigs-pipeline-step-2",
+            "title": {
+              "fr": "Filtrez par saison (« Saison en cours & à venir » par défaut, saison courante seule, saisons précédentes ou historique complet) pour garder les chiffres clés lisibles.",
+              "pt": "Filtre por temporada (« Temporada atual e próximas » por padrão, temporada atual, temporadas anteriores ou histórico completo) para manter os indicadores claros."
+            }
+          },
+          {
+            "id": "gigs-pipeline-step-3",
+            "title": {
+              "fr": "Créez un dossier récent ou passé : la Mémoire tarifaire affiche le dernier tarif connu. Pour une prestation déjà jouée, renseignez les numéros externes, la date réelle de règlement (ou « Hors trésorerie / solde initial »), l’ajout au Carnet et le rattachement silencieux à l’Agenda.",
+              "pt": "Crie uma proposta atual ou passada: a Memória de cachês exibe o último valor conhecido. Para apresentações já realizadas, informe referências externas, data real de pagamento (ou « Fora da tesouraria / saldo inicial »), adição ao Caderno e vínculo silencioso na Programação."
+            }
+          },
+          {
+            "id": "gigs-pipeline-step-4",
+            "title": {
+              "fr": "Faites progresser vos dossiers sur le Kanban et gérez devis, contrats et factures : demandez la signature de la Présidence ou de la Trésorerie, puis téléchargez ou envoyez directement les PDF signés depuis la fiche du dossier (suivi isolé par pièce).",
+              "pt": "Avance cada proposta no quadro Kanban e gerencie orçamentos, contratos e faturas: solicite a assinatura da Presidência ou Tesouraria e baixe ou envie diretamente os PDFs assinados pela ficha da proposta (acompanhamento isolado por documento)."
+            }
+          }
+        ]
+      },
+      {
+        "id": "diffusion-contacts",
+        "title": {
+          "fr": "📇 Carnet de prospection, Archives mail (.mbox), Vagues Brevo & Relances",
+          "pt": "📇 Caderno de prospecção, Arquivos (.mbox), Ondas Brevo & Retornos"
+        },
+        "summary": {
+          "fr": "Répertoire qualifié des programmateurs, festivals, mairies et partenaires culturels avec historique relationnel, import local d’archives mail (.mbox), filtres de vérification, planification par tranches et suivi Brevo.",
+          "pt": "Cadastro qualificado de curadores, festivais, prefeituras e parceiros culturais com histórico de relacionamento, importação local de arquivos de e-mail (.mbox), filtros de revisão, agendamento em lotes e acompanhamento Brevo."
+        },
+        "steps": [
+          {
+            "id": "diffusion-contacts-step-1",
+            "title": {
+              "fr": "Import / Export : alimentez le carnet via CSV non destructif, Annuaires publics Open Data ou « Archives mail (.mbox) » (import local multi-fichiers depuis Gmail Takeout, Thunderbird IMAP OVH ou Apple Mail, guide intégré et passerelle condensé .json).",
+              "pt": "Importar / Exportar: alimente o caderno por CSV não destrutivo, Diretórios públicos ou « Arquivos de e-mail (.mbox) » (importação local de vários arquivos via Gmail Takeout, Thunderbird IMAP OVH ou Apple Mail, guia integrado e resumo .json)."
+            }
+          },
+          {
+            "id": "diffusion-contacts-step-2",
+            "title": {
+              "fr": "Ajout manuel : créez une fiche qualifiée avec relation antérieure, années de jeu, dernier tarif et mois cible.",
+              "pt": "Cadastro manual: crie uma ficha qualificada com histórico da relação, anos de atuação, último cachê e mês-alvo."
+            }
+          },
+          {
+            "id": "diffusion-contacts-step-3",
+            "title": {
+              "fr": "Filtres & « À vérifier ⚠️ » : distinguez Nouveaux prospects, Déjà échangé et Déjà joué, puis arbitrez les changements de responsables en mairie (permutation vers le contact principal, bouton ✓) et les tarifs à compléter.",
+              "pt": "Filtros e « A verificar ⚠️ »: separe Novos prospects, Já trocado e Já tocou, depois revise trocas de responsáveis em prefeituras (promoção para contato principal, botão ✓) e cachês pendentes."
+            }
+          },
+          {
+            "id": "diffusion-contacts-step-4",
+            "title": {
+              "fr": "Voyants & Vagues Brevo : cliquez sur le voyant (Non contacté → 1er contact → 2e relance → Intéressé N+1), cochez vos contacts puis cliquez sur « Préparer l’envoi » pour découper les tranches quotidiennes (attributs HISTORIQUE_RELATION et ANNEES_HISTORIQUE inclus).",
+              "pt": "Indicadores e Ondas Brevo: clique no indicador (Não contatado → 1º contato → 2º retorno → Interessado N+1), marque seus contatos e clique em « Preparar envio » para dividir os lotes diários (atributos HISTORIQUE_RELATION e ANNEES_HISTORIQUE incluídos)."
+            }
+          },
+          {
+            "id": "diffusion-contacts-step-5",
+            "title": {
+              "fr": "Suivi & Relances : consultez le bandeau récapitulatif, « Actualiser les envois & stats » (synchro quotidienne à 07h30), « Réglages relances » et « Relances prêtes » en 1 clic.",
+              "pt": "Acompanhamento e Retornos: confira o painel resumido, « Atualizar envios e estatísticas » (sincronização diária às 07h30), « Ajustes de retorno » e « Retornos prontos » em 1 clique."
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "pole-tresorerie",
+    "title": {
+      "fr": "Trésorerie & Cotisations",
+      "pt": "Tesouraria & Mensalidades"
+    },
+    "articles": [
+      {
+        "id": "treasury",
+        "title": {
+          "fr": "💰 Pôle Trésorerie & Finances",
+          "pt": "💰 Polo Tesouraria & Finanças"
+        },
+        "summary": {
+          "fr": "Pilotez la santé financière de l’association, suivez les cotisations et cautions, remboursez les frais et éditez les bilans comptables.",
+          "pt": "Gerencie a saúde financeira da associação, acompanhe anuidades e cauções, reembolse despesas e gere balanços contábeis."
+        },
+        "steps": [
+          {
+            "id": "treasury-step-1",
+            "title": {
+              "fr": "Synthèse bancaire & équilibre d’exploitation : Mets à jour les soldes des comptes (courant, livret, caisse) et surveille l’évolution des recettes et charges de la saison.",
+              "pt": "Síntese bancária & resultado operacional : Atualize os saldos das contas (corrente, reserva, caixa físico) e monitore receitas e despesas da temporada."
+            }
+          },
+          {
+            "id": "treasury-step-2",
+            "title": {
+              "fr": "Cotisations, passerelles en ligne & cautions : Pointe les règlements reçus (HelloAsso, virement, chèque), gère les exonérations et contrôle les cautions d’instruments.",
+              "pt": "Anuidades, pagamentos online & cauções : Concilie os pagamentos recebidos, gerencie isenções e controle as cauções vinculadas aos instrumentos emprestados."
+            }
+          },
+          {
+            "id": "treasury-step-3",
+            "title": {
+              "fr": "Rentabilité analytique des événements : Rattache cachets, frais de route et dépenses de régie à chaque concert ou stage pour connaître son bilan net réel.",
+              "pt": "Resultado financeiro por evento : Vincule cachês, custos de transporte e alimentação a cada apresentação ou oficina para apurar seu saldo líquido."
+            }
+          },
+          {
+            "id": "treasury-step-4",
+            "title": {
+              "fr": "Journal des opérations courantes : Saisis les écritures de fonctionnement (loyer, assurance, achats d’atelier) avec leur catégorie comptable et pièce justificative.",
+              "pt": "Livro de operações diversas : Lance receitas e despesas de manutenção (aluguel, seguro, insumos) com categoria contábil e comprovante anexado."
+            }
+          },
+          {
+            "id": "treasury-step-5",
+            "title": {
+              "fr": "Validation des notes de frais & kilométrage : Vérifie les justificatifs soumis par les membres, copie l’IBAN pour le virement et marque « Remboursé » pour générer l’écriture.",
+              "pt": "Aprovação de despesas & quilometragem : Confira os recibos enviados pelos membros, realize a transferência bancária e marque « Reembolsado » para gerar o lançamento."
+            }
+          },
+          {
+            "id": "treasury-step-6",
+            "title": {
+              "fr": "Clôture de saison & exports pour l’AG : Filtre par exercice comptable et exporte le Grand Livre et le compte de résultat en CSV/PDF pour l’Assemblée Générale.",
+              "pt": "Fechamento de exercício & exportações da AG : Filtre pelo exercício contábil e exporte o livro-caixa e o demonstrativo de resultados em CSV/PDF para a Assembleia Geral."
+            }
+          }
+        ],
+        "memberView": {
+          "title": {
+            "fr": "Suivre mes cotisations, cautions et remboursements",
+            "pt": "Acompanhar anuidades, cauções e reembolsos"
+          },
+          "summary": {
+            "fr": "Vérifie le statut de ton adhésion, le suivi de ta caution d’instrument et dépose tes justificatifs de frais.",
+            "pt": "Confira a situação da sua anuidade, o status da caução de instrumento e envie seus comprovantes de despesas."
+          },
+          "sections": [
+            {
+              "heading": {
+                "fr": "1. Mon adhésion & mes formules",
+                "pt": "1. Minha anuidade & modalidades"
+              },
+              "text": {
+                "fr": "Consulte tes formules choisies pour la saison et régularise ton adhésion en ligne ou auprès du trésorier si un solde reste en attente.",
+                "pt": "Confira as opções escolhidas na temporada e regularize sua inscrição online ou junto à tesouraria caso haja pendência."
+              }
+            },
+            {
+              "heading": {
+                "fr": "2. Caution d’instrument prêté",
+                "pt": "2. Caução de instrumento emprestado"
+              },
+              "text": {
+                "fr": "Si un instrument du parc associatif t’est confié, vérifie que ta caution est bien pointée comme « Reçue » sur ta fiche.",
+                "pt": "Caso utilize um instrumento do acervo do grupo, verifique se sua caução já consta como « Recebida » em seu perfil."
+              }
+            },
+            {
+              "heading": {
+                "fr": "3. Notes de frais & achats avancés",
+                "pt": "3. Solicitação de reembolso de compras"
+              },
+              "text": {
+                "fr": "Déclare un achat avancé pour la troupe avec photo ou PDF du ticket, et choisis entre remboursement par virement ou avoir sur cotisation.",
+                "pt": "Registre uma compra feita para a trupe anexando foto ou PDF do recibo e escolha entre reembolso bancário ou crédito na anuidade."
+              }
+            },
+            {
+              "heading": {
+                "fr": "4. Frais kilométriques & dons bénévoles",
+                "pt": "4. Quilometragem de carona & doação voluntária"
+              },
+              "text": {
+                "fr": "Suis le calcul kilométrique de tes trajets conducteurs lors des sorties et choisis le remboursement ou l’abandon de frais bénévole.",
+                "pt": "Acompanhe o cálculo de quilometragem das viagens em que dirigiu e opte entre reembolso ou renúncia solidária."
+              }
+            }
+          ]
+        },
+        "managerView": {
+          "title": {
+            "fr": "Piloter la comptabilité et les flux financiers",
+            "pt": "Coordenar a contabilidade e o fluxo financeiro"
+          },
+          "roleBadge": {
+            "fr": "Trésorerie • Comptabilité • Bureau",
+            "pt": "Tesouraria • Contabilidade • Diretoria"
+          },
+          "summary": {
+            "fr": "Supervision des comptes bancaires, pointage des cotisations/cautions, analytique par événement, liquidation des frais et exports AG.",
+            "pt": "Supervisão das contas bancárias, conciliação de anuidades/cauções, resultado por evento, reembolsos e relatórios para a AG."
+          },
+          "workflowSteps": [
+            {
+              "step": 1,
+              "title": {
+                "fr": "Synthèse bancaire & équilibre d’exploitation",
+                "pt": "Síntese bancária & resultado operacional"
+              },
+              "desc": {
+                "fr": "Mets à jour les soldes des comptes (courant, livret, caisse) et surveille l’évolution des recettes et charges de la saison.",
+                "pt": "Atualize os saldos das contas (corrente, reserva, caixa físico) e monitore receitas e despesas da temporada."
+              }
+            },
+            {
+              "step": 2,
+              "title": {
+                "fr": "Cotisations, passerelles en ligne & cautions",
+                "pt": "Anuidades, pagamentos online & cauções"
+              },
+              "desc": {
+                "fr": "Pointe les règlements reçus (HelloAsso, virement, chèque), gère les exonérations et contrôle les cautions d’instruments.",
+                "pt": "Concilie os pagamentos recebidos, gerencie isenções e controle as cauções vinculadas aos instrumentos emprestados."
+              }
+            },
+            {
+              "step": 3,
+              "title": {
+                "fr": "Rentabilité analytique des événements",
+                "pt": "Resultado financeiro por evento"
+              },
+              "desc": {
+                "fr": "Rattache cachets, frais de route et dépenses de régie à chaque concert ou stage pour connaître son bilan net réel.",
+                "pt": "Vincule cachês, custos de transporte e alimentação a cada apresentação ou oficina para apurar seu saldo líquido."
+              }
+            },
+            {
+              "step": 4,
+              "title": {
+                "fr": "Journal des opérations courantes",
+                "pt": "Livro de operações diversas"
+              },
+              "desc": {
+                "fr": "Saisis les écritures de fonctionnement (loyer, assurance, achats d’atelier) avec leur catégorie comptable et pièce justificative.",
+                "pt": "Lance receitas e despesas de manutenção (aluguel, seguro, insumos) com categoria contábil e comprovante anexado."
+              }
+            },
+            {
+              "step": 5,
+              "title": {
+                "fr": "Validation des notes de frais & kilométrage",
+                "pt": "Aprovação de despesas & quilometragem"
+              },
+              "desc": {
+                "fr": "Vérifie les justificatifs soumis par les membres, copie l’IBAN pour le virement et marque « Remboursé » pour générer l’écriture.",
+                "pt": "Confira os recibos enviados pelos membros, realize a transferência bancária e marque « Reembolsado » para gerar o lançamento."
+              }
+            },
+            {
+              "step": 6,
+              "title": {
+                "fr": "Clôture de saison & exports pour l’AG",
+                "pt": "Fechamento de exercício & exportações da AG"
+              },
+              "desc": {
+                "fr": "Filtre par exercice comptable et exporte le Grand Livre et le compte de résultat en CSV/PDF pour l’Assemblée Générale.",
+                "pt": "Filtre pelo exercício contábil e exporte o livro-caixa e o demonstrativo de resultados em CSV/PDF para a Assembleia Geral."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "id": "dashboard-finance",
+        "title": {
+          "fr": "📊 Synthèse & Bilan Financier",
+          "pt": "📊 Síntese & Balanço Financeiro"
+        },
+        "summary": {
+          "fr": "Vue d’ensemble de la trésorerie disponible, des coordonnées bancaires officielles et de l’équilibre budgétaire de l’exercice.",
+          "pt": "Visão geral do caixa disponível, dados bancários oficiais e equilíbrio orçamentário do exercício."
+        },
+        "steps": [
+          {
+            "id": "dashboard-finance-step-1",
+            "title": {
+              "fr": "Vérifiez les soldes bancaires consolidés et l’IBAN officiel de l’association.",
+              "pt": "Confira os saldos bancários consolidados e os dados oficiais da conta da associação."
+            }
+          },
+          {
+            "id": "dashboard-finance-step-2",
+            "title": {
+              "fr": "Observez la répartition des principaux postes de produits et de charges.",
+              "pt": "Analise a distribuição das principais categorias de receitas e despesas."
+            }
+          },
+          {
+            "id": "dashboard-finance-step-3",
+            "title": {
+              "fr": "Comparez l’exécution réelle de la saison avec votre budget prévisionnel.",
+              "pt": "Compare o realizado na temporada com o orçamento previsto."
+            }
+          }
+        ]
+      },
+      {
+        "id": "cotisations",
+        "title": {
+          "fr": "💳 Cotisations Adhérents & Cautions",
+          "pt": "💳 Anuidades de Membros & Cauções"
+        },
+        "summary": {
+          "fr": "Paramétrage des formules tarifaires annuelles, rapprochement des paiements et suivi des cautions d’instruments.",
+          "pt": "Configuração das faixas de anuidade, conciliação de pagamentos e controle das cauções de instrumentos."
+        },
+        "steps": [
+          {
+            "id": "cotisations-step-1",
+            "title": {
+              "fr": "Configurez les formules d’adhésion et synchronisez les encaissements en ligne.",
+              "pt": "Configure as fórmulas de adesão e sincronize os recebimentos online."
+            }
+          },
+          {
+            "id": "cotisations-step-2",
+            "title": {
+              "fr": "Filtrez les dossiers en attente ou partiels pour effectuer des relances ciblées.",
+              "pt": "Filtre cadastros pendentes ou parciais para enviar lembretes direcionados."
+            }
+          },
+          {
+            "id": "cotisations-step-3",
+            "title": {
+              "fr": "Pointez les règlements perçus ainsi que la réception des cautions matérielles.",
+              "pt": "Registre os pagamentos recebidos e confirme as cauções de instrumentos."
+            }
+          }
+        ]
+      },
+      {
+        "id": "events-finances",
+        "title": {
+          "fr": "🎟️ Comptabilité Analytique des Événements",
+          "pt": "🎟️ Contabilidade Analítica por Evento"
+        },
+        "summary": {
+          "fr": "Bilan recettes/dépenses par concert, stage ou soirée afin de mesurer la marge nette de chaque projet.",
+          "pt": "Balanço de receitas e custos por apresentação, oficina ou festa para medir o saldo líquido de cada projeto."
+        },
+        "steps": [
+          {
+            "id": "events-finances-step-1",
+            "title": {
+              "fr": "Sélectionnez la date concernée dans la liste des événements de la saison.",
+              "pt": "Selecione a data desejada na lista de eventos da temporada."
+            }
+          },
+          {
+            "id": "events-finances-step-2",
+            "title": {
+              "fr": "Rattachez le cachet facturé, la billetterie et les dépenses de transport ou restauration.",
+              "pt": "Vincule cachê faturado, bilheteria e gastos de transporte ou alimentação."
+            }
+          },
+          {
+            "id": "events-finances-step-3",
+            "title": {
+              "fr": "Contrôlez le résultat net dégagé une fois l’événement clôturé.",
+              "pt": "Verifique o resultado líquido obtido após o encerramento do evento."
+            }
+          }
+        ]
+      },
+      {
+        "id": "operations-diverses",
+        "title": {
+          "fr": "📝 Journal des Opérations Courantes",
+          "pt": "📝 Livro de Operações Correntes"
+        },
+        "summary": {
+          "fr": "Enregistrement chronologique des recettes et dépenses générales hors événements (loyer, assurance, atelier, frais bancaires).",
+          "pt": "Registro cronológico de receitas e despesas gerais fora de eventos (aluguel, seguro, oficina, tarifas bancárias)."
+        },
+        "steps": [
+          {
+            "id": "operations-diverses-step-1",
+            "title": {
+              "fr": "Ajoutez une écriture en précisant la date, le montant, le sens (recette ou dépense) et le compte débité.",
+              "pt": "Adicione um lançamento informando data, valor, tipo (entrada ou saída) e conta utilizada."
+            }
+          },
+          {
+            "id": "operations-diverses-step-2",
+            "title": {
+              "fr": "Affectez la catégorie comptable adéquate et le mode de règlement.",
+              "pt": "Classifique na categoria contábil correspondente e informe o meio de pagamento."
+            }
+          },
+          {
+            "id": "operations-diverses-step-3",
+            "title": {
+              "fr": "Joignez la facture ou le reçu numérisé pour garantir une piste d’audit complète.",
+              "pt": "Anexe a nota fiscal ou recibo digitalizado para manter a auditoria em dia."
+            }
+          }
+        ]
+      },
+      {
+        "id": "frais-km",
+        "title": {
+          "fr": "🚗 Notes de Frais & Indemnités Kilométriques",
+          "pt": "🚗 Notas de Despesas & Quilometragem"
+        },
+        "summary": {
+          "fr": "Instruction et liquidation des demandes de remboursement d’achats et des frais de route soumis par les membres.",
+          "pt": "Análise e liquidação dos pedidos de reembolso de compras e deslocamentos enviados pelos integrantes."
+        },
+        "steps": [
+          {
+            "id": "frais-km-step-1",
+            "title": {
+              "fr": "Ouvrez les demandes en attente pour contrôler les justificatifs et le barème kilométrique.",
+              "pt": "Abra as solicitações pendentes para conferir comprovantes e cálculo de quilometragem."
+            }
+          },
+          {
+            "id": "frais-km-step-2",
+            "title": {
+              "fr": "Approuvez la dépense pour remboursement bancaire ou enregistrez l’abandon de frais bénévole.",
+              "pt": "Aprove a despesa para transferência bancária ou registre a renúncia voluntária."
+            }
+          },
+          {
+            "id": "frais-km-step-3",
+            "title": {
+              "fr": "Marquez le dossier comme remboursé afin d’inscrire automatiquement l’écriture au journal.",
+              "pt": "Marque o pedido como reembolsado para lançar automaticamente o débito no caixa."
+            }
+          }
+        ]
+      },
+      {
+        "id": "reports-exports",
+        "title": {
+          "fr": "📈 Rapports Comptables & Exports AG",
+          "pt": "📈 Relatórios Contábeis & Exportações da AG"
+        },
+        "summary": {
+          "fr": "Édition du Grand Livre, de la balance par catégorie et des états financiers annuels pour l’Assemblée Générale.",
+          "pt": "Emissão do livro-caixa, balancete por categoria e demonstrativos financeiros anuais para a Assembleia Geral."
+        },
+        "steps": [
+          {
+            "id": "reports-exports-step-1",
+            "title": {
+              "fr": "Choisissez la saison comptable ou la plage de dates à exporter.",
+              "pt": "Selecione o exercício contábil ou o intervalo de datas desejado."
+            }
+          },
+          {
+            "id": "reports-exports-step-2",
+            "title": {
+              "fr": "Vérifiez le compte de résultat synthétique et le solde final par compte.",
+              "pt": "Confira o demonstrativo sintético de resultados e o saldo final de cada conta."
+            }
+          },
+          {
+            "id": "reports-exports-step-3",
+            "title": {
+              "fr": "Téléchargez les exports CSV ou PDF prêts pour les vérificateurs aux comptes et l’AG.",
+              "pt": "Baixe os arquivos CSV ou PDF prontos para o conselho fiscal e para a AG."
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "pole-logistique",
+    "title": {
+      "fr": "Logistique, Inventaire & Convois",
+      "pt": "Logística, Inventário & Comboios"
+    },
+    "articles": [
+      {
+        "id": "logistics",
+        "title": {
+          "fr": "🚚 Pôle Logistique, Parc & Convois",
+          "pt": "🚚 Polo Logística, Acervo & Comboios"
+        },
+        "summary": {
+          "fr": "Inventaire des instruments, suivi des prêts et cautions, commandes groupées, flotte de covoiturage et malles régie.",
+          "pt": "Inventário de instrumentos, controle de empréstimos e cauções, compras coletivas, frota de caronas e malas técnicas."
+        },
+        "steps": [
+          {
+            "id": "logistics-step-1",
+            "title": {
+              "fr": "Inventaire du parc & attributions : Référence chaque instrument avec son numéro, son état d’usure et le membre dépositaire en lien avec le suivi des cautions.",
+              "pt": "Inventário do acervo & empréstimos : Cadastre cada instrumento com código, estado de conservação e integrante responsável integrado ao controle de cauções."
+            }
+          },
+          {
+            "id": "logistics-step-2",
+            "title": {
+              "fr": "Commandes groupées & réassorts : Centralise les besoins en baguettes, mailloches, peaux, protections auditives et accessoires avant validation budgétaire.",
+              "pt": "Compras coletivas & reposição : Centralize pedidos de baquetas, maçanetas, peles, protetores auriculares e acessórios antes da aprovação financeira."
+            }
+          },
+          {
+            "id": "logistics-step-3",
+            "title": {
+              "fr": "Flotte de véhicules & capacité de convoi : Consulte les véhicules déclarés par les membres et organise la répartition des instruments volumineux pour chaque sortie.",
+              "pt": "Frota de veículos & capacidade de carga : Consulte os veículos cadastrados pelos integrantes e planeje o transporte dos instrumentos volumosos em cada saída."
+            }
+          },
+          {
+            "id": "logistics-step-4",
+            "title": {
+              "fr": "Malles régie & trousses de secours : Vérifie le contenu des malles collectives (outillage scène, pharmacie, bouchons, maquillage) avant le départ en prestation.",
+              "pt": "Malas de produção & kits de primeiros socorros : Confira os itens das malas coletivas (ferramentas de palco, farmácia, protetores, maquiagem) antes de cada apresentação."
+            }
+          }
+        ],
+        "memberView": {
+          "title": {
+            "fr": "Gérer son matériel prêté, sa tenue et ses trajets",
+            "pt": "Gerenciar equipamento emprestado, figurino e viagens"
+          },
+          "summary": {
+            "fr": "Consulte les instruments qui te sont confiés, renseigne tes mensurations et signale tout besoin d’entretien.",
+            "pt": "Consulte os instrumentos sob sua guarda, informe suas medidas de figurino e comunique necessidades de reparo."
+          },
+          "sections": [
+            {
+              "heading": {
+                "fr": "1. Mon instrument confié pour la saison",
+                "pt": "1. Meu instrumento vinculado na temporada"
+              },
+              "text": {
+                "fr": "Retrouve la référence de ton instrument, son état et ses accessoires, et préviens l’équipe logistique ou lutherie dès qu’une peau ou une corde fatigue.",
+                "pt": "Confira o código do seu instrumento, seu estado e acessórios, avisando a equipe de logística ou luthieria se uma pele ou corda precisar de troca."
+              }
+            },
+            {
+              "heading": {
+                "fr": "2. Mensurations & pièces de costume",
+                "pt": "2. Medidas corporais & peças de figurino"
+              },
+              "text": {
+                "fr": "Maintiens tes tailles à jour dans ton espace Vestiaire afin de faciliter l’attribution ou la confection de tes tenues de scène.",
+                "pt": "Mantenha suas medidas atualizadas no espaço Figurino para agilizar a entrega ou confecção dos trajes oficiais."
+              }
+            },
+            {
+              "heading": {
+                "fr": "3. Véhicule & entraide lors des déplacements",
+                "pt": "3. Veículo & apoio nos deslocamentos"
+              },
+              "text": {
+                "fr": "Indique les capacités de ton véhicule dans ton profil pour aider la régie à répartir les gros fûts et les passagers lors des concerts.",
+                "pt": "Informe a capacidade do seu veículo no perfil para ajudar a logística a distribuir tambores grandes e passageiros nos shows."
+              }
+            }
+          ]
+        },
+        "managerView": {
+          "title": {
+            "fr": "Coordonner le parc instrumental, les achats et les convois",
+            "pt": "Coordenar acervo instrumental, compras e comboios"
+          },
+          "roleBadge": {
+            "fr": "Logistique • Régie • Matériel",
+            "pt": "Logística • Produção Técnica • Acervo"
+          },
+          "summary": {
+            "fr": "Pilotage des 4 onglets Logistique : Parc & Cautions, Commandes groupées, Convois/Véhicules et Malles régie.",
+            "pt": "Gestão das 4 abas de Logística: Acervo & Cauções, Compras coletivas, Comboios/Frota e Malas técnicas."
+          },
+          "workflowSteps": [
+            {
+              "step": 1,
+              "title": {
+                "fr": "Inventaire du parc & attributions",
+                "pt": "Inventário do acervo & empréstimos"
+              },
+              "desc": {
+                "fr": "Référence chaque instrument avec son numéro, son état d’usure et le membre dépositaire en lien avec le suivi des cautions.",
+                "pt": "Cadastre cada instrumento com código, estado de conservação e integrante responsável integrado ao controle de cauções."
+              }
+            },
+            {
+              "step": 2,
+              "title": {
+                "fr": "Commandes groupées & réassorts",
+                "pt": "Compras coletivas & reposição"
+              },
+              "desc": {
+                "fr": "Centralise les besoins en baguettes, mailloches, peaux, protections auditives et accessoires avant validation budgétaire.",
+                "pt": "Centralize pedidos de baquetas, maçanetas, peles, protetores auriculares e acessórios antes da aprovação financeira."
+              }
+            },
+            {
+              "step": 3,
+              "title": {
+                "fr": "Flotte de véhicules & capacité de convoi",
+                "pt": "Frota de veículos & capacidade de carga"
+              },
+              "desc": {
+                "fr": "Consulte les véhicules déclarés par les membres et organise la répartition des instruments volumineux pour chaque sortie.",
+                "pt": "Consulte os veículos cadastrados pelos integrantes e planeje o transporte dos instrumentos volumosos em cada saída."
+              }
+            },
+            {
+              "step": 4,
+              "title": {
+                "fr": "Malles régie & trousses de secours",
+                "pt": "Malas de produção & kits de primeiros socorros"
+              },
+              "desc": {
+                "fr": "Vérifie le contenu des malles collectives (outillage scène, pharmacie, bouchons, maquillage) avant le départ en prestation.",
+                "pt": "Confira os itens das malas coletivas (ferramentas de palco, farmácia, protetores, maquiagem) antes de cada apresentação."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "id": "inventory",
+        "title": {
+          "fr": "🛠️ Parc Instruments & Suivi des Cautions",
+          "pt": "🛠️ Acervo de Instrumentos & Controle de Cauções"
+        },
+        "summary": {
+          "fr": "Registre complet des instruments, housses, sangles et accessoires de l’association avec suivi des prêts et de l’état sanitaire.",
+          "pt": "Registro completo de instrumentos, capas, talabartes e acessórios da associação com controle de empréstimos e conservação."
+        },
+        "steps": [
+          {
+            "id": "inventory-step-1",
+            "title": {
+              "fr": "Filtrez le parc par famille d’instrument, statut de disponibilité ou état d’entretien.",
+              "pt": "Filtre o acervo por família de instrumento, disponibilidade ou estado de manutenção."
+            }
+          },
+          {
+            "id": "inventory-step-2",
+            "title": {
+              "fr": "Consultez le tableau détaillé pour assigner un instrument à un membre et vérifier sa caution.",
+              "pt": "Consulte a tabela detalhada para vincular um instrumento a um membro e conferir sua caução."
+            }
+          },
+          {
+            "id": "inventory-step-3",
+            "title": {
+              "fr": "Ajoutez un nouvel équipement au parc avec son code d’inventaire et ses caractéristiques.",
+              "pt": "Cadastre um novo equipamento no acervo com código de tombamento e especificações."
+            }
+          }
+        ]
+      },
+      {
+        "id": "logistics-kits",
+        "title": {
+          "fr": "🧰 Malles Régie & Trousses de Secours",
+          "pt": "🧰 Malas Técnicas & Kits de Primeiros Socorros"
+        },
+        "summary": {
+          "fr": "Préparation et pointage des malles collectives (outillage scène, pharmacie, bouchons d’oreilles, maquillage) embarquées en concert.",
+          "pt": "Preparação e conferência das malas coletivas (ferramentas de palco, farmácia, protetores auriculares, maquiagem) levadas aos shows."
+        },
+        "steps": [
+          {
+            "id": "logistics-kits-step-1",
+            "title": {
+              "fr": "Parcourez vos malles collectives et ouvrez une malle pour pointer ses articles.",
+              "pt": "Visualize suas malas coletivas e abra qualquer caixa para conferir os itens internos."
+            }
+          },
+          {
+            "id": "logistics-kits-step-2",
+            "title": {
+              "fr": "Surveillez le badge d’état pour repérer immédiatement les consommables manquants ou périmés.",
+              "pt": "Observe o selo de status para identificar imediatamente itens em falta ou vencidos."
+            }
+          },
+          {
+            "id": "logistics-kits-step-3",
+            "title": {
+              "fr": "Créez une nouvelle malle sur mesure ou initialisez les modèles standards de régie.",
+              "pt": "Crie uma nova mala personalizada ou inicialize os modelos padrão de produção."
+            }
+          }
+        ]
+      },
+      {
+        "id": "logistics-carpool",
+        "title": {
+          "fr": "🚗 Convois & Flotte de Véhicules",
+          "pt": "🚗 Comboios & Frota de Veículos"
+        },
+        "summary": {
+          "fr": "Vue consolidée des véhicules conducteurs de la troupe, des capacités d’emport d’instruments et de l’organisation des convois.",
+          "pt": "Visão consolidada dos veículos disponíveis na trupe, capacidade de transporte de instrumentos e organização de comboios."
+        },
+        "steps": [
+          {
+            "id": "logistics-carpool-step-1",
+            "title": {
+              "fr": "Consultez la flotte de véhicules renseignée par les adhérents et leur volume de coffre.",
+              "pt": "Consulte a frota de veículos informada pelos integrantes e o espaço de porta-malas."
+            }
+          },
+          {
+            "id": "logistics-carpool-step-2",
+            "title": {
+              "fr": "Coordonnez la répartition des passagers et des instruments encombrants sur les prochaines dates.",
+              "pt": "Coordene a divisão de passageiros e tambores grandes nas próximas apresentações."
+            }
+          },
+          {
+            "id": "logistics-carpool-step-3",
+            "title": {
+              "fr": "Vérifiez la cohérence des trajets avec les demandes d’indemnités kilométriques.",
+              "pt": "Confira a coerência dos trajetos com os pedidos de reembolso de quilometragem."
+            }
+          }
+        ]
+      },
+      {
+        "id": "orders",
+        "title": {
+          "fr": "🛒 Commandes Groupées & Approvisionnements",
+          "pt": "🛒 Compras Coletivas & Suprimentos"
+        },
+        "summary": {
+          "fr": "Centralisation des achats collectifs (baguettes, peaux, cordages, t-shirts, protections) et rapprochement des réceptions.",
+          "pt": "Centralização de compras em grupo (baquetas, peles, cordas, camisetas, protetores) e conferência de entregas."
+        },
+        "steps": [
+          {
+            "id": "orders-step-1",
+            "title": {
+              "fr": "Ouvrez une campagne de commande groupée ou une demande d’approvisionnement fournisseur.",
+              "pt": "Abra uma campanha de compra coletiva ou pedido de reposição junto aos fornecedores."
+            }
+          },
+          {
+            "id": "orders-step-2",
+            "title": {
+              "fr": "Recensez les quantités souhaitées par les membres et suivez la validation du devis.",
+              "pt": "Reúna as quantidades solicitadas pelos membros e acompanhe a aprovação do orçamento."
+            }
+          },
+          {
+            "id": "orders-step-3",
+            "title": {
+              "fr": "Pointez la réception de la marchandise pour mettre à jour les stocks et les distributions.",
+              "pt": "Confirme o recebimento dos materiais para atualizar o estoque e organizar a entrega."
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "pole-lutherie",
+    "title": {
+      "fr": "Lutherie & Fabrication Instrumentale",
+      "pt": "Luthieria & Fabricação Instrumental"
+    },
+    "articles": [
+      {
+        "id": "lutherie",
+        "title": {
+          "fr": "🎻 Pôle Lutherie & Artisanat Instrumental",
+          "pt": "🎻 Polo Luthieria & Artesanato Instrumental"
+        },
+        "summary": {
+          "fr": "Atelier de fabrication, d’entretien et de traçabilité des instruments de la troupe (fûts, cerclages, peaux, cordages et calebasses).",
+          "pt": "Oficina de construção, manutenção e rastreabilidade dos instrumentos da trupe (corpos, aros, peles, cordas e cabaças)."
+        },
+        "steps": [
+          {
+            "id": "lutherie-step-1",
+            "title": {
+              "fr": "Définissez les modèles techniques et plans de fabrication de chaque famille d’instrument.",
+              "pt": "Defina os modelos técnicos e plantas de fabricação de cada família de instrumento."
+            }
+          },
+          {
+            "id": "lutherie-step-2",
+            "title": {
+              "fr": "Suivez l’usinage des pièces détachées et le niveau des matières premières en stock.",
+              "pt": "Acompanhe o preparo das peças avulsas e o estoque de matérias-primas da oficina."
+            }
+          },
+          {
+            "id": "lutherie-step-3",
+            "title": {
+              "fr": "Assemblez les instruments sur l’établi jusqu’au baptême et à l’entrée dans le parc actif.",
+              "pt": "Monte os instrumentos na bancada até o batismo e a entrada no acervo ativo."
+            }
+          }
+        ]
+      },
+      {
+        "id": "inventory-projects",
+        "title": {
+          "fr": "🔨 Établi d’Assemblage & Chantiers Lutherie",
+          "pt": "🔨 Bancada de Montagem & Projetos de Luthieria"
+        },
+        "summary": {
+          "fr": "Suivi en direct des chantiers de montage d’instruments à partir des pièces détachées validées en atelier.",
+          "pt": "Acompanhamento em tempo real da montagem de instrumentos a partir das peças prontas na oficina."
+        },
+        "steps": [
+          {
+            "id": "inventory-projects-step-1",
+            "title": {
+              "fr": "Ouvrez un nouveau chantier d’assemblage à partir d’un modèle d’instrument officiel.",
+              "pt": "Inicie um novo projeto de montagem a partir de um modelo oficial de instrumento."
+            }
+          },
+          {
+            "id": "inventory-projects-step-2",
+            "title": {
+              "fr": "Affectez sur chaque emplacement les pièces détachées requises disponibles en stock.",
+              "pt": "Vincule em cada posição as peças avulsas necessárias disponíveis no estoque."
+            }
+          },
+          {
+            "id": "inventory-projects-step-3",
+            "title": {
+              "fr": "Contrôlez le montage complet puis finalisez et baptisez l’instrument pour l’intégrer au parc.",
+              "pt": "Confira a montagem final e batize o instrumento para integrá-lo ao acervo da trupe."
+            }
+          }
+        ]
+      },
+      {
+        "id": "instrument-models",
+        "title": {
+          "fr": "📐 Modèles d’Instruments & Plans de Fabrication",
+          "pt": "📐 Modelos de Instrumentos & Plantas Técnicas"
+        },
+        "summary": {
+          "fr": "Référentiel technique définissant pour chaque instrument la nomenclature des pièces, les étapes d’usinage et les fiches associées.",
+          "pt": "Catálogo técnico definindo para cada instrumento a lista de componentes, etapas de preparo e tutoriais vinculados."
+        },
+        "steps": [
+          {
+            "id": "instrument-models-step-1",
+            "title": {
+              "fr": "Parcourez la grille des modèles d’instruments (percussions, cordes, cuivres ou instruments de votre ensemble) et créez de nouveaux gabarits.",
+              "pt": "Navegue pela grade de modelos de instrumentos (percussão, cordas, sopros ou instrumentos do seu grupo) e crie novos padrões."
+            }
+          },
+          {
+            "id": "instrument-models-step-2",
+            "title": {
+              "fr": "Dépliez le plan technique d’un modèle pour configurer ses composants requis et ses étapes.",
+              "pt": "Abra a planta técnica de um modelo para configurar suas peças obrigatórias e etapas."
+            }
+          },
+          {
+            "id": "instrument-models-step-3",
+            "title": {
+              "fr": "Importez ou exportez un pack modèle complet depuis la grille pour mutualiser vos plans.",
+              "pt": "Importe ou exporte um pacote completo na grade para compartilhar seus modelos."
+            }
+          }
+        ]
+      },
+      {
+        "id": "inventory-parts",
+        "title": {
+          "fr": "⚙️ Stock des Pièces Détachées",
+          "pt": "⚙️ Estoque de Peças Avulsas"
+        },
+        "summary": {
+          "fr": "Traçabilité unitaire des fûts, aros, peaux montées et filets en cours de façonnage ou prêts pour l’assemblage.",
+          "pt": "Rastreamento individual de corpos, aros, peles preparadas e redes em fase de acabamento ou prontos para montagem."
+        },
+        "steps": [
+          {
+            "id": "inventory-parts-step-1",
+            "title": {
+              "fr": "Enregistrez une nouvelle pièce détachée issue d’une séance d’atelier.",
+              "pt": "Cadastre uma nova peça avulsa produzida durante um mutirão de oficina."
+            }
+          },
+          {
+            "id": "inventory-parts-step-2",
+            "title": {
+              "fr": "Suivez son avancement dans le tableau et validez sa conformité technique.",
+              "pt": "Acompanhe o progresso na tabela e valide sua qualidade técnica."
+            }
+          },
+          {
+            "id": "inventory-parts-step-3",
+            "title": {
+              "fr": "Filtrez les pièces par type, diamètre ou disponibilité pour alimenter l’établi.",
+              "pt": "Filtre as peças por categoria, polegada ou disponibilidade para abastecer a bancada."
+            }
+          }
+        ]
+      },
+      {
+        "id": "inventory-supplies",
+        "title": {
+          "fr": "🪵 Matières Premières & Consommables d’Atelier",
+          "pt": "🪵 Matérias-Primas & Insumos de Oficina"
+        },
+        "summary": {
+          "fr": "Suivi en quantité, métrage ou poids des peaux brutes, bobines de corde, perles, bois, colles et vernis.",
+          "pt": "Controle por unidade, metragem ou peso de peles cruas, rolos de corda, contas, madeira, colas e vernizes."
+        },
+        "steps": [
+          {
+            "id": "inventory-supplies-step-1",
+            "title": {
+              "fr": "Surveillez les jauges de stock et les alertes de seuil critique.",
+              "pt": "Monitore os níveis de estoque e os alertas de quantidade mínima."
+            }
+          },
+          {
+            "id": "inventory-supplies-step-2",
+            "title": {
+              "fr": "Déduisez les matières consommées à l’issue de chaque atelier collectif.",
+              "pt": "Atualize os insumos consumidos ao final de cada mutirão de luthieria."
+            }
+          },
+          {
+            "id": "inventory-supplies-step-3",
+            "title": {
+              "fr": "Préparez une demande de réassort vers le pôle Logistique avant rupture.",
+              "pt": "Solicite reposição junto ao polo de Logística antes de faltar material."
+            }
+          }
+        ]
+      },
+      {
+        "id": "workshop-tools",
+        "title": {
+          "fr": "🧰 Parc d’Outillage Lutherie",
+          "pt": "🧰 Ferramentas & Equipamentos de Luthieria"
+        },
+        "summary": {
+          "fr": "Inventaire des machines fixes, serre-joints, ponceuses et outils à main, distinguant l’outillage d’atelier et le matériel mobile.",
+          "pt": "Inventário de máquinas fixas, sargentos, lixadeiras e ferramentas manuais, separando itens da sede e ferramentas móveis."
+        },
+        "steps": [
+          {
+            "id": "workshop-tools-step-1",
+            "title": {
+              "fr": "Répertoriez chaque machine ou outil avec son lieu de rangement et son référent.",
+              "pt": "Cadastre cada máquina ou ferramenta com seu local de guarda e responsável."
+            }
+          },
+          {
+            "id": "workshop-tools-step-2",
+            "title": {
+              "fr": "Indiquez si l’outil reste au local ou peut partir en mallette de réparation sur les concerts.",
+              "pt": "Indique se a ferramenta permanece na oficina ou pode viajar na mala técnica."
+            }
+          },
+          {
+            "id": "workshop-tools-step-3",
+            "title": {
+              "fr": "Consignez l’état d’usure (lames, abrasifs, entretien) pour garantir la sécurité.",
+              "pt": "Registre desgastes (lâminas, lixas, revisão) para garantir a segurança nos mutirões."
+            }
+          }
+        ]
+      },
+      {
+        "id": "varal-lutherie",
+        "title": {
+          "fr": "📜 Varal Lutherie & Tutoriels de Fabrication",
+          "pt": "📜 Varal de Luthieria & Tutoriais Técnicos"
+        },
+        "summary": {
+          "fr": "Bibliothèque illustrée des fiches d’atelier : montage de peaux, cordages, réglages techniques et consignes de sécurité.",
+          "pt": "Biblioteca ilustrada de guias práticos: montagem de peles, encordoamento, ajustes técnicos e normas de segurança."
+        },
+        "steps": [
+          {
+            "id": "varal-lutherie-step-1",
+            "title": {
+              "fr": "Rédigez et classez les tutoriels pas à pas par famille d’instrument.",
+              "pt": "Elabore e organize os tutoriais passo a passo por família de instrumento."
+            }
+          },
+          {
+            "id": "varal-lutherie-step-2",
+            "title": {
+              "fr": "Précisez les outils, fournitures et temps estimés nécessaires pour chaque étape.",
+              "pt": "Liste ferramentas, materiais e tempo estimado necessários em cada etapa."
+            }
+          },
+          {
+            "id": "varal-lutherie-step-3",
+            "title": {
+              "fr": "Mettez ces guides à disposition des membres dans leur espace « Mon Atelier ».",
+              "pt": "Disponibilize esses guias aos integrantes no espaço « Minha Oficina »."
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "pole-costumerie",
+    "title": {
+      "fr": "Costumerie & Tenues de Scène",
+      "pt": "Figurino & Trajes de Palco"
+    },
+    "articles": [
+      {
+        "id": "costumerie",
+        "title": {
+          "fr": "🥻 Pôle Costumerie & Artisanat Textile",
+          "pt": "🥻 Polo Figurino & Artesanato Têxtil"
+        },
+        "summary": {
+          "fr": "Atelier de création vestimentaire, gestion des patrons, chantiers de couture, stock de tissus, mensurations et vestiaire de scène.",
+          "pt": "Oficina de criação têxtil, gestão de moldes, mutirões de costura, estoque de tecidos, medidas corporais e acervo de trajes."
+        },
+        "steps": [
+          {
+            "id": "costumerie-step-1",
+            "title": {
+              "fr": "Concevez les modèles de tenues officielles par section (musique, danse et scène).",
+              "pt": "Defina os modelos de figurinos oficiais por ala (música, dança e palco)."
+            }
+          },
+          {
+            "id": "costumerie-step-2",
+            "title": {
+              "fr": "Pilotez les chantiers de coupe et de confection avec les couturiers bénévoles.",
+              "pt": "Coordene os projetos de corte e costura com a equipe voluntária."
+            }
+          },
+          {
+            "id": "costumerie-step-3",
+            "title": {
+              "fr": "Suivez l’attribution des pièces du vestiaire physique selon les mensurations des membres.",
+              "pt": "Acompanhe a entrega das peças físicas conforme a tabela de medidas dos integrantes."
+            }
+          }
+        ]
+      },
+      {
+        "id": "wardrobe-projects",
+        "title": {
+          "fr": "🪡 Établi de Confection & Chantiers Couture",
+          "pt": "🪡 Bancada de Confecção & Projetos de Costura"
+        },
+        "summary": {
+          "fr": "Organisation des séries et pièces sur mesure en cours de découpe, d’assemblage et de finition.",
+          "pt": "Organização das séries e peças sob medida em fase de corte, montagem e acabamento."
+        },
+        "steps": [
+          {
+            "id": "wardrobe-projects-step-1",
+            "title": {
+              "fr": "Lancez un nouveau chantier de confection à partir d’un modèle de tenue et d’une taille cible.",
+              "pt": "Abra um novo projeto de confecção a partir de um modelo de traje e tamanho desejado."
+            }
+          },
+          {
+            "id": "wardrobe-projects-step-2",
+            "title": {
+              "fr": "Répartissez les chantiers actifs sur la grille de l’atelier entre les couturiers volontaires.",
+              "pt": "Distribua os projetos ativos na grade da oficina entre os costureiros voluntários."
+            }
+          },
+          {
+            "id": "wardrobe-projects-step-3",
+            "title": {
+              "fr": "Cochez les étapes de coupe, couture et essayage jusqu’à l’entrée au vestiaire physique.",
+              "pt": "Marque as etapas de corte, costura e prova até a entrada da peça no acervo físico."
+            }
+          }
+        ]
+      },
+      {
+        "id": "wardrobe-models",
+        "title": {
+          "fr": "🎨 Modèles de Costumes & Patrons",
+          "pt": "🎨 Modelos de Figurinos & Moldes"
+        },
+        "summary": {
+          "fr": "Catalogue des silhouettes officielles de la troupe détaillant les pièces obligatoires, ornements, métrages et patrons PDF.",
+          "pt": "Catálogo dos trajes oficiais da trupe detalhando peças obrigatórias, adereços, metragens de tecido e moldes em PDF."
+        },
+        "steps": [
+          {
+            "id": "wardrobe-models-step-1",
+            "title": {
+              "fr": "Créez ou éditez les cartes de modèles par pupitre ou rôle de scène.",
+              "pt": "Crie ou edite os cartões de modelos por naipe ou papel de palco."
+            }
+          },
+          {
+            "id": "wardrobe-models-step-2",
+            "title": {
+              "fr": "Détaillez sur chaque carte les pièces obligatoires, métrages de tissu et fournitures.",
+              "pt": "Detalhe em cada cartão as peças obrigatórias, metragem de tecido e aviamentos."
+            }
+          },
+          {
+            "id": "wardrobe-models-step-3",
+            "title": {
+              "fr": "Attachez les patrons PDF gradués directement sur la carte du modèle.",
+              "pt": "Anexe os moldes em PDF graduados diretamente no cartão do modelo."
+            }
+          }
+        ]
+      },
+      {
+        "id": "wardrobe-pieces",
+        "title": {
+          "fr": "👗 Vestiaire Physique & Attributions",
+          "pt": "👗 Acervo Físico de Figurinos & Empréstimos"
+        },
+        "summary": {
+          "fr": "Inventaire unitaire des vêtements et accessoires confectionnés avec suivi des prêts, retours et besoins de retouche.",
+          "pt": "Inventário individual das roupas e adereços prontos com controle de entregas, devoluções e ajustes."
+        },
+        "steps": [
+          {
+            "id": "wardrobe-pieces-step-1",
+            "title": {
+              "fr": "Vérifiez dans le tableau la disponibilité des tenues par modèle, taille et état d’entretien.",
+              "pt": "Confira na tabela a disponibilidade dos trajes por modelo, tamanho e conservação."
+            }
+          },
+          {
+            "id": "wardrobe-pieces-step-2",
+            "title": {
+              "fr": "Attribuez ou récupérez les pièces de costume auprès des danseurs et musiciens.",
+              "pt": "Atribua ou registre a devolução das peças junto aos dançarinos e músicos."
+            }
+          },
+          {
+            "id": "wardrobe-pieces-step-3",
+            "title": {
+              "fr": "Suivez dans le tableau les retours après prestation et les besoins de retouche.",
+              "pt": "Acompanhe na tabela as devoluções pós-evento e eventuais necessidades de ajuste."
+            }
+          }
+        ]
+      },
+      {
+        "id": "wardrobe-supplies",
+        "title": {
+          "fr": "🧵 Tissus, Rubans & Mercerie",
+          "pt": "🧵 Tecidos, Fitas & Aviamentos"
+        },
+        "summary": {
+          "fr": "Gestion des rouleaux de tissus (métrage et laize), fils, élastiques, galons, perles et fermetures de l’atelier couture.",
+          "pt": "Gestão dos rolos de tecido (metragem e largura), linhas, elásticos, galões, pedrarias e fechos do ateliê."
+        },
+        "steps": [
+          {
+            "id": "wardrobe-supplies-step-1",
+            "title": {
+              "fr": "Enregistrez vos coupons et rouleaux avec leur coloris, laize et métrage restant.",
+              "pt": "Cadastre tecidos e retalhos informando cor, largura e metragem disponível."
+            }
+          },
+          {
+            "id": "wardrobe-supplies-step-2",
+            "title": {
+              "fr": "Contrôlez les stocks de mercerie avant de lancer une nouvelle série de costumes.",
+              "pt": "Verifique o estoque de aviamentos antes de iniciar uma nova leva de figurinos."
+            }
+          },
+          {
+            "id": "wardrobe-supplies-step-3",
+            "title": {
+              "fr": "Signalez les réassorts nécessaires pour préparer les achats groupés.",
+              "pt": "Sinalize necessidades de reposição para planejar as compras da oficina."
+            }
+          }
+        ]
+      },
+      {
+        "id": "wardrobe-tools",
+        "title": {
+          "fr": "✂️ Machines à Coudre & Matériel Couture",
+          "pt": "✂️ Máquinas de Costura & Equipamentos"
+        },
+        "summary": {
+          "fr": "Suivi des machines familiales ou industrielles, surjeteuses, fers vapeur, mannequins et ciseaux de coupe.",
+          "pt": "Controle de máquinas domésticas ou industriais, overloques, ferros a vapor, manequins e tesouras de corte."
+        },
+        "steps": [
+          {
+            "id": "wardrobe-tools-step-1",
+            "title": {
+              "fr": "Inventoriez les machines résidentes au local et celles prêtées ponctuellement en atelier.",
+              "pt": "Inventarie as máquinas fixas do ateliê e aquelas emprestadas para os mutirões."
+            }
+          },
+          {
+            "id": "wardrobe-tools-step-2",
+            "title": {
+              "fr": "Notez les aiguilles, canettes compatibles et dates de révision mécanique.",
+              "pt": "Anote agulhas, bobinas compatíveis e histórico de manutenção mecânica."
+            }
+          },
+          {
+            "id": "wardrobe-tools-step-3",
+            "title": {
+              "fr": "Préparez la trousse couture d’urgence à glisser dans les malles régie des concerts.",
+              "pt": "Prepare o kit de costura de emergência integrado às malas técnicas de show."
+            }
+          }
+        ]
+      },
+      {
+        "id": "wardrobe-sizes",
+        "title": {
+          "fr": "📏 Registre des Tailles & Mensurations",
+          "pt": "📏 Tabela de Tamanhos & Medidas Corporais"
+        },
+        "summary": {
+          "fr": "Tableau récapitulatif des gabarits et mensurations des membres pour tailler et répartir les tenues avec justesse.",
+          "pt": "Painel consolidado das medidas dos integrantes para cortar, ajustar e distribuir os figurinos com precisão."
+        },
+        "steps": [
+          {
+            "id": "wardrobe-sizes-step-1",
+            "title": {
+              "fr": "Consultez les mensurations saisies par les adhérents sur leur profil vestiaire.",
+              "pt": "Consulte as medidas preenchidas pelos membros em seu espaço de figurino."
+            }
+          },
+          {
+            "id": "wardrobe-sizes-step-2",
+            "title": {
+              "fr": "Repérez les profils incomplets afin d’organiser une prise de mesures en répétition.",
+              "pt": "Identifique perfis incompletos para organizar a tomada de medidas no ensaio."
+            }
+          },
+          {
+            "id": "wardrobe-sizes-step-3",
+            "title": {
+              "fr": "Croisez la répartition des tailles avec votre stock physique pour anticiper les confections.",
+              "pt": "Cruze a grade de tamanhos com o estoque físico para planejar novas confecções."
+            }
+          }
+        ]
+      },
+      {
+        "id": "varal-costumerie",
+        "title": {
+          "fr": "🪡 Varal Costumerie, Patrons & Entretien",
+          "pt": "🪡 Varal de Figurino, Moldes & Conservação"
+        },
+        "summary": {
+          "fr": "Espace documentaire regroupant les planches de coupe PDF, guides de broderie/ornementation et consignes de lavage.",
+          "pt": "Acervo documental reunindo moldes em PDF, guias de bordado/adereços e instruções de lavagem dos trajes."
+        },
+        "steps": [
+          {
+            "id": "varal-costumerie-step-1",
+            "title": {
+              "fr": "Déposez les patrons PDF gradués par taille et les schémas de montage illustrés.",
+              "pt": "Publique os moldes em PDF graduados por tamanho e os esquemas ilustrados de costura."
+            }
+          },
+          {
+            "id": "varal-costumerie-step-2",
+            "title": {
+              "fr": "Détaillez les consignes de lavage, repassage et rangement des étoffes fragiles.",
+              "pt": "Detalhe as orientações de lavagem, passadoria e guarda de tecidos delicados."
+            }
+          },
+          {
+            "id": "varal-costumerie-step-3",
+            "title": {
+              "fr": "Rendez les tutoriels accessibles aux membres autonomes dans « Mon Atelier ».",
+              "pt": "Disponibilize os tutoriais aos integrantes no espaço « Minha Oficina »."
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "pole-studio",
+    "title": {
+      "fr": "Studio Communication & Infolettre",
+      "pt": "Estúdio Comunicação & Informativo"
+    },
+    "articles": [
+      {
+        "id": "studio",
+        "title": {
+          "fr": "📱 Pôle Studio, Médias & Communication",
+          "pt": "📱 Polo Studio, Mídias & Comunicação"
+        },
+        "summary": {
+          "fr": "Création de publications sociales, lettres d’info, médiathèque photo, campagnes Brevo et lexique culturel officiel.",
+          "pt": "Criação de postagens sociais, boletins informativos, acervo de fotos, campanhas Brevo e glossário cultural oficial."
+        },
+        "steps": [
+          {
+            "id": "studio-step-1",
+            "title": {
+              "fr": "Réseaux & Médias : publications prêtes à diffuser : Dans « Réseaux & Médias », prépare des annonces (à venir, rétrospectives passées ou posts libres) avec carrousel multi-photos, mise en forme Unicode et lexique. Soumets ensuite le brouillon au circuit de validation pair-à-pair par badge sur le Porte-Voix (unanimité ou 1er accord, délai d’auto-validation réglable) avant d’exporter en 1 clic.",
+              "pt": "Redes & Mídias: postagens prontas para publicar : Em « Redes & Mídias », prepare publicações (próximos eventos, retrospectivas passadas ou posts livres) com carrossel multifotos, formatação Unicode e glossário. Envie depois o rascunho ao circuito de validação entre pares por insígnia no Porta-Voz (unanimidade ou 1º acordo, prazo de autovalidação ajustável) antes de exportar em 1 clique."
+            }
+          },
+          {
+            "id": "studio-step-2",
+            "title": {
+              "fr": "Lettres d’info : composition des campagnes : Dans « Lettres d’info », sélectionne l’édito, les prochaines dates publiques et les retours en images à envoyer aux abonnés.",
+              "pt": "Boletins: montagem de informativos : Em « Boletins », reúna o editorial, as próximas apresentações públicas e os registros fotográficos para os inscritos."
+            }
+          },
+          {
+            "id": "studio-step-3",
+            "title": {
+              "fr": "Médiathèque Photos & passerelle Cloud : Dans « Médiathèque Photos », relie ton espace Cloud (Framaspace, Drive, Dropbox), génère les QR codes de collecte et publie les albums.",
+              "pt": "Acervo de Fotos & conexão Cloud : Em « Acervo de Fotos », conecte sua nuvem, gere QR codes de coleta por evento e publique os álbuns selecionados."
+            }
+          },
+          {
+            "id": "studio-step-4",
+            "title": {
+              "fr": "Communication & synchronisation Brevo : Dans « Communication & Brevo », coordonne le calendrier promotionnel, les contacts presse et la synchronisation des listes d’abonnés.",
+              "pt": "Comunicação & sincronização Brevo : Em « Comunicação & Brevo », organize o calendário de divulgação, contatos de imprensa e listas de assinantes no Brevo."
+            }
+          },
+          {
+            "id": "studio-step-5",
+            "title": {
+              "fr": "Lexique culturel, mentions (@) & hashtags : Dans « Lexique & Mentions », maintiens les comptes partenaires (@), les équivalences culturelles justes (instruments, rythmes et chants de votre tradition) et les hashtags.",
+              "pt": "Glossário cultural, menções (@) & hashtags : Em « Glossário & Menções », mantenha perfis parceiros (@), termos culturais corretos (instrumentos, ritmos e cantos da sua tradição) e hashtags padrão."
+            }
+          }
+        ],
+        "memberView": {
+          "title": {
+            "fr": "Retrouver les photos et suivre les actualités de la troupe",
+            "pt": "Acessar fotos e acompanhar as novidades da trupe"
+          },
+          "summary": {
+            "fr": "Parcours les albums souvenirs des concerts, lis les infolettres et partage tes clichés après chaque sortie.",
+            "pt": "Navegue pelos álbuns das apresentações, leia os boletins e envie seus registros após cada evento."
+          },
+          "sections": [
+            {
+              "heading": {
+                "fr": "1. Albums souvenirs sur le Varal Photos",
+                "pt": "1. Álbuns de lembranças no Varal de Fotos"
+              },
+              "text": {
+                "fr": "Consulte et télécharge les photographies des répétitions, stages et cortèges classées par événement.",
+                "pt": "Visualize e baixe as fotografias de ensaios, oficinas e cortejos organizadas por evento."
+              }
+            },
+            {
+              "heading": {
+                "fr": "2. Lettres d’information & annonces publiques",
+                "pt": "2. Boletins informativos & divulgações"
+              },
+              "text": {
+                "fr": "Suis les grands rendez-vous publics de la saison et partage facilement les visuels officiels autour de toi.",
+                "pt": "Acompanhe a agenda pública da temporada e compartilhe facilmente as chamadas oficiais do grupo."
+              }
+            },
+            {
+              "heading": {
+                "fr": "3. Dépôt photo/vidéo par QR code d’événement",
+                "pt": "3. Envio de fotos e vídeos via QR code"
+              },
+              "text": {
+                "fr": "Utilise le lien ou le QR code de collecte présent sur la fiche d’une sortie pour transmettre tes images à l’équipe Studio.",
+                "pt": "Use o link ou QR code de coleta na ficha do evento para enviar suas imagens direto para a equipe do Studio."
+              }
+            }
+          ]
+        },
+        "managerView": {
+          "title": {
+            "fr": "Piloter les 5 ateliers éditoriaux du Studio",
+            "pt": "Coordenar as 5 frentes editoriais do Studio"
+          },
+          "roleBadge": {
+            "fr": "Communication • Médias • Relations Presse",
+            "pt": "Comunicação • Mídias • Imprensa"
+          },
+          "summary": {
+            "fr": "Flux complet : Réseaux & Médias, Lettres d’info, Médiathèque Photos, Communication & Brevo, et Lexique & Mentions.",
+            "pt": "Fluxo completo: Redes & Mídias, Boletins, Acervo de Fotos, Comunicação & Brevo, e Glossário & Menções."
+          },
+          "workflowSteps": [
+            {
+              "step": 1,
+              "title": {
+                "fr": "Réseaux & Médias : publications prêtes à diffuser",
+                "pt": "Redes & Mídias: postagens prontas para publicar"
+              },
+              "desc": {
+                "fr": "Dans « Réseaux & Médias », prépare des annonces (à venir, rétrospectives passées ou posts libres) avec carrousel multi-photos, mise en forme Unicode et lexique. Soumets ensuite le brouillon au circuit de validation pair-à-pair par badge sur le Porte-Voix (unanimité ou 1er accord, délai d’auto-validation réglable) avant d’exporter en 1 clic.",
+                "pt": "Em « Redes & Mídias », prepare publicações (próximos eventos, retrospectivas passadas ou posts livres) com carrossel multifotos, formatação Unicode e glossário. Envie depois o rascunho ao circuito de validação entre pares por insígnia no Porta-Voz (unanimidade ou 1º acordo, prazo de autovalidação ajustável) antes de exportar em 1 clique."
+              }
+            },
+            {
+              "step": 2,
+              "title": {
+                "fr": "Lettres d’info : composition des campagnes",
+                "pt": "Boletins: montagem de informativos"
+              },
+              "desc": {
+                "fr": "Dans « Lettres d’info », sélectionne l’édito, les prochaines dates publiques et les retours en images à envoyer aux abonnés.",
+                "pt": "Em « Boletins », reúna o editorial, as próximas apresentações públicas e os registros fotográficos para os inscritos."
+              }
+            },
+            {
+              "step": 3,
+              "title": {
+                "fr": "Médiathèque Photos & passerelle Cloud",
+                "pt": "Acervo de Fotos & conexão Cloud"
+              },
+              "desc": {
+                "fr": "Dans « Médiathèque Photos », relie ton espace Cloud (Framaspace, Drive, Dropbox), génère les QR codes de collecte et publie les albums.",
+                "pt": "Em « Acervo de Fotos », conecte sua nuvem, gere QR codes de coleta por evento e publique os álbuns selecionados."
+              }
+            },
+            {
+              "step": 4,
+              "title": {
+                "fr": "Communication & synchronisation Brevo",
+                "pt": "Comunicação & sincronização Brevo"
+              },
+              "desc": {
+                "fr": "Dans « Communication & Brevo », coordonne le calendrier promotionnel, les contacts presse et la synchronisation des listes d’abonnés.",
+                "pt": "Em « Comunicação & Brevo », organize o calendário de divulgação, contatos de imprensa e listas de assinantes no Brevo."
+              }
+            },
+            {
+              "step": 5,
+              "title": {
+                "fr": "Lexique culturel, mentions (@) & hashtags",
+                "pt": "Glossário cultural, menções (@) & hashtags"
+              },
+              "desc": {
+                "fr": "Dans « Lexique & Mentions », maintiens les comptes partenaires (@), les équivalences culturelles justes (instruments, rythmes et chants de votre tradition) et les hashtags.",
+                "pt": "Em « Glossário & Menções », mantenha perfis parceiros (@), termos culturais corretos (instrumentos, ritmos e cantos da sua tradição) e hashtags padrão."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "id": "studio-social",
+        "title": {
+          "fr": "📱 Réseaux & Médias : Atelier de Publications",
+          "pt": "📱 Redes & Mídias: Oficina de Publicações"
+        },
+        "summary": {
+          "fr": "Préparation complète des publications Instagram, Facebook et Affiche Cordel : événements à venir, rétrospectives passées ou posts libres, carrousel multi-photos, mise en forme Unicode et validation entre pairs.",
+          "pt": "Preparação completa de postagens para Instagram, Facebook e Cartaz Cordel: eventos futuros, retrospectivas de datas passadas ou publicações livres, carrossel multifotos, formatação Unicode e validação entre pares."
+        },
+        "steps": [
+          {
+            "id": "studio-social-step-1",
+            "title": {
+              "fr": "Choisissez le sujet (À venir, Passés par saison ou Publication libre) : annoncez une prochaine date, publiez une rétrospective de la répétition ou du concert de la veille (texte adapté sans horaire dépassé, accessible aussi en 1 clic depuis une fiche de l’Agenda via « Préparer la publication »), ou rédigez un post libre.",
+              "pt": "Escolha o assunto (Próximos, Passados por temporada ou Publicação livre): divulgue uma próxima data, publique uma retrospectiva do ensaio ou show da véspera (texto adaptado sem horário já vencido, acessível também em 1 clique pela ficha da Programação via « Preparar publicação »), ou redija um post livre."
+            }
+          },
+          {
+            "id": "studio-social-step-2",
+            "title": {
+              "fr": "Assemblez un carrousel multi-photos : importez plusieurs clichés ou piochez dans la médiathèque, définissez la photo de couverture et ordonnez votre carrousel.",
+              "pt": "Monte um carrossel multifotos: importe várias imagens ou escolha no acervo de fotos, defina a foto de capa e ordene o carrossel."
+            }
+          },
+          {
+            "id": "studio-social-step-3",
+            "title": {
+              "fr": "Soignez la légende (Unicode & Lexique) : appliquez le Gras/Italique compatible réseaux sociaux, insérez emojis, @mentions partenaires, termes du lexique et hashtags officiels sans écraser votre brouillon.",
+              "pt": "Capriche na legenda (Unicode e Glossário): aplique Negrito/Itálico compatível com redes sociais, insira emojis, @menções de parceiros, termos do glossário e hashtags oficiais sem sobrescrever seu rascunho."
+            }
+          },
+          {
+            "id": "studio-social-step-4",
+            "title": {
+              "fr": "Prévisualisez, faites valider entre pairs et exportez : vérifiez le rendu Instagram / Facebook / Affiche Cordel, soumettez au salon Porte-Voix dédié (validation par les coéquipiers porteurs du même badge — à 100 % ou dès le 1er accord — avec délai d’auto-validation paramétrable via ⚙️ Régler le circuit, rappel sur leur Accueil et option de forçage), puis copiez la légende et partagez ou téléchargez toutes les photos en 1 clic.",
+              "pt": "Pré-visualize, valide entre pares e exporte: confira o visual Instagram / Facebook / Cartaz Cordel, envie ao canal dedicado do Porta-Voz (validação pelos colegas com a mesma insígnia — 100 % ou já no 1º acordo — com prazo de autovalidação configurável em ⚙️ Ajustar circuito, lembrete na Tela Inicial e opção de aprovação forçada), depois copie a legenda e compartilhe ou baixe todas as fotos em 1 clique."
+            }
+          }
+        ]
+      },
+      {
+        "id": "newsletter",
+        "title": {
+          "fr": "📰 Compositeur de Lettres d’Information",
+          "pt": "📰 Compositor de Boletins Informativos"
+        },
+        "summary": {
+          "fr": "Assemblage éditorial des infolettres publiques mêlant mot d’accueil, agenda des concerts à venir et souvenirs illustrés.",
+          "pt": "Montagem editorial dos informativos públicos reunindo mensagem de abertura, agenda de shows e memórias fotográficas."
+        },
+        "steps": [
+          {
+            "id": "newsletter-step-1",
+            "title": {
+              "fr": "Rédigez le texte d’ouverture et le fil conducteur de votre lettre d’information.",
+              "pt": "Escreva o texto de boas-vindas e o destaque principal da edição."
+            }
+          },
+          {
+            "id": "newsletter-step-2",
+            "title": {
+              "fr": "Cochez les prochaines dates publiques et les retours en images à mettre en avant.",
+              "pt": "Selecione as próximas apresentações públicas e os registros de eventos passados."
+            }
+          },
+          {
+            "id": "newsletter-step-3",
+            "title": {
+              "fr": "Prévisualisez le rendu complet puis exportez ou transmettez la campagne vers Brevo.",
+              "pt": "Pré-visualize o boletim completo e exporte a campanha para disparo no Brevo."
+            }
+          }
+        ]
+      },
+      {
+        "id": "varal-photos",
+        "title": {
+          "fr": "📸 Médiathèque Photos & Passerelle Cloud",
+          "pt": "📸 Acervo de Fotos & Conexão Cloud"
+        },
+        "summary": {
+          "fr": "Centralisation du stockage Cloud externe (Framaspace, Drive, Dropbox), collecte par QR code et publication sur le Varal Photos.",
+          "pt": "Centralização do armazenamento externo (Framaspace, Drive, Dropbox), coleta por QR code e publicação no Varal de Fotos."
+        },
+        "steps": [
+          {
+            "id": "varal-photos-step-1",
+            "title": {
+              "fr": "Configurez le dossier Cloud racine de l’association pour un accès direct de l’équipe.",
+              "pt": "Configure a pasta Cloud principal da associação para acesso rápido da equipe."
+            }
+          },
+          {
+            "id": "varal-photos-step-2",
+            "title": {
+              "fr": "Rattachez aux événements leurs liens de collecte publique et éditez les QR codes d’affiche.",
+              "pt": "Vincule aos eventos os links de envio público e gere os QR codes de divulgação."
+            }
+          },
+          {
+            "id": "varal-photos-step-3",
+            "title": {
+              "fr": "Publiez les albums triés pour alimenter le Varal Photos des membres et Mostrador.",
+              "pt": "Publique os álbuns selecionados no Varal de Fotos dos membros e no Mostrador."
+            }
+          }
+        ]
+      },
+      {
+        "id": "studio-communication",
+        "title": {
+          "fr": "📣 Communication, Presse & Synchronisation Brevo",
+          "pt": "📣 Comunicação, Imprensa & Integração Brevo"
+        },
+        "summary": {
+          "fr": "Pilotage des campagnes promotionnelles, suivi des listes d’abonnés à l’infolettre et coordination des supports presse.",
+          "pt": "Coordenação de campanhas de divulgação, gestão da lista de inscritos no informativo e alinhamento de materiais de imprensa."
+        },
+        "steps": [
+          {
+            "id": "studio-communication-step-1",
+            "title": {
+              "fr": "Vérifiez la synchronisation de votre liste d’abonnés publics avec votre compte Brevo.",
+              "pt": "Confira a sincronização da lista de inscritos públicos com sua conta Brevo."
+            }
+          },
+          {
+            "id": "studio-communication-step-2",
+            "title": {
+              "fr": "Planifiez vos jalons d’annonces avant chaque concert majeur ou rentrée associative.",
+              "pt": "Planeje o cronograma de divulgação antes de grandes shows ou oficinas abertas."
+            }
+          },
+          {
+            "id": "studio-communication-step-3",
+            "title": {
+              "fr": "Maintenez en cohérence vos éléments presse avec l’espace organisateur de Mostrador.",
+              "pt": "Mantenha os materiais de imprensa alinhados ao espaço do contratante no Mostrador."
+            }
+          }
+        ]
+      },
+      {
+        "id": "studio-lexique",
+        "title": {
+          "fr": "📖 Lexique Culturel, Mentions (@) & Hashtags",
+          "pt": "📖 Glossário Cultural, Menções (@) & Hashtags"
+        },
+        "summary": {
+          "fr": "Référentiel éditorial partagé garantissant un vocabulaire culturel juste (noms d’instruments, rythmes, chants et traditions), des comptes @ vérifiés et des hashtags homogènes.",
+          "pt": "Referência editorial compartilhada garantindo vocabulário cultural fiel (nomes de instrumentos, ritmos, cantos e tradições), perfis @ corretos e hashtags padronizadas."
+        },
+        "steps": [
+          {
+            "id": "studio-lexique-step-1",
+            "title": {
+              "fr": "Enregistrez dans le carnet de mentions les identifiants @ des partenaires, photographes et nations amies.",
+              "pt": "Cadastre no catálogo de menções os perfis @ de parceiros, fotógrafos e grupos amigos."
+            }
+          },
+          {
+            "id": "studio-lexique-step-2",
+            "title": {
+              "fr": "Définissez les équivalences culturelles recommandées afin d’éviter toute approximation lexicale dans vos publications.",
+              "pt": "Defina os termos culturais recomendados para preservar o rigor tradicional nas publicações."
+            }
+          },
+          {
+            "id": "studio-lexique-step-3",
+            "title": {
+              "fr": "Configurez vos grappes de hashtags récurrents injectables en un clic dans l’atelier Réseaux & Médias.",
+              "pt": "Configure seus conjuntos de hashtags recorrentes prontos para inserir em um clique nas postagens."
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "pole-configuration",
+    "title": {
+      "fr": "Configuration, Badges & Droits",
+      "pt": "Configuração, Insígnias & Permissões"
+    },
+    "articles": [
+      {
+        "id": "config",
+        "title": {
+          "fr": "⚙️ Pôle Configuration de l’Association",
+          "pt": "⚙️ Polo Configuração da Associação"
+        },
+        "summary": {
+          "fr": "Paramétrage général dans Organizador : identité juridique, formulaire d’inscription et pupitres, agenda et lieux, droits d’accès et sécurité, e-mails et modules.",
+          "pt": "Configuração geral no Organizador: identidade jurídica, ficha de inscrição e naipes, agenda e locais, permissões e segurança, e-mails e módulos."
+        },
+        "steps": [
+          {
+            "id": "config-step-1",
+            "title": {
+              "fr": "Renseignez l’identité légale, le Bureau et la nomenclature des pupitres de la troupe.",
+              "pt": "Preencha os dados legais, a Diretoria e a nomenclatura dos naipes do grupo."
+            }
+          },
+          {
+            "id": "config-step-2",
+            "title": {
+              "fr": "Paramétrez les salles habituelles, types d’événements, badges, droits d’accès et notifications.",
+              "pt": "Configure locais habituais, tipos de eventos, insígnias de permissão e notificações."
+            }
+          },
+          {
+            "id": "config-step-3",
+            "title": {
+              "fr": "Activez sur mesure les pôles de gestion, les applications O Girador et l’identité visuelle.",
+              "pt": "Ative sob medida os polos de gestão, os aplicativos O Girador e a identidade visual."
+            }
+          }
+        ]
+      },
+      {
+        "id": "config-identity",
+        "title": {
+          "fr": "🏛️ Identité Légale, Devise, Langue & Bureau",
+          "pt": "🏛️ Identidade Legal, Moeda, Idioma & Diretoria"
+        },
+        "summary": {
+          "fr": "Informations statutaires officielles (raison sociale, siège, SIRET/RNA), devise (EUR/BRL), langue par défaut (FR/PT-BR), état des signatures officielles et Bureau.",
+          "pt": "Dados estatutários oficiais (razão social, sede, registro), moeda (EUR/BRL), idioma padrão (FR/PT-BR), status das assinaturas oficiais e Diretoria."
+        },
+        "steps": [
+          {
+            "id": "config-identity-step-1",
+            "title": {
+              "fr": "Complétez la dénomination officielle, le numéro d’immatriculation, la devise (EUR/BRL), la langue par défaut (FR/PT-BR) et le siège social.",
+              "pt": "Preencha a razão social, o registro jurídico, a moeda (EUR/BRL), o idioma padrão (FR/PT-BR) e a sede."
+            }
+          },
+          {
+            "id": "config-identity-step-2",
+            "title": {
+              "fr": "Suivez en lecture seule l’état des signatures officielles (et réinitialisez-les au changement de mandat) : chaque titulaire (Présidence ou Trésorerie) dépose sa signature sécurisée à l’aveugle dans Mon Profil et contrôle son apposition document par document.",
+              "pt": "Acompanhe em somente leitura o status das assinaturas oficiais (com redefinição na troca de mandato): cada titular (Presidência ou Tesouraria) deposita sua assinatura protegida às cegas em Meu Perfil e controla a aplicação documento por documento."
+            }
+          },
+          {
+            "id": "config-identity-step-3",
+            "title": {
+              "fr": "Renseignez la composition actuelle du Bureau et de la Direction artistique.",
+              "pt": "Atualize a composição vigente da Diretoria e da Direção artística."
+            }
+          }
+        ]
+      },
+      {
+        "id": "config-profile",
+        "title": {
+          "fr": "👥 Inscription, Section Danse & Pupitres",
+          "pt": "👥 Inscrição, Ala de Dança & Naipes"
+        },
+        "summary": {
+          "fr": "Configuration de l’accueil des nouveaux membres, des questions sur mesure, de l’interrupteur Section Danse et de la nomenclature des pupitres.",
+          "pt": "Configuração do formulário de entrada de membros, perguntas sob medida, opção Ala de Dança e nomenclatura dos naipes."
+        },
+        "steps": [
+          {
+            "id": "config-profile-step-1",
+            "title": {
+              "fr": "Activez ou rendez obligatoires les champs standards du formulaire d’inscription et réglez l’option Section Danse.",
+              "pt": "Ative ou torne obrigatórios os campos padrão da ficha de inscrição e configure a opção Ala de Dança."
+            }
+          },
+          {
+            "id": "config-profile-step-2",
+            "title": {
+              "fr": "Créez vos questions personnalisées propres au fonctionnement de votre association.",
+              "pt": "Crie perguntas personalizadas específicas para a realidade da sua associação."
+            }
+          },
+          {
+            "id": "config-profile-step-3",
+            "title": {
+              "fr": "Choisissez votre univers musical et adaptez les noms et couleurs des pupitres de l’ensemble instrumental et de la danse.",
+              "pt": "Escolha seu universo musical e personalize nomes e cores dos naipes do conjunto instrumental e da dança."
+            }
+          }
+        ]
+      },
+      {
+        "id": "config-agenda",
+        "title": {
+          "fr": "📅 Agenda, Lieux Habituels & Formats d’Événements",
+          "pt": "📅 Agenda, Locais Habituais & Tipos de Eventos"
+        },
+        "summary": {
+          "fr": "Répertoire des salles de répétition avec coordonnées GPS, préréglages par type d’événement et options transversales de l’Agenda.",
+          "pt": "Cadastro de salas de ensaio com localização GPS, modelos por formato de evento e opções globais da Programação."
+        },
+        "steps": [
+          {
+            "id": "config-agenda-step-1",
+            "title": {
+              "fr": "Enregistrez vos salles et lieux habituels avec adresse GPS pour accélérer la création des dates.",
+              "pt": "Cadastre salas e locais habituais com endereço GPS para agilizar a criação de datas."
+            }
+          },
+          {
+            "id": "config-agenda-step-2",
+            "title": {
+              "fr": "Personnalisez les types d’événements (horaires par défaut, feuille de route, covoiturage, programme).",
+              "pt": "Personalize os tipos de evento (horários padrão, roteiro, carona solidária, repertório)."
+            }
+          },
+          {
+            "id": "config-agenda-step-3",
+            "title": {
+              "fr": "Ajustez les options générales d’inscription RSVP et le badge destinataire des questions logistiques.",
+              "pt": "Ajuste as opções globais de confirmação RSVP e a insígnia que recebe dúvidas logísticas."
+            }
+          }
+        ]
+      },
+      {
+        "id": "config-security",
+        "title": {
+          "fr": "🛡️ Droits d’accès & Sécurité",
+          "pt": "🛡️ Permissões e Segurança"
+        },
+        "summary": {
+          "fr": "Gestion des droits d’accès par badge sur chaque pôle et onglet, et organisation hiérarchique des responsabilités.",
+          "pt": "Gestão dos direitos de acesso por insígnia em cada polo e aba, e organização hierárquica das responsabilidades."
+        },
+        "steps": [
+          {
+            "id": "config-security-step-1",
+            "title": {
+              "fr": "Créez d’abord vos badges (Trésorier, Secrétaire, Régie, Couture) dans l’onglet voisin Badges et consultez le guide d’héritage.",
+              "pt": "Crie primeiro suas insígnias (Tesouraria, Secretaria, Logística, Figurino) na aba vizinha Insígnias e consulte o guia de herança."
+            }
+          },
+          {
+            "id": "config-security-step-2",
+            "title": {
+              "fr": "Cochez dans le tableau des droits d’accès quels badges peuvent ouvrir ou administrer chaque pôle et sous-onglet.",
+              "pt": "Defina na matriz de permissões quais insígnias podem abrir ou administrar cada polo e sub-aba."
+            }
+          }
+        ]
+      },
+      {
+        "id": "config-badges",
+        "title": {
+          "fr": "🏷️ Badges, Héritages & Audit des Porteurs",
+          "pt": "🏷️ Insígnias, Heranças & Auditoria de Portadores"
+        },
+        "summary": {
+          "fr": "Création des badges avec libellés masculin/féminin, définition des héritages hiérarchiques et vérification des membres porteurs.",
+          "pt": "Criação de insígnias com rótulos masculino/feminino, definição de heranças hierárquicas e auditoria dos integrantes portadores."
+        },
+        "steps": [
+          {
+            "id": "config-badges-step-1",
+            "title": {
+              "fr": "Créez un badge en renseignant son libellé masculin et son libellé féminin (M/F) pour l’affichage accordé.",
+              "pt": "Crie uma insígnia preenchendo os rótulos masculino e feminino (M/F) para concordância automática."
+            }
+          },
+          {
+            "id": "config-badges-step-2",
+            "title": {
+              "fr": "Cochez les héritages afin qu’un badge supérieur récupère automatiquement les permissions des badges parents.",
+              "pt": "Marque as heranças para que uma insígnia superior herde automaticamente as permissões das insígnias base."
+            }
+          },
+          {
+            "id": "config-badges-step-3",
+            "title": {
+              "fr": "Réordonnez vos badges, auditez les membres porteurs puis réglez leurs droits d’accès dans l’onglet voisin Droits d’accès & Sécurité.",
+              "pt": "Reordene suas insígnias, audite os integrantes portadores e configure seus acessos na aba vizinha Permissões e Segurança."
+            }
+          }
+        ]
+      },
+      {
+        "id": "config-comms",
+        "title": {
+          "fr": "📬 E-mails Transactionnels, Domaine & Relances",
+          "pt": "📬 E-mails Transacionais, Domínio & Lembretes"
+        },
+        "summary": {
+          "fr": "Branchement du service d’expédition Brevo, vérification DNS du domaine expéditeur et réglage des rappels automatiques.",
+          "pt": "Conexão do serviço de envio Brevo, verificação DNS do domínio remetente e ajuste dos lembretes automáticos."
+        },
+        "steps": [
+          {
+            "id": "config-comms-step-1",
+            "title": {
+              "fr": "Renseignez la clé Brevo et l’adresse d’expéditeur officielle de l’association.",
+              "pt": "Informe a chave Brevo e o endereço de e-mail remetente oficial da associação."
+            }
+          },
+          {
+            "id": "config-comms-step-2",
+            "title": {
+              "fr": "Vérifiez l’authentification DNS du domaine pour garantir la délivrabilité des messages.",
+              "pt": "Verifique a autenticação DNS do domínio para assegurar a entrega das mensagens."
+            }
+          },
+          {
+            "id": "config-comms-step-3",
+            "title": {
+              "fr": "Réglez les délais de rappels automatiques avant événement et de retour des tenues.",
+              "pt": "Defina os prazos dos lembretes automáticos antes de eventos e de devolução de figurinos."
+            }
+          }
+        ]
+      },
+      {
+        "id": "config-modules",
+        "title": {
+          "fr": "🧩 Modules, Applications O Girador & Apparence",
+          "pt": "🧩 Módulos, Aplicativos O Girador & Aparência"
+        },
+        "summary": {
+          "fr": "Activation modulaire des pôles de gestion, des onglets membres, du mode vestiaire, des applications O Girador et du thème visuel.",
+          "pt": "Ativação modular dos polos de gestão, abas de membros, modo de figurino, aplicativos O Girador e identidade visual."
+        },
+        "steps": [
+          {
+            "id": "config-modules-step-1",
+            "title": {
+              "fr": "Activez ou masquez les pôles de gestion du menu d’administration selon l’organisation de votre bureau.",
+              "pt": "Ative ou oculte os polos de gestão conforme a estrutura da sua diretoria."
+            }
+          },
+          {
+            "id": "config-modules-step-2",
+            "title": {
+              "fr": "Choisissez quels onglets apparaissent dans l’espace quotidien des adhérents.",
+              "pt": "Escolha quais abas ficam visíveis no espaço cotidiano dos integrantes."
+            }
+          },
+          {
+            "id": "config-modules-step-3",
+            "title": {
+              "fr": "Sélectionnez le mode de fonctionnement du Vestiaire Adhérent adapté à votre gestion des costumes.",
+              "pt": "Defina o modo de funcionamento do Figurino do Membro adequado à sua rotina."
+            }
+          },
+          {
+            "id": "config-modules-step-4",
+            "title": {
+              "fr": "Configurez les accès vers Sequenciador, Cantador, Dançador, Afinador et Mostrador au sein de la suite O Girador.",
+              "pt": "Configure os acessos ao Sequenciador, Cantador, Dançador, Afinador e Mostrador na suíte O Girador."
+            }
+          },
+          {
+            "id": "config-modules-step-5",
+            "title": {
+              "fr": "Téléversez le blason officiel et choisissez la palette visuelle dans Organizador.",
+              "pt": "Envie o brasão oficial e personalize a paleta visual no Organizador."
+            }
+          }
+        ]
+      }
+    ]
+  }
+]

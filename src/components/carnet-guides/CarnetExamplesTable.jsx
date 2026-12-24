@@ -23,11 +23,21 @@ export default function CarnetExamplesTable({ table, article, displayLocale }) {
         <table className="w-full text-left border-collapse text-xs sm:text-sm">
           <thead>
             <tr className="border-b-2 border-[#8b4513]/30 bg-[#fdf6e7] text-[#4a2e1b]">
-              <th className="py-2.5 px-3 font-black">{t('carnet.tableInstrument')}</th>
-              <th className="py-2.5 px-3 font-black">{t('carnet.tableBatter')}</th>
-              <th className="py-2.5 px-3 font-black">{t('carnet.tableResonant')}</th>
-              <th className="py-2.5 px-3 font-black">{t('carnet.tableInterval')}</th>
-              <th className="py-2.5 px-3 font-black">{t('carnet.tableCharacter')}</th>
+              {Array.isArray(table.columns) && table.columns.length === 5 ? (
+                table.columns.map((col, colIdx) => (
+                  <th key={colIdx} className="py-2.5 px-3 font-black">
+                    {resolveCarnetText(col, article, displayLocale)}
+                  </th>
+                ))
+              ) : (
+                <>
+                  <th className="py-2.5 px-3 font-black">{t('carnet.tableInstrument')}</th>
+                  <th className="py-2.5 px-3 font-black">{t('carnet.tableBatter')}</th>
+                  <th className="py-2.5 px-3 font-black">{t('carnet.tableResonant')}</th>
+                  <th className="py-2.5 px-3 font-black">{t('carnet.tableInterval')}</th>
+                  <th className="py-2.5 px-3 font-black">{t('carnet.tableCharacter')}</th>
+                </>
+              )}
             </tr>
           </thead>
           <tbody className="divide-y divide-[#8b4513]/15">

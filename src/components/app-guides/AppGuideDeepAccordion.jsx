@@ -1,14 +1,15 @@
 import React from 'react';
-import { ArrowRight, BookOpen, Camera, ChevronDown } from 'lucide-react';
+import { BookOpen, Camera, ChevronDown, Users } from 'lucide-react';
 import { useLanguage } from '../../hooks/useLanguage.js';
 import { getGuideLocalizedText } from '../../data/ecosystem/guides/index.js';
 import { isModifiedLinkClick } from '../../utils/routeMatcher.js';
-import { resolveCarnetArticlePath, resolveCarnetText } from '../../data/ecosystem/carnet/carnetRegistry.js';
+import { resolveCarnetText } from '../../data/ecosystem/carnet/carnetRegistry.js';
+import AppGuideDeepItemBody from './AppGuideDeepItemBody.jsx';
 
 /**
  * Niveau 2 réutilisable d'une fiche applicative `/applications/:slug`.
- * Utilise exclusivement des accordéons HTML natifs `<details><summary>` (fermés par défaut
- * à l'écran mais présents dans le DOM pour l'accessibilité et l'indexation SEO).
+ * Accordéons HTML natifs `<details><summary>` fermés par défaut à l'écran mais présents
+ * dans le DOM pour l'accessibilité et l'indexation SEO.
  */
 export default function AppGuideDeepAccordion({ guide, onNavigatePath }) {
   const { t, language } = useLanguage();
@@ -18,6 +19,7 @@ export default function AppGuideDeepAccordion({ guide, onNavigatePath }) {
 
   const isPt = String(language || 'fr').toLowerCase().startsWith('pt');
   const carnetIndexPath = isPt ? '/guides/pt' : '/guides';
+  const copy = guide?.deepAccordionCopy || null;
 
   const handleSpaNav = (path) => (event) => {
     if (isModifiedLinkClick(event)) return;
@@ -34,13 +36,13 @@ export default function AppGuideDeepAccordion({ guide, onNavigatePath }) {
         <div className="space-y-1.5">
           <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded bg-[#4a2e1b] text-[#fdf6e7] text-[11px] font-bold uppercase tracking-wider">
             <BookOpen className="w-3.5 h-3.5 text-amber-300" />
-            <span>{t('appGuide.deepAccordionKicker')}</span>
+            <span>{copy ? getGuideLocalizedText(copy.kicker, language) : t('appGuide.deepAccordionKicker')}</span>
           </span>
           <h2 className="text-2xl sm:text-3xl font-black font-cordel text-[#4a2e1b]">
-            {t('appGuide.deepAccordionTitle')}
+            {copy ? getGuideLocalizedText(copy.title, language) : t('appGuide.deepAccordionTitle')}
           </h2>
           <p className="text-xs sm:text-sm text-[#5c3a21] max-w-3xl">
-            {t('appGuide.deepAccordionSubtitle')}
+            {copy ? getGuideLocalizedText(copy.subtitle, language) : t('appGuide.deepAccordionSubtitle')}
           </p>
         </div>
 
@@ -68,11 +70,11 @@ export default function AppGuideDeepAccordion({ guide, onNavigatePath }) {
 
             <div className="space-y-2.5">
               {(group.articles || []).map((article) => {
-                const articlePath = resolveCarnetArticlePath(article, language);
                 const photoCount = (article.steps || []).reduce(
                   (acc, st) => acc + (Array.isArray(st.photos) ? st.photos.length : 0),
                   0
                 );
+                const isDouble = Boolean(article.memberView && article.managerView);
                 return (
                   <details
                     key={article.id}
@@ -90,6 +92,12 @@ export default function AppGuideDeepAccordion({ guide, onNavigatePath }) {
                               <span>{photoCount} photos</span>
                             </span>
                           )}
+                          {isDouble && (
+                            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-950 border border-emerald-300 text-[10px] font-bold">
+                              <Users className="w-3 h-3" />
+                              <span>{t('appGuide.deepDoubleViewBadge')}</span>
+                            </span>
+                          )}
                         </div>
                         <p className="text-xs text-[#5c3a21]">
                           {resolveCarnetText(article.summary, article, language)}
@@ -98,27 +106,11 @@ export default function AppGuideDeepAccordion({ guide, onNavigatePath }) {
                       <ChevronDown className="w-5 h-5 text-[#8b4513] shrink-0 transition-transform group-open:rotate-180" />
                     </summary>
 
-                    <div className="px-4 pb-4 pt-2 border-t border-[#8b4513]/15 space-y-3">
-                      <ol className="space-y-1.5 text-xs text-[#2c1d11]">
-                        {(article.steps || []).slice(0, 5).map((step, idx) => (
-                          <li key={step.id} className="flex items-start gap-2">
-                            <span className="font-mono font-extrabold text-[#8b4513] shrink-0">
-                              {idx + 1}.
-                            </span>
-                            <span>{resolveCarnetText(step.title, article, language)}</span>
-                          </li>
-                        ))}
-                      </ol>
-
-                      <a
-                        href={articlePath}
-                        onClick={handleSpaNav(articlePath)}
-                        className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#8b4513] hover:bg-[#6e370f] text-[#fdf6e7] text-xs font-bold transition-colors"
-                      >
-                        <span>{t('appGuide.readFullIllustratedGuide')}</span>
-                        <ArrowRight className="w-3.5 h-3.5" />
-                      </a>
-                    </div>
+                    <AppGuideDeepItemBody
+                      article={article}
+                      language={language}
+                      onSpaNav={handleSpaNav}
+                    />
                   </details>
                 );
               })}

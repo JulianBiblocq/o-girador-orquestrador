@@ -725,6 +725,9 @@
     "deepAccordionSubtitle": "Dépliez une synthèse sur place ou ouvrez la fiche illustrée complète dans le Carnet d'Atelier bilingue.",
     "openCarnetIndexCta": "Ouvrir tout le Carnet d'Atelier",
     "readFullIllustratedGuide": "Lire le guide complet illustré",
+    "deepMemberViewLabel": "Point de vue Membre & Musicien",
+    "deepManagerViewLabel": "Point de vue Bureau & Mestre",
+    "deepDoubleViewBadge": "Double vue",
     "themeDark": "Sombre",
     "themeLight": "Clair",
     "zoomImage": "Agrandir la capture",
@@ -758,7 +761,7 @@
       "tuning": "Accordage",
       "lutherie": "Lutherie",
       "vocal-culture": "Culture Vocale",
-      "notation": "Notation",
+      "notation": "Notation & Bula",
       "terreiro-topic": "Terreiro"
     },
     "searchPlaceholder": "Rechercher (ex. alfaia, cal, gonguê, berimbau, cuíca)...",
@@ -778,6 +781,27 @@
     "afinadorCtaTitle": "Mettre en pratique dans Afinador →",
     "afinadorCtaBody": "Ouvrez l'accordeur acoustique O Girador Afinador pour mesurer vos fûts en salle bruyante, équilibrer vos tirants en étoile et caler votre diapason.",
     "afinadorCtaButton": "Ouvrir Afinador",
+    "openSecondaryAppGuide": "Voir aussi",
+    "appCta": {
+      "afinador": {
+        "title": "Mettre en pratique dans Afinador →",
+        "body": "Ouvrez l'accordeur acoustique O Girador Afinador pour mesurer vos fûts en salle bruyante, équilibrer vos tirants en étoile et caler votre diapason.",
+        "openButton": "Ouvrir Afinador",
+        "guideButton": "Fiche O Girador Afinador"
+      },
+      "organizador": {
+        "title": "Mettre en pratique dans Organizador →",
+        "body": "Explorez le Répertoire, les partitions Bula dynamiques, le Varal et les 12 pôles associatifs d'O Girador Organizador.",
+        "openButton": "Ouvrir Organizador",
+        "guideButton": "Fiche O Girador Organizador"
+      },
+      "sequenciador": {
+        "title": "Mettre en pratique dans Sequenciador →",
+        "body": "Travaillez les mêmes symboles rythmiques en temps réel dans la Roda 360° et l'éditeur multipiste d'O Girador Sequenciador.",
+        "openButton": "Ouvrir Sequenciador",
+        "guideButton": "Fiche O Girador Sequenciador"
+      }
+    },
     "notFoundTitle": "Guide introuvable",
     "notFoundBody": "Ce guide d'atelier n'existe pas ou a été déplacé dans le Carnet O Girador."
   }

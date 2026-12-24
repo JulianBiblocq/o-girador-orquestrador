@@ -117,7 +117,12 @@ describe('Option 1 (Zéro Bloc Vide plateformes) & Registre des 7 applications c
       assert.equal(guide.slug, slug);
       assertValidBilingualField(guide.tagline, `${slug}.tagline`);
       assertValidBilingualField(guide.intro, `${slug}.intro`);
-      if (slug === 'sequenciador' || slug === 'afinador') {
+      if (
+        slug === 'sequenciador' ||
+        slug === 'afinador' ||
+        slug === 'organizador' ||
+        slug === 'mostrador'
+      ) {
         assert.equal(guide.isComplete, true);
         assert.equal(getReadyPlatforms(guide).length, 1);
       } else {

@@ -99,26 +99,26 @@ export const APP_GUIDE_SEO = Object.freeze({
   },
   organizador: {
     fr: {
-      title: 'O Girador Organizador — Guide de Gestion de Troupe & Varal',
+      title: 'O Girador Organizador — Guide Complet : 12 Pôles, Agenda, Bula & Lutherie',
       description:
-        'Agenda, présences, répertoire Varal, parc instrumental, trésorerie et communication pour les associations de percussions.',
+        'Découvrez les 4 piliers et 12 pôles d’O Girador Organizador : agenda et sondages, répertoire Bula percussions, lutherie en pouces synchronisée Afinador, trésorerie et diffusion.',
     },
     pt: {
-      title: 'O Girador Organizador — Guia de Gestão de Grupo & Varal',
+      title: 'O Girador Organizador — Guia Completo: 12 Polos, Agenda, Bula & Luthieria',
       description:
-        'Agenda, presenças, repertório Varal, acervo de instrumentos, tesouraria e comunicação para coletivos de percussão.',
+        'Explore os 4 pilares e 12 polos do O Girador Organizador: agenda e enquetes, repertório Bula de percussão, luthieria em polegadas sincronizada com Afinador, tesouraria e difusão.',
     },
   },
   mostrador: {
     fr: {
-      title: 'O Girador Mostrador — Guide de la Vitrine Publique Synchronisée',
+      title: 'O Girador Mostrador — Guide de la Vitrine Publique SSR & Espace Booking',
       description:
-        'Site public synchronisé avec Organizador : concerts, recrutement, espace presse et fiches techniques sans double saisie.',
+        'Vitrine publique multi-groupe sans maintenance : SEO local, agenda live filtré, dossier pro PDF, formulaire Booking vers gigs_pipeline et appels à bénévoles.',
     },
     pt: {
-      title: 'O Girador Mostrador — Guia da Vitrine Pública Sincronizada',
+      title: 'O Girador Mostrador — Guia da Vitrine Pública SSR & Espaço do Contratante',
       description:
-        'Site público sincronizado com o Organizador: agenda de shows, recrutamento, espaço imprensa e mapas de palco.',
+        'Vitrine pública multigrupo sem manutenção: SEO local, agenda ao vivo filtrada, portfólio pro PDF, formulário de shows para gigs_pipeline e chamados de voluntários.',
     },
   },
   sequenciador: {
