@@ -1,0 +1,1028 @@
+{
+  "panorama": {
+    "id": "panorama",
+    "num": "00",
+    "title": {
+      "fr": "Panorama Cantador",
+      "pt": "Panorama Cantador"
+    },
+    "subtitle": {
+      "fr": "Vue d’ensemble du laboratoire vocal autonome & connecté, des 4 piliers et des 2 parcours métiers.",
+      "pt": "Visão geral do laboratório vocal autônomo e conectado, dos 4 pilares e dos 2 percursos de uso."
+    },
+    "promise": {
+      "fr": "Cantador fonctionne en toute autonomie 100 % hors-ligne pour enregistrer, découper et répéter vos Toadas, et se relie en un clic aux applications de la suite O Girador pour partager fiches, diapason et packs vocaux.",
+      "pt": "O Cantador funciona de forma autônoma 100 % offline para gravar, recortar e ensaiar suas Toadas, e conecta-se em um clique aos aplicativos da suíte O Girador para compartilhar fichas, diapasão e pacotes vocais."
+    },
+    "pillars": [
+      {
+        "id": "structure-papier",
+        "icon": "layers",
+        "title": {
+          "fr": "Structure & Atelier Papier 4 Étages",
+          "pt": "Estrutura & Oficina de Papel 4 Andares"
+        },
+        "description": {
+          "fr": "Organisez vos appels Puxador et réponses Coro en créneaux séquentiels, avec anacrouse, triolets et cadenas SSOT.",
+          "pt": "Organize chamadas do Puxador e respostas do Coro em blocos sequenciais, com anacruse, tercinas e cadeado SSOT."
+        }
+      },
+      {
+        "id": "cabine-decoupe",
+        "icon": "mic",
+        "title": {
+          "fr": "Cabine, Diapason La & Découpe T1",
+          "pt": "Cabine, Diapasão Lá & Recorte T1"
+        },
+        "description": {
+          "fr": "Enregistrez sur le batuque seul calé sur `referencePitchHz` [415–466 Hz], puis ajustez le Temps 1 au Slicer.",
+          "pt": "Grave sobre o batuque puro alinhado a `referencePitchHz` [415–466 Hz] e ajuste o Tempo 1 no Slicer."
+        }
+      },
+      {
+        "id": "piano-roll-v2",
+        "icon": "music",
+        "title": {
+          "fr": "Piano Roll 60 FPS & Grammaire v2",
+          "pt": "Piano Roll 60 FPS & Gramática v2"
+        },
+        "description": {
+          "fr": "Affinez la hauteur en Melodyne (`_`), arbitrez au Cherche-Notes et posez accords MIDI, élisions et lexique.",
+          "pt": "Ajuste a afinação no Melodyne (`_`), arbitre no Busca-Notas e adicione acordes MIDI, elisões e léxico."
+        }
+      },
+      {
+        "id": "treino-ponts",
+        "icon": "cloud",
+        "title": {
+          "fr": "Entraînement, Diction & Ponts O Girador",
+          "pt": "Treino, Dicção & Pontes O Girador"
+        },
+        "description": {
+          "fr": "Letra ao Vivo 75/88/100 %, 6 cartes PT-BR, Miroir Mestre → Moi, Ambitus et ponts vers Organizador, Afinador et Sequenciador.",
+          "pt": "Letra ao Vivo 75/88/100 %, 6 cartões PT-BR, Espelho Mestre → Eu, Âmbito e pontes com Organizador, Afinador e Sequenciador."
+        }
+      }
+    ],
+    "tracks": [
+      {
+        "id": "studio",
+        "badge": {
+          "fr": "Parcours Studio · Mestre / Puxador Référent",
+          "pt": "Percurso Estúdio · Mestre / Puxador Referência"
+        },
+        "title": {
+          "fr": "Construire une Toada complète et publier le pack vocal pour tout le groupe",
+          "pt": "Montar uma Toada completa e publicar o pacote vocal para todo o grupo"
+        },
+        "points": {
+          "fr": [
+            "Structurez les 12 créneaux Puxador/Coro au Livret 1 ou importez directement une fiche depuis Organizador.",
+            "Enregistrez en Cabine sur le batuque seul (`baqueAudioUrl`) avec Empreinte Puxador, puis calez le Temps 1 au Livret 3.",
+            "Corrigez les notes au Piano Roll 60 FPS (Melodyne `_`, Cherche-Notes Arbitre, accords MIDI) en Grammaire Vocale v2.",
+            "Publiez le Pack Toada (`/toada_packs`), la partition 2 portées et la Tablature 4E pour Organizador et Sequenciador."
+          ],
+          "pt": [
+            "Estruture os 12 blocos Puxador/Coro no Livreto 1 ou importe diretamente uma ficha do Organizador.",
+            "Grave na Cabine sobre o batuque puro (`baqueAudioUrl`) com Impressão Puxador e alinhe o Tempo 1 no Livreto 3.",
+            "Ajuste as notas no Piano Roll 60 FPS (Melodyne `_`, Busca-Notas Árbitro, acordes MIDI) em Gramática Vocal v2.",
+            "Publique o Pacote Toada (`/toada_packs`), a partitura em 2 pautas e a Tablatura 4E para Organizador e Sequenciador."
+          ]
+        }
+      },
+      {
+        "id": "practice",
+        "badge": {
+          "fr": "Parcours Pratique · Chanteur / Élève (`?mode=eleve`)",
+          "pt": "Percurso Prática · Cantor / Aluno (`?mode=eleve`)"
+        },
+        "title": {
+          "fr": "Mémoriser les paroles, la justesse et la diction brésilienne à son rythme",
+          "pt": "Memorizar a letra, a afinação e a dicção brasileira no seu próprio ritmo"
+        },
+        "points": {
+          "fr": [
+            "Ouvrez la démo 1-clic « De Norte a Sul » ou la Toada du groupe dans la vue épurée `?mode=eleve` sans risque de dérégler le projet.",
+            "Mesurez votre tessiture dans Mon Ambitus pour vérifier la compatibilité et l’écart conseillé en demi-tons.",
+            "Répétez sur Letra ao Vivo par paliers 75 → 88 → 100 % ou note par note dans l’Accordeur Vocal Lent.",
+            "Affinez les sons du Nordeste avec les 6 cartes phonétiques, le Miroir Audio Mestre → Moi et les 3 Jeux de Voix."
+          ],
+          "pt": [
+            "Abra a demonstração em 1 clique « De Norte a Sul » ou a Toada do grupo na visão limpa `?mode=eleve` sem alterar o projeto.",
+            "Meça sua tessitura em Meu Âmbito para conferir o encaixe e o desvio sugerido em semitons.",
+            "Ensaie no Letra ao Vivo por patamares 75 → 88 → 100 % ou nota a nota no Afinador Vocal Lento.",
+            "Refine os sons do Nordeste com os 6 cartões fonéticos, o Espelho de Áudio Mestre → Eu e os 3 Jogos de Voz."
+          ]
+        }
+      }
+    ]
+  },
+  "poles": [
+    {
+      "id": "pole-1",
+      "num": "01",
+      "title": {
+        "fr": "Structure, Cabine & Découpe",
+        "pt": "Estrutura, Cabine & Recorte"
+      },
+      "subtitle": {
+        "fr": "Bâtir la trame Puxador/Coro au Livret 1, enregistrer au diapason de la cloche au Livret 2 et caler le Temps 1 au Livret 3.",
+        "pt": "Montar a trama Puxador/Coro no Livreto 1, gravar no diapasão da campana no Livreto 2 e alinhar o Tempo 1 no Livreto 3."
+      },
+      "cards": [
+        {
+          "id": "ca-01",
+          "code": "CA-01",
+          "orquestradorId": "ca-01-diapason-cloche",
+          "poleId": "pole-1",
+          "level": "studio",
+          "shortcut": null,
+          "title": {
+            "fr": "Structurer la Toada & régler l’Atelier Papier 4 Étages",
+            "pt": "Estruturar a Toada & configurar a Oficina de Papel 4 Andares"
+          },
+          "goal": {
+            "fr": "Construire les créneaux alternés Puxador / Coro et verrouiller tempo, mesure et diapason La avant la prise.",
+            "pt": "Montar os blocos alternados Puxador / Coro e travar andamento, compasso e diapasão Lá antes da gravação."
+          },
+          "context": {
+            "fr": "Le Livret 1 assemble la frise Conducteur, l’anacrouse, le diapason `referencePitchHz` [415–466 Hz] et la vue Atelier Papier 4 Étages sans écraser la tonique `referencePitch`.",
+            "pt": "O Livreto 1 reúne a linha de Regência, a anacruse, o diapasão `referencePitchHz` [415–466 Hz] e a Oficina de Papel 4 Andares sem sobrescrever a tônica `referencePitch`."
+          },
+          "steps": {
+            "fr": [
+              "Ajoutez ou ordonnez vos créneaux Puxador (#9a3412) et Coro (#0f766e) sur la frise Conducteur.",
+              "Réglez pour chaque bloc le nombre de mesures, la signature et la présence d’anacrouse (élan M-1).",
+              "Contrôlez le poinçon BPM, la tonalité et le diapason `referencePitchHz` dans l’en-tête Studio.",
+              "Ouvrez l’Atelier Papier 4 Étages pour vérifier l’alignement des syllabes sur chaque temps."
+            ],
+            "pt": [
+              "Adicione ou ordene os blocos Puxador (#9a3412) e Coro (#0f766e) na linha de Regência.",
+              "Defina para cada bloco o número de compassos, a fórmula e a presença de anacruse (impulso C-1).",
+              "Confira o selo de BPM, a tonalidade e o diapasão `referencePitchHz` no cabeçalho Estúdio.",
+              "Abra a Oficina de Papel 4 Andares para validar o alinhamento das sílabas em cada tempo."
+            ]
+          },
+          "tip": {
+            "fr": "Quand une fiche vient d’Organizador, laissez le cadenas SSOT actif pour conserver un tempo et une structure identiques dans toute la troupe.",
+            "pt": "Quando a ficha vier do Organizador, mantenha o cadeado SSOT ativo para preservar o andamento e a estrutura do grupo."
+          },
+          "diagramId": null,
+          "bridgeId": null,
+          "sourceBridgeId": null,
+          "audioSampleUrl": null,
+          "media": {
+            "kind": "image",
+            "urlLight": "https://cantador.o-girador.com/guide/ca-01-light.webp",
+            "urlDark": "https://cantador.o-girador.com/guide/ca-01-dark.webp",
+            "preferredTheme": "light",
+            "alt": {
+              "fr": "Livret 1 Structure et frise Conducteur Puxador / Coro de Cantador",
+              "pt": "Livreto 1 Estrutura e linha de Regência Puxador / Coro do Cantador"
+            }
+          }
+        },
+        {
+          "id": "ca-02",
+          "code": "CA-02",
+          "orquestradorId": "ca-02-baque-audio-seul",
+          "poleId": "pole-1",
+          "level": "studio",
+          "shortcut": {
+            "fr": "R (REC) · Espace",
+            "pt": "R (REC) · Espaço"
+          },
+          "title": {
+            "fr": "Enregistrer en Cabine sur le Batuque seul & Empreinte Puxador",
+            "pt": "Gravar na Cabine sobre o Batuque puro & Impressão Puxador"
+          },
+          "goal": {
+            "fr": "Capter une voix témoin propre et rythmiquement calée, bloc par bloc ou en prise continue.",
+            "pt": "Captar uma voz guia limpa e alinhada ao pulso, bloco por bloco ou em tomada contínua."
+          },
+          "context": {
+            "fr": "Au Livret 2, la Cabine diffuse le batuque seul (`baqueAudioUrl`) au casque, calibre l’Empreinte Puxador et mémorise le BPM physique d’enregistrement.",
+            "pt": "No Livreto 2, a Cabine reproduz o batuque puro (`baqueAudioUrl`) no fone, calibra a Impressão Puxador e registra o BPM físico da tomada."
+          },
+          "steps": {
+            "fr": [
+              "Choisissez le mode « Bloc actif » ou « Prise continue » et vérifiez le témoin micro en premier plan.",
+              "Activez l’accompagnement percussions seules (`baqueAudioUrl`) ou l’appel précédent dans le casque.",
+              "Lancez l’enregistrement, suivez le pré-compte et l’anacrouse, puis réécoutez la prise immédiatement.",
+              "Enregistrez ou appliquez votre Empreinte Puxador pour améliorer le suivi F0 sur toutes les phrases suivantes."
+            ],
+            "pt": [
+              "Escolha o modo « Bloco ativo » ou « Tomada contínua » e confira o medidor de microfone.",
+              "Ative o acompanhamento só percussão (`baqueAudioUrl`) ou a chamada anterior no fone.",
+              "Inicie a gravação, acompanhe a pré-contagem e a anacruse e ouça o resultado na hora.",
+              "Salve ou aplique sua Impressão Puxador para refinar a detecção de F0 nas frases seguintes."
+            ]
+          },
+          "tip": {
+            "fr": "Privilégiez un casque fermé afin d’éviter que les alfaias ou le clic métronome ne repassent dans la capsule du micro.",
+            "pt": "Prefira fone fechado para impedir que as alfaias ou o metrônomo vazem para a cápsula do microfone."
+          },
+          "diagramId": "cabine-signal-chain",
+          "bridgeId": null,
+          "sourceBridgeId": null,
+          "audioSampleUrl": null,
+          "media": {
+            "kind": "video",
+            "urlLight": "https://cantador.o-girador.com/guide/ca-02-light.webm",
+            "urlDark": "https://cantador.o-girador.com/guide/ca-02-dark.webm",
+            "preferredTheme": "light",
+            "alt": {
+              "fr": "Livret 2 Cabine d’enregistrement vocal et ruban temporel",
+              "pt": "Livreto 2 Cabine de gravação vocal e fita temporal"
+            }
+          }
+        },
+        {
+          "id": "ca-03",
+          "code": "CA-03",
+          "orquestradorId": "ca-03-boucles-sections",
+          "poleId": "pole-1",
+          "level": "studio",
+          "shortcut": null,
+          "title": {
+            "fr": "Caler le Temps 1 (Trim T1) & découper au Slicer",
+            "pt": "Alinhar o Tempo 1 (Trim T1) & recortar no Slicer"
+          },
+          "goal": {
+            "fr": "Nettoyer respirations et silences parasites tout en garantissant un ancrage rythmique exact au Temps 1.",
+            "pt": "Limpar respirações e ruídos mantendo o encaixe rítmico exato no Tempo 1."
+          },
+          "context": {
+            "fr": "Le Livret 3 réunit l’éditeur de forme d’onde (`WaveformTrimEditor`), les poignées Début/Fin, le marqueur T1 et le Slicer multi-blocs pour les prises longues.",
+            "pt": "O Livreto 3 reúne o editor de forma de onda (`WaveformTrimEditor`), alças Início/Fim, marcador T1 e o Slicer multiblocos para tomadas longas."
+          },
+          "steps": {
+            "fr": [
+              "Glissez les poignées Début et Fin pour isoler la phrase chantée sans couper l’attaque consonantique.",
+              "Positionnez l’ancre T1 sur l’éclosion réelle du Temps 1 puis contrôlez au clic témoin.",
+              "Si vous importez un chant complet, ouvrez le Slicer pour répartir automatiquement chaque tranche sur les créneaux.",
+              "Cliquez sur « Extraire Melodia & Letra » pour générer les briques MIDI et ouvrir le Livret 4."
+            ],
+            "pt": [
+              "Arraste as alças Início e Fim para isolar a frase cantada sem cortar o ataque da consoante.",
+              "Posicione a âncora T1 na abertura real do Tempo 1 e confira com o clique guia.",
+              "Ao importar um canto inteiro, abra o Slicer para distribuir automaticamente cada fatia nos blocos.",
+              "Clique em « Extrair Melodia e Letra » para gerar os blocos MIDI e abrir o Livreto 4."
+            ]
+          },
+          "tip": {
+            "fr": "Activez le Coupe-bas Studio (90 Hz) dans le tiroir filtres pour supprimer les bruits de pas ou de pied de micro avant l’extraction.",
+            "pt": "Ative o Corte de Graves (90 Hz) na gaveta de filtros para remover ruídos de passos antes da extração."
+          },
+          "diagramId": null,
+          "bridgeId": null,
+          "sourceBridgeId": null,
+          "audioSampleUrl": null,
+          "media": {
+            "kind": "video",
+            "urlLight": "https://cantador.o-girador.com/guide/ca-03-light.webm",
+            "urlDark": "https://cantador.o-girador.com/guide/ca-03-dark.webm",
+            "preferredTheme": "light",
+            "alt": {
+              "fr": "Livret 3 Éditeur de forme d’onde Trim T1 et Slicer multi-blocs",
+              "pt": "Livreto 3 Editor de forma de onda Trim T1 e Slicer multiblocos"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "pole-2",
+      "num": "02",
+      "title": {
+        "fr": "Mélodie, Piano Roll & Grammaire v2",
+        "pt": "Melodia, Piano Roll & Gramática v2"
+      },
+      "subtitle": {
+        "fr": "Sculpter la ligne vocale à 60 FPS, retoucher en Melodyne, arbitrer les notes douteuses et harmoniser en MIDI.",
+        "pt": "Esculpir a linha vocal a 60 FPS, ajustar no Melodyne, arbitrar notas duvidosas e harmonizar em MIDI."
+      },
+      "cards": [
+        {
+          "id": "ca-04",
+          "code": "CA-04",
+          "orquestradorId": "ca-04-piano-roll-mestre-coro",
+          "poleId": "pole-2",
+          "level": "studio",
+          "shortcut": {
+            "fr": "Clic droit (Outils) · Ctrl+Z",
+            "pt": "Clique direito (Ferramentas) · Ctrl+Z"
+          },
+          "title": {
+            "fr": "Éditer le Piano Roll 60 FPS & retoucher en Melodyne (`_`)",
+            "pt": "Editar o Piano Roll 60 FPS & ajustar no Melodyne (`_`)"
+          },
+          "goal": {
+            "fr": "Aligner chaque brique mélodique sur la courbe vocale verte et lier les mélismes sans casser le naturel de la voix.",
+            "pt": "Alinhar cada bloco melódico à curva vocal verde e ligar melismas sem perder a naturalidade da voz."
+          },
+          "context": {
+            "fr": "Le Livret 4 superpose les briques MIDI en Grammaire Vocale v2 (`0` silence `𝄽`, `_` tenue/mélisme, `-` coupe syllabique, `'` élision) et la retouche VariAudio / Melodyne.",
+            "pt": "O Livreto 4 sobrepõe os blocos MIDI em Gramática Vocal v2 (`0` pausa `𝄽`, `_` sustentação/melisma, `-` hífen silábico, `'` elisão) e o ajuste VariAudio / Melodyne."
+          },
+          "steps": {
+            "fr": [
+              "Glissez une brique verticalement pour corriger la hauteur ou étirez son bord pour ajuster sa durée.",
+              "Utilisez `_` pour prolonger une voyelle ou glisser en mélisme legato sans ré-attaque syllabique.",
+              "Créez une zone Melodyne `[In ── Out]` ou dosez le curseur de justesse (0 % brute à 100 % calée).",
+              "Basculez entre « Voix seule », « Guide MIDI » et « Voix + Guide » pour valider la justesse."
+            ],
+            "pt": [
+              "Arraste um bloco na vertical para corrigir a altura ou estique sua borda para ajustar a duração.",
+              "Use `_` para sustentar uma vogal ou deslizar em melisma legato sem novo ataque silábico.",
+              "Crie uma zona Melodyne `[In ── Out]` ou dose o controle de afinação (0 % bruta a 100 % cravada).",
+              "Alterne entre « Só Voz », « Só Guia MIDI » e « Voz + Guia » para validar a afinação."
+            ]
+          },
+          "tip": {
+            "fr": "Un réglage Melodyne entre 40 % et 60 % corrige une légère dérive tout en préservant le grain expressif du puxador.",
+            "pt": "Um ajuste Melodyne entre 40 % e 60 % corrige desvios leves preservando o timbre expressivo do puxador."
+          },
+          "diagramId": "vocal-grammar-v2",
+          "bridgeId": null,
+          "sourceBridgeId": null,
+          "audioSampleUrl": null,
+          "media": {
+            "kind": "video",
+            "urlLight": "https://cantador.o-girador.com/guide/ca-04-light.webm",
+            "urlDark": "https://cantador.o-girador.com/guide/ca-04-dark.webm",
+            "preferredTheme": "light",
+            "alt": {
+              "fr": "Livret 4 Piano Roll 60 FPS avec courbe vocale et zones Melodyne",
+              "pt": "Livreto 4 Piano Roll 60 FPS com curva vocal e zonas Melodyne"
+            }
+          }
+        },
+        {
+          "id": "ca-05",
+          "code": "CA-05",
+          "orquestradorId": "ca-05-coupe-syllabique-varal",
+          "poleId": "pole-2",
+          "level": "studio",
+          "shortcut": null,
+          "title": {
+            "fr": "Arbitrer au Cherche-Notes & vérifier la bijection `<u>` ↔ `-`",
+            "pt": "Arbitrar no Busca-Notas & conferir a bijeção `<u>` ↔ `-`"
+          },
+          "goal": {
+            "fr": "Lever tout doute sur une note rapide ou ornée et garantir une découpe syllabique identique entre Varal et Atelier Papier.",
+            "pt": "Resolver dúvidas em notas rápidas ou ornamentadas e garantir divisão silábica idêntica entre Varal e Oficina de Papel."
+          },
+          "context": {
+            "fr": "Le tiroir Cherche-Notes Arbitre ralentit la boucle sur les notes signalées incertaines, tandis que `<u>` marque chaque attaque syllabique en bijection `1:1` avec `-`.",
+            "pt": "A gaveta Busca-Notas Árbitro desacelera o loop nas notas sinalizadas incertas, enquanto `<u>` marca cada ataque silábico em bijeção `1:1` com `-`."
+          },
+          "steps": {
+            "fr": [
+              "Ouvrez le Cherche-Notes Arbitre depuis la barre du Piano Roll pour isoler les notes marquées en doute.",
+              "Comparez la voix ralentie et la note cible candidate puis validez la hauteur retenue en un clic.",
+              "Contrôlez dans l’éditeur Letra que les syllabes d’un même mot sont coupées par `-` et les silences par `0`.",
+              "Vérifiez que les extensions visuelles `───` restent filtrées des vues karaoké et des paroles imprimées."
+            ],
+            "pt": [
+              "Abra o Busca-Notas Árbitro na barra do Piano Roll para isolar as notas marcadas como incertas.",
+              "Compare a voz lenta com a nota candidata e confirme a altura escolhida em um clique.",
+              "Verifique no editor Letra que sílabas da mesma palavra usam `-` e silêncios usam `0`.",
+              "Confirme que extensões visuais `───` são ocultadas das telas de karaokê e letras impressas."
+            ]
+          },
+          "tip": {
+            "fr": "N’utilisez jamais un tiret `-` isolé pour coder un silence ou une tenue : ce rôle appartient strictement à `0` et `_`.",
+            "pt": "Nunca use hífen `-` isolado para pausa ou sustentação: esse papel pertence estritamente a `0` e `_`."
+          },
+          "diagramId": null,
+          "bridgeId": null,
+          "sourceBridgeId": null,
+          "audioSampleUrl": null,
+          "media": {
+            "kind": "image",
+            "urlLight": "https://cantador.o-girador.com/guide/ca-05-light.webp",
+            "urlDark": "https://cantador.o-girador.com/guide/ca-05-dark.webp",
+            "preferredTheme": "light",
+            "alt": {
+              "fr": "Cherche-Notes Arbitre et éditeur de syllabes Letra en Grammaire v2",
+              "pt": "Busca-Notas Árbitro e editor de sílabas Letra em Gramática v2"
+            }
+          }
+        },
+        {
+          "id": "ca-06",
+          "code": "CA-06",
+          "orquestradorId": "ca-06-elisions-soudures",
+          "poleId": "pole-2",
+          "level": "studio",
+          "shortcut": null,
+          "title": {
+            "fr": "Poser les Accords MIDI, élisions (`'`) & enrichir Lexique / Quiz",
+            "pt": "Definir Acordes MIDI, elisões (`'`) & enriquecer Léxico / Quiz"
+          },
+          "goal": {
+            "fr": "Soutenir la justesse harmonique des chanteurs et documenter le sens culturel des mots brésiliens et yorùbá.",
+            "pt": "Apoiar a afinação harmônica dos cantores e documentar o sentido cultural dos termos brasileiros e yorùbá."
+          },
+          "context": {
+            "fr": "La grille harmonique (`Dm`, `Gm`, `A7`, `Dm`), les élisions vocaliques `'` (`do'o`, `Trouxe'a`), le lexique bilingue et le QCM accompagnent la Toada jusqu’au Varal.",
+            "pt": "A grade harmônica (`Dm`, `Gm`, `A7`, `Dm`), as elisões vocálicas `'` (`do'o`, `Trouxe'a`), o léxico bilíngue e o quiz seguem a Toada até o Varal."
+          },
+          "steps": {
+            "fr": [
+              "Cliquez sur le bouton « Accords » dans la barre du Livret 4 pour afficher la grille d’accords par temps.",
+              "Saisissez les accords de la tonalité (ex. `Dm`, `Gm`, `A7`) et choisissez le profil d’accompagnement MIDI.",
+              "Normalisez les rencontres de voyelles chantées sur un même pas avec l’apostrophe `'` et les soudures avec `/`.",
+              "Ouvrez la modale Lexique & Quiz pour valider les termes détectés automatiquement et leurs conseils de diction."
+            ],
+            "pt": [
+              "Clique no botão « Acordes » na barra do Livreto 4 para exibir a grade de acordes por tempo.",
+              "Informe os acordes da tonalidade (ex.: `Dm`, `Gm`, `A7`) e escolha o perfil de acompanhamento MIDI.",
+              "Normalize encontros de vogais no mesmo passo com apóstrofo `'` e ligaduras de duração com `/`.",
+              "Abra o modal Léxico & Quiz para validar os termos detectados e suas dicas de dicção."
+            ]
+          },
+          "tip": {
+            "fr": "Les accords chiffrés `[G/B]` et les signatures `[sig:4/4]` sont protégés automatiquement par le parseur de Grammaire Vocale v2.",
+            "pt": "Acordes cifrados `[G/B]` e fórmulas `[sig:4/4]` são protegidos automaticamente pelo analisador da Gramática Vocal v2."
+          },
+          "diagramId": null,
+          "bridgeId": null,
+          "sourceBridgeId": null,
+          "audioSampleUrl": null,
+          "media": {
+            "kind": "image",
+            "urlLight": "https://cantador.o-girador.com/guide/ca-06-light.webp",
+            "urlDark": "https://cantador.o-girador.com/guide/ca-06-dark.webp",
+            "preferredTheme": "light",
+            "alt": {
+              "fr": "Grille d’accords MIDI et modale Lexique culturel bilingue",
+              "pt": "Grade de acordes MIDI e modal de Léxico cultural bilíngue"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "pole-3",
+      "num": "03",
+      "title": {
+        "fr": "Entraînement, Diction & Ambitus",
+        "pt": "Treino, Dicção & Âmbito"
+      },
+      "subtitle": {
+        "fr": "Mesurer sa tessiture utile, répéter sur Letra ao Vivo, travailler les 6 sons clés du PT-BR et les 3 Jeux de Voix.",
+        "pt": "Medir sua tessitura útil, ensaiar no Letra ao Vivo, treinar os 6 sons-chave do PT-BR e os 3 Jogos de Voz."
+      },
+      "cards": [
+        {
+          "id": "ca-07",
+          "code": "CA-07",
+          "orquestradorId": "ca-07-ambitus-4-etapes",
+          "poleId": "pole-3",
+          "level": "practice",
+          "shortcut": null,
+          "title": {
+            "fr": "Calibrer Mon Ambitus en 4 étapes & lire la jauge de compatibilité",
+            "pt": "Calibrar Meu Âmbito em 4 etapas & ler o medidor de encaixe"
+          },
+          "goal": {
+            "fr": "Identifier ses notes graves et aiguës solides pour savoir immédiatement si une Toada correspond à son confort vocal.",
+            "pt": "Descobrir suas notas graves e agudas firmes para saber na hora se uma Toada encaixa no seu conforto vocal."
+          },
+          "context": {
+            "fr": "Dans l’atelier Mon Ambitus, une note n’est validée qu’avec une tenue stable de 2,0 s et une projection suffisante pour porter au-dessus du batuque.",
+            "pt": "Na oficina Meu Âmbito, uma nota só é validada com sustentação estável de 2,0 s e projeção suficiente sobre o batuque."
+          },
+          "steps": {
+            "fr": [
+              "Ouvrez l’onglet « Mon Ambitus » au Livret 5 (ou dans `?mode=eleve`).",
+              "Enchaînez les 4 étapes : Balayage sirène, Limite grave, Limite aiguë puis Escalier de 5 notes.",
+              "Consultez votre centre de confort, votre tessiture et la jauge verte ou ambre face à la Toada active.",
+              "Utilisez le conseil de transposition en demi-tons si la Toada sort de votre zone de confort."
+            ],
+            "pt": [
+              "Abra a aba « Meu Âmbito » no Livreto 5 (ou em `?mode=eleve`).",
+              "Percorra as 4 etapas: Varredura sirene, Limite grave, Limite agudo e Escada de 5 notas.",
+              "Veja seu centro de conforto, sua tessitura e o indicador frente à Toada ativa.",
+              "Siga a sugestão de transposição em semitons caso a Toada ultrapasse sua região confortável."
+            ]
+          },
+          "tip": {
+            "fr": "Tenez-vous droit et projetez comme en répétition de rue : chuchoter fausserait vos limites réelles.",
+            "pt": "Fique ereto e projete a voz como no ensaio de rua: sussurrar distorce seus limites reais."
+          },
+          "diagramId": "treino-ambitus-roda",
+          "bridgeId": null,
+          "sourceBridgeId": null,
+          "audioSampleUrl": null,
+          "media": {
+            "kind": "image",
+            "urlLight": "https://cantador.o-girador.com/guide/ca-07-light.webp",
+            "urlDark": "https://cantador.o-girador.com/guide/ca-07-dark.webp",
+            "preferredTheme": "light",
+            "alt": {
+              "fr": "Atelier Mon Ambitus avec jauge de compatibilité et tessiture",
+              "pt": "Oficina Meu Âmbito com indicador de encaixe e tessitura"
+            }
+          }
+        },
+        {
+          "id": "ca-08",
+          "code": "CA-08",
+          "orquestradorId": "ca-08-karaoke-jeux-voix",
+          "poleId": "pole-3",
+          "level": "practice",
+          "shortcut": null,
+          "title": {
+            "fr": "Chanter sur Letra ao Vivo (75/88/100 %), Jeux de Voix & Accordeur Lent",
+            "pt": "Cantar no Letra ao Vivo (75/88/100 %), Jogos de Voz & Afinador Lento"
+          },
+          "goal": {
+            "fr": "Progresser par paliers de vitesse, affiner chaque intervalle à l’Accordeur Vocal Lent et renforcer la projection.",
+            "pt": "Evoluir por patamares de velocidade, refinar cada intervalo no Afinador Vocal Lento e ganhar projeção."
+          },
+          "context": {
+            "fr": "Letra ao Vivo réunit l’autoroute mélodique 60 FPS (paliers 75 → 88 → 100 %), le mode Pas-à-Pas (Accordeur Vocal Lent) et les 3 Jeux de Voix (Tir Franc, O Chamado, Voz no Passo).",
+            "pt": "O Letra ao Vivo reúne a pista melódica 60 FPS (75 → 88 → 100 %), o modo Passo a Passo (Afinador Vocal Lento) e os 3 Jogos de Voz (Tiro Certo, O Chamado, Voz no Passo)."
+          },
+          "steps": {
+            "fr": [
+              "Dans « Letra ao Vivo », choisissez votre pupitre (Coro, Puxador ou Tout) et démarrez au palier 75 %.",
+              "Basculez sur « Pas-à-pas (Cherche-Notes) » pour travailler lentement chaque note avec l’Accordeur Vocal Lent.",
+              "Observez la jauge de projection Roda et débloquez automatiquement les paliers 88 % puis 100 %.",
+              "Enchaînez l’onglet « Jeux de Voix » pour travailler attaque directe, résonance dans le masque et marche en 4 temps."
+            ],
+            "pt": [
+              "Em « Letra ao Vivo », escolha seu naipe (Coro, Puxador ou Tudo) e comece no patamar de 75 %.",
+              "Alterne para « Passo a passo (Busca-Notas) » para estudar lentamente cada nota com o Afinador Vocal Lento.",
+              "Acompanhe o medidor de projeção da Roda e desbloqueie os patamares de 88 % e 100 %.",
+              "Continue na aba « Jogos de Voz » para treinar ataque direto, ressonância na máscara e marcha em 4 tempos."
+            ]
+          },
+          "tip": {
+            "fr": "Sur le karaoké, les jetons techniques (`0`, `_`, `-`, `───`) sont masqués automatiquement pour laisser une lecture fluide.",
+            "pt": "No karaokê, os símbolos técnicos (`0`, `_`, `-`, `───`) são ocultados automaticamente para leitura limpa."
+          },
+          "diagramId": null,
+          "bridgeId": null,
+          "sourceBridgeId": null,
+          "audioSampleUrl": null,
+          "media": {
+            "kind": "video",
+            "urlLight": "https://cantador.o-girador.com/guide/ca-08-light.webm",
+            "urlDark": "https://cantador.o-girador.com/guide/ca-08-dark.webm",
+            "preferredTheme": "light",
+            "alt": {
+              "fr": "Atelier Letra ao Vivo 60 FPS avec paliers de vitesse et jauge Roda",
+              "pt": "Oficina Letra ao Vivo 60 FPS com patamares de velocidade e medidor Roda"
+            }
+          }
+        },
+        {
+          "id": "ca-09",
+          "code": "CA-09",
+          "orquestradorId": "ca-09-cartes-phonetiques-ptbr",
+          "poleId": "pole-3",
+          "level": "practice",
+          "shortcut": null,
+          "title": {
+            "fr": "Travailler les 6 Cartes phonétiques PT-BR & le Miroir Mestre → Moi",
+            "pt": "Treinar os 6 Cartões fonéticos PT-BR & o Espelho Mestre → Eu"
+          },
+          "goal": {
+            "fr": "Prononcer les sons caractéristiques du Nordeste et du Yorùbá et comparer immédiatement sa voix à celle du Mestre.",
+            "pt": "Pronunciar os sons característicos do Nordeste e do Yorùbá e comparar na hora sua voz à do Mestre."
+          },
+          "context": {
+            "fr": "L’onglet Diction croise les 6 cartes sonores (`ão/-am`, `nh/lh`, `x`, `-o/-e`, `r/rr`, `é/ó vs ê/ô`) avec la Toada active et l’écoute comparative Miroir Mestre → Moi.",
+            "pt": "A aba Dicção cruza os 6 cartões sonoros (`ão/-am`, `nh/lh`, `x`, `-o/-e`, `r/rr`, `é/ó vs ê/ô`) com a Toada ativa e o Espelho comparativo Mestre → Eu."
+          },
+          "steps": {
+            "fr": [
+              "Cliquez sur une carte sonore pour surligner tous les mots concernés dans les paroles de la Toada.",
+              "Écoutez la phrase témoin à 100 % ou à 75 % (WSOLA sans déformation de timbre) depuis la fiche ou la diction.",
+              "Activez le mode Miroir « Mestre → Moi » pour enchaîner l’écoute du guide et votre propre répétition.",
+              "Consultez le bandeau de lexique actif pour relier chaque mot difficile à son contexte culturel."
+            ],
+            "pt": [
+              "Clique em um cartão sonoro para destacar todas as palavras correspondentes na letra da Toada.",
+              "Ouça a frase guia em 100 % ou 75 % (WSOLA sem distorção de timbre) direto na ficha ou na dicção.",
+              "Ative o modo Espelho « Mestre → Eu » para alternar a escuta do guia com a sua repetição.",
+              "Consulte a faixa de léxico ativo para ligar cada termo difícil ao seu contexto cultural."
+            ]
+          },
+          "tip": {
+            "fr": "Filtrez « Présents dans cette Toada » pour vous concentrer uniquement sur les sons rencontrés dans le chant du jour.",
+            "pt": "Filtre por « Presentes nesta Toada » para focar apenas nos sons usados no canto do dia."
+          },
+          "diagramId": null,
+          "bridgeId": null,
+          "sourceBridgeId": null,
+          "audioSampleUrl": null,
+          "media": {
+            "kind": "video",
+            "urlLight": "https://cantador.o-girador.com/guide/ca-09-light.webm",
+            "urlDark": "https://cantador.o-girador.com/guide/ca-09-dark.webm",
+            "preferredTheme": "light",
+            "alt": {
+              "fr": "Onglet Diction avec 6 cartes phonétiques PT-BR et Miroir Audio Mestre → Moi",
+              "pt": "Aba Dicção com 6 cartões fonéticos PT-BR e Espelho de Áudio Mestre → Eu"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "pole-4",
+      "num": "04",
+      "title": {
+        "fr": "Partitions, Packs & Mode Démo",
+        "pt": "Partituras, Pacotes & Modo Demo"
+      },
+      "subtitle": {
+        "fr": "Imprimer des partitions 2 portées et Tablatures 4E, publier des packs Cloud et découvrir l’outil en 1 clic.",
+        "pt": "Imprimir partituras em 2 pautas e Tablaturas 4E, publicar pacotes na Nuvem e testar o estúdio em 1 clique."
+      },
+      "cards": [
+        {
+          "id": "ca-10",
+          "code": "CA-10",
+          "orquestradorId": "ca-10-partitions-deux-portees",
+          "poleId": "pole-4",
+          "level": "studio",
+          "shortcut": null,
+          "title": {
+            "fr": "Imprimer la Partition 2 Portées & la Tablature 4E",
+            "pt": "Imprimir a Partitura em 2 Pautas & a Tablatura 4E"
+          },
+          "goal": {
+            "fr": "Produire des feuilles claires et imprimables combinant appel Puxador, réponse Coro, paroles alignées et accords.",
+            "pt": "Gerar folhas limpas e imprimíveis reunindo solo Puxador, resposta Coro, letra alinhada e acordes."
+          },
+          "context": {
+            "fr": "Cantador génère automatiquement la partition vocale à 2 portées et la Tablature 4 Étages avec tonalité, BPM, diapason `referencePitchHz` et balises `<u>` propres.",
+            "pt": "O Cantador gera automaticamente a partitura vocal em 2 pautas e a Tablatura 4 Andares com tom, BPM, diapasão `referencePitchHz` e marcas `<u>` limpas."
+          },
+          "steps": {
+            "fr": [
+              "Ouvrez le menu « Sauvegarder & Exporter » ou la vue Fiche & Paroles pour prévisualiser le rendu complet.",
+              "Vérifiez la clé, le diapason La, les liaisons `_` et les silences explicites `𝄽` sur les deux portées.",
+              "Affichez la Tablature 4 Étages lorsque votre troupe préfère une lecture rythmique visuelle par subdivisions.",
+              "Imprimez ou exportez en PDF pour le cahier de chants de votre association."
+            ],
+            "pt": [
+              "Abra o menu « Salvar & Exportar » ou a tela Ficha & Letra para pré-visualizar o conjunto.",
+              "Confira clave, diapasão Lá, ligaduras `_` e pausas explícitas `𝄽` nas duas pautas.",
+              "Exiba a Tablatura 4 Andares quando o grupo preferir leitura rítmica visual por subdivisões.",
+              "Imprima ou exporte em PDF para o caderno de cantos da associação."
+            ]
+          },
+          "tip": {
+            "fr": "En mode Clair parchemin, les contrastes d’impression respectent les codes pupitres Puxador (#9a3412) et Coro (#0f766e).",
+            "pt": "No modo Claro pergaminho, os contrastes de impressão preservam as cores Puxador (#9a3412) e Coro (#0f766e)."
+          },
+          "diagramId": null,
+          "bridgeId": null,
+          "sourceBridgeId": null,
+          "audioSampleUrl": null,
+          "media": {
+            "kind": "image",
+            "urlLight": "https://cantador.o-girador.com/guide/ca-10-light.webp",
+            "urlDark": "https://cantador.o-girador.com/guide/ca-10-dark.webp",
+            "preferredTheme": "light",
+            "alt": {
+              "fr": "Partition vocale deux portées et Tablature 4 Étages",
+              "pt": "Partitura vocal em duas pautas e Tablatura 4 Andares"
+            }
+          }
+        },
+        {
+          "id": "ca-11",
+          "code": "CA-11",
+          "orquestradorId": "ca-11-packs-toadas-cloud",
+          "poleId": "pole-4",
+          "level": "studio",
+          "shortcut": null,
+          "title": {
+            "fr": "Publier un Pack Toada Cloud & sauvegarder / restaurer `.json`",
+            "pt": "Publicar um Pacote Toada em Nuvem & salvar / restaurar `.json`"
+          },
+          "goal": {
+            "fr": "Archiver ou diffuser toute la Toada (audio, MIDI, paroles, accords, lexique) sans jamais perdre une prise.",
+            "pt": "Arquivar ou distribuir toda a Toada (áudio, MIDI, letra, acordes, léxico) sem nunca perder uma tomada."
+          },
+          "context": {
+            "fr": "Chaque pack publié dans `/toada_packs` porte `grammarVersion: 2`, `referencePitchHz` et reste cloisonné au `groupId` ; l’export `.json` garantit une sauvegarde locale intégrale.",
+            "pt": "Cada pacote publicado em `/toada_packs` carrega `grammarVersion: 2`, `referencePitchHz` e fica isolado no `groupId`; o `.json` garante backup local integral."
+          },
+          "steps": {
+            "fr": [
+              "Ouvrez le menu « Sauvegarder & Exporter » dans l’en-tête Studio.",
+              "Publiez le Pack Cloud pour rendre la Toada immédiatement accessible aux élèves et à Sequenciador.",
+              "Téléchargez un Pack `.json` ou un export audio complet `.wav` pour archiver une version de référence.",
+              "Restaurez à tout moment une archive `.json` depuis le menu « Toadas » sans quitter le navigateur."
+            ],
+            "pt": [
+              "Abra o menu « Salvar & Exportar » no cabeçalho do Estúdio.",
+              "Publique o Pacote em Nuvem para disponibilizar a Toada na hora aos alunos e ao Sequenciador.",
+              "Baixe um Pacote `.json` ou o áudio completo `.wav` para arquivar uma versão de referência.",
+              "Restaure qualquer backup `.json` pelo menu « Toadas » sem sair do navegador."
+            ]
+          },
+          "tip": {
+            "fr": "L’autosauvegarde IndexedDB protège vos modifications toutes les 800 ms, même en répétition sans réseau.",
+            "pt": "O salvamento automático no IndexedDB protege suas edições a cada 800 ms, mesmo em ensaio sem internet."
+          },
+          "diagramId": null,
+          "bridgeId": null,
+          "sourceBridgeId": null,
+          "audioSampleUrl": null,
+          "media": {
+            "kind": "image",
+            "urlLight": "https://cantador.o-girador.com/guide/ca-11-light.webp",
+            "urlDark": "https://cantador.o-girador.com/guide/ca-11-dark.webp",
+            "preferredTheme": "light",
+            "alt": {
+              "fr": "Menu Sauvegarder, Exporter Pack Toada Cloud et restauration JSON",
+              "pt": "Menu Salvar, Exportar Pacote Toada Nuvem e restauração JSON"
+            }
+          }
+        },
+        {
+          "id": "ca-12",
+          "code": "CA-12",
+          "orquestradorId": "ca-12-ponts-organizador-sequenciador",
+          "poleId": "pole-4",
+          "level": "practice",
+          "shortcut": null,
+          "title": {
+            "fr": "Explorer la démo 1-clic « De Norte a Sul » & la Vue Élève",
+            "pt": "Explorar a demo 1-clique « De Norte a Sul » & a Visão Aluno"
+          },
+          "goal": {
+            "fr": "Tester immédiatement tous les écrans de Cantador (Livrets 1 à 5) sans compte Cloud et sans écraser ses projets.",
+            "pt": "Testar de imediato todas as telas do Cantador (Livretos 1 a 5) sem conta em Nuvem e sem sobrescrever seus projetos."
+          },
+          "context": {
+            "fr": "Le preset « De Norte a Sul » (88 BPM, Ré Mineur, 12 blocs, voix formantique en RAM) se lance en un clic depuis le menu Toadas ou via `?demo=1`.",
+            "pt": "O preset « De Norte a Sul » (88 BPM, Ré Menor, 12 blocos, voz formântica em RAM) abre em 1 clique no menu Toadas ou via `?demo=1`."
+          },
+          "steps": {
+            "fr": [
+              "Ouvrez le menu « Toadas » en haut à gauche et cliquez sur « Charger la Toada de démo (De Norte a Sul) ».",
+              "Parcourez les 5 Livrets : frise 12 blocs, onde découpable, Piano Roll 60 FPS, accords, lexique et QCM.",
+              "Lancez `?demo=1&mode=eleve` pour présenter l’interface épurée dédiée aux chanteurs du groupe.",
+              "En session `?demo=1`, votre dernière Toada locale reste intacte dans IndexedDB."
+            ],
+            "pt": [
+              "Abra o menu « Toadas » no topo esquerdo e clique em « Carregar Toada de demonstração (De Norte a Sul) ».",
+              "Percorra os 5 Livretos: regência de 12 blocos, onda recortável, Piano Roll 60 FPS, acordes, léxico e quiz.",
+              "Abra `?demo=1&mode=eleve` para apresentar a interface limpa dedicada aos cantores do grupo.",
+              "Na sessão `?demo=1`, sua última Toada local permanece intacta no IndexedDB."
+            ]
+          },
+          "tip": {
+            "fr": "Combinez `?demo=1&lang=pt&livret=melodia` pour ouvrir directement un atelier précis dans la langue voulue.",
+            "pt": "Combine `?demo=1&lang=pt&livret=melodia` para abrir diretamente uma oficina específica no idioma desejado."
+          },
+          "diagramId": null,
+          "bridgeId": null,
+          "sourceBridgeId": null,
+          "audioSampleUrl": null,
+          "media": {
+            "kind": "image",
+            "urlLight": "https://cantador.o-girador.com/guide/ca-12-light.webp",
+            "urlDark": "https://cantador.o-girador.com/guide/ca-12-dark.webp",
+            "preferredTheme": "light",
+            "alt": {
+              "fr": "Menu Toadas avec chargement 1-clic de la démo De Norte a Sul et Vue Élève",
+              "pt": "Menu Toadas com abertura em 1 clique da demo De Norte a Sul e Visão Aluno"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "pole-5",
+      "num": "05",
+      "title": {
+        "fr": "Ponts avec l’Écosystème O Girador",
+        "pt": "Pontes com o Ecossistema O Girador"
+      },
+      "subtitle": {
+        "fr": "Ce que Cantador reçoit et envoie concrètement avec Organizador, Afinador, Sequenciador et Orquestrador.",
+        "pt": "O que o Cantador recebe e envia concretamente com Organizador, Afinador, Sequenciador e Orquestrador."
+      },
+      "cards": [
+        {
+          "id": "ca-13",
+          "code": "CA-13",
+          "orquestradorId": null,
+          "poleId": "pole-5",
+          "level": "studio",
+          "shortcut": null,
+          "title": {
+            "fr": "Synchroniser les fiches & le Varal avec Organizador",
+            "pt": "Sincronizar fichas & o Varal com o Organizador"
+          },
+          "goal": {
+            "fr": "Éviter toute double saisie entre le répertoire associatif d’Organizador et le studio vocal Cantador.",
+            "pt": "Evitar redigitação entre o repertório associativo do Organizador e o estúdio vocal Cantador."
+          },
+          "context": {
+            "fr": "Reçoit : `/documents`, `rawTxtCode`, `parolesOriginales`, cadenas SSOT BPM/Tonalité. Envoie : Grammaire Vocale v2, `notesLexique`, `questionsQcm` et fiches prêtes pour le Varal.",
+            "pt": "Recebe: `/documents`, `rawTxtCode`, `parolesOriginales`, cadeado SSOT BPM/Tom. Envia: Gramática Vocal v2, `notesLexique`, `questionsQcm` e fichas prontas para o Varal."
+          },
+          "steps": {
+            "fr": [
+              "Depuis le menu « Toadas », ouvrez la bibliothèque « Toadas Organizador » de votre association.",
+              "Importez une fiche `/documents` : le BPM, la tonalité et les créneaux Puxador/Coro se verrouillent automatiquement.",
+              "Complétez les mélodies, le lexique culturel (`notesLexique`) et les questions QCM (`questionsQcm`).",
+              "Cliquez sur « Synchroniser vers Organizador » pour mettre à jour le Varal des élèves sans écraser l’audio."
+            ],
+            "pt": [
+              "Pelo menu « Toadas », abra a biblioteca « Toadas Organizador » da sua associação.",
+              "Importe uma ficha `/documents`: BPM, tonalidade e blocos Puxador/Coro alinham-se automaticamente.",
+              "Complete melodias, léxico cultural (`notesLexique`) e questões de quiz (`questionsQcm`).",
+              "Clique em « Sincronizar com Organizador » para atualizar o Varal dos alunos sem apagar o áudio."
+            ]
+          },
+          "tip": {
+            "fr": "Les balises `<u>` de début de syllabe dans `parolesOriginales` préservent un texte sans tirets sur les fiches élèves du Varal.",
+            "pt": "As tags `<u>` de início de sílaba em `parolesOriginales` preservam o texto limpo sem hífens nas fichas do Varal."
+          },
+          "diagramId": "ecosystem-bridges",
+          "bridgeId": "pont-organizador-cantador",
+          "sourceBridgeId": "pont-organizador-cantador",
+          "audioSampleUrl": null,
+          "media": {
+            "kind": "image",
+            "urlLight": "https://cantador.o-girador.com/guide/ca-13-light.webp",
+            "urlDark": "https://cantador.o-girador.com/guide/ca-13-dark.webp",
+            "preferredTheme": "light",
+            "alt": {
+              "fr": "Pont Organizador ↔ Cantador : import /documents, cadenas SSOT et synchronisation Varal",
+              "pt": "Ponte Organizador ↔ Cantador: importação /documents, cadeado SSOT e sincronização Varal"
+            }
+          }
+        },
+        {
+          "id": "ca-14",
+          "code": "CA-14",
+          "orquestradorId": null,
+          "poleId": "pole-5",
+          "level": "practice",
+          "shortcut": null,
+          "title": {
+            "fr": "Partager le Diapason La (`referencePitchHz`) & l’Ambitus avec Afinador",
+            "pt": "Compartilhar o Diapasão Lá (`referencePitchHz`) & o Âmbito com o Afinador"
+          },
+          "goal": {
+            "fr": "Chanter exactement sur la hauteur acoustique de la cloche et garder un profil vocal cohérent sur tous vos appareils.",
+            "pt": "Cantar exatamente na altura acústica da campana e manter seu perfil vocal sincronizado em todos os dispositivos."
+          },
+          "context": {
+            "fr": "Reçoit : diapason officiel `referencePitchHz` [415–466 Hz] publié par Afinador (`/groups/{groupId}/config/batuqueTuning`). Envoie : profil vocal `vocalProfile` (ambitus validé).",
+            "pt": "Recebe: diapasão oficial `referencePitchHz` [415–466 Hz] publicado pelo Afinador (`/groups/{groupId}/config/batuqueTuning`). Envia: perfil vocal `vocalProfile` (âmbito validado)."
+          },
+          "steps": {
+            "fr": [
+              "Vérifiez le poinçon Diapason dans l’en-tête : Cantador adopte automatiquement le `referencePitchHz` de la troupe.",
+              "En séance libre, ajustez manuellement la fréquence entre 415 et 466 Hz sans modifier la tonique `referencePitch`.",
+              "Terminez votre parcours Mon Ambitus : votre `vocalProfile` est synchronisé et réhydraté automatiquement sur vos sessions."
+            ],
+            "pt": [
+              "Confira o selo Diapasão no cabeçalho: o Cantador adota automaticamente o `referencePitchHz` do grupo.",
+              "Em sessão livre, ajuste manualmente entre 415 e 466 Hz sem alterar a nota tônica `referencePitch`.",
+              "Conclua a jornada Meu Âmbito: seu `vocalProfile` é sincronizado e restaurado automaticamente nas sessões."
+            ]
+          },
+          "tip": {
+            "fr": "Cantador enregistre aussi `recordedAtPitchHz` sur chaque prise afin que la transposition reste juste si la cloche change.",
+            "pt": "O Cantador também grava `recordedAtPitchHz` em cada tomada para manter a transposição exata se a campana mudar."
+          },
+          "diagramId": null,
+          "bridgeId": "pont-afinador-cantador",
+          "sourceBridgeId": "pont-afinador-cantador",
+          "audioSampleUrl": null,
+          "media": {
+            "kind": "image",
+            "urlLight": "https://cantador.o-girador.com/guide/ca-14-light.webp",
+            "urlDark": "https://cantador.o-girador.com/guide/ca-14-dark.webp",
+            "preferredTheme": "light",
+            "alt": {
+              "fr": "Pont Afinador ↔ Cantador : diapason referencePitchHz et profil vocal",
+              "pt": "Ponte Afinador ↔ Cantador: diapasão referencePitchHz e perfil vocal"
+            }
+          }
+        },
+        {
+          "id": "ca-15",
+          "code": "CA-15",
+          "orquestradorId": null,
+          "poleId": "pole-5",
+          "level": "studio",
+          "shortcut": null,
+          "title": {
+            "fr": "Échanger les Packs Vocaux & le Batuque maître avec Sequenciador",
+            "pt": "Trocar Pacotes Vocais & o Batuque mestre com o Sequenciador"
+          },
+          "goal": {
+            "fr": "Chanter sur le vrai batuque de Sequenciador et y injecter la ligne vocale calée au millimètre.",
+            "pt": "Cantar sobre o batuque real do Sequenciador e injetar nele a linha vocal alinhada com precisão."
+          },
+          "context": {
+            "fr": "Reçoit : piste percussions seules (`baqueAudioUrl`), `/presets`, BPM maître et `/sections`. Envoie : `/toada_packs`, `.wav` Storage `vocalRecordings/`, ancres P-Center et grille harmonique MIDI.",
+            "pt": "Recebe: faixa só percussão (`baqueAudioUrl`), `/presets`, BPM mestre e `/sections`. Envia: `/toada_packs`, `.wav` no Storage `vocalRecordings/`, âncoras P-Center e grade harmônica MIDI."
+          },
+          "steps": {
+            "fr": [
+              "Ouvrez Cantador depuis un preset de Sequenciador (`?presetId=...`) pour hériter du BPM maître et du batuque seul.",
+              "Enregistrez et validez vos blocs vocaux avec leurs ancres syllabiques P-Center et leur grille d’accords MIDI.",
+              "Publiez vers `/toada_packs` : les prises `.wav` partent dans `vocalRecordings/` et la mélodie apparaît dans Sequenciador.",
+              "Cliquez sur le raccourci « Sequenciador » de l’en-tête pour rouvrir directement le morceau lié."
+            ],
+            "pt": [
+              "Abra o Cantador a partir de um preset do Sequenciador (`?presetId=...`) para herdar o BPM mestre e o batuque puro.",
+              "Grave e valide os blocos vocais com âncoras silábicas P-Center e grade de acordes MIDI.",
+              "Publique em `/toada_packs`: os arquivos `.wav` vão para `vocalRecordings/` e a melodia surge no Sequenciador.",
+              "Clique no atalho « Sequenciador » no cabeçalho para reabrir diretamente a música vinculada."
+            ]
+          },
+          "tip": {
+            "fr": "Choisissez le mode d’export « Notes complètes » pour entendre la mélodie MIDI et les paroles synchronisées au centre de la Roda.",
+            "pt": "Escolha o modo de exportação « Notas completas » para ouvir a melodia MIDI e a letra sincronizada no centro da Roda."
+          },
+          "diagramId": null,
+          "bridgeId": "pont-cantador-sequenciador",
+          "sourceBridgeId": "pont-sequenciador-cantador",
+          "audioSampleUrl": null,
+          "media": {
+            "kind": "image",
+            "urlLight": "https://cantador.o-girador.com/guide/ca-15-light.webp",
+            "urlDark": "https://cantador.o-girador.com/guide/ca-15-dark.webp",
+            "preferredTheme": "light",
+            "alt": {
+              "fr": "Pont Sequenciador ↔ Cantador : baqueAudioUrl, /toada_packs et ancres P-Center",
+              "pt": "Ponte Sequenciador ↔ Cantador: baqueAudioUrl, /toada_packs e âncoras P-Center"
+            }
+          }
+        },
+        {
+          "id": "ca-16",
+          "code": "CA-16",
+          "orquestradorId": null,
+          "poleId": "pole-5",
+          "level": "practice",
+          "shortcut": null,
+          "title": {
+            "fr": "Naviguer en SSO 1 clic & partager la Vue Élève (`?mode=eleve`)",
+            "pt": "Navegar em SSO 1 clique & compartilhar a Visão Aluno (`?mode=eleve`)"
+          },
+          "goal": {
+            "fr": "Passer sans reconnexion entre les applications de la suite O Girador et orienter les membres vers la bonne vue.",
+            "pt": "Alternar sem novo login entre os aplicativos da suíte O Girador e direcionar cada membro para a tela certa."
+          },
+          "context": {
+            "fr": "Reçoit : jeton SSO (`getCrossAppAuthToken`) et droits `canWriteCantador` d’Orquestrador. Envoie : navigation 1 clic vers Orquestrador, Organizador, Sequenciador, Afinador, Dançador et lien `?mode=eleve`.",
+            "pt": "Recebe: token SSO (`getCrossAppAuthToken`) e permissões `canWriteCantador` do Orquestrador. Envia: navegação em 1 clique para Orquestrador, Organizador, Sequenciador, Afinador, Dançador e link `?mode=eleve`."
+          },
+          "steps": {
+            "fr": [
+              "Connectez-vous une seule fois dans O Girador : vos droits Mestre, Puxador référent ou Élève s’appliquent automatiquement.",
+              "Utilisez le raccourci d’en-tête pour revenir vers Organizador ou basculer vers Sequenciador sans ressaisir votre mot de passe.",
+              "Partagez l’URL `?mode=eleve` aux chanteurs pour ouvrir directement l’espace d’entraînement épuré.",
+              "Les Mestres et Puxadores référents peuvent basculer à tout moment entre Vue Élève et Studio."
+            ],
+            "pt": [
+              "Faça login uma única vez no O Girador: seus papéis Mestre, Puxador referência ou Aluno aplicam-se automaticamente.",
+              "Use o atalho do cabeçalho para voltar ao Organizador ou alternar ao Sequenciador sem digitar senha novamente.",
+              "Compartilhe a URL `?mode=eleve` com os cantores para abrir direto o espaço limpo de treino.",
+              "Mestres e Puxadores referência podem alternar a qualquer momento entre Visão Aluno e Estúdio."
+            ]
+          },
+          "tip": {
+            "fr": "Les permissions `canWriteCantador` se règlent centralement depuis votre association dans Organizador et Orquestrador.",
+            "pt": "As permissões `canWriteCantador` são gerenciadas centralmente pela sua associação no Organizador e Orquestrador."
+          },
+          "diagramId": null,
+          "bridgeId": "pont-orquestrador-sso-axe",
+          "sourceBridgeId": "pont-orquestrador-sso",
+          "audioSampleUrl": null,
+          "media": {
+            "kind": "image",
+            "urlLight": "https://cantador.o-girador.com/guide/ca-16-light.webp",
+            "urlDark": "https://cantador.o-girador.com/guide/ca-16-dark.webp",
+            "preferredTheme": "light",
+            "alt": {
+              "fr": "Pont SSO Orquestrador : navigation inter-applications O Girador et Vue Élève",
+              "pt": "Ponte SSO Orquestrador: navegação entre aplicativos O Girador e Visão Aluno"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

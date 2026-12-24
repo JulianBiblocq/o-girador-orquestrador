@@ -1,7 +1,7 @@
 /**
  * Orchestrateur léger de synchronisation des guides et du Carnet d'Atelier O Girador.
- * Lit en lecture seule `o-girador-afinador` et `o-girador-organizador` puis génère les JSON
- * vérifiés dans `o-girador-orquestrador` (`npm run sync:guides`).
+ * Lit en lecture seule `o-girador-afinador`, `o-girador-organizador` et `o-girador-vocal-lab`
+ * puis génère les JSON vérifiés dans `o-girador-orquestrador` (`npm run sync:guides`).
  */
 
 import path from 'node:path';
@@ -11,6 +11,7 @@ import { syncAfinadorCarnet } from './guide-sync/syncAfinadorCarnet.mjs';
 import { syncOrganizadorPoles } from './guide-sync/syncOrganizadorPoles.mjs';
 import { syncBulaNotationCarnet } from './guide-sync/syncBulaNotationCarnet.mjs';
 import { syncCantadorCarnet } from './guide-sync/syncCantadorCarnet.mjs';
+import { syncCantadorGuide } from './guide-sync/syncCantadorGuide.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -45,6 +46,10 @@ async function runSync() {
       orquestradorRoot: ORQUESTRADOR_ROOT,
       server,
     });
+    const cantadorGuideStats = await syncCantadorGuide({
+      orquestradorRoot: ORQUESTRADOR_ROOT,
+      server,
+    });
 
     console.log(
       `[sync:guides] Afinador : ${afinadorStats.articleCount} articles (${afinadorStats.tuningCount} accordage + ${afinadorStats.lutherieCount} lutherie | Chaulage ${afinadorStats.chaulageSteps} étapes, ${afinadorStats.chaulagePhotos} photos) -> ${afinadorStats.outputRel}`
@@ -56,7 +61,10 @@ async function runSync() {
       `[sync:guides] Bula & Notation : ${bulaStats.articleCount} article (${bulaStats.verifiedSymbols} symboles / ${bulaStats.verifiedTechniques} techniques vérifiés) -> ${bulaStats.outputRel}`
     );
     console.log(
-      `[sync:guides] Cantador : ${cantadorStats.articleCount} articles (${cantadorStats.soundCardCount} cartes phonétiques + ${cantadorStats.lexiconCount} entrées lexique) -> ${cantadorStats.outputRel}`
+      `[sync:guides] Cantador Carnet : ${cantadorStats.articleCount} articles (${cantadorStats.soundCardCount} cartes phonétiques + ${cantadorStats.lexiconCount} entrées lexique) -> ${cantadorStats.outputRel}`
+    );
+    console.log(
+      `[sync:guides] Cantador Guide : ${cantadorGuideStats.poleCount} pôles, ${cantadorGuideStats.cardCount} fiches, ${cantadorGuideStats.verifiedMediaCount} médias HD vérifiés, ${cantadorGuideStats.bridgeCount} ponts -> ${cantadorGuideStats.outputRel}`
     );
   } finally {
     await server.close();

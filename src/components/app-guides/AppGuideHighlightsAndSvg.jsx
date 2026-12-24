@@ -7,6 +7,8 @@ import {
   Gauge,
   Hammer,
   Layers,
+  Mic,
+  Music,
   Waves,
 } from 'lucide-react';
 import { useLanguage } from '../../hooks/useLanguage.js';
@@ -19,6 +21,8 @@ const PILLAR_ICONS = Object.freeze({
   waves: Waves,
   gauge: Gauge,
   cloud: Cloud,
+  mic: Mic,
+  music: Music,
 });
 
 /**

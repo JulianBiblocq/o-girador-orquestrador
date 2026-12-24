@@ -1,14 +1,11 @@
 /**
- * Fiche complète à 2 niveaux de l'application O Girador Cantador (Lot E3).
- * - Niveau 1 : Panorama + Schéma SVG Grammaire Vocale v2 + 4 pôles / 12 fiches phares (Option A)
+ * Fiche complète à 2 niveaux de l'application O Girador Cantador.
+ * - Niveau 1 : Panorama + Schéma SVG Grammaire Vocale v2 + 5 pôles / 16 fiches synchronisés
+ *   depuis `o-girador-vocal-lab` (`cantadorSourceGuide.json`, médias HD distants Option A)
  * - Niveau 2 : Accordéons `<details><summary>` reliés aux Articles 18 & 19 du Carnet d'Atelier.
  */
 
-import { CANTADOR_POLE_0_PANORAMA } from './cantadorPole0Panorama.js';
-import { CANTADOR_POLE_1 } from './cantadorPole1.js';
-import { CANTADOR_POLE_2 } from './cantadorPole2.js';
-import { CANTADOR_POLE_3 } from './cantadorPole3.js';
-import { CANTADOR_POLE_4 } from './cantadorPole4.js';
+import cantadorSourceGuide from '../generated/cantadorSourceGuide.json' with { type: 'json' };
 import { CANTADOR_DEEP_REFERENCE_GROUPS } from './cantadorDeepReferences.js';
 
 export const CANTADOR_GUIDE = Object.freeze({
@@ -59,7 +56,7 @@ export const CANTADOR_GUIDE = Object.freeze({
     Object.freeze({ fr: '6 Cartes Phonétiques · 31 Termes', pt: '6 Cartões Fonéticos · 31 Termos' }),
   ]),
   ctaUrlKey: 'cantador',
-  panorama: CANTADOR_POLE_0_PANORAMA,
+  panorama: Object.freeze(cantadorSourceGuide.panorama),
   baseHighlights: Object.freeze([]),
   deepReferenceGroups: CANTADOR_DEEP_REFERENCE_GROUPS,
   platforms: Object.freeze([
@@ -70,12 +67,7 @@ export const CANTADOR_GUIDE = Object.freeze({
         pt: 'Cabine & Livreto Treino',
       }),
       status: 'ready',
-      poles: Object.freeze([
-        CANTADOR_POLE_1,
-        CANTADOR_POLE_2,
-        CANTADOR_POLE_3,
-        CANTADOR_POLE_4,
-      ]),
+      poles: Object.freeze(cantadorSourceGuide.poles),
     }),
   ]),
 });

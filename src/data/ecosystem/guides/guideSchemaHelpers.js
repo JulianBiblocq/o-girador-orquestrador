@@ -11,6 +11,7 @@ import {
 import { APP_GUIDE_SEO } from '../../../utils/seoRoutesCatalog.js';
 
 export const SEQUENCIADOR_MEDIA_BASE_URL = 'https://sequenciador.o-girador.com/guide';
+export const CANTADOR_MEDIA_BASE_URL = 'https://cantador.o-girador.com/guide';
 
 /**
  * Construit les métadonnées média publiques vers Sequenciador (`https://sequenciador.o-girador.com/guide/...`).
@@ -23,6 +24,21 @@ export function buildSequenciadorGuideMedia(id, kind, altFr, altPt) {
     urlDark: `${SEQUENCIADOR_MEDIA_BASE_URL}/${id}-dark.${ext}`,
     urlLight: `${SEQUENCIADOR_MEDIA_BASE_URL}/${id}-light.${ext}`,
     preferredTheme: 'dark',
+    alt: Object.freeze({ fr: altFr, pt: altPt }),
+  });
+}
+
+/**
+ * Construit les métadonnées média publiques vers Cantador (`https://cantador.o-girador.com/guide/...`).
+ */
+export function buildCantadorGuideMedia(id, kind, altFr, altPt) {
+  const normalizedKind = kind === 'video' ? 'video' : 'image';
+  const ext = normalizedKind === 'video' ? 'webm' : 'webp';
+  return Object.freeze({
+    kind: normalizedKind,
+    urlDark: `${CANTADOR_MEDIA_BASE_URL}/${id}-dark.${ext}`,
+    urlLight: `${CANTADOR_MEDIA_BASE_URL}/${id}-light.${ext}`,
+    preferredTheme: 'light',
     alt: Object.freeze({ fr: altFr, pt: altPt }),
   });
 }
