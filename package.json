@@ -18,7 +18,7 @@
     "deploy": "gh-pages -d dist && firebase deploy --only hosting"
   },
   "dependencies": {
-    "firebase": "^12.19.0",
+    "firebase": "^13.4.0",
     "leaflet": "^1.9.4",
     "lucide-react": "^1.76.0",
     "lz-string": "^1.5.0",
@@ -28,7 +28,7 @@
     "sharp": "^0.35.5"
   },
   "devDependencies": {
-    "@firebase/rules-unit-testing": "^5.0.2",
+    "@firebase/rules-unit-testing": "^6.0.0",
     "@tailwindcss/vite": "^4.3.5",
     "@types/react": "^19.3.0",
     "@types/react-dom": "^19.3.0",
