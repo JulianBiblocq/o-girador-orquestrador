@@ -90,7 +90,11 @@ export default function AppGuideHighlightsAndSvg({ guide }) {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+        <div
+          className={`grid grid-cols-1 sm:grid-cols-2 gap-4 ${
+            (panorama.pillars || []).length === 4 ? 'lg:grid-cols-4' : 'lg:grid-cols-5'
+          }`}
+        >
           {(panorama.pillars || []).map((pillar) => {
             const Icon = PILLAR_ICONS[pillar.icon] || Layers;
             return (
@@ -167,21 +171,27 @@ export default function AppGuideHighlightsAndSvg({ guide }) {
         </section>
       )}
 
-      {/* Gravure SVG vectorielle Cordel dédiée à Sequenciador */}
+      {/* Gravure SVG vectorielle Cordel dédiée à l'application */}
       {guide.hasSvgShowcase && (
         <section className="bg-white/95 xilo-border rounded-2xl p-6 space-y-4">
           <div className="space-y-1">
             <span className="text-[11px] font-extrabold uppercase tracking-wider text-[#8b4513]">
-              {t('appGuide.svgShowcaseKicker')}
+              {guide.svgShowcaseCopy
+                ? getGuideLocalizedText(guide.svgShowcaseCopy.kicker, language)
+                : t('appGuide.svgShowcaseKicker')}
             </span>
             <h2 className="text-xl sm:text-2xl font-black font-cordel text-[#4a2e1b]">
-              {t('appGuide.svgShowcaseTitle')}
+              {guide.svgShowcaseCopy
+                ? getGuideLocalizedText(guide.svgShowcaseCopy.title, language)
+                : t('appGuide.svgShowcaseTitle')}
             </h2>
             <p className="text-xs sm:text-sm text-[#5c3a21]">
-              {t('appGuide.svgShowcaseSubtitle')}
+              {guide.svgShowcaseCopy
+                ? getGuideLocalizedText(guide.svgShowcaseCopy.subtitle, language)
+                : t('appGuide.svgShowcaseSubtitle')}
             </p>
           </div>
-          <AppGuideSvgShowcase language={language} />
+          <AppGuideSvgShowcase slug={guide.slug} language={language} />
         </section>
       )}
     </div>

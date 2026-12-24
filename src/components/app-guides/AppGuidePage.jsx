@@ -3,6 +3,7 @@ import { getAppGuideBySlug } from '../../data/ecosystem/guides/index.js';
 import AppGuideHero from './AppGuideHero.jsx';
 import AppGuideHighlightsAndSvg from './AppGuideHighlightsAndSvg.jsx';
 import AppGuideInteractiveWorkshop from './AppGuideInteractiveWorkshop.jsx';
+import AppGuideDeepAccordion from './AppGuideDeepAccordion.jsx';
 import AppGuideBridgesStrip from './AppGuideBridgesStrip.jsx';
 
 /**
@@ -46,6 +47,8 @@ export default function AppGuidePage({
         <AppGuideHighlightsAndSvg guide={guide} />
 
         <AppGuideInteractiveWorkshop guide={guide} />
+
+        <AppGuideDeepAccordion guide={guide} onNavigatePath={onNavigatePath} />
 
         <AppGuideBridgesStrip slug={guide.slug} onNavigatePath={onNavigatePath} />
       </div>

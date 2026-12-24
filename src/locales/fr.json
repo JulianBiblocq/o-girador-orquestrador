@@ -608,7 +608,8 @@
         "title": "Accès rapide Aperçu Admin",
         "hint": "Accessible à l'administrateur même lorsque les guides sont masqués du public",
         "rodaHome": "Ancre Roda Accueil (/#roda-ecosysteme)",
-        "ecosysteme": "8e panneau Interconnexions (/ecosysteme)"
+        "ecosysteme": "8e panneau Interconnexions (/ecosysteme)",
+        "carnetGuides": "Carnet d'Atelier & Culture (/guides)"
       },
       "toggles": {
         "showPricing": {
@@ -717,6 +718,13 @@
     "levelStudio": "Studio",
     "mediaVideoBadge": "Vidéo",
     "mediaImageBadge": "Capture",
+    "mediaDiagramBadge": "Schéma SVG",
+    "mediaSheetBadge": "Fiche",
+    "deepAccordionKicker": "Niveau 2 — Bibliothèque d'Atelier",
+    "deepAccordionTitle": "Guides d'accordage & Fiches de lutherie complets",
+    "deepAccordionSubtitle": "Dépliez une synthèse sur place ou ouvrez la fiche illustrée complète dans le Carnet d'Atelier bilingue.",
+    "openCarnetIndexCta": "Ouvrir tout le Carnet d'Atelier",
+    "readFullIllustratedGuide": "Lire le guide complet illustré",
     "themeDark": "Sombre",
     "themeLight": "Clair",
     "zoomImage": "Agrandir la capture",
@@ -737,5 +745,40 @@
     "bridgesSubtitle": "Toutes les passerelles de données et de synchronisation en production reliées à cet outil.",
     "viewBridgeInPanel": "Voir ce pont dans /ecosysteme",
     "openConnectedApp": "Fiche de l'application"
+  },
+  "carnet": {
+    "badge": "Carnet d'Atelier & Culture",
+    "breadcrumbHome": "Accueil",
+    "indexTitle": "Carnet d'Atelier, Accordage & Lutherie",
+    "indexSubtitle": "Protocoles artisanaux, méthodes d'accordage par famille de percussions et tutoriels illustrés partagés par l'écosystème O Girador.",
+    "openAfinadorGuide": "Fiche O Girador Afinador",
+    "filterLabel": "Catégories",
+    "categories": {
+      "all": "Tous",
+      "tuning": "Accordage",
+      "lutherie": "Lutherie",
+      "vocal-culture": "Culture Vocale",
+      "notation": "Notation",
+      "terreiro-topic": "Terreiro"
+    },
+    "searchPlaceholder": "Rechercher (ex. alfaia, cal, gonguê, berimbau, cuíca)...",
+    "noMatch": "Aucun guide ne correspond à votre recherche.",
+    "stepsUnit": "étapes",
+    "guidesUnit": "guides",
+    "readArticle": "Lire le guide",
+    "originalLanguageBadge": "Langue d'origine",
+    "authorAttributionPrefix": "Contribution d'atelier par",
+    "prevPhoto": "Photo précédente",
+    "nextPhoto": "Photo suivante",
+    "tableInstrument": "Instrument / État",
+    "tableBatter": "Frappe / Attaque",
+    "tableResonant": "Résonance",
+    "tableInterval": "Intervalle / Tenue",
+    "tableCharacter": "Caractère sonore",
+    "afinadorCtaTitle": "Mettre en pratique dans Afinador →",
+    "afinadorCtaBody": "Ouvrez l'accordeur acoustique O Girador Afinador pour mesurer vos fûts en salle bruyante, équilibrer vos tirants en étoile et caler votre diapason.",
+    "afinadorCtaButton": "Ouvrir Afinador",
+    "notFoundTitle": "Guide introuvable",
+    "notFoundBody": "Ce guide d'atelier n'existe pas ou a été déplacé dans le Carnet O Girador."
   }
 }

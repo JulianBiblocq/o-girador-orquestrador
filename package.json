@@ -8,6 +8,7 @@
     "build": "vite build",
     "preview": "vite preview",
     "test": "node --test \"src/**/__tests__/**/*.test.js\"",
+    "sync:guides": "node scripts/sync-ecosystem-guides.mjs",
     "test:ssot": "node scripts/verify-ssot-guard.js",
     "check:governance": "node .agents/hooks/check_governance.mjs",
     "test:rules": "node scripts/run-rules-test.js",

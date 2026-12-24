@@ -2,7 +2,9 @@ import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 import tailwindcss from '@tailwindcss/vite';
 import Sitemap from 'vite-plugin-sitemap';
-import staticRouteShellsPlugin from './vite-plugins/staticRouteShellsPlugin.js';
+import staticRouteShellsPlugin, {
+  getVerifiedSitemapDynamicRoutes,
+} from './vite-plugins/staticRouteShellsPlugin.js';
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
@@ -44,6 +46,7 @@ export default defineConfig({
     staticRouteShellsPlugin(),
     Sitemap({
       hostname: 'https://o-girador.com',
+      dynamicRoutes: getVerifiedSitemapDynamicRoutes(),
       exclude: ['/404', '/admin', '/espace-client', '/checkout'],
     })
   ],

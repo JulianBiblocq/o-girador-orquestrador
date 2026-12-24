@@ -35,6 +35,8 @@ function buildRoute(overrides) {
   return {
     view: 'home',
     appSlug: null,
+    articleSlug: null,
+    routeLocale: null,
     sectionHash: '',
     canonicalPath: '/',
     isKnownAppSlug: false,
@@ -103,6 +105,46 @@ export function matchAppRoute(pathname = '/', hash = '', search = '') {
       sectionHash: cleanHash,
       canonicalPath: `/applications/${appSlug}`,
       isKnownAppSlug: KNOWN_APP_SLUG_SET.has(appSlug),
+    });
+  }
+
+  if (lowerPath === '/guides') {
+    return buildRoute({
+      view: 'carnet-index',
+      routeLocale: 'fr',
+      sectionHash: cleanHash,
+      canonicalPath: '/guides',
+    });
+  }
+
+  if (lowerPath === '/guides/pt') {
+    return buildRoute({
+      view: 'carnet-index',
+      routeLocale: 'pt-BR',
+      sectionHash: cleanHash,
+      canonicalPath: '/guides/pt',
+    });
+  }
+
+  if (lowerPath.startsWith('/guides/pt/')) {
+    const articleSlug = safeDecodeSlug(cleanPath.slice('/guides/pt/'.length).split('/')[0] || '');
+    return buildRoute({
+      view: 'carnet-article',
+      routeLocale: 'pt-BR',
+      articleSlug,
+      sectionHash: cleanHash,
+      canonicalPath: `/guides/pt/${articleSlug}`,
+    });
+  }
+
+  if (lowerPath.startsWith('/guides/')) {
+    const articleSlug = safeDecodeSlug(cleanPath.slice('/guides/'.length).split('/')[0] || '');
+    return buildRoute({
+      view: 'carnet-article',
+      routeLocale: 'fr',
+      articleSlug,
+      sectionHash: cleanHash,
+      canonicalPath: `/guides/${articleSlug}`,
     });
   }
 

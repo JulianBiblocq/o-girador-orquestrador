@@ -51,7 +51,8 @@ export function buildGuideCard({
   context,
   steps,
   tip,
-  media,
+  media = null,
+  diagramId = null,
   audioSampleUrl = null,
 }) {
   return Object.freeze({
@@ -68,6 +69,7 @@ export function buildGuideCard({
     }),
     tip: Object.freeze({ fr: tip.fr, pt: tip.pt }),
     media,
+    diagramId,
     audioSampleUrl,
   });
 }

@@ -10,6 +10,7 @@ import { ECOSYSTEM_APP_LABELS, isModifiedLinkClick } from '../../utils/routeMatc
 export default function EcosystemRoutePlaceholder({
   view,
   appSlug,
+  articleSlug,
   isKnownAppSlug,
   sectionHash,
   canViewEcosystemGuides,
@@ -35,11 +36,20 @@ export default function EcosystemRoutePlaceholder({
     </a>
   );
 
-  const isNotFound = view === 'app-guide' && !isKnownAppSlug;
+  const isCarnetNotFound = view === 'carnet-article' && canViewEcosystemGuides;
+  const isNotFound = (view === 'app-guide' && !isKnownAppSlug) || isCarnetNotFound;
   if (isNotFound || !canViewEcosystemGuides) {
     const NoticeIcon = isNotFound ? HelpCircle : Hammer;
-    const titleKey = isNotFound ? 'ecosystemPlaceholder.notFoundTitle' : 'ecosystemPlaceholder.comingSoonTitle';
-    const bodyKey = isNotFound ? 'ecosystemPlaceholder.notFoundBody' : 'ecosystemPlaceholder.comingSoonBody';
+    const titleKey = isCarnetNotFound
+      ? 'carnet.notFoundTitle'
+      : isNotFound
+        ? 'ecosystemPlaceholder.notFoundTitle'
+        : 'ecosystemPlaceholder.comingSoonTitle';
+    const bodyKey = isCarnetNotFound
+      ? 'carnet.notFoundBody'
+      : isNotFound
+        ? 'ecosystemPlaceholder.notFoundBody'
+        : 'ecosystemPlaceholder.comingSoonBody';
     return (
       <section className="paper-texture py-16 px-4">
         <div className="max-w-2xl mx-auto bg-white/85 xilo-border rounded-2xl p-8 text-center space-y-4">
@@ -48,9 +58,9 @@ export default function EcosystemRoutePlaceholder({
           </div>
           <h1 className="text-2xl sm:text-3xl font-black font-cordel text-[#4a2e1b]">{t(titleKey)}</h1>
           <p className="text-sm text-[#6e370f] leading-relaxed">{t(bodyKey)}</p>
-          {isNotFound && appSlug && (
+          {isNotFound && (appSlug || articleSlug) && (
             <p className="text-xs font-mono bg-[#f4e8cf] text-[#4a2e1b] inline-block px-3 py-1 rounded border border-[#8b4513]/30">
-              /applications/{appSlug}
+              {isCarnetNotFound ? `/guides/${articleSlug}` : `/applications/${appSlug}`}
             </p>
           )}
           <div className="pt-2">{backHomeLink}</div>

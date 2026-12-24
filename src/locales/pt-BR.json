@@ -608,7 +608,8 @@
         "title": "Acesso rápido Prévia Admin",
         "hint": "Acessível ao administrador mesmo quando os guias estão ocultos para o público",
         "rodaHome": "Âncora Roda Início (/#roda-ecosysteme)",
-        "ecosysteme": "8º painel Interconexões (/ecosysteme)"
+        "ecosysteme": "8º painel Interconexões (/ecosysteme)",
+        "carnetGuides": "Caderno de Oficina & Cultura (/guides/pt)"
       },
       "toggles": {
         "showPricing": {
@@ -717,6 +718,13 @@
     "levelStudio": "Estúdio",
     "mediaVideoBadge": "Vídeo",
     "mediaImageBadge": "Captura",
+    "mediaDiagramBadge": "Diagrama SVG",
+    "mediaSheetBadge": "Ficha",
+    "deepAccordionKicker": "Nível 2 — Biblioteca de Oficina",
+    "deepAccordionTitle": "Guias de afinação & Fichas completas de luthieria",
+    "deepAccordionSubtitle": "Abra um resumo aqui mesmo ou acesse a ficha ilustrada completa no Caderno de Oficina bilíngue.",
+    "openCarnetIndexCta": "Abrir todo o Caderno de Oficina",
+    "readFullIllustratedGuide": "Ler o guia completo ilustrado",
     "themeDark": "Escuro",
     "themeLight": "Claro",
     "zoomImage": "Ampliar captura",
@@ -737,5 +745,40 @@
     "bridgesSubtitle": "Todas as pontes de dados e sincronização em produção ligadas a esta ferramenta.",
     "viewBridgeInPanel": "Ver esta ponte em /ecosysteme",
     "openConnectedApp": "Ficha da aplicação"
+  },
+  "carnet": {
+    "badge": "Caderno de Oficina & Cultura",
+    "breadcrumbHome": "Início",
+    "indexTitle": "Caderno de Oficina, Afinação & Luthieria",
+    "indexSubtitle": "Protocolos artesanais, métodos de afinação por família de percussão e tutoriais ilustrados compartilhados pelo ecossistema O Girador.",
+    "openAfinadorGuide": "Ficha O Girador Afinador",
+    "filterLabel": "Categorias",
+    "categories": {
+      "all": "Todos",
+      "tuning": "Afinação",
+      "lutherie": "Luthieria",
+      "vocal-culture": "Cultura Vocal",
+      "notation": "Notação",
+      "terreiro-topic": "Terreiro"
+    },
+    "searchPlaceholder": "Buscar (ex. alfaia, cal, gonguê, berimbau, cuíca)...",
+    "noMatch": "Nenhum guia corresponde à sua busca.",
+    "stepsUnit": "etapas",
+    "guidesUnit": "guias",
+    "readArticle": "Ler guia",
+    "originalLanguageBadge": "Idioma original",
+    "authorAttributionPrefix": "Contribuição de oficina por",
+    "prevPhoto": "Foto anterior",
+    "nextPhoto": "Próxima foto",
+    "tableInstrument": "Instrumento / Estado",
+    "tableBatter": "Batedeira / Ataque",
+    "tableResonant": "Resposta",
+    "tableInterval": "Intervalo / Cauda",
+    "tableCharacter": "Caráter sonoro",
+    "afinadorCtaTitle": "Colocar em prática no Afinador →",
+    "afinadorCtaBody": "Abra o afinador acústico O Girador Afinador para medir seus tambores em sala movimentada, equilibrar tirantes em estrela e registrar o diapasão.",
+    "afinadorCtaButton": "Abrir Afinador",
+    "notFoundTitle": "Guia não encontrado",
+    "notFoundBody": "Este guia de oficina não existe ou foi movido no Caderno O Girador."
   }
 }

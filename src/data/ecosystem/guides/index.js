@@ -14,9 +14,11 @@ import {
   resolveMediaUrl,
 } from './guideSchemaHelpers.js';
 import { SEQUENCIADOR_GUIDE } from './sequenciador/sequenciadorGuide.js';
+import { AFINADOR_GUIDE } from './afinador/afinadorGuide.js';
 
 const COMPLETE_GUIDES_BY_SLUG = Object.freeze({
   sequenciador: SEQUENCIADOR_GUIDE,
+  afinador: AFINADOR_GUIDE,
 });
 
 export const APP_GUIDES_BY_SLUG = Object.freeze(
@@ -37,6 +39,7 @@ export function getAppGuideBySlug(slug) {
 }
 
 export {
+  AFINADOR_GUIDE,
   SEQUENCIADOR_GUIDE,
   SEQUENCIADOR_MEDIA_BASE_URL,
   buildBaseAppGuide,

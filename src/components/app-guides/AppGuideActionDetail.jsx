@@ -3,6 +3,7 @@ import { Keyboard, Lightbulb, Target } from 'lucide-react';
 import { useLanguage } from '../../hooks/useLanguage.js';
 import { getGuideLocalizedText } from '../../data/ecosystem/guides/index.js';
 import AppGuideMediaPlayer from './AppGuideMediaPlayer.jsx';
+import AfinadorDiagramSwitch from './diagrams/AfinadorDiagramSwitch.jsx';
 
 /**
  * Panneau de détail d'une fiche d'action (partagé entre le panneau droit Desktop
@@ -51,8 +52,12 @@ export default function AppGuideActionDetail({ card }) {
         </h3>
       </div>
 
-      {/* Lecteur média (.webm / .webp / audio optionnel) */}
-      <AppGuideMediaPlayer card={card} />
+      {/* Option A : média réel si présent, sinon schéma SVG technique si défini, zéro cadre factice */}
+      {card.media ? (
+        <AppGuideMediaPlayer card={card} />
+      ) : card.diagramId ? (
+        <AfinadorDiagramSwitch diagramId={card.diagramId} locale={language} />
+      ) : null}
 
       {/* Objectif & Contexte */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5">

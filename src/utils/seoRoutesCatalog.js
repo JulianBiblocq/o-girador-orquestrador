@@ -181,3 +181,27 @@ export const UNKNOWN_APP_SEO = Object.freeze({
     description: 'Esta ficha de aplicação não existe no ecossistema O Girador.',
   },
 });
+
+export const CARNET_INDEX_SEO = Object.freeze({
+  fr: {
+    title: "Carnet d'Atelier & Culture — Accordage & Lutherie | O Girador",
+    description:
+      "Guides pratiques d'accordage, fiches de lutherie illustrées (chaulage de peau d'Alfaia, limage de cloche, abafadores) et savoir-faire des percussions brésiliennes.",
+  },
+  pt: {
+    title: 'Caderno de Oficina & Cultura — Afinação & Luthieria | O Girador',
+    description:
+      'Guias práticos de afinação, fichas ilustradas de luthieria (tratamento de pele de Alfaia na cal, ajuste de campânula, abafadores) e saberes das percussões brasileiras.',
+  },
+});
+
+export const UNKNOWN_CARNET_SEO = Object.freeze({
+  fr: {
+    title: "Guide introuvable — Carnet d'Atelier O Girador",
+    description: "Ce guide d'atelier n'existe pas dans le Carnet O Girador.",
+  },
+  pt: {
+    title: 'Guia não encontrado — Caderno de Oficina O Girador',
+    description: 'Este guia de oficina não existe no Caderno O Girador.',
+  },
+});

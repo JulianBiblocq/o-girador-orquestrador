@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { ArrowLeft, Compass, Eye, Filter } from 'lucide-react';
+import { ArrowLeft, BookOpen, Compass, Eye, Filter } from 'lucide-react';
 import { useLanguage } from '../../hooks/useLanguage.js';
 import { isModifiedLinkClick } from '../../utils/routeMatcher.js';
 import {
@@ -84,14 +84,28 @@ export default function EcosystemBridgesPage({
               <Compass className="w-3.5 h-3.5 text-amber-300" />
               <span>{t('ecosystemPanel.badge')}</span>
             </span>
-            <a
-              href="/#roda-ecosysteme"
-              onClick={handleBackToRoda}
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#8b4513] hover:bg-[#6e370f] text-[#fdf6e7] font-bold text-xs border-2 border-[#4a2e1b] shadow-sm transition-colors"
-            >
-              <ArrowLeft className="w-4 h-4" />
-              <span>{t('ecosystemPanel.backToRoda')}</span>
-            </a>
+            <div className="flex flex-wrap items-center gap-2">
+              <a
+                href={String(language || 'fr').toLowerCase().startsWith('pt') ? '/guides/pt' : '/guides'}
+                onClick={(event) => {
+                  if (isModifiedLinkClick(event)) return;
+                  event.preventDefault();
+                  onNavigatePath(String(language || 'fr').toLowerCase().startsWith('pt') ? '/guides/pt' : '/guides');
+                }}
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#f4e8cf] hover:bg-[#ebdab6] text-[#4a2e1b] font-bold text-xs border-2 border-[#8b4513]/40 transition-colors"
+              >
+                <BookOpen className="w-4 h-4 text-[#8b4513]" />
+                <span>{t('carnet.badge')}</span>
+              </a>
+              <a
+                href="/#roda-ecosysteme"
+                onClick={handleBackToRoda}
+                className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#8b4513] hover:bg-[#6e370f] text-[#fdf6e7] font-bold text-xs border-2 border-[#4a2e1b] shadow-sm transition-colors"
+              >
+                <ArrowLeft className="w-4 h-4" />
+                <span>{t('ecosystemPanel.backToRoda')}</span>
+              </a>
+            </div>
           </div>
 
           <h1 className="text-2xl sm:text-4xl font-black font-cordel text-[#4a2e1b]">

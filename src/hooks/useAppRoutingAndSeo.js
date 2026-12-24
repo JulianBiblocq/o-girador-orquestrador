@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import {
   applySeoHead,
   parseLutherieQueryParam,
@@ -6,6 +6,11 @@ import {
 } from '../utils/seoHeadManager';
 import { matchAppRoute, resolvePathForView } from '../utils/routeMatcher';
 import { scrollToPilotAccess } from '../utils/pilotNavigation';
+import {
+  findCarnetArticleBySlug,
+  resolveTwinCarnetPath,
+  toBcp47CarnetLocale,
+} from '../data/ecosystem/carnet/carnetRegistry';
 
 function scrollToSectionOrTop(sectionHash, delayMs = 80) {
   if (typeof window === 'undefined') return;
@@ -37,12 +42,17 @@ function parseTargetUrl(target) {
  * Hook centralisant le routage pathname History API, la rétrocompatibilité `#hash`,
  * le deep-link `?lutherie=<doc|model>_<id>` et la mise à jour dynamique du `<head>` SEO.
  */
-export function useAppRoutingAndSeo(locale, { showEcosystemGuides = false } = {}) {
+export function useAppRoutingAndSeo(
+  locale,
+  { showEcosystemGuides = false, switchLanguage = null } = {}
+) {
   const [initialLutherieParam] = useState(() => parseLutherieQueryParam(window.location.search));
   const [route, setRoute] = useState(() =>
     matchAppRoute(window.location.pathname, window.location.hash, window.location.search)
   );
   const [activeLutherieRecipe, setActiveLutherieRecipe] = useState(null);
+  const lastLocaleRef = useRef(locale);
+  const lastSyncedCarnetPathRef = useRef('');
 
   const syncFromLocation = useCallback((shouldScrollOnAnchor = false) => {
     let matched = matchAppRoute(
@@ -79,13 +89,24 @@ export function useAppRoutingAndSeo(locale, { showEcosystemGuides = false } = {}
     const meta = resolveSeoMetadata({
       activeView: route.view,
       appSlug: route.appSlug,
+      articleSlug: route.articleSlug,
+      routeLocale: route.routeLocale,
       isKnownAppSlug: route.isKnownAppSlug,
       showEcosystemGuides,
       lutherieRecipe: activeLutherieRecipe,
       locale,
     });
     applySeoHead(meta);
-  }, [route.view, route.appSlug, route.isKnownAppSlug, showEcosystemGuides, activeLutherieRecipe, locale]);
+  }, [
+    route.view,
+    route.appSlug,
+    route.articleSlug,
+    route.routeLocale,
+    route.isKnownAppSlug,
+    showEcosystemGuides,
+    activeLutherieRecipe,
+    locale,
+  ]);
 
   const navigateToPath = useCallback(
     (target, { replace = false } = {}) => {
@@ -126,10 +147,44 @@ export function useAppRoutingAndSeo(locale, { showEcosystemGuides = false } = {}
     [route.view, navigateToPath]
   );
 
+  // Synchronisation URL -> Langue à l'arrivée sur `/guides/pt/...` ou `/guides/...`
+  useEffect(() => {
+    const isCarnetRoute = route.view === 'carnet-index' || route.view === 'carnet-article';
+    if (!isCarnetRoute || !route.routeLocale || !switchLanguage) {
+      lastSyncedCarnetPathRef.current = '';
+      return;
+    }
+    if (lastSyncedCarnetPathRef.current === route.canonicalPath) return;
+    lastSyncedCarnetPathRef.current = route.canonicalPath;
+
+    if (route.view === 'carnet-article') {
+      const article = findCarnetArticleBySlug(route.articleSlug, route.routeLocale);
+      if (article && !article.locales.includes(route.routeLocale)) return;
+    }
+    if (toBcp47CarnetLocale(locale) !== route.routeLocale) {
+      lastLocaleRef.current = route.routeLocale;
+      switchLanguage(route.routeLocale);
+    }
+  }, [route.view, route.canonicalPath, route.routeLocale, route.articleSlug, locale, switchLanguage]);
+
+  // Synchronisation Langue -> URL quand l'utilisateur clique sur FR | PT dans le Header
+  useEffect(() => {
+    const prevLocale = lastLocaleRef.current;
+    lastLocaleRef.current = locale;
+    if (prevLocale === locale) return;
+    const twinPath = resolveTwinCarnetPath(route, locale);
+    if (twinPath && twinPath !== route.canonicalPath) {
+      lastSyncedCarnetPathRef.current = twinPath;
+      navigateToPath(twinPath);
+    }
+  }, [locale, route, navigateToPath]);
+
   return {
     route,
     activeView: route.view,
     appSlug: route.appSlug,
+    articleSlug: route.articleSlug,
+    routeLocale: route.routeLocale,
     isKnownAppSlug: route.isKnownAppSlug,
     sectionHash: route.sectionHash,
     initialLutherieParam,

@@ -1,0 +1,1954 @@
+[
+  {
+    "id": "alfaia-cordes-en-v",
+    "category": "tuning",
+    "relatedAppSlug": "afinador",
+    "locales": [
+      "fr",
+      "pt-BR"
+    ],
+    "seoVerified": true,
+    "universeId": "maracatu",
+    "sourceType": "official",
+    "authorAttribution": null,
+    "slugs": {
+      "fr": "accorder-alfaia-cordes",
+      "pt": "afinar-alfaia-cordas"
+    },
+    "title": {
+      "fr": "Alfaia & Tambours à cordes en « V »",
+      "pt": "Alfaia e Tambores de cordas em \"V\""
+    },
+    "subtitle": {
+      "fr": "Sens anti-bascule, pré-tension, croisement au ras des cerclages, martyr & dépannage",
+      "pt": "Pré-tensão para manter o aro nivelado (sem entortar), cruzamento rente aos aros, calço e resgate"
+    },
+    "summary": {
+      "fr": "Méthode modulaire complète pour monter, reprendre depuis la base ou retoucher une Alfaia sans coincer les brins ni brider l’aro.",
+      "pt": "Método modular completo para montar, retomar pela base ou ajustar uma Alfaia sem travar os cabos nem prender o aro."
+    },
+    "seo": {
+      "fr": {
+        "title": "Accorder une Alfaia à cordes en V | Guides O Girador",
+        "description": "Sens de départ selon l’inclinaison du cerclage, règle d’or du croisement, claquage simultané des deux peaux, martyr et dépannage en bout de course."
+      },
+      "pt": {
+        "title": "Afinar Alfaia de cordas em V | Guias O Girador",
+        "description": "Direção inicial conforme a inclinação do aro, regra do cruzamento, assentamento simultâneo das peles, calço e resgate em fim de curso."
+      }
+    },
+    "diagramId": "alfaia_rope_crossing",
+    "safetyWarning": null,
+    "examplesTable": null,
+    "steps": [
+      {
+        "id": "p1-alfaia-new-head",
+        "title": {
+          "fr": "Inspection lumière, pose à plat & pré-tension des verticales",
+          "pt": "Inspeção contra a luz, montagem plana e pré-tensão das verticais"
+        },
+        "body": {
+          "fr": "Inspectez les peaux vierges à la lumière : placez la plus saine et épaisse côté frappe et la plus fine côté résonance. Posez les peaux bien à plat et centrées sur les chanfreins en gardant les aros horizontaux dès la pré-tension sèche des cordes verticales sur 2 tours, puis claquez simultanément les 2 peaux à pleines paumes.",
+          "pt": "Inspecione as peles virgens contra a luz: deixe a mais íntegra e espessa na batedeira e a mais fina na resposta. Apoie as peles bem planas e centradas mantendo os aros horizontais desde a pré-tensão seca das verticais em 2 voltas, e bata simultaneamente nas 2 peles com as palmas."
+        },
+        "tip": {
+          "fr": "Peau rasée non chaulée (pele raspada) : débarrassée du poil mais conservant gras, nerfs et bulbes dans le derme — timbre chaud, très riche, beaucoup moins mat, avec des harmoniques foisonnantes partant dans plusieurs directions.",
+          "pt": "Pele raspada sem cal: livre do pelo, mas preservando gordura, nervos e bulbos na derme — timbre quente, muito rico, bem menos abafado, com harmônicos abundantes em várias direções."
+        }
+      },
+      {
+        "id": "p2-alfaia-crossing",
+        "title": {
+          "fr": "1er tour horizontal au ras des aros : règle d’or du croisement",
+          "pt": "1ª volta rente aos aros: regra de ouro do cruzamento"
+        },
+        "body": {
+          "fr": "Passez le 1er tour horizontal au ras des aros : le brin vertical qui coiffe l’extérieur de l’aro croise toujours par-dessus le brin sortant du trou pour éviter de coincer ou vriller les « V ». Terminez en claquant simultanément les 2 peaux à pleines paumes.",
+          "pt": "Passe a 1ª volta horizontal rente aos aros: o cabo vertical que envolve o lado externo do aro sempre cruza por cima do cabo que sai do furo para não travar nem torcer os \"V\". Termine batendo simultaneamente nas 2 peles com as palmas."
+        },
+        "diagramId": "alfaia_rope_crossing"
+      },
+      {
+        "id": "p3-alfaia-new_head",
+        "title": {
+          "fr": "2e tour d’ouverture des « V » & remise à droit de l’aro",
+          "pt": "2ª volta de abertura dos \"V\" e nivelamento do aro"
+        },
+        "body": {
+          "fr": "Ouvrez progressivement les « V » sur le 2e tour pour remettre l’aro bien parallèle au fût, puis posez l’Alfaia à l’horizontale et claquez simultanément les 2 peaux à pleines paumes. Si les « V » arrivent en bout de course, défaites les horizontaux pour ravaler le mou des verticales.",
+          "pt": "Abra gradualmente os \"V\" na 2ª volta para nivelar o aro paralelo ao casco, depois deite a Alfaia e bata simultaneamente nas 2 peles com as palmas. Se os \"V\" chegarem ao fim de curso, desfaça os nós horizontais para recuperar a folga nas verticais."
+        },
+        "tip": {
+          "fr": "Si les « V » arrivent en bout de course et se touchent au centre, basculez vers « Reprise depuis la base » pour ravaler tout le mou des verticales.",
+          "pt": "Se os \"V\" chegarem ao fim de curso encostando no centro, mude para \"Recomeço pela base\" para recuperar a folga nas verticais."
+        }
+      },
+      {
+        "id": "p4-organic-zone",
+        "title": {
+          "fr": "Équilibre organique : trouver la zone où le tambour projette",
+          "pt": "Equilíbrio orgânico: encontrar a região onde o tambor projeta"
+        },
+        "body": {
+          "fr": "Dans une roda, on n’accorde pas les fûts organiques sur un accord rigide (Sol–Si–Ré), mais dans la zone où chaque tambour vibre et projette pleinement, avec les deux peaux accordées ensemble pour ouvrir le bourdon. Afinador mémorise ensuite ce repère souple et montre sa place dans le Spectre avec les autres percussions du projet.",
+          "pt": "Em uma roda, não se afinam os tambores orgânicos em um acorde rígido (Sol–Si–Ré), mas na região onde cada casco vibra e projeta por inteiro, com as duas peles juntas para abrir o corpo. O Afinador memoriza essa referência flexível e mostra seu lugar no Espectro junto às demais percussões do projeto."
+        }
+      },
+      {
+        "id": "p5-alfaia-new_head",
+        "title": {
+          "fr": "Lecture micro, zone qui sonne & poignée en demi-clés",
+          "pt": "Leitura no microfone, região ideal e alça em cotes"
+        },
+        "body": {
+          "fr": "Contrôlez autour de l’aro puis en Note globale dans Afinador pour mémoriser souplement la zone où le tambour sonne pleinement. Une fois le fût ouvert, verrouillez le nœud d’arrêt et tressez la poignée en demi-clés toujours dans le même sens.",
+          "pt": "Confira ao redor do aro e depois na Nota global no Afinador para memorizar a região onde o tambor soa cheio. Com o tambor aberto, feche o nó de trava e trance a alça com cotes (meias-voltas) sempre no mesmo sentido."
+        },
+        "tip": {
+          "fr": "En répétition, une zone isolée légèrement basse se rattrape au martyr en bois + maillet (maçaneta) sans défaire les nœuds.",
+          "pt": "No ensaio, um ponto isolado um pouco grave corrige-se com calço de madeira e maçaneta sem desfazer os nós."
+        }
+      }
+    ]
+  },
+  {
+    "id": "caixa-tarol-zabumba-tirants",
+    "category": "tuning",
+    "relatedAppSlug": "afinador",
+    "locales": [
+      "fr",
+      "pt-BR"
+    ],
+    "seoVerified": true,
+    "universeId": "all",
+    "sourceType": "official",
+    "authorAttribution": null,
+    "slugs": {
+      "fr": "accorder-caixa-tarol-zabumba-tirants",
+      "pt": "afinar-caixa-tarol-zabumba-tirantes"
+    },
+    "title": {
+      "fr": "Caixa, Tarol, Caisse claire, Surdo & Zabumba",
+      "pt": "Caixa, Tarol, Caixa de bateria, Surdo e Zabumba"
+    },
+    "subtitle": {
+      "fr": "Centrage boule de chiffon, montée écoutée en étoile, Frappe / Résonance & timbre",
+      "pt": "Centragem com bola de pano, subida em estrela com escuta, Batedeira / Resposta e esteira"
+    },
+    "summary": {
+      "fr": "Méthode modulaire adaptée au système de tension, au diamètre du fût, au nombre de tirants pairs ou impairs et au rôle acoustique.",
+      "pt": "Método modular adaptado ao sistema de tensão, ao diâmetro do casco, ao número par ou ímpar de tirantes e ao papel acústico."
+    },
+    "seo": {
+      "fr": {
+        "title": "Accorder Caixa, Tarol, Surdo et Zabumba | Guides O Girador",
+        "description": "Boule de chiffon au sol sur cerclage large, approche aux doigts, serrage en étoile écouté palier par palier, pression devant un tirant haut et timbre."
+      },
+      "pt": {
+        "title": "Afinar Caixa, Tarol, Surdo e Zabumba | Guias O Girador",
+        "description": "Bola de pano no chão para aros largos, aperto inicial nos dedos, estrela por etapas, pressão diante de tirante alto e regulagem de esteira."
+      }
+    },
+    "diagramId": "star_tension_pattern",
+    "safetyWarning": null,
+    "examplesTable": {
+      "title": {
+        "fr": "Exemples d’accords Frappe ↔ Résonance",
+        "pt": "Exemplos de pares Batedeira ↔ Resposta"
+      },
+      "note": {
+        "fr": "Repères courants en solfège pour tirants séparés (ajustables selon le diamètre du fût et la finesse du timbre).",
+        "pt": "Referências usuais para tirantes separados (ajustáveis conforme o diâmetro e a espessura da esteira)."
+      },
+      "rows": [
+        {
+          "instrument": {
+            "fr": "Caixa 14\"",
+            "pt": "Caixa 14\""
+          },
+          "batterNote": {
+            "fr": "Sol#3",
+            "pt": "Sol#3"
+          },
+          "resonantNote": {
+            "fr": "Do#4",
+            "pt": "Dó#4"
+          },
+          "interval": {
+            "fr": "Quarte juste",
+            "pt": "Quarta justa"
+          },
+          "character": {
+            "fr": "Claquante & centrée",
+            "pt": "Estalada e centrada"
+          }
+        },
+        {
+          "instrument": {
+            "fr": "Caisse claire 14\"",
+            "pt": "Caixa de bateria 14\""
+          },
+          "batterNote": {
+            "fr": "La3",
+            "pt": "Lá3"
+          },
+          "resonantNote": {
+            "fr": "Mi4",
+            "pt": "Mi4"
+          },
+          "interval": {
+            "fr": "Quinte juste",
+            "pt": "Quinta justa"
+          },
+          "character": {
+            "fr": "Projection ample & nette",
+            "pt": "Projeção ampla e limpa"
+          }
+        },
+        {
+          "instrument": {
+            "fr": "Caixa grave 14\"",
+            "pt": "Caixa grave 14\""
+          },
+          "batterNote": {
+            "fr": "Mi3",
+            "pt": "Mi3"
+          },
+          "resonantNote": {
+            "fr": "Si3",
+            "pt": "Si3"
+          },
+          "interval": {
+            "fr": "Quinte juste",
+            "pt": "Quinta justa"
+          },
+          "character": {
+            "fr": "Rondeur & assise",
+            "pt": "Corpo cheio e firmeza"
+          }
+        },
+        {
+          "instrument": {
+            "fr": "Tarol 12\"–14\"",
+            "pt": "Tarol 12\"–14\""
+          },
+          "batterNote": {
+            "fr": "Si3",
+            "pt": "Si3"
+          },
+          "resonantNote": {
+            "fr": "Mi4",
+            "pt": "Mi4"
+          },
+          "interval": {
+            "fr": "Quarte juste",
+            "pt": "Quarta justa"
+          },
+          "character": {
+            "fr": "Articulation serrée",
+            "pt": "Articulação seca e viva"
+          }
+        }
+      ]
+    },
+    "steps": [
+      {
+        "id": "p1-keys-new-head",
+        "title": {
+          "fr": "Pose à plat & approche uniquement à la main en étoile",
+          "pt": "Assentamento plano e encosto só com os dedos em estrela"
+        },
+        "body": {
+          "fr": "Posez la peau neuve bien centrée, replacez le cerclage (aro), engagez les tirants et vissez-les uniquement à la main, déjà en étoile, jusqu’au simple contact avec le cerclage sans appuyer sur la peau afin de partir d’une tension initiale égale.",
+          "pt": "Coloque a pele nova centralizada, encaixe o aro, engate os tirantes e rosqueie-os apenas com os dedos, já em estrela, até o simples contato no aro sem forçar a pele para partir de uma tensão inicial igual."
+        }
+      },
+      {
+        "id": "p2-keys-rag-ball",
+        "title": {
+          "fr": "Centrage à la boule de chiffon sur table ou au sol (fût large traversant)",
+          "pt": "Centragem com bola de pano na mesa ou no chão (casco largo passante)"
+        },
+        "body": {
+          "fr": "Placez une boule de chiffon (ou boule de tissu bien tassée) au milieu sur une table ou au sol, posez le fût bien centré peau contre la boule, puis appuyez tout autour sur le cerclage (aro) en amorçant les premiers tours. Ce volume auto-centre la peau et empêche le cerclage de tirer de travers ou la peau d’y échapper.",
+          "pt": "Coloque uma bola de pano bem firme no centro da mesa ou no chão, apoie o casco bem centralizado com a pele sobre a bola e pressione em volta do aro ao iniciar as primeiras voltas. Esse apoio centraliza a pele e impede o aro de puxar torto ou a pele escapar."
+        }
+      },
+      {
+        "id": "p3-keys-new_head",
+        "title": {
+          "fr": "Montée en étoile & géométrie de couronne",
+          "pt": "Subida em estrela e geometria da coroa"
+        },
+        "body": {
+          "fr": "N’enchaînez jamais plusieurs tours d’un seul côté. Montez progressivement en étoile sur nombre pair (8 tirants) : croisez par opposés face-à-face (1 → 5 → 3 → 7 → 2 → 6 → 4 → 8), puis dès que la peau commence à émettre une note, pré-égalisez tous les tirants à l’oreille pour monter toute la membrane ensemble, puis avancez par fractions (1/8 à 1/4 de tour) en rejoignant le tirant le plus haut à chaque palier.",
+          "pt": "Nunca dê várias voltas seguidas de um só lado. Suba progressivamente em estrela com número par (8 tirantes): cruze em pares opostos frente a frente (1 → 5 → 3 → 7 → 2 → 6 → 4 → 8), e assim que a pele começar a emitir uma nota, pré-iguale todos os tirantes de ouvido para subir a membrana junta e avance em frações (1/8 a 1/4 de volta) alcançando o tirante mais alto em cada etapa."
+        },
+        "diagramId": "star_tension_pattern",
+        "diagramLugCount": 8
+      },
+      {
+        "id": "p4-coupled-unison",
+        "title": {
+          "fr": "Unisson des deux peaux & ouverture du bourdon",
+          "pt": "Uníssono das duas peles e abertura do grave"
+        },
+        "body": {
+          "fr": "Recherchez l’unisson (ou un très léger décalage contrôlé sur double tirant) entre les deux peaux pour développer un bourdon rond et homogène.",
+          "pt": "Busque o uníssono (ou uma leve diferença controlada em tirante duplo) entre as duas peles para abrir um grave cheio e redondo."
+        }
+      },
+      {
+        "id": "p5-mic-new_head",
+        "title": {
+          "fr": "Finition au micro : Couronne puis Note globale",
+          "pt": "Acabamento no microfone: Coroa e Nota global"
+        },
+        "body": {
+          "fr": "Égalisez les bords sur la Couronne d’Afinador puis validez la Note globale. Devant un tirant isolé légèrement trop haut, exercez une pression ferme du doigt ou de la paume près du bord ; si toute la peau a dépassé la cible, redescendez légèrement l’ensemble sous la cible avant de remonter.",
+          "pt": "Iguale as bordas na Coroa do Afinador e depois valide a Nota global. Diante de um tirante isolado um pouco alto, pressione firme com o dedo ou a palma perto da borda; se toda a pele passou do alvo, baixe levemente o conjunto abaixo do alvo antes de subir novamente."
+        }
+      }
+    ]
+  },
+  {
+    "id": "bombinho-divino-anneaux-cuir",
+    "category": "tuning",
+    "relatedAppSlug": "afinador",
+    "locales": [
+      "fr",
+      "pt-BR"
+    ],
+    "seoVerified": true,
+    "universeId": "all",
+    "sourceType": "official",
+    "authorAttribution": null,
+    "slugs": {
+      "fr": "accorder-bombinho-caixa-divino-aneis-couro",
+      "pt": "afinar-bombinho-caixa-divino-aneis-couro"
+    },
+    "title": {
+      "fr": "Bombinho, Caixa do Divino & Caixa de Cacuriá",
+      "pt": "Bombinho, Caixa do Divino e Caixa de Cacuriá"
+    },
+    "subtitle": {
+      "fr": "3 lignes de nœuds d’un côté des « V », ronds de cuir à l’opposé & peau avec poils",
+      "pt": "3 linhas de nós de um só lado dos \"V\", anéis de couro no lado oposto e couro com pelo"
+    },
+    "summary": {
+      "fr": "Tresser 3 lignes de nœuds d’un seul côté des V, coulisser les ronds de cuir en étoile et adapter le geste à la peau animale.",
+      "pt": "Trançar 3 linhas de nós de um só lado dos V, deslizar os anéis de couro em estrela e adaptar o gesto ao tipo de pele animal."
+    },
+    "seo": {
+      "fr": {
+        "title": "Accorder Bombinho, Caixa do Divino & Cacuriá | Guides O Girador",
+        "description": "3 lignes de nœuds serrées d’un seul côté des V, coulissage des ronds de cuir en étoile et comportement maté de la peau avec poils."
+      },
+      "pt": {
+        "title": "Afinar Bombinho, Caixa do Divino e Cacuriá | Guias O Girador",
+        "description": "3 linhas de nós apertadas de um só lado dos V, deslizamento dos anéis de couro em estrela e efeito abafador do couro com pelo."
+      }
+    },
+    "diagramId": null,
+    "safetyWarning": null,
+    "examplesTable": null,
+    "steps": [
+      {
+        "id": "p1-leather-new-head",
+        "title": {
+          "fr": "Inspection & 3 lignes de nœuds d’un côté des « V »",
+          "pt": "Inspeção e 3 linhas de nós de um lado dos \"V\""
+        },
+        "body": {
+          "fr": "Inspectez la peau à la lumière (plus épaisse côté frappe), centrez-la sur les chanfreins puis tressez 3 lignes de nœuds bien serrées d’un seul côté des « V » avant d’engager les anéis de couro tout en haut. Sur peau avec poils (couro com pelo), la fourrure agit comme abafador naturel.",
+          "pt": "Inspecione a pele contra a luz (mais espessa na batedeira), centralize nos chanfros e trance 3 linhas de nós bem apertadas de um só lado dos \"V\" antes de engatar os anéis de couro no topo. Em couro com pelo, a pelagem age como abafador natural."
+        },
+        "tip": {
+          "fr": "Peau avec poils (couro com pelo) : son très mat, attaque courte et quasi aucune résonance — la fourrure agit comme un abafador naturel.",
+          "pt": "Couro com pelo: som muito seco, ataque curto e quase nenhuma ressonância — a pelagem age como um abafador natural."
+        }
+      },
+      {
+        "id": "p2-leather-seat",
+        "title": {
+          "fr": "Alignement des anéis de couro & assise à la paume",
+          "pt": "Alinhamento dos anéis de couro e assentamento com a palma"
+        },
+        "body": {
+          "fr": "Alignez tous les anéis de couro à la même hauteur au départ des « V » puis appuyez fermement de la paume au centre des deux peaux pour libérer les plis et équilibrer le cerclage.",
+          "pt": "Alinhe todos os anéis de couro na mesma altura na saída dos \"V\" e pressione firme com a palma no centro das duas peles para eliminar dobras e nivelar o aro."
+        }
+      },
+      {
+        "id": "p3-leather-new_head",
+        "title": {
+          "fr": "Coulissage des anéis de couro en étoile",
+          "pt": "Deslizamento dos anéis de couro em estrela"
+        },
+        "body": {
+          "fr": "Faites coulisser les anéis de couro en étoile par petits pas de 1 à 2 cm : vers le bas pour tendre, vers le haut pour détendre, en gardant une tension régulière tout autour.",
+          "pt": "Deslize os anéis de couro em estrela em passos curtos de 1 a 2 cm: para baixo para tensionar, para cima para afrouxar, mantendo tensão parelha em toda a volta."
+        }
+      },
+      {
+        "id": "p4-organic-zone",
+        "title": {
+          "fr": "Équilibre organique : trouver la zone où le tambour projette",
+          "pt": "Equilíbrio orgânico: encontrar a região onde o tambor projeta"
+        },
+        "body": {
+          "fr": "Dans une roda, on n’accorde pas les fûts organiques sur un accord rigide (Sol–Si–Ré), mais dans la zone où chaque tambour vibre et projette pleinement, avec les deux peaux accordées ensemble pour ouvrir le bourdon. Afinador mémorise ensuite ce repère souple et montre sa place dans le Spectre avec les autres percussions du projet.",
+          "pt": "Em uma roda, não se afinam os tambores orgânicos em um acorde rígido (Sol–Si–Ré), mas na região onde cada casco vibra e projeta por inteiro, com as duas peles juntas para abrir o corpo. O Afinador memoriza essa referência flexível e mostra seu lugar no Espectro junto às demais percussões do projeto."
+        }
+      },
+      {
+        "id": "p5-mic-new_head",
+        "title": {
+          "fr": "Finition au micro : Couronne puis Note globale",
+          "pt": "Acabamento no microfone: Coroa e Nota global"
+        },
+        "body": {
+          "fr": "Égalisez les bords sur la Couronne d’Afinador puis validez la Note globale. Devant un tirant isolé légèrement trop haut, exercez une pression ferme du doigt ou de la paume près du bord ; si toute la peau a dépassé la cible, redescendez légèrement l’ensemble sous la cible avant de remonter.",
+          "pt": "Iguale as bordas na Coroa do Afinador e depois valide a Nota global. Diante de um tirante isolado um pouco alto, pressione firme com o dedo ou a palma perto da borda; se toda a pele passou do alvo, baixe levemente o conjunto abaixo do alvo antes de subir novamente."
+        }
+      }
+    ]
+  },
+  {
+    "id": "pandeiro-tambours-cadre",
+    "category": "tuning",
+    "relatedAppSlug": "afinador",
+    "locales": [
+      "fr",
+      "pt-BR"
+    ],
+    "seoVerified": true,
+    "universeId": "samba",
+    "sourceType": "official",
+    "authorAttribution": null,
+    "slugs": {
+      "fr": "accorder-pandeiro-tambours-cadre",
+      "pt": "afinar-pandeiro-tambores-aro"
+    },
+    "title": {
+      "fr": "Pandeiro & Tambours sur cadre / main",
+      "pt": "Pandeiro e tambores de mão"
+    },
+    "subtitle": {
+      "fr": "Égalisation à plat sur coussin, contrôle final en main libre (et option tirants jumelés 7×2 sur atabaques / congas / ilús)",
+      "pt": "Igualação na almofada e conferência final livre na mão (com opção para tirantes duplos 7×2 em atabaques / congas / ilús)"
+    },
+    "summary": {
+      "fr": "Égaliser les bords sur un coussin puis juger la vraie basse ouverte hors coussin, avec appui éventuel pour tirants doublés (atabaques, congas, ilús) et peaux animales.",
+      "pt": "Igualar as bordas sobre almofada e avaliar o grave aberto fora da almofada, com opção para tirantes duplos (atabaques, congas, ilús) e peles animais."
+    },
+    "seo": {
+      "fr": {
+        "title": "Accorder un Pandeiro et tambours sur cadre | Guides O Girador",
+        "description": "Méthode Pandeiro : égaliser les tirants à plat sur coussin et contrôler la Note globale en main libre (plus réglage symétrique des tirants jumelés 7×2 sur atabaques, congas et ilús)."
+      },
+      "pt": {
+        "title": "Afinar Pandeiro e tambores de mão | Guias O Girador",
+        "description": "Método Pandeiro: igualar tirantes na almofada e validar a Nota global solta na mão (além do ajuste simétrico de tirantes duplos 7×2 em atabaques, congas e ilús)."
+      }
+    },
+    "diagramId": "star_tension_pattern",
+    "safetyWarning": null,
+    "examplesTable": null,
+    "steps": [
+      {
+        "id": "p1-keys-new-head",
+        "title": {
+          "fr": "Inspection lumière & approche aux doigts en étoile",
+          "pt": "Inspeção contra a luz e encosto com os dedos em estrela"
+        },
+        "body": {
+          "fr": "Observez la peau animale à la lumière (la plus saine et épaisse côté frappe, la plus fine côté résonance). Posez la peau et le cerclage bien droits, puis vissez tous les tirants uniquement à la main, déjà en étoile, jusqu’au simple contact avec le cerclage sans appuyer sur la peau.",
+          "pt": "Observe a pele animal contra a luz (a mais íntegra e espessa na batedeira, a mais fina na resposta). Encaixe pele e aro bem retos e rosqueie os tirantes só com os dedos, já em estrela, até o simples contato no aro sem pressionar a pele."
+        },
+        "tip": {
+          "fr": "Peau rasée non chaulée (pele raspada) : débarrassée du poil mais conservant gras, nerfs et bulbes dans le derme — timbre chaud, très riche, beaucoup moins mat, avec des harmoniques foisonnantes partant dans plusieurs directions.",
+          "pt": "Pele raspada sem cal: livre do pelo, mas preservando gordura, nervos e bulbos na derme — timbre quente, muito rico, bem menos abafado, com harmônicos abundantes em várias direções."
+        }
+      },
+      {
+        "id": "p2-keys-palm-seat",
+        "title": {
+          "fr": "Centrage & assise sous pression de la paume",
+          "pt": "Centragem e assentamento com pressão da palma"
+        },
+        "body": {
+          "fr": "Appuyez franchement au milieu de la peau avec la paume pendant les premiers tours afin de bien asseoir et centrer la membrane dans le cerclage (aro).",
+          "pt": "Pressione firme o centro da pele com a palma durante as primeiras voltas para assentar e centralizar a membrana no aro."
+        }
+      },
+      {
+        "id": "p3-keys-new_head",
+        "title": {
+          "fr": "Montée en étoile & géométrie de couronne",
+          "pt": "Subida em estrela e geometria da coroa"
+        },
+        "body": {
+          "fr": "N’enchaînez jamais plusieurs tours d’un seul côté. Montez progressivement en étoile sur nombre pair (6 tirants) : croisez par opposés face-à-face (1 → 4 → 2 → 5 → 3 → 6), puis dès que la peau commence à émettre une note, pré-égalisez tous les tirants à l’oreille pour monter toute la membrane ensemble, puis avancez par fractions (1/8 à 1/4 de tour) en rejoignant le tirant le plus haut à chaque palier.",
+          "pt": "Nunca dê várias voltas seguidas de um só lado. Suba progressivamente em estrela com número par (6 tirantes): cruze em pares opostos frente a frente (1 → 4 → 2 → 5 → 3 → 6), e assim que a pele começar a emitir uma nota, pré-iguale todos os tirantes de ouvido para subir a membrana junta e avance em frações (1/8 a 1/4 de volta) alcançando o tirante mais alto em cada etapa."
+        },
+        "diagramId": "star_tension_pattern",
+        "diagramLugCount": 6
+      },
+      {
+        "id": "p4-pandeiro-double-gesture",
+        "title": {
+          "fr": "Double geste Pandeiro : coussin d’abord, main libre ensuite",
+          "pt": "Duplo gesto no Pandeiro: almofada primeiro, mão livre depois"
+        },
+        "body": {
+          "fr": "Égalisez d’abord les tirants à plat sur un coussin pour taire les platinelas et le centre. Reprenez ensuite le Pandeiro en main libre hors coussin pour juger la vraie basse ouverte au pouce.",
+          "pt": "Iguale primeiro os tirantes na horizontal sobre uma almofada para calar as platinelas. Depois segure o Pandeiro livre na mão fora da almofada para avaliar o grave aberto real no polegar."
+        }
+      },
+      {
+        "id": "p5-mic-new_head",
+        "title": {
+          "fr": "Finition au micro : Couronne puis Note globale",
+          "pt": "Acabamento no microfone: Coroa e Nota global"
+        },
+        "body": {
+          "fr": "Égalisez les bords sur la Couronne d’Afinador puis validez la Note globale hors coussin en main libre. Devant un tirant isolé légèrement trop haut, exercez une pression ferme du doigt ou de la paume près du bord ; si toute la peau a dépassé la cible, redescendez légèrement l’ensemble sous la cible avant de remonter.",
+          "pt": "Iguale as bordas na Coroa do Afinador e depois valide a Nota global livre na mão fora da almofada. Diante de um tirante isolado um pouco alto, pressione firme com o dedo ou a palma perto da borda; se toda a pele passou do alvo, baixe levemente o conjunto abaixo do alvo antes de subir novamente."
+        }
+      }
+    ]
+  },
+  {
+    "id": "berimbau-verga-arame-cabaca",
+    "category": "tuning",
+    "relatedAppSlug": "afinador",
+    "locales": [
+      "fr",
+      "pt-BR"
+    ],
+    "seoVerified": true,
+    "universeId": "capoeira",
+    "sourceType": "official",
+    "authorAttribution": null,
+    "slugs": {
+      "fr": "accorder-berimbau-verga-arame-cabaca",
+      "pt": "afinar-berimbau-verga-arame-cabaca"
+    },
+    "title": {
+      "fr": "Berimbau (Verga, Arame & Cabaça)",
+      "pt": "Berimbau (Verga, Arame e Cabaça)"
+    },
+    "subtitle": {
+      "fr": "Armement global de la verga, accordage fin du Solto à la cabaça et constat à la pierre",
+      "pt": "Armação da verga, afinação fina do Solto pela cabaça e leitura informativa da pedra"
+    },
+    "summary": {
+      "fr": "Régler la tension de l’arc, placer la cabaça et son rami pour stabiliser le Solto, puis observer la note Preso sans contrainte.",
+      "pt": "Armar a verga, posicionar a cabaça com o rami para firmar o Solto e observar a nota Preso sem alvo imposto."
+    },
+    "seo": {
+      "fr": {
+        "title": "Accorder un Berimbau : Verga, Arame et Cabaça | Guides O Girador",
+        "description": "Armement de la verga pour tendre l’arame, réglage fin du Solto via la hauteur de cabaça et du rami, et lecture informative au dobrão."
+      },
+      "pt": {
+        "title": "Afinar Berimbau: Verga, Arame e Cabaça | Guias O Girador",
+        "description": "Armação da verga para esticar o arame, ajuste fino do Solto na altura da cabaça e do rami, e leitura informativa no dobrão."
+      }
+    },
+    "diagramId": null,
+    "safetyWarning": null,
+    "examplesTable": null,
+    "steps": [
+      {
+        "id": "p1-berimbau-prep",
+        "title": {
+          "fr": "Préparation de la verga & pose initiale de l’arame",
+          "pt": "Preparo da verga e encaixe inicial do arame"
+        },
+        "body": {
+          "fr": "Vérifiez l’état de la verga en bois (sans fissure) et du cuir de protection en tête (courinho), puis accrochez solidement la boucle de l’arame avant de commencer à cintrer l’arc.",
+          "pt": "Confira a integridade da verga de madeira (sem rachaduras) e do couro de proteção no topo (courinho), e prenda bem a laçada do arame antes de começar a envergar o arco."
+        }
+      },
+      {
+        "id": "p2-berimbau-cabaca-seat",
+        "title": {
+          "fr": "Mise en place de la cabaça & du rami",
+          "pt": "Encaixe da cabaça e do rami"
+        },
+        "body": {
+          "fr": "Enfilez la cabaça sur le bas de la verga avec son anneau de corde (rami) à portée de réglage, puis vérifiez que l’arame reste libre devant l’ouverture sans toucher le bois.",
+          "pt": "Encaixe a cabaça na parte baixa da verga com o laço de corda (rami) pronto para ajuste e confira se o arame corre livre diante da abertura sem encostar na madeira."
+        }
+      },
+      {
+        "id": "p3-berimbau-new_head",
+        "title": {
+          "fr": "Armement de la verga & réglage cabaça / rami",
+          "pt": "Armação da verga e ajuste da cabaça / rami"
+        },
+        "body": {
+          "fr": "Cintrez la verga pour armer l’arame dans la zone naturelle dictée par la raideur du bois (sans forcer une note arbitraire), puis faites coulisser la hauteur de la cabaça et de son rami pour accorder la résonance creuse sur la corde ouverte (Solto).",
+          "pt": "Envergue a verga para armar o arame na região natural ditada pela rigidez da madeira (sem forçar nota arbitrária) e deslize a altura da cabaça com o rami para casar a ressonância na corda solta (Solto)."
+        }
+      },
+      {
+        "id": "p4-berimbau-balance",
+        "title": {
+          "fr": "Équilibre de projection cabaça, rami & arame",
+          "pt": "Equilíbrio de projeção entre cabaça, rami e arame"
+        },
+        "body": {
+          "fr": "Frappez la corde ouverte (Solto) à distance habituelle de la cabaça : la note doit sonner pleine et résonante sans grésillement sur le rami.",
+          "pt": "Toque a corda solta (Solto) na posição habitual da cabaça: a nota deve projetar cheia e limpa sem vibrar no rami."
+        }
+      },
+      {
+        "id": "p5-berimbau-finish",
+        "title": {
+          "fr": "Validation du Solto & constat informatif du Preso",
+          "pt": "Validação do Solto e leitura informativa do Preso"
+        },
+        "body": {
+          "fr": "Validez la note ouverte (Solto) stabilisée au micro, puis activez le constat informatif de la note pincée par la pierre / le dobrão (Preso) afin d’observer l’écart naturel sans forcer la verga.",
+          "pt": "Valide a nota aberta (Solto) estável no microfone e depois faça a leitura informativa da nota presa com a pedra / dobrão (Preso) para observar o intervalo natural sem forçar a verga."
+        }
+      }
+    ]
+  },
+  {
+    "id": "repinique-tamborim-timbal-bacurinha",
+    "category": "tuning",
+    "relatedAppSlug": "afinador",
+    "locales": [
+      "fr",
+      "pt-BR"
+    ],
+    "seoVerified": true,
+    "universeId": "samba",
+    "sourceType": "official",
+    "authorAttribution": null,
+    "slugs": {
+      "fr": "accorder-repinique-tamborim-timbal-bacurinha",
+      "pt": "afinar-repinique-tamborim-timbal-bacurinha"
+    },
+    "title": {
+      "fr": "Répinique, Tamborim, Timbal & Bacurinha",
+      "pt": "Repinique, Tamborim, Timbal e Bacurinha"
+    },
+    "subtitle": {
+      "fr": "Unisson du tirant traversant sur Répinique et peaux synthétiques haute tension",
+      "pt": "Uníssono do tirante passante no Repinique e peles sintéticas de alta tensão"
+    },
+    "summary": {
+      "fr": "Comprendre le tirant traversant du Répinique vers une même note et savoir quand garder ou relâcher légèrement d’un quart à un demi-tour les peaux synthétiques très tendues.",
+      "pt": "Entender o tirante passante do Repinique rumo à mesma nota e saber quando manter ou aliviar de um quarto a meia volta peles sintéticas muito tensionadas."
+    },
+    "seo": {
+      "fr": {
+        "title": "Accorder Répinique, Tamborim, Timbal & Bacurinha | Guides O Girador",
+        "description": "Unisson des deux peaux au tirant unique traversant sur Répinique et gestion de la tension post-répétition sur tamborins, bacurinhas et fûts légers."
+      },
+      "pt": {
+        "title": "Afinar Repinique, Tamborim, Timbal e Bacurinha | Guias O Girador",
+        "description": "Uníssono das duas peles com tirante único passante no Repinique e cuidado com a tensão pós-ensaio em tamborins, bacurinhas e cascos leves."
+      }
+    },
+    "diagramId": "star_tension_pattern",
+    "safetyWarning": null,
+    "examplesTable": null,
+    "steps": [
+      {
+        "id": "p1-keys-new-head",
+        "title": {
+          "fr": "Pose à plat & approche uniquement à la main en étoile",
+          "pt": "Assentamento plano e encosto só com os dedos em estrela"
+        },
+        "body": {
+          "fr": "Posez la peau neuve bien centrée, replacez le cerclage (aro), engagez les tirants et vissez-les uniquement à la main, déjà en étoile, jusqu’au simple contact avec le cerclage sans appuyer sur la peau afin de partir d’une tension initiale égale.",
+          "pt": "Coloque a pele nova centralizada, encaixe o aro, engate os tirantes e rosqueie-os apenas com os dedos, já em estrela, até o simples contato no aro sem forçar a pele para partir de uma tensão inicial igual."
+        }
+      },
+      {
+        "id": "p2-keys-palm-seat",
+        "title": {
+          "fr": "Centrage & assise sous pression de la paume",
+          "pt": "Centragem e assentamento com pressão da palma"
+        },
+        "body": {
+          "fr": "Appuyez franchement au milieu de la peau avec la paume pendant les premiers tours afin de bien asseoir et centrer la membrane dans le cerclage (aro).",
+          "pt": "Pressione firme o centro da pele com a palma durante as primeiras voltas para assentar e centralizar a membrana no aro."
+        }
+      },
+      {
+        "id": "p3-keys-new_head",
+        "title": {
+          "fr": "Montée en étoile & géométrie de couronne",
+          "pt": "Subida em estrela e geometria da coroa"
+        },
+        "body": {
+          "fr": "N’enchaînez jamais plusieurs tours d’un seul côté. Montez progressivement en étoile sur nombre pair (8 tirants) : croisez par opposés face-à-face (1 → 5 → 3 → 7 → 2 → 6 → 4 → 8), puis dès que la peau commence à émettre une note, pré-égalisez tous les tirants à l’oreille pour monter toute la membrane ensemble, puis avancez par fractions (1/8 à 1/4 de tour) en rejoignant le tirant le plus haut à chaque palier.",
+          "pt": "Nunca dê várias voltas seguidas de um só lado. Suba progressivamente em estrela com número par (8 tirantes): cruze em pares opostos frente a frente (1 → 5 → 3 → 7 → 2 → 6 → 4 → 8), e assim que a pele começar a emitir uma nota, pré-iguale todos os tirantes de ouvido para subir a membrana junta e avance em frações (1/8 a 1/4 de volta) alcançando o tirante mais alto em cada etapa."
+        },
+        "diagramId": "star_tension_pattern",
+        "diagramLugCount": 8
+      },
+      {
+        "id": "p4-high-synth",
+        "title": {
+          "fr": "Unisson haute tension & conservation de l’accord nylon",
+          "pt": "Uníssono de alta tensão e conservação da pele sintética"
+        },
+        "body": {
+          "fr": "Sur le Répinique (tirant traversant ou séparé), recherchez l’unisson des deux peaux pour un claquement tranchant. Même si le nylon est insensible à l’humidité, sur les tamborins, bacurinhas ou fûts légers très tendus, relâcher légèrement d’un quart à un demi-tour en fin de répétition soulage les coquilles (canecas) et évite d’ovaliser le cerclage.",
+          "pt": "No Repinique (tirante passante ou separado), busque o uníssono das duas peles para um estalo limpo. Mesmo sendo o náilon insensível à umidade, em tamborins, bacurinhas ou cascos leves muito tensionados, aliviar de um quarto a meia volta após o ensaio poupa as canecas e evita ovalizar o aro."
+        }
+      },
+      {
+        "id": "p5-mic-new_head",
+        "title": {
+          "fr": "Finition au micro : Couronne puis Note globale",
+          "pt": "Acabamento no microfone: Coroa e Nota global"
+        },
+        "body": {
+          "fr": "Égalisez les bords sur la Couronne d’Afinador puis validez la Note globale. Devant un tirant isolé légèrement trop haut, exercez une pression ferme du doigt ou de la paume près du bord ; si toute la peau a dépassé la cible, redescendez légèrement l’ensemble sous la cible avant de remonter.",
+          "pt": "Iguale as bordas na Coroa do Afinador e depois valide a Nota global. Diante de um tirante isolado um pouco alto, pressione firme com o dedo ou a palma perto da borda; se toda a pele passou do alvo, baixe levemente o conjunto abaixo do alvo antes de subir novamente."
+        }
+      }
+    ]
+  },
+  {
+    "id": "cuica-porca-onca-friction",
+    "category": "tuning",
+    "relatedAppSlug": "afinador",
+    "locales": [
+      "fr",
+      "pt-BR"
+    ],
+    "seoVerified": true,
+    "universeId": "samba",
+    "sourceType": "official",
+    "authorAttribution": null,
+    "slugs": {
+      "fr": "accorder-cuica-porca-onca-friction",
+      "pt": "afinar-cuica-porca-onca-friccao"
+    },
+    "title": {
+      "fr": "Cuíca vs Porca / Onça (Tambours à friction)",
+      "pt": "Cuíca vs Porca / Onça (Tambores de fricção)"
+    },
+    "subtitle": {
+      "fr": "Registre médium-aigu chantant sur Cuíca vs montée très lente et grave pour le ronco",
+      "pt": "Registro médio-agudo cantado na Cuíca vs subida bem lenta no grave para o ronco"
+    },
+    "summary": {
+      "fr": "Distinguer l’accordage médium-aigu de la Cuíca et l’approche très basse et progressive de la Porca / Onça pour préserver le gambito.",
+      "pt": "Separar a afinação médio-aguda da Cuíca da subida lenta e grave da Porca / Onça para sustentar o gambito interno sem exagero."
+    },
+    "seo": {
+      "fr": {
+        "title": "Accorder Cuíca et Porca / Onça | Guides O Girador",
+        "description": "Tapoter la peau sèche de Cuíca sans toucher la tige et tendre la Porca / Onça très lentement dans le grave pour obtenir le ronco."
+      },
+      "pt": {
+        "title": "Afinar Cuíca e Porca / Onça | Guias O Girador",
+        "description": "Tocar a pele seca da Cuíca sem encostar na vareta e esticar a Porca / Onça devagar no registro grave para obter o ronco."
+      }
+    },
+    "diagramId": "star_tension_pattern",
+    "safetyWarning": null,
+    "examplesTable": null,
+    "steps": [
+      {
+        "id": "p1-keys-new-head",
+        "title": {
+          "fr": "Inspection lumière & approche aux doigts en étoile",
+          "pt": "Inspeção contra a luz e encosto com os dedos em estrela"
+        },
+        "body": {
+          "fr": "Observez la peau animale à la lumière (la plus saine et épaisse côté frappe, la plus fine côté résonance). Posez la peau et le cerclage bien droits, puis vissez tous les tirants uniquement à la main, déjà en étoile, jusqu’au simple contact avec le cerclage sans appuyer sur la peau.",
+          "pt": "Observe a pele animal contra a luz (a mais íntegra e espessa na batedeira, a mais fina na resposta). Encaixe pele e aro bem retos e rosqueie os tirantes só com os dedos, já em estrela, até o simples contato no aro sem pressionar a pele."
+        },
+        "tip": {
+          "fr": "Peau rasée non chaulée (pele raspada) : débarrassée du poil mais conservant gras, nerfs et bulbes dans le derme — timbre chaud, très riche, beaucoup moins mat, avec des harmoniques foisonnantes partant dans plusieurs directions.",
+          "pt": "Pele raspada sem cal: livre do pelo, mas preservando gordura, nervos e bulbos na derme — timbre quente, muito rico, bem menos abafado, com harmônicos abundantes em várias direções."
+        }
+      },
+      {
+        "id": "p2-keys-palm-seat",
+        "title": {
+          "fr": "Centrage & assise sous pression de la paume",
+          "pt": "Centragem e assentamento com pressão da palma"
+        },
+        "body": {
+          "fr": "Exercez une pression douce de la paume autour du centre sans appuyer sur la tige interne (gambito) pendant les premiers tours afin de bien asseoir la peau sur le chanfrein.",
+          "pt": "Faça uma pressão leve com a palma ao redor do centro sem forçar a vareta interna (gambito) durante as primeiras voltas para assentar a pele no chanfro."
+        }
+      },
+      {
+        "id": "p3-friction-porca_low",
+        "title": {
+          "fr": "Porca / Onça : montée très lente maintenue dans le grave",
+          "pt": "Porca / Onça: subida bem lenta mantida no grave"
+        },
+        "body": {
+          "fr": "Montez en étoile (1 → 4 → 2 → 5 → 3 → 6) très lentement et restez bas dans le grave, juste assez pour porter la tige interne (gambito) et préserver le ronco profond. Tapotez la peau sèche à mi-rayon sans toucher la tige.",
+          "pt": "Suba em estrela (1 → 4 → 2 → 5 → 3 → 6) bem devagar e mantenha no grave, apenas o bastante para sustentar a vareta interna (gambito) e preservar o ronco profundo. Toque a pele seca entre o centro e a borda sem encostar na vareta."
+        },
+        "diagramId": "star_tension_pattern",
+        "diagramLugCount": 6
+      },
+      {
+        "id": "p4-friction-porca_low",
+        "title": {
+          "fr": "Vérification du ronco grave souple",
+          "pt": "Conferência do ronco grave e solto"
+        },
+        "body": {
+          "fr": "Testez brièvement la tige (gambito) : la peau doit porter le ronco grave sans raideur ni tension haute.",
+          "pt": "Teste de leve o gambito: a pele deve sustentar o ronco grave sem rigidez nem tensão excessiva."
+        }
+      },
+      {
+        "id": "p5-mic-new_head",
+        "title": {
+          "fr": "Finition au micro : Couronne puis Note globale",
+          "pt": "Acabamento no microfone: Coroa e Nota global"
+        },
+        "body": {
+          "fr": "Égalisez les bords sur la Couronne d’Afinador puis validez la Note globale. Devant un tirant isolé légèrement trop haut, exercez une pression ferme du doigt ou de la paume près du bord ; si toute la peau a dépassé la cible, redescendez légèrement l’ensemble sous la cible avant de remonter.",
+          "pt": "Iguale as bordas na Coroa do Afinador e depois valide a Nota global. Diante de um tirante isolado um pouco alto, pressione firme com o dedo ou a palma perto da borda; se toda a pele passou do alvo, baixe levemente o conjunto abaixo do alvo antes de subir novamente."
+        }
+      }
+    ]
+  },
+  {
+    "id": "atabaque-cunhas-traditionnel",
+    "category": "tuning",
+    "relatedAppSlug": "afinador",
+    "locales": [
+      "fr",
+      "pt-BR"
+    ],
+    "seoVerified": true,
+    "universeId": "capoeira",
+    "sourceType": "official",
+    "authorAttribution": null,
+    "slugs": {
+      "fr": "accorder-atabaque-cunhas",
+      "pt": "afinar-atabaque-cunhas"
+    },
+    "title": {
+      "fr": "Atabaque traditionnel à coins (cunhas)",
+      "pt": "Atabaque tradicional de cordas e cunhas"
+    },
+    "subtitle": {
+      "fr": "Fût posé au sol hors support, maillet bois ou caoutchouc et jeu des cunhas",
+      "pt": "Casco no chão fora do suporte, macete de madeira ou borracha e ajuste nas cunhas"
+    },
+    "summary": {
+      "fr": "Tendre et détendre sans abîmer le fût ni le cerclage en utilisant le maillet sur les cunhas, atabaque posé au sol hors de son trépied.",
+      "pt": "Tensionar e afrouxar sem danificar o casco nem o aro batendo corretamente nas cunhas com o atabaque apoiado direto no chão."
+    },
+    "seo": {
+      "fr": {
+        "title": "Accorder un Atabaque traditionnel à cunhas | Guides O Girador",
+        "description": "Poser l’atabaque au sol hors support, frapper de haut en bas sur la tête des cunhas pour tendre et sous la pointe pour détendre avec appui de la paume."
+      },
+      "pt": {
+        "title": "Afinar Atabaque tradicional com cunhas | Guias O Girador",
+        "description": "Apoiar o atabaque no chão fora do suporte, bater de cima para baixo nas cunhas para esticar e por baixo da ponta para soltar pressionando a pele."
+      }
+    },
+    "diagramId": null,
+    "safetyWarning": null,
+    "examplesTable": null,
+    "steps": [
+      {
+        "id": "p1-atabaque-new_head",
+        "title": {
+          "fr": "Fût au sol, inspection de la peau & contrôle de tonnellerie",
+          "pt": "Casco no chão, inspeção da pele e revisão de tanoaria"
+        },
+        "body": {
+          "fr": "Sortez impérativement le fût de son trépied et posez son pied au sol. Vérifiez la peau (frappe plus épaisse à la lumière sur peau neuve) et contrôlez que les lattes de bois sont jointives : si elles ont séché, retassez d’abord les cercles de tonnellerie.",
+          "pt": "Retire o casco do suporte e apoie a base firme no chão. Confira a pele (mais íntegra na luz quando nova) e verifique se as aduelas estão fechadas: se houver folga de madeira seca, rebata primeiro os arcos de tanoaria."
+        },
+        "tip": {
+          "fr": "Peau rasée non chaulée (pele raspada) : débarrassée du poil mais conservant gras, nerfs et bulbes dans le derme — timbre chaud, très riche, beaucoup moins mat, avec des harmoniques foisonnantes partant dans plusieurs directions.",
+          "pt": "Pele raspada sem cal: livre do pelo, mas preservando gordura, nervos e bulbos na derme — timbre quente, muito rico, bem menos abafado, com harmônicos abundantes em várias direções."
+        }
+      },
+      {
+        "id": "p2-atabaque-seat-wedges",
+        "title": {
+          "fr": "Calage égal des cunhas avant la montée",
+          "pt": "Encaixe igual das cunhas antes da subida"
+        },
+        "body": {
+          "fr": "Fût stable au sol hors de son trépied, engagez chaque cunha à la main à hauteur égale tout autour du cercle de fer afin que la peau descende bien parallèle.",
+          "pt": "Com o casco firme no chão fora do suporte, encaixe cada cunha à mão na mesma altura em toda a volta do aro de ferro para que a pele desça paralela."
+        }
+      },
+      {
+        "id": "p3-atabaque-new_head",
+        "title": {
+          "fr": "Frappe au maillet sur les cunhas (fût au sol hors trépied)",
+          "pt": "Batida com macete nas cunhas (casco no chão fora do suporte)"
+        },
+        "body": {
+          "fr": "Fût posé au sol hors trépied et maillet bois ou caoutchouc (jamais marteau nu) : frappez de haut en bas sur la tête large des cunhas tout autour pour tendre, ou tapotez de bas en haut sous la pointe fine puis appuyez fort de la paume sur la peau pour détendre.",
+          "pt": "Casco no chão fora do suporte com macete de madeira ou borracha (nunca martelo nu): bata de cima para baixo na cabeça larga das cunhas em volta toda para tensionar, ou de baixo para cima sob a ponta fina pressionando forte a palma na pele para soltar."
+        },
+        "tip": {
+          "fr": "Si des jours apparaissent entre les lattes sèches, retassez d’abord les cercles de tonnellerie.",
+          "pt": "Se surgirem frestas entre aduelas secas, rebata primeiro os arcos de tanoaria."
+        }
+      },
+      {
+        "id": "p4-conical-open",
+        "title": {
+          "fr": "Coup ouvert (aberto) & dégagement de l’évent inférieur",
+          "pt": "Toque aberto e liberação da boca inferior"
+        },
+        "body": {
+          "fr": "Prenez votre mesure étalon sur le coup ouvert (aberto) frappé près du bord. Gardez le bas du fût libre pour laisser respirer la colonne d’air.",
+          "pt": "Faça a leitura de referência no toque aberto perto da borda. Mantenha a base livre para a coluna de ar respirar."
+        }
+      },
+      {
+        "id": "p5-mic-new_head",
+        "title": {
+          "fr": "Finition au micro : Couronne puis Note globale",
+          "pt": "Acabamento no microfone: Coroa e Nota global"
+        },
+        "body": {
+          "fr": "Égalisez les bords sur la Couronne d’Afinador puis validez la Note globale. Devant un tirant isolé légèrement trop haut, exercez une pression ferme du doigt ou de la paume près du bord ; si toute la peau a dépassé la cible, redescendez légèrement l’ensemble sous la cible avant de remonter.",
+          "pt": "Iguale as bordas na Coroa do Afinador e depois valide a Nota global. Diante de um tirante isolado um pouco alto, pressione firme com o dedo ou a palma perto da borda; se toda a pele passou do alvo, baixe levemente o conjunto abaixo do alvo antes de subir novamente."
+        }
+      }
+    ]
+  },
+  {
+    "id": "accordage-au-feu-afinacao-fogo",
+    "category": "tuning",
+    "relatedAppSlug": "afinador",
+    "locales": [
+      "fr",
+      "pt-BR"
+    ],
+    "seoVerified": true,
+    "universeId": "all",
+    "sourceType": "official",
+    "authorAttribution": null,
+    "slugs": {
+      "fr": "accorder-au-feu-tambor-crioula-pandeirao",
+      "pt": "afinar-a-fogo-tambor-crioula-pandeirao"
+    },
+    "title": {
+      "fr": "Accordage au feu (Afinação a fogo)",
+      "pt": "Afinação a fogo (Tambor de Crioula, Pandeirão, Zambê, Jongo)"
+    },
+    "subtitle": {
+      "fr": "Protocole thermique en 3 étapes sans brûler ni fendre la peau animale",
+      "pt": "Protocolo térmico em 3 etapas sem queimar nem rachar o couro animal"
+    },
+    "summary": {
+      "fr": "Chauffer à distance en tournant le fût, tasser à la paume hors du feu et attendre 30 s à 2 min de stabilisation thermique hors du foyer avant la lecture.",
+      "pt": "Aquecer girando à distância segura, assentar com a palma longe do fogo e aguardar de 30 s a 2 min de estabilização térmica longe do fogo antes de ler a nota."
+    },
+    "seo": {
+      "fr": {
+        "title": "Accordage au feu : Tambor de Crioula, Pandeirão, Zambê, Jongo | O Girador",
+        "description": "Protocole en 3 étapes pour accorder au feu sans fendre la peau : chauffe tournante, tassement à la paume et stabilisation de 30 s à 2 min."
+      },
+      "pt": {
+        "title": "Afinação a fogo: Tambor de Crioula, Pandeirão, Zambê e Jongo | O Girador",
+        "description": "Protocolo em 3 etapas para afinar a fogo sem rachar o couro: aquecimento girando, assentamento com a palma e estabilização de 30 s a 2 min."
+      }
+    },
+    "diagramId": null,
+    "safetyWarning": {
+      "fr": "Sécurité thermique : chauffez toujours à distance en tournant constamment le fût (jamais de flamme directe sur la peau), travaillez en extérieur dégagé et attendez 30 s à 2 min hors foyer avant mesure.",
+      "pt": "Segurança térmica: aqueça sempre à distância girando o casco sem parar (nunca com chama direta no couro), em área externa ventilada, e aguarde 30 s a 2 min longe do fogo antes de medir."
+    },
+    "examplesTable": null,
+    "steps": [
+      {
+        "id": "p1-fire-new_head",
+        "title": {
+          "fr": "Vérification de l’assise & état de la peau avant chauffe",
+          "pt": "Conferência da pele e do encaixe antes do aquecimento"
+        },
+        "body": {
+          "fr": "Contrôlez que la peau animale est propre, souple et sans fissure avant de l’approcher de la chaleur. Sur peau neuve, assurez-vous que la fixation autour du fût est régulière et bien centrée.",
+          "pt": "Confira se o couro animal está limpo, sem rachaduras e bem firme na borda antes de aproximar do calor. Em pele nova, garanta que a fixação em volta do casco esteja regular e centralizada."
+        },
+        "tip": {
+          "fr": "Peau rasée non chaulée (pele raspada) : débarrassée du poil mais conservant gras, nerfs et bulbes dans le derme — timbre chaud, très riche, beaucoup moins mat, avec des harmoniques foisonnantes partant dans plusieurs directions.",
+          "pt": "Pele raspada sem cal: livre do pelo, mas preservando gordura, nervos e bulbos na derme — timbre quente, muito rico, bem menos abafado, com harmônicos abundantes em várias direções."
+        }
+      },
+      {
+        "id": "p2-fire-prewarm-seat",
+        "title": {
+          "fr": "Pré-chauffe douce & tassement à la paume",
+          "pt": "Pré-aquecimento suave e assentamento com a palma"
+        },
+        "body": {
+          "fr": "Faites une première chauffe courte et homogène en tournant le tambour loin de la flamme vive, puis reculez et tassez délicatement la peau à la paume pour éliminer les tensions irrégulières.",
+          "pt": "Faça um primeiro aquecimento curto e homogêneo girando o tambor longe da chama direta, depois afaste e pressione suavemente a pele com a palma para igualar a tensão."
+        }
+      },
+      {
+        "id": "p3-fire-new_head",
+        "title": {
+          "fr": "Chauffe tournante & arrêt juste sous la note visée",
+          "pt": "Aquecimento giratório e parada logo abaixo do alvo"
+        },
+        "body": {
+          "fr": "Faites tourner le fût à bonne distance hors flamme vive pour chauffer régulièrement la membrane. Arrêtez-vous volontairement un peu en dessous de la note visée, puis tassez la peau à la paume hors du feu.",
+          "pt": "Gire o casco a distância segura fora da chama viva para aquecer o couro por igual. Pare propositalmente um pouco abaixo da nota desejada e assente a pele com a palma longe do fogo."
+        }
+      },
+      {
+        "id": "p4-fire-balance",
+        "title": {
+          "fr": "Équilibre thermique & projection de la peau",
+          "pt": "Equilíbrio térmico e projeção do couro"
+        },
+        "body": {
+          "fr": "Observez la tension homogène tout autour du fût hors du feu : la membrane doit répondre avec chaleur et franchise sans zone trop molle ni surchauffe localisée.",
+          "pt": "Observe a tensão homogênea em volta do casco fora do fogo: a membrana deve responder cheia e limpa sem ponto frouxo nem superaquecimento localizado."
+        }
+      },
+      {
+        "id": "p5-fire-stabilize",
+        "title": {
+          "fr": "Attendre 30 secondes à 2 min hors du foyer avant la mesure finale",
+          "pt": "Aguardar de 30 segundos a 2 min fora do fogo antes da medida final"
+        },
+        "body": {
+          "fr": "Respectez 30 secondes à 2 min de stabilisation thermique hors du foyer : la membrane peut continuer de monter pendant cet intervalle en se stabilisant. Frappez ensuite pour valider la Note globale stabilisée dans Afinador.",
+          "pt": "Respeite de 30 segundos a 2 min de estabilização térmica longe do fogo: a membrana pode continuar subindo durante esse intervalo enquanto se estabiliza. Toque em seguida para validar a Nota global estável no Afinador."
+        }
+      }
+    ]
+  },
+  {
+    "id": "alfaia-peaux-chaulee-rasee-abafadores",
+    "category": "lutherie",
+    "relatedAppSlug": "afinador",
+    "locales": [
+      "fr",
+      "pt-BR"
+    ],
+    "seoVerified": true,
+    "universeId": "maracatu",
+    "sourceType": "official",
+    "authorAttribution": null,
+    "slugs": {
+      "fr": "lutherie-alfaia-peaux-chaulee-rasee-abafadores",
+      "pt": "luthieria-alfaia-peles-caleada-raspada-abafadores"
+    },
+    "title": {
+      "fr": "Alfaia — Choisir ses peaux, Chaulée vs Rasée & Abafadores",
+      "pt": "Alfaia — Escolher peles, Caleada vs Raspada e Abafadores"
+    },
+    "subtitle": {
+      "fr": "Inspection à la lumière, acoustique chaux vs rasée et mousse interne néoprène",
+      "pt": "Inspeção contra a luz, acústica da cal vs raspada e abafadores internos"
+    },
+    "summary": {
+      "fr": "Reconnaître à la lumière la meilleure face pour la frappe, choisir entre peau chaulée ou simplement rasée et poser des abafadores internes.",
+      "pt": "Escolher a pele certa para batedeira e resposta, comparar pele caleada vs raspada e colar abafadores internos no casco."
+    },
+    "seo": {
+      "fr": {
+        "title": "Peaux d’Alfaia : chaulée vs rasée et abafadores | Lutherie O Girador",
+        "description": "Inspection à la lumière (frappe plus saine et épaisse, résonance plus fine), différence peau chaulée vs rasée et pose d’abafadores internes."
+      },
+      "pt": {
+        "title": "Peles de Alfaia: caleada vs raspada e abafadores | Luthieria O Girador",
+        "description": "Inspeção na luz para separar batedeira e resposta, diferença sonora entre pele caleada e raspada sem cal, e uso de abafadores internos."
+      }
+    },
+    "diagramId": null,
+    "safetyWarning": null,
+    "examplesTable": null,
+    "steps": [
+      {
+        "id": "light-inspection",
+        "title": {
+          "fr": "Inspection à la lumière : Frappe vs Résonance",
+          "pt": "Inspeção contra a luz: Batedeira vs Resposta"
+        },
+        "body": {
+          "fr": "Regardez les deux peaux par transparence devant une fenêtre ou une lampe : réservez la peau la plus saine, sans fragilité ni micro-trou, et légèrement plus épaisse pour le côté frappe ; gardez la peau plus fine et régulière pour la résonance.",
+          "pt": "Observe as duas peles contra a luz: separe a mais íntegra, sem pontos frágeis e levemente mais espessa para o lado da batedeira; deixe a pele mais fina e uniforme para a resposta."
+        }
+      },
+      {
+        "id": "limed-vs-shaved",
+        "title": {
+          "fr": "Peau chaulée vs Peau rasée non chaulée",
+          "pt": "Pele caleada vs Pele raspada sem cal"
+        },
+        "body": {
+          "fr": "Une peau chaulée (dégraissée et pelée à la chaux) présente des fibres nettement plus rigides : à tension égale, elle sonne plus haut, plus sec et plus claquante. Une peau simplement rasée non chaulée reste plus souple, développe un grain chaud et tient plus facilement un grave profond.",
+          "pt": "Uma pele caleada (desengordurada na cal) fica com fibras mais rígidas: com a mesma tensão, soa mais aguda, seca e estalada. Já uma pele apenas raspada sem cal permanece mais macia, oferece timbre mais quente e sustenta o grave com mais facilidade."
+        }
+      },
+      {
+        "id": "internal-abafadores",
+        "title": {
+          "fr": "Pose optionnelle d’abafadores internes à la néoprène",
+          "pt": "Aplicação opcional de abafadores internos com cola de contato"
+        },
+        "body": {
+          "fr": "Si le fût résonne trop longtemps dans la salle ou masque la définition, collez de petites bandes de mousse (abafadores) à la colle néoprène contre la paroi interne du fût pour raccourcir la queue sans étouffer l’impact.",
+          "pt": "Se o casco ressoar demais (com muita sobra) no ambiente, cole pequenas tiras de espuma (abafadores) com cola de contato (neoprene) na face interna do casco para controlar a sobra sem matar o ataque."
+        }
+      }
+    ]
+  },
+  {
+    "id": "zabumba-abafador-pirulito-bacalhau",
+    "category": "lutherie",
+    "relatedAppSlug": "afinador",
+    "locales": [
+      "fr",
+      "pt-BR"
+    ],
+    "seoVerified": true,
+    "universeId": "all",
+    "sourceType": "official",
+    "authorAttribution": null,
+    "slugs": {
+      "fr": "lutherie-zabumba-abafador-pirulito-bacalhau",
+      "pt": "luthieria-zabumba-abafador-pirulito-bacalhau"
+    },
+    "title": {
+      "fr": "Zabumba — Abafador, fabriquer le Pirulito & le Bacalhau",
+      "pt": "Zabumba — Abafador, fabricar o Pirulito e o Bacalhau"
+    },
+    "subtitle": {
+      "fr": "Contrôle du grave mat, dosage du pirulito et souplesse du bacalhau",
+      "pt": "Controle do grave seco, peso e enchimento do pirulito e flexibilidade do bacalhau"
+    },
+    "summary": {
+      "fr": "Comment placer l’abafador de frappe et confectionner un pirulito rond et un bacalhau réactif.",
+      "pt": "Como posicionar o abafador da batedeira e construir um pirulito macio e um bacalhau ágil."
+    },
+    "seo": {
+      "fr": {
+        "title": "Lutherie Zabumba : abafador, pirulito et bacalhau | O Girador",
+        "description": "Rôle de l’abafador sur la peau de frappe, fabrication du pirulito (manche et garnissage) et préparation du bacalhau flexible."
+      },
+      "pt": {
+        "title": "Luthieria Zabumba: abafador, pirulito e bacalhau | O Girador",
+        "description": "Função do abafador na pele grave, confecção do pirulito (cabo e enchimento) e preparo do bacalhau flexível."
+      }
+    },
+    "diagramId": "zabumba_mallets_compare",
+    "safetyWarning": null,
+    "examplesTable": null,
+    "steps": [
+      {
+        "id": "zabumba-abafador",
+        "title": {
+          "fr": "Rôle et placement de l’abafador sur la peau de frappe",
+          "pt": "Função e posição do abafador na pele batedeira"
+        },
+        "body": {
+          "fr": "Placez l’abafador (anneau de mousse, feutre ou chiffon maintenu contre/sous la peau de frappe) de manière à couper les harmoniques aiguës parasites : vous obtenez un grave mat, court et parfaitement lisible dans le baião ou le xote.",
+          "pt": "Posicione o abafador (anel de espuma, feltro ou tecido junto à pele batedeira) para limpar harmônicos agudos em excesso: o resultado é um grave seco, curto e bem definido no baião e no xote."
+        }
+      },
+      {
+        "id": "build-pirulito",
+        "title": {
+          "fr": "Fabriquer le pirulito (mailloche à tête ronde rembourrée)",
+          "pt": "Fabricar o pirulito (maçaneta de cabeça redonda acolchoada)"
+        },
+        "body": {
+          "fr": "Choisissez un manche léger et équilibré pour garder l’endurance du poignet, puis dosez la densité du garnissage (noyau souple en mousse entouré de laine ou cuir fin bien serré) afin de développer une rondeur pleine sans claquement dur à l’impact.",
+          "pt": "Escolha um cabo leve e bem balanceado para poupar o punho, e dose a densidade do enchimento (miolo de espuma envolto em lã ou couro fino firme) para gerar um grave cheio sem dureza no impacto."
+        },
+        "diagramId": "zabumba_mallets_compare"
+      },
+      {
+        "id": "prepare-bacalhau",
+        "title": {
+          "fr": "Préparer le bacalhau (fouet souple côté résonance)",
+          "pt": "Preparar o bacalhau (vareta flexível no lado da resposta)"
+        },
+        "body": {
+          "fr": "Taillez une baguette longue, fine et flexible en bambou, bois souple ou jonc synthétique : elle doit fléchir légèrement pour fouetter la peau de résonance tendue et produire le claquement aigu typique sans blesser la membrane.",
+          "pt": "Prepare uma vareta longa, fina e flexível de bambu, madeira flexível ou fibra sintética: ela deve ceder levemente no toque para chicotear a pele de resposta esticada sem marcar a membrana."
+        }
+      }
+    ]
+  },
+  {
+    "id": "cloche-gongue-agogo-limage",
+    "category": "lutherie",
+    "relatedAppSlug": "afinador",
+    "locales": [
+      "fr",
+      "pt-BR"
+    ],
+    "seoVerified": true,
+    "universeId": "all",
+    "sourceType": "official",
+    "authorAttribution": null,
+    "slugs": {
+      "fr": "lutherie-cloche-gongue-agogo-monter-note-lime",
+      "pt": "luthieria-sino-gongue-agogo-subir-nota-lima"
+    },
+    "title": {
+      "fr": "Gonguê & Agogô — Monter la note d’une cloche à la lime",
+      "pt": "Gonguê e Agogô — Subir a nota de uma campânula na lima"
+    },
+    "subtitle": {
+      "fr": "Protocole sécurisé sur la lèvre libre, refroidissement >= 30 s & capteur Avant / Après",
+      "pt": "Protocolo seguro na borda livre, resfriamento >= 30 s e sensor Antes / Depois"
+    },
+    "summary": {
+      "fr": "Raccourcir très légèrement la lèvre libre en mors doux pour monter une cloche trop basse, et vérifier le gain réel après refroidissement.",
+      "pt": "Limar levemente a borda livre em morsa protegida para subir uma campânula mais grave e conferir o ganho exato após esfriar."
+    },
+    "seo": {
+      "fr": {
+        "title": "Monter la note d’un Gonguê ou Agogô à la lime | Lutherie O Girador",
+        "description": "Schéma de limage sur la lèvre libre sans toucher au pli, pause thermique de 30 secondes et capteur Avant/Après intégré en Hz et cents."
+      },
+      "pt": {
+        "title": "Subir a nota de Gonguê ou Agogô na lima | Luthieria O Girador",
+        "description": "Esquema de lima na borda livre sem tocar na dobra, resfriamento mínimo de 30 s e sensor Antes/Depois integrado em Hz e cents."
+      }
+    },
+    "diagramId": "bell_filing_lip",
+    "safetyWarning": {
+      "fr": "Action irréversible sur acier : ne limez jamais le pli ni le dôme d’une cloche, travaillez uniquement sur la lèvre libre en mors doux et laissez refroidir le fer au moins 30 secondes avant chaque mesure.",
+      "pt": "Ação irreversível no aço: nunca lime a dobra ou o corpo da campânula, trabalhe somente na borda livre em morsa protegida e deixe o ferro esfriar por pelo menos 30 segundos antes de cada medição."
+    },
+    "examplesTable": null,
+    "steps": [
+      {
+        "id": "never-lower-bell",
+        "title": {
+          "fr": "Règle de sécurité : ne jamais chercher à baisser une cloche",
+          "pt": "Regra de segurança: nunca tentar baixar a nota de uma campânula"
+        },
+        "body": {
+          "fr": "Ne limez jamais le pli ni le dôme d’une cloche forgée pour tenter d’en abaisser la note : cela fragilise la soudure et détruit la tenue de l’acier. On ajuste uniquement une cloche légèrement trop basse en la montant.",
+          "pt": "Nunca lime a dobra ou o corpo de uma campânula forjada para tentar baixar a nota: isso enfraquece a solda e compromete o aço. Só se ajusta uma campânula levemente grave subindo a afinação dela."
+        },
+        "diagramId": "bell_filing_lip"
+      },
+      {
+        "id": "file-free-lip",
+        "title": {
+          "fr": "Limer légèrement la lèvre libre en mors doux",
+          "pt": "Limar levemente a borda livre em morsa protegida"
+        },
+        "body": {
+          "fr": "Maintenez la cloche dans un étau garni de mors doux (bois ou cuir) sans l’écraser. Passez une lime douce bien à plat sur la lèvre libre de l’embouchure par petites passes régulières.",
+          "pt": "Prenda a campânula em uma morsa com mordentes macios (madeira ou couro) sem amassar. Passe uma lima fina bem plana sobre a borda livre da boca em passadas curtas e uniformes."
+        }
+      },
+      {
+        "id": "cool-and-deburr",
+        "title": {
+          "fr": "Refroidir le fer >= 30 s avant toute mesure & ébavurer",
+          "pt": "Resfriar o ferro >= 30 s antes de medir e tirar rebarbas"
+        },
+        "body": {
+          "fr": "Le frottement de la lime chauffe le métal, ce qui abaisse temporairement sa fréquence. Laissez toujours refroidir le fer au moins 30 s à température ambiante avant de mesurer dans le capteur ci-dessous, puis ébavurez finement l’arête intérieure et extérieure.",
+          "pt": "O atrito da lima aquece o metal e faz a campânula soar temporariamente mais grave. Deixe o ferro esfriar por pelo menos 30 s antes de medir no sensor abaixo e depois faça o acabamento fino das quinas."
+        }
+      }
+    ]
+  },
+  {
+    "id": "hochets-graines-calebasse-agbe",
+    "category": "lutherie",
+    "relatedAppSlug": "afinador",
+    "locales": [
+      "fr",
+      "pt-BR"
+    ],
+    "seoVerified": true,
+    "universeId": "all",
+    "sourceType": "official",
+    "authorAttribution": null,
+    "slugs": {
+      "fr": "lutherie-caxixi-mineiro-ganza-agbe-graines-calebasse",
+      "pt": "luthieria-caxixi-mineiro-ganza-agbe-sementes-cabaca"
+    },
+    "title": {
+      "fr": "Caxixi, Mineiro, Ganzá & Agbê — Graines & Calebasse",
+      "pt": "Caxixi, Mineiro, Ganzá e Agbê — Sementes e Cabaça"
+    },
+    "subtitle": {
+      "fr": "Dosage de charge des hochets et acoustique de coupe de calebasse sur Agbê",
+      "pt": "Dosagem de carga nos chocalhos e acústica do corte da cabaça no Agbê"
+    },
+    "summary": {
+      "fr": "Comprendre comment le remplissage transforme l’attaque d’un hochet et pourquoi la note de coffre d’un Agbê se joue à la scie.",
+      "pt": "Entender como a carga muda o ataque do chocalho e por que a nota fundamental (ressonância) da cabaça do Agbê é definida na serra."
+    },
+    "seo": {
+      "fr": {
+        "title": "Dosage des graines et coupe de calebasse (Agbê, Caxixi, Mineiro) | Lutherie O Girador",
+        "description": "Influence du volume et du type de graines dans un Mineiro, Ganzá ou Caxixi, et acoustique de résonateur de Helmholtz sur une calebasse d’Agbê."
+      },
+      "pt": {
+        "title": "Dosagem de sementes e corte de cabaça (Agbê, Caxixi, Mineiro) | Luthieria O Girador",
+        "description": "Efeito da carga de sementes no Mineiro, Ganzá ou Caxixi e física da cabaça do Agbê no corte do bocal."
+      }
+    },
+    "diagramId": null,
+    "safetyWarning": null,
+    "examplesTable": null,
+    "steps": [
+      {
+        "id": "shaker-charge-density",
+        "title": {
+          "fr": "Dosage de la charge & choix des graines (Mineiro, Ganzá, Caxixi)",
+          "pt": "Dosagem da carga e escolha das sementes (Mineiro, Ganzá, Caxixi)"
+        },
+        "body": {
+          "fr": "Ajouter des graines ou billes amortit la paroi et raccourcit la course libre à l’intérieur : le timbre devient plus grave, plus mat et plus sec. À l’inverse, retirer de la charge libère le corps et allonge le trajet pour un son plus clair, brillant et lié.",
+          "pt": "Adicionar sementes ou esferas amortece a parede e encurta o percurso interno: o timbre fica mais grave, opaco e seco. Retirar carga libera o corpo e alonga o movimento para um som mais claro, brilhante e ligado."
+        },
+        "tip": {
+          "fr": "Utilisez le bouton « Tester sur la Balance d’atelier » ci-dessous pour comparer deux chargements avec le témoin A / B.",
+          "pt": "Use o botão \"Testar na Balança de oficina\" abaixo para comparar duas cargas com a referência A / B."
+        }
+      },
+      {
+        "id": "agbe-gourd-cut",
+        "title": {
+          "fr": "Physique de la calebasse d’Agbê : la note de coffre se fixe à la scie",
+          "pt": "Física da cabaça do Agbê: a nota fundamental (ressonância) da cabaça define-se na serra"
+        },
+        "body": {
+          "fr": "La calebasse ouverte fonctionne comme un résonateur acoustique : sa note de coffre dépend directement du volume interne et de l’étroitesse du col coupé à la scie. Un col étroit garde une cavité plus grave ; élargir l’ouverture monte irrémédiablement la note.",
+          "pt": "A cabaça aberta funciona como um ressonador acústico: a nota fundamental (ressonância) da cabaça depende diretamente do volume interno e da largura da boca cortada na serra. Boca estreita mantém o grave; abrir demais sobe a nota sem volta."
+        }
+      },
+      {
+        "id": "no-water-glue-myth",
+        "title": {
+          "fr": "Pourquoi eau + colle ne rendent pas la calebasse plus grave",
+          "pt": "Por que água + cola não deixam a cabaça mais grave"
+        },
+        "body": {
+          "fr": "Verser un mélange eau et colle à l’intérieur ne baisse pas la fréquence du coffre : l’épaisseur ajoutée réduit le volume d’air interne (ce qui tend même à remonter la note) tout en ramollissant et fragilisant les parois de la courge.",
+          "pt": "Aplicar mistura de água com cola por dentro não deixa a cabaça mais grave: a camada reduz o volume interno de ar (podendo até subir a nota) além de amolecer e fragilizar a parede natural da cabaça."
+        }
+      }
+    ]
+  },
+  {
+    "id": "atabaque-tonnellerie-cercles-lattes",
+    "category": "lutherie",
+    "relatedAppSlug": "afinador",
+    "locales": [
+      "fr",
+      "pt-BR"
+    ],
+    "seoVerified": true,
+    "universeId": "capoeira",
+    "sourceType": "official",
+    "authorAttribution": null,
+    "slugs": {
+      "fr": "lutherie-atabaque-cercles-tonnellerie",
+      "pt": "luthieria-atabaque-arcos-tanoaria"
+    },
+    "title": {
+      "fr": "Atabaque — Cercles de tonnellerie & lattes sèches",
+      "pt": "Atabaque — Arcos de tanoaria e aduelas secas"
+    },
+    "subtitle": {
+      "fr": "Retasser les cercles de tonnellerie avant de tendre un fût dont les lattes jouent",
+      "pt": "Rebater os arcos de tanoaria antes de tensionar um casco com aduelas folgadas"
+    },
+    "summary": {
+      "fr": "Vérifier l’étanchéité mécanique du fût de tonnellerie en bois et resserrer ses cercles avant toute forte mise en tension aux cunhas.",
+      "pt": "Conferir o fechamento das aduelas de madeira e ajustar os arcos de tanoaria antes de aplicar forte tensão nas cunhas."
+    },
+    "seo": {
+      "fr": {
+        "title": "Lutherie Atabaque : cercles de tonnellerie et lattes | O Girador",
+        "description": "Comment retasser les cercles de tonnellerie quand des jours apparaissent entre les lattes sèches d’un atabaque."
+      },
+      "pt": {
+        "title": "Luthieria Atabaque: arcos de tanoaria e aduelas | O Girador",
+        "description": "Como rebater os arcos de tanoaria quando surgem frestas entre as aduelas secas de um atabaque."
+      }
+    },
+    "diagramId": null,
+    "safetyWarning": null,
+    "examplesTable": null,
+    "steps": [
+      {
+        "id": "cooperage-hoops-check",
+        "title": {
+          "fr": "Retasser d’abord les cercles de tonnellerie si des jours apparaissent",
+          "pt": "Rebater primeiro os arcos de tanoaria se surgirem frestas nas aduelas"
+        },
+        "body": {
+          "fr": "Par temps sec, le bois se rétracte et des jours peuvent apparaître entre les lattes (douelles) du fût. Avant d’enfoncer les cunhas et de forcer l’anneau de peau, détendez et retassez d’abord les cercles de tonnellerie autour du fût pour refermer les joints.",
+          "pt": "No tempo seco, a madeira encolhe e podem surgir frestas entre as aduelas do casco. Antes de bater forte nas cunhas, afrouxe a pele e rebata primeiro os arcos de tanoaria em volta do corpo para fechar as juntas."
+        }
+      },
+      {
+        "id": "wood-humidity-care",
+        "title": {
+          "fr": "Entretien du fût & protection contre les sources de chaleur",
+          "pt": "Cuidado com a madeira e proteção contra calor direto"
+        },
+        "body": {
+          "fr": "Évitez de stocker l’atabaque près d’un radiateur ou en plein soleil : un bois nourri légèrement à l’huile neutre garde ses lattes jointives et conserve toute la projection des graves.",
+          "pt": "Evite guardar o atabaque perto de aquecedores ou sob sol forte: a madeira bem cuidada mantém as aduelas unidas e preserva toda a projeção dos graves."
+        }
+      }
+    ]
+  },
+  {
+    "id": "chauler-peau-naturelle-comparatif",
+    "category": "lutherie",
+    "relatedAppSlug": "afinador",
+    "locales": [
+      "fr",
+      "pt-BR"
+    ],
+    "seoVerified": true,
+    "universeId": "maracatu",
+    "sourceType": "official",
+    "authorAttribution": null,
+    "slugs": {
+      "fr": "chauler-peau-naturelle-comparatif",
+      "pt": "tratar-pele-natural-na-cal-comparativo"
+    },
+    "title": {
+      "fr": "Peaux naturelles : avec poils, rasée ou chaulée & guide de chaulage",
+      "pt": "Peles naturais: com pelo, raspada ou caleada e guia da cal"
+    },
+    "subtitle": {
+      "fr": "Comparatif acoustique des 3 états et protocole prudent d’atelier à la chaux éteinte",
+      "pt": "Comparativo acústico dos 3 estados e protocolo seguro de tratamento na cal hidratada"
+    },
+    "summary": {
+      "fr": "Comprendre comment le poil, le dégraissage et la chaux transforment une même peau naturelle, puis suivre un protocole de chaulage prudent.",
+      "pt": "Entender como o pelo, a raspagem e a cal transformam a mesma pele natural, e seguir um protocolo seguro de preparo na cal."
+    },
+    "seo": {
+      "fr": {
+        "title": "Chauler une peau naturelle : avec poils, rasée ou chaulée | O Girador Afinador",
+        "description": "Comparatif sonore (peau avec poils, rasée sans chaux, chaulée) et étapes prudentes du chaulage à la chaux éteinte hydratée."
+      },
+      "pt": {
+        "title": "Tratar pele natural na cal: com pelo, raspada ou caleada | O Girador Afinador",
+        "description": "Comparativo acústico entre pele com pelo, raspada sem cal e caleada, com protocolo seguro de cal hidratada, raspagem e secagem à sombra."
+      }
+    },
+    "diagramId": null,
+    "safetyWarning": {
+      "fr": "Sécurité chaux : portez impérativement des gants chimiques épais et des lunettes de protection. Utilisez uniquement de la chaux aérienne éteinte (hydratée) et jamais de chaux vive. Versez toujours l’eau avant la poudre et conservez le bac hors de portée des enfants et animaux.",
+      "pt": "Segurança com a cal: use obrigatoriamente luvas químicas grossas e óculos de proteção. Utilize somente cal hidratada (nunca cal virgem). Coloque sempre a água antes do pó e mantenha a bacia fora do alcance de crianças e animais."
+    },
+    "examplesTable": {
+      "title": {
+        "fr": "Comparatif acoustique d’une même peau selon son état",
+        "pt": "Comparativo acústico de uma mesma pele em cada estado"
+      },
+      "note": {
+        "fr": "Repère d’atelier : à diamètre et tension équivalents, la préparation du derme modifie profondément la tenue et la richesse du spectre.",
+        "pt": "Referência de oficina: no mesmo diâmetro e tensão, o preparo do couro muda profundamente a sustentação e os harmônicos."
+      },
+      "rows": [
+        {
+          "instrument": {
+            "fr": "Avec poils (couro com pelo)",
+            "pt": "Com pelo (couro com pelo)"
+          },
+          "batterNote": {
+            "fr": "Très mate",
+            "pt": "Muito abafada"
+          },
+          "resonantNote": {
+            "fr": "Quasi nulle",
+            "pt": "Quase nula"
+          },
+          "interval": {
+            "fr": "Queue très courte",
+            "pt": "Cauda curtíssima"
+          },
+          "character": {
+            "fr": "Son très étouffé, idéal si l’on cherche un grave sec sans résonance.",
+            "pt": "Som bem seco e fechado, com quase nenhuma sobra de ressonância."
+          }
+        },
+        {
+          "instrument": {
+            "fr": "Rasée sans chaux (pele raspada)",
+            "pt": "Raspada sem cal"
+          },
+          "batterNote": {
+            "fr": "Chaude & riche",
+            "pt": "Quente e rica"
+          },
+          "resonantNote": {
+            "fr": "Ouverte",
+            "pt": "Aberta"
+          },
+          "interval": {
+            "fr": "Harmoniques foisonnantes",
+            "pt": "Harmônicos amplos"
+          },
+          "character": {
+            "fr": "Conserve gras, nerfs et bulbes dans le derme : beaucoup moins mate, harmoniques partant dans plusieurs directions.",
+            "pt": "Mantém gordura, nervos e raízes na derme: timbre rico e vivo, com harmônicos espalhando em várias direções."
+          }
+        },
+        {
+          "instrument": {
+            "fr": "Chaulée (pele tratada na cal)",
+            "pt": "Caleada (tratada na cal)"
+          },
+          "batterNote": {
+            "fr": "Franche & nerveuse",
+            "pt": "Franca e nervosa"
+          },
+          "resonantNote": {
+            "fr": "Grande résonance",
+            "pt": "Grande ressonância"
+          },
+          "interval": {
+            "fr": "Harmoniques cadrées",
+            "pt": "Harmônicos focados"
+          },
+          "character": {
+            "fr": "Débarrassée des graisses, des nerfs et des bulbes de poils : projection nette et membrane plus nerveuse.",
+            "pt": "Livre de gordura, nervos e bulbos de pelo: ressonância aberta, harmônicos menos dispersos e toque ágil."
+          }
+        }
+      ]
+    },
+    "steps": [
+      {
+        "id": "chaulage-01-prehydratation",
+        "title": {
+          "fr": "Pré-hydrater la peau sèche à plat (2 à 3 arrosages espacés de 10 min)",
+          "pt": "Pré-hidratar a pele seca aberta (2 a 3 molhadas com intervalo de 10 min)"
+        },
+        "body": {
+          "fr": "Avant toute immersion dans la chaux, assouplissez la peau sèche à plat par 2 à 3 arrosages doux à l’eau claire espacés de 10 minutes. Cette réhydratation progressive évite de craquer les fibres sèches en dépliant la peau.",
+          "pt": "Antes de mergulhar na cal, amacie a pele seca aberta no chão com 2 a 3 molhadas leves de água limpa espaçadas de 10 minutos. Essa reidratação gradual evita trincar as fibras secas ao desdobrar o couro."
+        },
+        "tip": {
+          "fr": "Ne forcez jamais un pli sec : laissez l’eau détendre naturellement la peau entre chaque arrosage.",
+          "pt": "Nunca force uma dobra seca: deixe a água relaxar naturalmente a pele entre cada molhada."
+        },
+        "photos": [
+          {
+            "url": "/guides/chaulage-peau-alfaia/photos/etape-01-photo-1.webp",
+            "alt": {
+              "fr": "Pré-hydratation d’une peau naturelle sèche arrosée à l’eau claire avant le bain de chaux",
+              "pt": "Pré-hidratação de uma pele natural seca regada com água limpa antes do banho de cal"
+            }
+          }
+        ]
+      },
+      {
+        "id": "chaulage-02-bain-chaux",
+        "title": {
+          "fr": "Préparer le bain de chaux aérienne éteinte (50 g/L d’eau)",
+          "pt": "Preparar o banho de cal hidratada (50 g/L de água)"
+        },
+        "body": {
+          "fr": "Pesez de la chaux aérienne éteinte (hydratée — jamais de chaux vive) à raison de 50 g par litre d’eau, soit 300 à 400 g pour 6 à 8 L d’eau dans un bac plastique. Versez toujours l’eau en premier puis incorporez la poudre en remuant.",
+          "pt": "Pese cal hidratada (nunca cal virgem) na proporção de 50 g por litro de água — ou seja, 300 a 400 g para 6 a 8 L de água em bacia plástica. Coloque sempre a água primeiro e depois incorpore o pó mexendo bem."
+        },
+        "photos": [
+          {
+            "url": "/guides/chaulage-peau-alfaia/photos/etape-02-photo-1.webp",
+            "alt": {
+              "fr": "Pesée précise de 400 g de chaux aérienne éteinte sur balance à côté du bac d’eau et du fût d’Alfaia",
+              "pt": "Pesagem exata de 400 g de cal hidratada na balança ao lado da bacia de água e do casco de Alfaia"
+            }
+          },
+          {
+            "url": "/guides/chaulage-peau-alfaia/photos/etape-02-photo-2.webp",
+            "alt": {
+              "fr": "Dissolution de la chaux éteinte dosée à 50 g/L dans l’eau claire du bac plastique",
+              "pt": "Dissolução da cal hidratada na dose de 50 g/L dentro da água limpa na bacia plástica"
+            }
+          }
+        ]
+      },
+      {
+        "id": "chaulage-03-immersion-4-jours",
+        "title": {
+          "fr": "Immerger la peau 4 jours dans le lait de chaux en brassant régulièrement",
+          "pt": "Deixar a pele imersa por 4 dias no leite de cal mexendo regularmente"
+        },
+        "body": {
+          "fr": "Plongez complètement la peau pré-hydratée dans le bain de chaux pendant 4 jours. Utilisez des gants épais et un bâton lisse pour brasser et retourner la peau chaque jour afin que la chaux agisse uniformément sur toute la surface.",
+          "pt": "Mergulhe por completo a pele pré-hidratada no banho de cal por 4 dias. Use luvas grossas e um bastão liso para mexer e virar a pele diariamente, garantindo ação uniforme da cal em toda a superfície."
+        },
+        "photos": [
+          {
+            "url": "/guides/chaulage-peau-alfaia/photos/etape-03-photo-1.webp",
+            "alt": {
+              "fr": "Immersion complète de la peau dans le bain de chaux avec gants chimiques et tige de brassage",
+              "pt": "Imersão completa da pele no banho de cal com luvas químicas e haste para mexer"
+            }
+          }
+        ]
+      },
+      {
+        "id": "chaulage-04-controle-maturite",
+        "title": {
+          "fr": "Contrôler le blanchiment et le décollement des poils avant tout ramollissement excessif",
+          "pt": "Conferir o branqueamento e a soltura dos pelos antes de amolecer demais"
+        },
+        "body": {
+          "fr": "Inspectez la peau avec des gants : elle doit devenir blanche, souple et les poils doivent glisser sans effort sous les doigts. Sortez impérativement la peau avant tout aspect gélatineux qui fragiliserait irréversiblement le collagène.",
+          "pt": "Inspecione a pele usando luvas: ela deve ficar clara, maleável e os pelos precisam soltar sem esforço. Retire sempre a pele antes de qualquer aspecto gelatinoso, que enfraqueceria o colágeno sem volta."
+        },
+        "photos": [
+          {
+            "url": "/guides/chaulage-peau-alfaia/photos/etape-04-photo-1.webp",
+            "alt": {
+              "fr": "Contrôle manuel avec gants de la peau blanchie et assouplie à la sortie du bain de chaux",
+              "pt": "Verificação manual com luvas da pele clareada e macia ao sair do banho de cal"
+            }
+          }
+        ]
+      },
+      {
+        "id": "chaulage-05-epilage-echarnage-pvc",
+        "title": {
+          "fr": "Épiler et écharner sur tube PVC lisse à la règle inox émoussée",
+          "pt": "Depilar e raspar sobre tubo PVC liso com régua de inox sem fio"
+        },
+        "body": {
+          "fr": "Étendez la peau sur un tube PVC lisse de gros diamètre posé sur tréteaux (jamais d’arête de bois tranchante). Retirez les poils puis écharnez le côté chair à la règle inox émoussée par passes régulières pour retirer graisses, nerfs et bulbes sans jamais entamer la fleur du cuir.",
+          "pt": "Estenda a pele sobre um tubo de PVC liso de bom diâmetro apoiado em cavaletes (evite quinas de madeira afiadas). Remova os pelos e raspe o lado da carne com régua de inox sem fio em passadas uniformes, retirando gordura, nervos e bulbos sem ferir a flor do couro."
+        },
+        "photos": [
+          {
+            "url": "/guides/chaulage-peau-alfaia/photos/etape-05-photo-1.webp",
+            "alt": {
+              "fr": "Installation de la peau sortie du bain sur un tube PVC lisse maintenu entre deux tréteaux",
+              "pt": "Posicionamento da pele saída do banho sobre tubo de PVC liso apoiado em cavaletes"
+            }
+          },
+          {
+            "url": "/guides/chaulage-peau-alfaia/photos/etape-05-photo-2.webp",
+            "alt": {
+              "fr": "Épilage et écharnage côté chair à la règle inox pour débarrasser le derme des graisses et résidus",
+              "pt": "Depilação e raspagem do lado da carne com régua de inox removendo gorduras e resíduos da derme"
+            }
+          },
+          {
+            "url": "/guides/chaulage-peau-alfaia/photos/etape-05-photo-3.webp",
+            "alt": {
+              "fr": "Peau naturelle propre, régulière et entièrement dégraissée sur le tube PVC après écharnage",
+              "pt": "Pele natural limpa, uniforme e totalmente desengordurada sobre o tubo de PVC após a raspagem"
+            }
+          }
+        ]
+      },
+      {
+        "id": "chaulage-06-foulage-rincage",
+        "title": {
+          "fr": "Fouler et rincer à l’eau claire (3 bains successifs + passage au jet)",
+          "pt": "Lavar e enxaguar em água limpa (3 banhos sucessivos + jato)"
+        },
+        "body": {
+          "fr": "Chassez la chaux libre en effectuant 3 bains successifs de foulage et de brassage dans l’eau claire renouvelée, complétés par un rinçage soigné au jet d’eau sur les deux faces.",
+          "pt": "Elimine o excesso de cal fazendo 3 banhos sucessivos de lavagem e esfrega em água limpa renovada, finalizados com enxágue cuidadoso no jato dos dois lados."
+        },
+        "photos": [
+          {
+            "url": "/guides/chaulage-peau-alfaia/photos/etape-06-photo-1.webp",
+            "alt": {
+              "fr": "Peau blanche et souple dans la bassine après les 3 bains de foulage et le rinçage au jet",
+              "pt": "Pele branca e macia na bacia após os 3 banhos de lavagem e o enxágue no jato"
+            }
+          }
+        ]
+      },
+      {
+        "id": "chaulage-07-neutralisation-vinaigre",
+        "title": {
+          "fr": "Neutraliser la chaux résiduelle (6 h dans 10 L d’eau + 20 cl de vinaigre blanc)",
+          "pt": "Neutralizar a cal residual — desencalagem (6 h em 10 L de água + 20 cl de vinagre branco)"
+        },
+        "body": {
+          "fr": "Plongez la peau pendant environ 6 heures dans un bain de neutralisation acide (desencalagem) préparé avec 10 L d’eau claire et 20 cl (200 ml) de vinaigre blanc, puis effectuez un rinçage final abondant à l’eau claire.",
+          "pt": "Mergulhe a pele por cerca de 6 horas em um banho de neutralização ácida (desencalagem) com 10 L de água limpa e 20 cl (200 ml) de vinagre branco, concluindo com enxágue final abundante em água limpa."
+        },
+        "photos": [
+          {
+            "url": "/guides/chaulage-peau-alfaia/photos/etape-07-photo-1.webp",
+            "alt": {
+              "fr": "Bain de neutralisation acide (desencalagem) de 6 h dans 10 L d’eau additionnés de 20 cl de vinaigre blanc",
+              "pt": "Banho de desencalagem ácida por 6 h em 10 L de água com 20 cl de vinagre branco"
+            }
+          }
+        ]
+      },
+      {
+        "id": "chaulage-08-ourlet-anneau-bois",
+        "title": {
+          "fr": "Former l’ourlet en croix au manche de cuillère sur l’anneau en bois (anel de madeira)",
+          "pt": "Dobrar a bainha em cruz com cabo de colher no anel de madeira"
+        },
+        "body": {
+          "fr": "Découpez la peau humide en cercle régulier autour de l’anneau en bois (anel de madeira) de l’Alfaia. Rabattez d’abord 2 bords opposés puis les 2 autres en croix, repliez tout le pourtour régulièrement et rentrez proprement la bordure sous l’anneau en bois à l’aide d’un manche de cuillère.",
+          "pt": "Recorte a pele úmida em círculo uniforme ao redor do anel de madeira da Alfaia. Dobre primeiro 2 lados opostos e depois os outros 2 em cruz, contorne toda a circunferência e encaixe a borda sob o anel de madeira com ajuda de um cabo de colher."
+        },
+        "tip": {
+          "fr": "Repère organologique Alfaia : l’anneau interne (anel de madeira) comme le cerclage externe (aro de madeira) sont en bois.",
+          "pt": "Referência organológica da Alfaia: tanto o anel interno (anel de madeira) quanto o aro externo (aro de madeira) são de madeira."
+        },
+        "photos": [
+          {
+            "url": "/guides/chaulage-peau-alfaia/photos/etape-08-photo-1.webp",
+            "alt": {
+              "fr": "Découpe circulaire de la peau humide et premiers replis opposés autour de l’anneau en bois",
+              "pt": "Corte circular da pele úmida e primeiras dobras opostas ao redor do anel de madeira"
+            }
+          },
+          {
+            "url": "/guides/chaulage-peau-alfaia/photos/etape-08-photo-2.webp",
+            "alt": {
+              "fr": "Mise en place des quatre replis en croix pour centrer régulièrement la peau sur l’anneau en bois",
+              "pt": "Posicionamento das quatro dobras em cruz para centralizar a pele no anel de madeira"
+            }
+          },
+          {
+            "url": "/guides/chaulage-peau-alfaia/photos/etape-08-photo-3.webp",
+            "alt": {
+              "fr": "Pourtour de la peau entièrement replié en ourlet régulier autour de l’anneau en bois",
+              "pt": "Contorno da pele totalmente dobrado em bainha regular ao redor do anel de madeira"
+            }
+          },
+          {
+            "url": "/guides/chaulage-peau-alfaia/photos/etape-08-photo-4.webp",
+            "alt": {
+              "fr": "Finition et rentrage propre de l’ourlet de peau humide au manche de cuillère sur l’anneau en bois",
+              "pt": "Acabamento e encaixe firme da bainha de pele úmida com cabo de colher no anel de madeira"
+            }
+          }
+        ]
+      },
+      {
+        "id": "chaulage-09-montage-cerclage-bois",
+        "title": {
+          "fr": "Poser la peau humide sur le fût sous le cerclage en bois (aro de madeira)",
+          "pt": "Encaixar a pele úmida no casco sob o aro de madeira"
+        },
+        "body": {
+          "fr": "Centrez l’anneau en bois habillé de sa peau humide bien à plat sur le chanfrein du fût d’Alfaia, puis coiffez l’ensemble avec le cerclage en bois (aro de madeira) muni de ses cordes en « V ».",
+          "pt": "Centralize o anel de madeira revestido com a pele úmida bem nivelado sobre a borda do casco da Alfaia e encaixe por cima o aro de madeira com as cordas em \"V\"."
+        },
+        "photos": [
+          {
+            "url": "/guides/chaulage-peau-alfaia/photos/etape-09-photo-1.webp",
+            "alt": {
+              "fr": "Peau humide montée sur son anneau en bois posée bien centrée sur le fût d’Alfaia",
+              "pt": "Pele úmida montada no anel de madeira apoiada e centralizada sobre o casco da Alfaia"
+            }
+          },
+          {
+            "url": "/guides/chaulage-peau-alfaia/photos/etape-09-photo-2.webp",
+            "alt": {
+              "fr": "Mise en place du cerclage en bois (aro de madeira) et des cordes en V au-dessus de la peau humide",
+              "pt": "Encaixe do aro de madeira e das cordas em V por cima da pele úmida"
+            }
+          }
+        ]
+      },
+      {
+        "id": "chaulage-10-lacage-sechage-ombre",
+        "title": {
+          "fr": "Lacer à blanc en « V » sans sur-tendre et laisser sécher complètement à l’ombre",
+          "pt": "Encordoar leve em \"V\" sem esticar demais e secar por completo à sombra"
+        },
+        "body": {
+          "fr": "Réalisez le laçage progressif tour par tour en gardant le cerclage en bois parfaitement parallèle au fût. Appliquez seulement une tension modérée de maintien : la peau se rétractera naturellement en séchant à l’ombre dans un endroit ventilé hors soleil direct.",
+          "pt": "Faça o encordoamento progressivo volta por volta mantendo o aro de madeira perfeitamente paralelo ao casco. Aplique apenas tensão moderada de apoio: a pele vai encolher naturalmente durante a secagem completa à sombra em local ventilado, longe do sol direto."
+        },
+        "photos": [
+          {
+            "url": "/guides/chaulage-peau-alfaia/photos/etape-10-photo-1.webp",
+            "alt": {
+              "fr": "Point de départ du laçage des cordes en V et préparation du brin de serrage sur l’Alfaia",
+              "pt": "Ponto inicial do encordoamento em V e preparo do cabo de tensão na Alfaia"
+            }
+          },
+          {
+            "url": "/guides/chaulage-peau-alfaia/photos/etape-10-photo-2.webp",
+            "alt": {
+              "fr": "Verrouillage du premier nœud de maintien sur le cerclage en bois supérieur",
+              "pt": "Travamento do primeiro nó de apoio no aro de madeira superior"
+            }
+          },
+          {
+            "url": "/guides/chaulage-peau-alfaia/photos/etape-10-photo-3.webp",
+            "alt": {
+              "fr": "Passage du brin de serrage sur les premiers V en gardant le cerclage en bois horizontal",
+              "pt": "Passagem da corda de ajuste nos primeiros V mantendo o aro de madeira nivelado"
+            }
+          },
+          {
+            "url": "/guides/chaulage-peau-alfaia/photos/etape-10-photo-4.webp",
+            "alt": {
+              "fr": "Poursuite du croisement régulier autour du fût sans vriller les cordes",
+              "pt": "Continuação do cruzamento regular em volta do casco sem torcer as cordas"
+            }
+          },
+          {
+            "url": "/guides/chaulage-peau-alfaia/photos/etape-10-photo-5.webp",
+            "alt": {
+              "fr": "Progression uniforme du laçage sur les tirages en V du tour d’Alfaia",
+              "pt": "Progressão uniforme do encordoamento nas passagens em V da Alfaia"
+            }
+          },
+          {
+            "url": "/guides/chaulage-peau-alfaia/photos/etape-10-photo-6.webp",
+            "alt": {
+              "fr": "Bouclage du tour complet de cordes avant l’égalisation manuelle légère",
+              "pt": "Fechamento da volta completa das cordas antes da igualação manual leve"
+            }
+          },
+          {
+            "url": "/guides/chaulage-peau-alfaia/photos/etape-10-photo-7.webp",
+            "alt": {
+              "fr": "Mise en tension manuelle modérée de la corde avant séchage complet à l’ombre",
+              "pt": "Tensão manual moderada da corda antes da secagem completa à sombra"
+            }
+          }
+        ]
+      },
+      {
+        "id": "chaulage-11-finition-accordage",
+        "title": {
+          "fr": "Vérifier le séchage complet à l’ombre puis accorder progressivement dans Afinador",
+          "pt": "Conferir a secagem completa à sombra e afinar gradualmente no Afinador"
+        },
+        "body": {
+          "fr": "Une fois la peau totalement sèche (teinte translucide et homogène, toucher ferme), vous pouvez entamer la montée en tension définitive par petites passes équilibrées et valider la note cible au diapason de la troupe dans O Girador Afinador.",
+          "pt": "Assim que a pele secar por completo (tom translúcido uniforme e toque firme), inicie a subida definitiva da tensão em passes leves equilibrados e valide a nota alvo no diapasão do grupo com o O Girador Afinador."
+        },
+        "photos": [
+          {
+            "url": "/guides/chaulage-peau-alfaia/photos/etape-11-photo-1.webp",
+            "alt": {
+              "fr": "Peau chaulée d’Alfaia complètement sèche sur son fût, prête pour la montée en tension finale",
+              "pt": "Pele caleada de Alfaia completamente seca no casco, pronta para a tensão final de afinação"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "choisir-poser-abafadores-percussions",
+    "category": "lutherie",
+    "relatedAppSlug": "afinador",
+    "locales": [
+      "fr",
+      "pt-BR"
+    ],
+    "seoVerified": true,
+    "universeId": "all",
+    "sourceType": "official",
+    "authorAttribution": null,
+    "slugs": {
+      "fr": "choisir-poser-abafadores-percussions",
+      "pt": "escolher-aplicar-abafadores-percussoes"
+    },
+    "title": {
+      "fr": "Choisir, doser et poser ses Abafadores (sourdines & matage)",
+      "pt": "Escolher, dosar e aplicar Abafadores nas percussões"
+    },
+    "subtitle": {
+      "fr": "Mousses internes Alfaia, matage Zabumba / Surdo, dosage léger Pandeiro et mode micro maté",
+      "pt": "Espumas internas na Alfaia, controle na Zabumba / Surdo, toque leve no Pandeiro e modo abafado"
+    },
+    "summary": {
+      "fr": "Maîtriser les harmoniques longues et la queue de résonance selon le fût, sans éteindre le caractère ni l’impact de la percussion.",
+      "pt": "Controlar harmônicos sobrando e cauda de ressonância em cada instrumento sem matar o ataque nem o timbre."
+    },
+    "seo": {
+      "fr": {
+        "title": "Abafadores : sourdines et matage pour Alfaia, Zabumba, Pandeiro | O Girador Afinador",
+        "description": "Guide pratique des abafadores : mousse interne à la néoprène dans l’Alfaia, matage frappe grave sur Zabumba, dosage fin sous Pandeiro et couplage micro."
+      },
+      "pt": {
+        "title": "Abafadores: espuma e controle de sobra para Alfaia, Zabumba e Pandeiro | O Girador Afinador",
+        "description": "Guia prático de abafadores: espumas internas com cola de contato na Alfaia, controle da batedeira na Zabumba, dose leve no Pandeiro e modo microfone."
+      }
+    },
+    "diagramId": null,
+    "safetyWarning": null,
+    "examplesTable": null,
+    "steps": [
+      {
+        "id": "abafador-alfaia-neoprene",
+        "title": {
+          "fr": "Alfaia : mousses internes collées à la néoprène",
+          "pt": "Alfaia: espumas internas coladas com cola de contato"
+        },
+        "body": {
+          "fr": "Dans une Alfaia qui déborde en salle réverbérante, collez de petites bandes de mousse légère à la néoprène contre la paroi interne du fût (et non sur la totalité de la peau). Vous raccourcissez les harmoniques tournantes tout en gardant le souffle profond du bois et de la peau.",
+          "pt": "Em uma Alfaia que sobra demais em salas reverberantes, cole pequenas tiras de espuma leve com cola de contato (neoprene) na parede interna do casco, sem sufocar toda a pele. Assim, a sobra diminui preservando o corpo grave natural."
+        }
+      },
+      {
+        "id": "abafador-zabumba-bass",
+        "title": {
+          "fr": "Zabumba & grosses caisses : mater la frappe grave pour dégager l’aiguë",
+          "pt": "Zabumba e tambores graves: controlar a batedeira para liberar a resposta"
+        },
+        "body": {
+          "fr": "Sur une Zabumba ou un surdo très vivant, un anneau de mousse fine, un feutre ou un tissu posé sur la peau de frappe grave coupe les résonances brouillonnes. En dégageant le spectre médium-aigu, le claquement sec de la peau de réponse (bacalhau) ressort immédiatement plus clair.",
+          "pt": "Na Zabumba ou no surdo muito aberto (com muita sobra), um anel fino de espuma, feltro ou tecido junto à pele grave limpa sobras indesejadas. Com o grave mais enxuto, o estalo agudo do bacalhau na pele de resposta fica imediatamente mais nítido."
+        }
+      },
+      {
+        "id": "abafador-pandeiro-light",
+        "title": {
+          "fr": "Pandeiro : dosage léger sans éteindre la basse au pouce",
+          "pt": "Pandeiro: dosagem leve sem matar o grave do polegar"
+        },
+        "body": {
+          "fr": "Sur un Pandeiro (surtout en peau synthétique ou peau chaulée très vive), limitez-vous à un fin bout de ruban gaffer, de feutre ou de mousse en bordure de peau. Un matage trop massif écrase le grave chantant du pouce et fige l’équilibre avec les platinelas.",
+          "pt": "No Pandeiro (principalmente de pele sintética ou caleada muito brilhante), use apenas um pedaço discreto de fita crepe, esparadrapo ou silver tape (ou feltro) perto da borda. Abafamento exagerado mata o grave aberto do polegar e desequilibra as platinelas."
+        }
+      },
+      {
+        "id": "abafador-mic-mode",
+        "title": {
+          "fr": "Couplage avec le mode « Avec abafador (maté) » d’Afinador",
+          "pt": "Uso conjunto com o modo \"Com abafador (seco)\" do Afinador"
+        },
+        "body": {
+          "fr": "Lorsqu’une peau est matée par un abafador, son attaque est plus courte et sa queue décroît vite. Activez le mode « Avec abafador (maté) » dans Afinador pour caler la détection sur la fondamentale utile de la frappe et lire une note stable sans faux sauts d’octave.",
+          "pt": "Quando a pele está com abafador, o ataque é mais curto e a sustentação cai rápido. Ative o modo \"Com abafador (seco)\" no Afinador para focar a leitura na fundamental útil e obter uma nota estável sem pulos de oitava."
+        }
+      }
+    ]
+  }
+]

@@ -1,5 +1,5 @@
 import React from 'react';
-import { ChevronDown, Film, Image as ImageIcon } from 'lucide-react';
+import { BookOpen, ChevronDown, Compass, Film, Image as ImageIcon } from 'lucide-react';
 import { useLanguage } from '../../hooks/useLanguage.js';
 import { getGuideLocalizedText } from '../../data/ecosystem/guides/index.js';
 import AppGuideActionDetail from './AppGuideActionDetail.jsx';
@@ -42,6 +42,22 @@ export default function AppGuideWorkshopViews({
           {filteredCards.map((card) => {
             const isSelected = selectedCard?.id === card.id;
             const isVideo = card.media?.kind === 'video';
+            const hasMedia = Boolean(card.media);
+            const hasDiagram = !hasMedia && Boolean(card.diagramId);
+            const BadgeIcon = isVideo
+              ? Film
+              : hasMedia
+                ? ImageIcon
+                : hasDiagram
+                  ? Compass
+                  : BookOpen;
+            const badgeText = isVideo
+              ? t('appGuide.mediaVideoBadge')
+              : hasMedia
+                ? t('appGuide.mediaImageBadge')
+                : hasDiagram
+                  ? t('appGuide.mediaDiagramBadge')
+                  : t('appGuide.mediaSheetBadge');
             return (
               <button
                 key={card.id}
@@ -70,10 +86,8 @@ export default function AppGuideWorkshopViews({
                         : 'bg-white text-[#6e370f] border border-[#8b4513]/20'
                     }`}
                   >
-                    {isVideo ? <Film className="w-3 h-3" /> : <ImageIcon className="w-3 h-3" />}
-                    <span>
-                      {isVideo ? t('appGuide.mediaVideoBadge') : t('appGuide.mediaImageBadge')}
-                    </span>
+                    <BadgeIcon className="w-3 h-3" />
+                    <span>{badgeText}</span>
                   </span>
                 </div>
                 <p className="text-sm font-black font-cordel leading-snug">
@@ -97,6 +111,22 @@ export default function AppGuideWorkshopViews({
         {filteredCards.map((card) => {
           const isOpen = mobileOpenId === card.id;
           const isVideo = card.media?.kind === 'video';
+          const hasMedia = Boolean(card.media);
+          const hasDiagram = !hasMedia && Boolean(card.diagramId);
+          const MobileBadgeIcon = isVideo
+            ? Film
+            : hasMedia
+              ? ImageIcon
+              : hasDiagram
+                ? Compass
+                : BookOpen;
+          const mobileBadgeText = isVideo
+            ? t('appGuide.mediaVideoBadge')
+            : hasMedia
+              ? t('appGuide.mediaImageBadge')
+              : hasDiagram
+                ? t('appGuide.mediaDiagramBadge')
+                : t('appGuide.mediaSheetBadge');
           return (
             <div
               key={card.id}
@@ -120,10 +150,8 @@ export default function AppGuideWorkshopViews({
                       {card.code}
                     </span>
                     <span className="inline-flex items-center gap-1 text-[10px] font-bold opacity-85">
-                      {isVideo ? <Film className="w-3 h-3" /> : <ImageIcon className="w-3 h-3" />}
-                      <span>
-                        {isVideo ? t('appGuide.mediaVideoBadge') : t('appGuide.mediaImageBadge')}
-                      </span>
+                      <MobileBadgeIcon className="w-3 h-3" />
+                      <span>{mobileBadgeText}</span>
                     </span>
                   </div>
                   <p className="text-sm font-black font-cordel leading-snug">

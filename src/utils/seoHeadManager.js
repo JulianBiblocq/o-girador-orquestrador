@@ -8,10 +8,17 @@
 
 import {
   APP_GUIDE_SEO,
+  CARNET_INDEX_SEO,
   ORQUESTRADOR_ORIGIN,
   STATIC_VIEW_SEO,
   UNKNOWN_APP_SEO,
+  UNKNOWN_CARNET_SEO,
 } from './seoRoutesCatalog.js';
+import {
+  findCarnetArticleBySlug,
+  getArticleDisplayLocale,
+  resolveCarnetArticlePath,
+} from '../data/ecosystem/carnet/carnetRegistry.js';
 
 export { ORQUESTRADOR_ORIGIN };
 
@@ -33,12 +40,57 @@ export function parseLutherieQueryParam(search = '') {
 export function resolveSeoMetadata({
   activeView = 'home',
   appSlug = null,
+  articleSlug = null,
+  routeLocale = null,
+  carnetArticle = null,
   isKnownAppSlug = true,
   showEcosystemGuides = false,
   lutherieRecipe = null,
   locale = 'fr',
 } = {}) {
-  const lang = String(locale || 'fr').toLowerCase().startsWith('pt') ? 'pt' : 'fr';
+  const effectiveLocale = routeLocale || locale;
+  const lang = String(effectiveLocale || 'fr').toLowerCase().startsWith('pt') ? 'pt' : 'fr';
+
+  if (activeView === 'carnet-index') {
+    const canonical =
+      lang === 'pt' ? `${ORQUESTRADOR_ORIGIN}/guides/pt` : `${ORQUESTRADOR_ORIGIN}/guides`;
+    return {
+      robots: showEcosystemGuides ? 'index, follow' : 'noindex, nofollow',
+      title: CARNET_INDEX_SEO[lang].title,
+      description: CARNET_INDEX_SEO[lang].description,
+      canonical,
+      ogUrl: canonical,
+    };
+  }
+
+  if (activeView === 'carnet-article') {
+    const article = carnetArticle || findCarnetArticleBySlug(articleSlug, effectiveLocale);
+    if (!article) {
+      const fallbackCanonical =
+        lang === 'pt' ? `${ORQUESTRADOR_ORIGIN}/guides/pt` : `${ORQUESTRADOR_ORIGIN}/guides`;
+      return {
+        robots: 'noindex, nofollow',
+        title: UNKNOWN_CARNET_SEO[lang].title,
+        description: UNKNOWN_CARNET_SEO[lang].description,
+        canonical: fallbackCanonical,
+        ogUrl: fallbackCanonical,
+      };
+    }
+    const displayLang = getArticleDisplayLocale(article, effectiveLocale);
+    const articlePath = resolveCarnetArticlePath(article, displayLang);
+    const canonical = `${ORQUESTRADOR_ORIGIN}${articlePath}`;
+    const isIndexable = Boolean(showEcosystemGuides && article.seoVerified !== false);
+    return {
+      robots: isIndexable ? 'index, follow' : 'noindex, nofollow',
+      title: article.seo?.[displayLang]?.title || article.title?.[displayLang] || CARNET_INDEX_SEO[lang].title,
+      description:
+        article.seo?.[displayLang]?.description ||
+        article.summary?.[displayLang] ||
+        CARNET_INDEX_SEO[lang].description,
+      canonical,
+      ogUrl: canonical,
+    };
+  }
 
   if (activeView === 'app-guide') {
     const cleanSlug = String(appSlug || '').trim().toLowerCase();

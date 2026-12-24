@@ -54,6 +54,11 @@ export const ADMIN_PREVIEW_MAIN_LINKS = Object.freeze([
     path: '/ecosysteme',
     labelKey: 'admin.hubDisplay.preview.ecosysteme',
   },
+  {
+    id: 'carnet-guides',
+    path: '/guides',
+    labelKey: 'admin.hubDisplay.preview.carnetGuides',
+  },
 ]);
 
 export const ADMIN_PREVIEW_APP_LINKS = Object.freeze(

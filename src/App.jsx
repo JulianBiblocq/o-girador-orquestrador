@@ -41,7 +41,7 @@ const AdminDashboard = lazy(() => import('./components/admin/AdminDashboard'));
 function AppContent() {
   useAppUpdate();
   const { currentUser, isAdmin } = useAuth();
-  const { t, language } = useLanguage();
+  const { t, language, switchLanguage } = useLanguage();
   const { settings: hubSettings } = useHubDisplaySettings();
   const { canViewEcosystemGuides, isAdminPreviewMode } = resolveEcosystemGuidesAccess({
     showEcosystemGuides: hubSettings.showEcosystemGuides,
@@ -50,13 +50,18 @@ function AppContent() {
   const {
     activeView,
     appSlug,
+    articleSlug,
+    routeLocale,
     isKnownAppSlug,
     sectionHash,
     initialLutherieParam,
     setActiveLutherieRecipe,
     navigateToPath,
     handleNavigate,
-  } = useAppRoutingAndSeo(language, { showEcosystemGuides: hubSettings.showEcosystemGuides });
+  } = useAppRoutingAndSeo(language, {
+    showEcosystemGuides: hubSettings.showEcosystemGuides,
+    switchLanguage,
+  });
   const [activeUniverse, setActiveUniverse] = useState('maracatu');
   const [activePlan, setActivePlan] = useState(null);
   const [teaserModalUniverse, setTeaserModalUniverse] = useState(null);
@@ -106,11 +111,16 @@ function AppContent() {
         </main>
       )}
 
-      {(activeView === 'app-guide' || activeView === 'ecosysteme') && (
+      {(activeView === 'app-guide' ||
+        activeView === 'ecosysteme' ||
+        activeView === 'carnet-index' ||
+        activeView === 'carnet-article') && (
         <main>
           <EcosystemViewRouter
             view={activeView}
             appSlug={appSlug}
+            articleSlug={articleSlug}
+            routeLocale={routeLocale}
             isKnownAppSlug={isKnownAppSlug}
             sectionHash={sectionHash}
             canViewEcosystemGuides={canViewEcosystemGuides}
