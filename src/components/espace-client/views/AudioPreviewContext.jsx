@@ -1,33 +1,35 @@
 /**
- * Contexte Audio Preview Singleton pour la Banque Globale de Ressources d'O Girador.
- * Pilote une instance unique HTML5 Audio pour garantir zéro latence et éviter la cacophonie.
+ * Contexte Audio Preview Singleton pour O Girador Orquestrador.
+ * Pilote une instance unique HTML5 Audio partagée entre l'Espace Client et les guides `/applications/:slug`.
  */
 
 import React, { createContext, useContext, useState, useRef, useEffect, useCallback, useMemo } from 'react';
+import { useLanguage } from '../../../hooks/useLanguage.js';
 
 const AudioPreviewContext = createContext(null);
 
-export function AudioPreviewProvider({ children }) {
-  // Référence singleton vers l'instance native HTML5 Audio
+function AudioPreviewProviderRoot({ children }) {
+  const { t } = useLanguage();
+  const tRef = useRef(t);
+  tRef.current = t;
+
   const audioRef = useRef(null);
   if (!audioRef.current && typeof Audio !== 'undefined') {
     audioRef.current = new Audio();
   }
 
-  // États réactifs exposés au contexte
   const [currentId, setCurrentId] = useState(null);
   const [isPlaying, setIsPlaying] = useState(false);
   const [audioProgress, setAudioProgress] = useState(0);
   const [duration, setDuration] = useState(0);
   const [audioError, setAudioError] = useState(null);
 
-  // Configuration des écouteurs d'événements audio et nettoyage
   useEffect(() => {
     const audio = audioRef.current;
     if (!audio) return;
 
     const handleTimeUpdate = () => {
-      if (audio.duration && !isNaN(audio.duration) && audio.duration > 0) {
+      if (audio.duration && !Number.isNaN(audio.duration) && audio.duration > 0) {
         setAudioProgress((audio.currentTime / audio.duration) * 100);
       }
     };
@@ -42,10 +44,10 @@ export function AudioPreviewProvider({ children }) {
       audio.currentTime = 0;
     };
 
-    const handleError = (e) => {
-      console.warn('[AudioPreview] Échec de lecture du flux audio :', e);
+    const handleError = (event) => {
+      console.warn('[AudioPreview] Échec de lecture du flux audio :', event);
       setIsPlaying(false);
-      setAudioError('Fichier audio introuvable ou indisponible');
+      setAudioError(tRef.current('audioPreview.unavailable'));
     };
 
     audio.addEventListener('timeupdate', handleTimeUpdate);
@@ -65,62 +67,60 @@ export function AudioPreviewProvider({ children }) {
     };
   }, []);
 
-  // Contrôle exclusif de lecture / pause
-  const togglePlay = useCallback(async (resource) => {
-    const audio = audioRef.current;
-    if (!audio || !resource) return;
+  const togglePlay = useCallback(
+    async (resource) => {
+      const audio = audioRef.current;
+      if (!audio || !resource) return;
 
-    const resourceId = resource.id;
+      const resourceId = resource.id;
 
-    // Même ressource en cours de lecture : mise en pause
-    if (resourceId === currentId && isPlaying) {
+      if (resourceId === currentId && isPlaying) {
+        audio.pause();
+        setIsPlaying(false);
+        return;
+      }
+
+      if (resourceId === currentId && !isPlaying) {
+        try {
+          setAudioError(null);
+          await audio.play();
+          setIsPlaying(true);
+        } catch (err) {
+          console.warn('[AudioPreview] Erreur reprise lecture :', err);
+          setAudioError(tRef.current('audioPreview.resumeError'));
+          setIsPlaying(false);
+        }
+        return;
+      }
+
       audio.pause();
-      setIsPlaying(false);
-      return;
-    }
+      audio.currentTime = 0;
+      setAudioProgress(0);
 
-    // Même ressource déjà chargée et en pause : reprise de la lecture
-    if (resourceId === currentId && !isPlaying) {
+      const url = resource.audioUrl || resource.bounceUrl;
+      if (!url) {
+        setCurrentId(resourceId);
+        setIsPlaying(false);
+        setAudioError(tRef.current('audioPreview.noSource'));
+        return;
+      }
+
+      setAudioError(null);
+      setCurrentId(resourceId);
+      audio.src = url;
+
       try {
-        setAudioError(null);
         await audio.play();
         setIsPlaying(true);
       } catch (err) {
-        console.warn('[AudioPreview] Erreur reprise lecture :', err);
-        setAudioError('Impossible de reprendre la lecture.');
+        console.warn('[AudioPreview] Erreur lecture nouvelle ressource :', err);
+        setAudioError(tRef.current('audioPreview.unavailable'));
         setIsPlaying(false);
       }
-      return;
-    }
+    },
+    [currentId, isPlaying]
+  );
 
-    // Changement de ressource : interruption et réinitialisation
-    audio.pause();
-    audio.currentTime = 0;
-    setAudioProgress(0);
-
-    const url = resource.audioUrl || resource.bounceUrl;
-    if (!url) {
-      setCurrentId(resourceId);
-      setIsPlaying(false);
-      setAudioError('Pré-écoute non disponible pour cet élément');
-      return;
-    }
-
-    setAudioError(null);
-    setCurrentId(resourceId);
-    audio.src = url;
-
-    try {
-      await audio.play();
-      setIsPlaying(true);
-    } catch (err) {
-      console.warn('[AudioPreview] Erreur lecture nouvelle ressource :', err);
-      setAudioError('Fichier audio introuvable ou indisponible');
-      setIsPlaying(false);
-    }
-  }, [currentId, isPlaying]);
-
-  // Interruption complète et réinitialisation de la pré-écoute
   const stopPreview = useCallback(() => {
     const audio = audioRef.current;
     if (audio) {
@@ -133,25 +133,27 @@ export function AudioPreviewProvider({ children }) {
     setAudioError(null);
   }, []);
 
-  // Déplacement dans la piste (0 à 100 %)
   const seek = useCallback((percent) => {
     const audio = audioRef.current;
-    if (!audio || !audio.duration || isNaN(audio.duration)) return;
+    if (!audio || !audio.duration || Number.isNaN(audio.duration)) return;
     const target = (Math.max(0, Math.min(100, percent)) / 100) * audio.duration;
     audio.currentTime = target;
     setAudioProgress(percent);
   }, []);
 
-  const value = useMemo(() => ({
-    currentId,
-    isPlaying,
-    audioProgress,
-    duration,
-    audioError,
-    togglePlay,
-    stopPreview,
-    seek
-  }), [currentId, isPlaying, audioProgress, duration, audioError, togglePlay, stopPreview, seek]);
+  const value = useMemo(
+    () => ({
+      currentId,
+      isPlaying,
+      audioProgress,
+      duration,
+      audioError,
+      togglePlay,
+      stopPreview,
+      seek,
+    }),
+    [currentId, isPlaying, audioProgress, duration, audioError, togglePlay, stopPreview, seek]
+  );
 
   return (
     <AudioPreviewContext.Provider value={value}>
@@ -160,11 +162,24 @@ export function AudioPreviewProvider({ children }) {
   );
 }
 
-// Hook d'accès rapide avec garde-fou de présence du Provider
+/**
+ * Provider idempotent : réutilise le singleton parent s'il est déjà monté dans l'arbre React.
+ */
+export function AudioPreviewProvider({ children }) {
+  const existing = useContext(AudioPreviewContext);
+  if (existing) {
+    return children;
+  }
+  return <AudioPreviewProviderRoot>{children}</AudioPreviewProviderRoot>;
+}
+
+/**
+ * Hook d'accès rapide au lecteur audio singleton.
+ */
 export function useAudioPreview() {
   const context = useContext(AudioPreviewContext);
   if (!context) {
-    throw new Error('useAudioPreview doit être utilisé au sein d\'un AudioPreviewProvider');
+    throw new Error("useAudioPreview doit être utilisé au sein d'un AudioPreviewProvider");
   }
   return context;
 }

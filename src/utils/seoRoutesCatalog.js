@@ -123,14 +123,14 @@ export const APP_GUIDE_SEO = Object.freeze({
   },
   sequenciador: {
     fr: {
-      title: 'O Girador Sequenciador — Guide du Séquenceur Rythmique & Speed Trainer',
+      title: 'O Girador Sequenciador — Guide Atelier Interactif, Roda 360° & Balanço',
       description:
-        'Composez vos baques avec micro-timing, algorithme de balanço, roda interactive et exercices Speed Trainer synchronisés.',
+        'Découvrez les 5 pôles et 27 fiches d’action de Sequenciador : Roda 360°, Éditeur multipiste, Balanço, Mixeur 48 kHz, La Place 140° et Bounce Cloud.',
     },
     pt: {
-      title: 'O Girador Sequenciador — Guia do Sequenciador Rítmico & Speed Trainer',
+      title: 'O Girador Sequenciador — Guia Oficina Interativa, Roda 360° & Balanço',
       description:
-        'Componha baques com micro-timing, algoritmo de balanço, roda interativa e exercícios Speed Trainer sincronizados.',
+        'Explore os 5 polos e 27 fichas práticas do Sequenciador: Roda 360°, Editor multifaixa, Balanço, Mixador 48 kHz, A Praça 140° e Bounce em Nuvem.',
     },
   },
   cantador: {

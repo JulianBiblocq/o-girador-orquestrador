@@ -4,6 +4,7 @@ import AdminRouteGate from './components/admin/AdminRouteGate';
 import { LanguageProvider } from './context/LanguageContext';
 import { CartProvider } from './context/CartContext';
 import { CurrencyProvider } from './context/CurrencyContext';
+import { AudioPreviewProvider } from './hooks/useAudioPreview';
 import { useLanguage } from './hooks/useLanguage';
 import Header from './components/Header';
 import HeroSection from './components/HeroSection';
@@ -199,7 +200,9 @@ export default function App() {
       <AuthProvider>
         <CurrencyProvider>
           <CartProvider>
-            <AppContent />
+            <AudioPreviewProvider>
+              <AppContent />
+            </AudioPreviewProvider>
           </CartProvider>
         </CurrencyProvider>
       </AuthProvider>
