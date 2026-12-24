@@ -1,10 +1,13 @@
 import { useState, useEffect } from 'react';
-import { 
-  DEFAULT_HUB_DISPLAY_SETTINGS, 
-  getCachedHubDisplaySettings, 
-  subscribeToHubDisplaySettings, 
-  updateHubDisplaySettings 
+import {
+  DEFAULT_HUB_DISPLAY_SETTINGS,
+  getCachedHubDisplaySettings,
+  resolveEcosystemGuidesAccess,
+  subscribeToHubDisplaySettings,
+  updateHubDisplaySettings,
 } from '../services/hubSettingsService';
+
+export { resolveEcosystemGuidesAccess };
 
 /**
  * Hook React pour consommer et modifier la configuration d'affichage de la vitrine
@@ -43,6 +46,7 @@ export function useHubDisplaySettings() {
     updateSettings,
     showPricing: !!settings?.showPricing,
     showAddons: !!settings?.showAddons,
-    showTutorials: !!settings?.showTutorials
+    showTutorials: !!settings?.showTutorials,
+    showEcosystemGuides: !!settings?.showEcosystemGuides,
   };
 }

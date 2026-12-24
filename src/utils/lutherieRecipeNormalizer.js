@@ -84,7 +84,7 @@ export function normalizeLutherieRecipe(raw = {}, sourceKind = 'doc') {
     mediaUrl: typeof raw.visuelAnimeUrl === 'string' && raw.visuelAnimeUrl.trim() ? raw.visuelAnimeUrl.trim() : null,
     difficulty: String(raw.difficulte || raw.difficulty || '').trim(),
     estimatedTime: String(raw.temps || raw.estimatedTime || raw.duree || '').trim(),
-    canonicalUrl: `https://www.o-girador.com/?lutherie=${encodeURIComponent(queryKey)}`,
+    canonicalUrl: `https://o-girador.com/?lutherie=${encodeURIComponent(queryKey)}`,
     afinadorUrl: `https://afinador.o-girador.com/?lutherie=${encodeURIComponent(queryKey)}`,
     organizadorUrl: 'https://organizador.o-girador.com/',
   };

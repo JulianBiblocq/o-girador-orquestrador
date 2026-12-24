@@ -1,0 +1,126 @@
+import { parseLutherieQueryParam } from './seoHeadManager.js';
+
+/** Liste canonique des 7 slugs applicatifs de l'écosystème O Girador. */
+export const ECOSYSTEM_APP_SLUGS = Object.freeze([
+  'orquestrador',
+  'organizador',
+  'mostrador',
+  'sequenciador',
+  'cantador',
+  'afinador',
+  'dancador',
+]);
+
+/** Libellés officiels (orthographe brésilienne pure — Règle 0). */
+export const ECOSYSTEM_APP_LABELS = Object.freeze({
+  orquestrador: 'Orquestrador',
+  organizador: 'Organizador',
+  mostrador: 'Mostrador',
+  sequenciador: 'Sequenciador',
+  cantador: 'Cantador',
+  afinador: 'Afinador',
+  dancador: 'Dançador',
+});
+
+const KNOWN_APP_SLUG_SET = new Set(ECOSYSTEM_APP_SLUGS);
+const NAMED_VIEWS = ['tutos', 'a-propos', 'catalogue-public', 'legal', 'admin', 'espace-client', 'checkout', 'ecosysteme'];
+const LEGACY_HASH_VIEWS = new Set(['tutos', 'a-propos', 'catalogue-public', 'legal', 'admin', 'espace-client']);
+const PATHNAME_TO_VIEW = Object.freeze(Object.fromEntries(NAMED_VIEWS.map((view) => [`/${view}`, view])));
+export const VIEW_TO_PATH = Object.freeze({
+  home: '/',
+  ...Object.fromEntries(NAMED_VIEWS.map((view) => [view, `/${view}`])),
+});
+
+function buildRoute(overrides) {
+  return {
+    view: 'home',
+    appSlug: null,
+    sectionHash: '',
+    canonicalPath: '/',
+    isKnownAppSlug: false,
+    redirectToPath: null,
+    ...overrides,
+  };
+}
+
+function normalizePathname(pathname = '/') {
+  const raw = String(pathname || '/').trim();
+  const withSlash = raw.startsWith('/') ? raw : `/${raw}`;
+  const collapsed = withSlash.replace(/\/{2,}/g, '/');
+  return collapsed.length > 1 ? collapsed.replace(/\/+$/, '') : '/';
+}
+
+function normalizeToken(value, prefix) {
+  const raw = String(value || '').trim();
+  if (!raw || raw === prefix) return '';
+  return raw.startsWith(prefix) ? raw : `${prefix}${raw}`;
+}
+
+function safeDecodeSlug(segment) {
+  try {
+    return decodeURIComponent(segment).trim().toLowerCase();
+  } catch {
+    return String(segment || '').trim().toLowerCase();
+  }
+}
+
+/** Retourne le chemin pathname canonique pour une vue interne nommée. */
+export function resolvePathForView(view = 'home') {
+  if (typeof view === 'string' && view.startsWith('/')) return view;
+  return VIEW_TO_PATH[view] || '/';
+}
+
+/** Détecte un clic modifié (molette, Ctrl, Cmd, Shift, Alt) pour préserver l'ouverture en nouvel onglet. */
+export function isModifiedLinkClick(event) {
+  if (!event) return false;
+  return Boolean(
+    event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || (typeof event.button === 'number' && event.button !== 0)
+  );
+}
+
+/** Résout `(pathname, hash, search)` vers un descripteur de route SPA normalisé. */
+export function matchAppRoute(pathname = '/', hash = '', search = '') {
+  const cleanPath = normalizePathname(pathname);
+  const lowerPath = cleanPath.toLowerCase();
+  const cleanHash = normalizeToken(hash, '#');
+  const lowerHash = cleanHash.toLowerCase();
+  const cleanSearch = normalizeToken(search, '?');
+
+  if (lowerPath === '/applications/interconnexions') {
+    return buildRoute({
+      view: 'ecosysteme',
+      sectionHash: cleanHash,
+      canonicalPath: '/ecosysteme',
+      redirectToPath: `/ecosysteme${cleanSearch}${cleanHash}`,
+    });
+  }
+
+  if (lowerPath.startsWith('/applications/')) {
+    const appSlug = safeDecodeSlug(cleanPath.slice('/applications/'.length).split('/')[0] || '');
+    return buildRoute({
+      view: 'app-guide',
+      appSlug,
+      sectionHash: cleanHash,
+      canonicalPath: `/applications/${appSlug}`,
+      isKnownAppSlug: KNOWN_APP_SLUG_SET.has(appSlug),
+    });
+  }
+
+  if (PATHNAME_TO_VIEW[lowerPath]) {
+    return buildRoute({ view: PATHNAME_TO_VIEW[lowerPath], sectionHash: cleanHash, canonicalPath: lowerPath });
+  }
+
+  if (lowerPath === '/') {
+    const hashView = lowerHash.startsWith('#') ? lowerHash.slice(1) : '';
+    if (LEGACY_HASH_VIEWS.has(hashView)) {
+      return buildRoute({ view: hashView, canonicalPath: `/${hashView}`, redirectToPath: `/${hashView}${cleanSearch}` });
+    }
+    if (parseLutherieQueryParam(cleanSearch)) {
+      return buildRoute({ view: 'catalogue-public', sectionHash: cleanHash, canonicalPath: '/catalogue-public' });
+    }
+    const sectionHash = lowerHash === '#inscription-gratuite' ? '#equiper-mon-groupe' : cleanHash;
+    return buildRoute({ view: 'home', sectionHash, canonicalPath: '/' });
+  }
+
+  return buildRoute({ view: 'home', sectionHash: cleanHash, canonicalPath: '/' });
+}

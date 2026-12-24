@@ -6,8 +6,22 @@ export const HUB_DISPLAY_DOC_ID = 'hub_display';
 export const DEFAULT_HUB_DISPLAY_SETTINGS = {
   showPricing: false,
   showAddons: false,
-  showTutorials: false
+  showTutorials: false,
+  showEcosystemGuides: false,
 };
+
+/**
+ * Calcule les droits d'accès aux guides écosystème (`/applications/:slug`, `/ecosysteme`, Roda).
+ * Un administrateur peut toujours prévisualiser même lorsque `showEcosystemGuides === false`.
+ */
+export function resolveEcosystemGuidesAccess({ showEcosystemGuides = false, isAdmin = false } = {}) {
+  const isPublished = Boolean(showEcosystemGuides);
+  const isAdminUser = Boolean(isAdmin);
+  return {
+    canViewEcosystemGuides: Boolean(isPublished || isAdminUser),
+    isAdminPreviewMode: Boolean(!isPublished && isAdminUser),
+  };
+}
 
 const CACHE_KEY = 'ogirador_hub_display_settings';
 
@@ -61,7 +75,7 @@ export async function getHubDisplaySettings() {
 
 /**
  * Met à jour le document de configuration settings/hub_display
- * @param {Object} newSettings - { showPricing?: boolean, showAddons?: boolean, showTutorials?: boolean }
+ * @param {Object} newSettings - { showPricing?: boolean, showAddons?: boolean, showTutorials?: boolean, showEcosystemGuides?: boolean }
  */
 export async function updateHubDisplaySettings(newSettings) {
   try {

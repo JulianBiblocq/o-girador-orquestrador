@@ -1,90 +1,140 @@
-import { useState, useEffect } from 'react';
-import { applySeoHead, parseLutherieQueryParam, resolveSeoMetadata } from '../utils/seoHeadManager';
+import { useCallback, useEffect, useState } from 'react';
+import {
+  applySeoHead,
+  parseLutherieQueryParam,
+  resolveSeoMetadata,
+} from '../utils/seoHeadManager';
+import { matchAppRoute, resolvePathForView } from '../utils/routeMatcher';
 import { scrollToPilotAccess } from '../utils/pilotNavigation';
 
-const HASH_CLEANUP_LIST = new Set([
-  '#admin',
-  '#espace-client',
-  '#catalogue-public',
-  '#tutos',
-  '#a-propos',
-  '#legal',
-  '#inscription-gratuite',
-]);
+function scrollToSectionOrTop(sectionHash, delayMs = 80) {
+  if (typeof window === 'undefined') return;
+  if (sectionHash && sectionHash.length > 1) {
+    const anchorId = sectionHash.slice(1);
+    setTimeout(() => {
+      const targetEl = document.getElementById(anchorId);
+      if (targetEl) {
+        targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }, delayMs);
+    return;
+  }
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function parseTargetUrl(target) {
+  const normalizedTarget = resolvePathForView(target);
+  const url = new URL(normalizedTarget, window.location.origin);
+  return {
+    pathname: url.pathname,
+    search: url.search,
+    hash: url.hash,
+    fullPath: `${url.pathname}${url.search}${url.hash}`,
+  };
+}
 
 /**
- * Hook centralisant le routage hash, le deep-link `?lutherie=<doc|model>_<id>`
- * et la mise à jour dynamique du `<head>` SEO (`robots`, `title`, `description`, `canonical`).
+ * Hook centralisant le routage pathname History API, la rétrocompatibilité `#hash`,
+ * le deep-link `?lutherie=<doc|model>_<id>` et la mise à jour dynamique du `<head>` SEO.
  */
-export function useAppRoutingAndSeo(locale) {
+export function useAppRoutingAndSeo(locale, { showEcosystemGuides = false } = {}) {
   const [initialLutherieParam] = useState(() => parseLutherieQueryParam(window.location.search));
-  const [activeView, setActiveView] = useState(() => (parseLutherieQueryParam(window.location.search) ? 'catalogue-public' : 'home'));
+  const [route, setRoute] = useState(() =>
+    matchAppRoute(window.location.pathname, window.location.hash, window.location.search)
+  );
   const [activeLutherieRecipe, setActiveLutherieRecipe] = useState(null);
 
-  useEffect(() => {
-    const handleRoute = () => {
-      const hash = window.location.hash;
-      const hasLutherieQuery = Boolean(parseLutherieQueryParam(window.location.search));
-      if (window.location.pathname === '/admin' || hash.startsWith('#admin')) {
-        setActiveView('admin');
-      } else if (hash.startsWith('#espace-client')) {
-        setActiveView('espace-client');
-      } else if (hash.startsWith('#catalogue-public') || hasLutherieQuery) {
-        setActiveView('catalogue-public');
-      } else if (hash.startsWith('#tutos')) {
-        setActiveView('tutos');
-      } else if (hash.startsWith('#a-propos')) {
-        setActiveView('a-propos');
-      } else if (hash.startsWith('#legal')) {
-        setActiveView('legal');
-      } else if (hash.startsWith('#inscription-gratuite') || hash.startsWith('#equiper-mon-groupe')) {
-        setActiveView('home');
-        setTimeout(() => {
-          document.getElementById('equiper-mon-groupe')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        }, 80);
-      } else if (!hash) {
-        setActiveView('home');
-      }
-    };
-    handleRoute();
-    window.addEventListener('hashchange', handleRoute);
-    return () => window.removeEventListener('hashchange', handleRoute);
+  const syncFromLocation = useCallback((shouldScrollOnAnchor = false) => {
+    let matched = matchAppRoute(
+      window.location.pathname,
+      window.location.hash,
+      window.location.search
+    );
+    if (matched.redirectToPath) {
+      window.history.replaceState(null, '', matched.redirectToPath);
+      matched = matchAppRoute(
+        window.location.pathname,
+        window.location.hash,
+        window.location.search
+      );
+    }
+    setRoute(matched);
+    if (shouldScrollOnAnchor && matched.sectionHash) {
+      scrollToSectionOrTop(matched.sectionHash, 80);
+    }
   }, []);
 
   useEffect(() => {
-    const meta = resolveSeoMetadata({ activeView, lutherieRecipe: activeLutherieRecipe, locale });
-    applySeoHead(meta);
-  }, [activeView, activeLutherieRecipe, locale]);
+    syncFromLocation(true);
+    const onLocationChange = () => syncFromLocation(true);
+    window.addEventListener('popstate', onLocationChange);
+    window.addEventListener('hashchange', onLocationChange);
+    return () => {
+      window.removeEventListener('popstate', onLocationChange);
+      window.removeEventListener('hashchange', onLocationChange);
+    };
+  }, [syncFromLocation]);
 
-  const handleNavigate = (view) => {
-    if (view === 'free-signup') {
-      scrollToPilotAccess(activeView, setActiveView);
-      return;
-    }
-    if (view !== 'catalogue-public') {
-      setActiveLutherieRecipe(null);
-      if (parseLutherieQueryParam(window.location.search)) {
-        window.history.replaceState(null, '', window.location.pathname + window.location.hash);
+  useEffect(() => {
+    const meta = resolveSeoMetadata({
+      activeView: route.view,
+      appSlug: route.appSlug,
+      isKnownAppSlug: route.isKnownAppSlug,
+      showEcosystemGuides,
+      lutherieRecipe: activeLutherieRecipe,
+      locale,
+    });
+    applySeoHead(meta);
+  }, [route.view, route.appSlug, route.isKnownAppSlug, showEcosystemGuides, activeLutherieRecipe, locale]);
+
+  const navigateToPath = useCallback(
+    (target, { replace = false } = {}) => {
+      const parsed = parseTargetUrl(target);
+      const nextRoute = matchAppRoute(parsed.pathname, parsed.hash, parsed.search);
+      const effectivePath = nextRoute.redirectToPath || parsed.fullPath;
+      const finalParsed = parseTargetUrl(effectivePath);
+      const finalRoute = matchAppRoute(finalParsed.pathname, finalParsed.hash, finalParsed.search);
+
+      if (finalRoute.view !== 'catalogue-public') {
+        setActiveLutherieRecipe(null);
       }
-    }
-    if (view !== 'admin' && window.location.pathname === '/admin') {
-      window.history.replaceState(null, '', '/');
-    }
-    setActiveView(view);
-    if (view === 'admin') window.location.hash = 'admin';
-    else if (view === 'espace-client') window.location.hash = 'espace-client';
-    else if (view === 'catalogue-public') window.location.hash = 'catalogue-public';
-    else if (view === 'tutos') window.location.hash = 'tutos';
-    else if (view === 'a-propos') window.location.hash = 'a-propos';
-    else if (view === 'legal') window.location.hash = 'legal';
-    else if (HASH_CLEANUP_LIST.has(window.location.hash)) window.location.hash = '';
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  };
+
+      const currentFullPath = `${window.location.pathname}${window.location.search}${window.location.hash}`;
+      if (effectivePath !== currentFullPath) {
+        if (replace) {
+          window.history.replaceState(null, '', effectivePath);
+        } else {
+          window.history.pushState(null, '', effectivePath);
+        }
+      }
+
+      const changedView = finalRoute.view !== route.view;
+      setRoute(finalRoute);
+      scrollToSectionOrTop(finalRoute.sectionHash, changedView ? 90 : 20);
+    },
+    [route.view]
+  );
+
+  const handleNavigate = useCallback(
+    (viewOrPath) => {
+      if (viewOrPath === 'free-signup') {
+        scrollToPilotAccess(route.view, navigateToPath);
+        return;
+      }
+      navigateToPath(viewOrPath);
+    },
+    [route.view, navigateToPath]
+  );
 
   return {
-    activeView,
+    route,
+    activeView: route.view,
+    appSlug: route.appSlug,
+    isKnownAppSlug: route.isKnownAppSlug,
+    sectionHash: route.sectionHash,
     initialLutherieParam,
     setActiveLutherieRecipe,
+    navigateToPath,
     handleNavigate,
   };
 }

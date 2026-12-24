@@ -13,6 +13,7 @@ import PilotDemoBanner from './components/PilotDemoBanner';
 import PricingSynergySection from './components/PricingSynergySection';
 import CreatorSection from './components/CreatorSection';
 import TutorialsSection from './components/TutorialsSection';
+import TutorialsComingSoon from './components/TutorialsComingSoon';
 import PublicNetworkSection from './components/PublicNetworkSection';
 import NewsletterSection from './components/NewsletterSection';
 import PublicReviewsSection from './components/PublicReviewsSection';
@@ -26,9 +27,10 @@ import CartDrawer from './components/shop/CartDrawer';
 import PublicCatalogue from './components/PublicCatalogue';
 import LegalView from './components/LegalView';
 import FeedbackHost from './components/common/FeedbackHost';
+import EcosystemRoutePlaceholder from './components/app-guides/EcosystemRoutePlaceholder';
 import { Loader2 } from 'lucide-react';
 import { useAppUpdate } from './hooks/useAppUpdate';
-import { useHubDisplaySettings } from './hooks/useHubDisplaySettings';
+import { resolveEcosystemGuidesAccess, useHubDisplaySettings } from './hooks/useHubDisplaySettings';
 import { useAppRoutingAndSeo } from './hooks/useAppRoutingAndSeo';
 import { detectDemoArrival, scrollToPilotAccess } from './utils/pilotNavigation';
 
@@ -39,12 +41,20 @@ function AppContent() {
   const { currentUser, isAdmin } = useAuth();
   const { t, language } = useLanguage();
   const { settings: hubSettings } = useHubDisplaySettings();
+  const { canViewEcosystemGuides, isAdminPreviewMode } = resolveEcosystemGuidesAccess({
+    showEcosystemGuides: hubSettings.showEcosystemGuides,
+    isAdmin,
+  });
   const {
     activeView,
+    appSlug,
+    isKnownAppSlug,
+    sectionHash,
     initialLutherieParam,
     setActiveLutherieRecipe,
+    navigateToPath,
     handleNavigate,
-  } = useAppRoutingAndSeo(language);
+  } = useAppRoutingAndSeo(language, { showEcosystemGuides: hubSettings.showEcosystemGuides });
   const [activeUniverse, setActiveUniverse] = useState('maracatu');
   const [activePlan, setActivePlan] = useState(null);
   const [teaserModalUniverse, setTeaserModalUniverse] = useState(null);
@@ -85,22 +95,26 @@ function AppContent() {
         </main>
       )}
 
+      {(activeView === 'app-guide' || activeView === 'ecosysteme') && (
+        <main>
+          <EcosystemRoutePlaceholder
+            view={activeView}
+            appSlug={appSlug}
+            isKnownAppSlug={isKnownAppSlug}
+            sectionHash={sectionHash}
+            canViewEcosystemGuides={canViewEcosystemGuides}
+            isAdminPreviewMode={isAdminPreviewMode}
+            onNavigateHome={() => handleNavigate('/')}
+          />
+        </main>
+      )}
+
       {activeView === 'tutos' && (
         <main className="py-6">
           {hubSettings.showTutorials ? (
             <TutorialsSection />
           ) : (
-            <div className="max-w-2xl mx-auto px-4 py-16 text-center space-y-4">
-              <h2 className="text-2xl font-black font-cordel text-[#4a2e1b]">{t('app.tutosComingSoonTitle')}</h2>
-              <p className="text-sm text-[#8b4513] max-w-lg mx-auto">{t('app.tutosComingSoonBody')}</p>
-              <button
-                type="button"
-                onClick={() => handleNavigate('home')}
-                className="mt-4 px-6 py-2.5 bg-[#8b4513] text-[#fdf6e7] font-bold text-xs rounded-xl shadow-md hover:bg-[#6e370f] transition-all cursor-pointer"
-              >
-                {t('app.backHome')}
-              </button>
-            </div>
+            <TutorialsComingSoon onNavigateHome={() => handleNavigate('/')} />
           )}
           <NewsletterSection />
         </main>
@@ -123,7 +137,7 @@ function AppContent() {
                 </div>
               }
             >
-              <AdminDashboard onNavigateHome={() => handleNavigate('home')} />
+              <AdminDashboard onNavigateHome={() => handleNavigate('/')} onNavigatePath={navigateToPath} />
             </Suspense>
           ) : (
             <AdminRouteGate onNavigateHome={() => handleNavigate('home')} />

@@ -582,6 +582,63 @@
       "afinador": "Referente Afinador",
       "defaultLabel": "Padrão",
       "helperText": "Deixe vazio para aplicar o valor padrão (Cantador: 10, Afinador: 5). Defina 0 para bloquear o acesso."
+    },
+    "hubDisplay": {
+      "title": "Configurações de Exibição da Vitrine (Hub)",
+      "subtitle": "Ative ou desative as seções públicas do Hub inicial conforme o avanço das entregas. Ideal para lançar um primeiro grupo ocultando módulos ainda em preparação.",
+      "loading": "Carregando configuração da vitrine...",
+      "loadError": "Não foi possível carregar as configurações no Firestore.",
+      "resetConfirm": "Deseja redefinir todos os interruptores para os valores padrão (tudo oculto)?",
+      "resetTooltip": "Desativar todas as seções",
+      "resetBtn": "Ocultar tudo",
+      "saveBtn": "Salvar alterações",
+      "saving": "Salvando...",
+      "upToDate": "Atualizado",
+      "saveSuccess": "Configurações da vitrine salvas com sucesso! A página inicial foi sincronizada imediatamente.",
+      "saveError": "Ocorreu um erro ao salvar as configurações no Firestore.",
+      "summaryTitle": "Resumo da visibilidade pública atual",
+      "viewHome": "Ver página inicial",
+      "badgeVisible": "Visível",
+      "badgeHidden": "Oculto",
+      "statusEnabled": "● Ativado na Vitrine",
+      "statusHidden": "○ Oculto para o público",
+      "ssotNoteTitle": "Arquitetura SSOT & Anti-Flash:",
+      "ssotNoteBody": "As alterações feitas aqui gravam diretamente no documento Firestore settings/hub_display. A página inicial aplica estas opções imediatamente sem recarregar.",
+      "preview": {
+        "title": "Acesso rápido Prévia Admin",
+        "hint": "Acessível ao administrador mesmo quando os guias estão ocultos para o público",
+        "rodaHome": "Âncora Roda Início (/#roda-ecosysteme)",
+        "ecosysteme": "8º painel Interconexões (/ecosysteme)"
+      },
+      "toggles": {
+        "showPricing": {
+          "title": "Tabela de Planos & Assinaturas",
+          "description": "Exibe a seção de planos e assinaturas na página inicial pública, além dos links e botões de Planos no Hero e no cabeçalho."
+        },
+        "showAddons": {
+          "title": "Loja de Extensões & Pacotes",
+          "description": "Exibe a loja de pacotes adicionais (ritmos, repertórios, coreografias, varal de cordel) na página inicial e o atalho Loja na navegação."
+        },
+        "showTutorials": {
+          "title": "Tutoriais & Demonstrações em Vídeo",
+          "description": "Exibe a seção de vídeos pedagógicos e tutoriais na página inicial, na rota /tutos e nos atalhos de demonstração."
+        },
+        "showEcosystemGuides": {
+          "title": "Guias do Ecossistema & Roda Interativa",
+          "description": "Publica as 7 fichas /applications/:slug, o 8º painel /ecosysteme e a futura Roda interativa inicial para visitantes públicos (sempre visíveis em prévia para o administrador)."
+        }
+      }
     }
+  },
+  "ecosystemPlaceholder": {
+    "notFoundTitle": "Aplicação não encontrada",
+    "notFoundBody": "Esta ficha de aplicação não corresponde a nenhuma ferramenta conhecida da suíte O Girador.",
+    "comingSoonTitle": "Guia em preparação",
+    "comingSoonBody": "Esta ficha detalhada do ecossistema O Girador está em finalização editorial e será aberta ao público em breve.",
+    "adminPreviewBanner": "Modo prévia Admin — oculto para o público",
+    "ecosystemTitle": "Ecossistema & Interconexões O Girador",
+    "ecosystemBody": "Tela de transição do 8º painel de interconexões entre Orquestrador, Organizador, Mostrador, Sequenciador, Cantador, Afinador e Dançador.",
+    "appGuideBody": "Tela de transição da ficha detalhada da aplicação (roteamento pathname History API pronto para os Lotes C e D).",
+    "activeAnchorLabel": "Âncora ativa:"
   }
 }

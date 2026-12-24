@@ -6,6 +6,7 @@ import LanguageSwitcher from '../common/LanguageSwitcher';
 import UserAvatar from '../ui/UserAvatar';
 import HeaderUserMenu from './HeaderUserMenu';
 import { scrollToPilotAccess } from '../../utils/pilotNavigation';
+import { isModifiedLinkClick } from '../../utils/routeMatcher';
 
 /**
  * Barre de navigation desktop de l'en-tête principal Orquestrador.
@@ -29,17 +30,23 @@ export default function HeaderDesktopNav({
 }) {
   const { t } = useLanguage();
 
+  const handleInternalLink = (e, targetPath) => {
+    if (isModifiedLinkClick(e)) return;
+    e.preventDefault();
+    onNavigate(targetPath);
+  };
+
   return (
     <nav className="hidden lg:flex items-center gap-4 text-[13px] font-bold text-[#4a2e1b]">
       <a
-        href="#triptyque"
+        href="/#triptyque"
         onClick={(e) => scrollToHomeAnchor(e, 'triptyque')}
         className="hover:text-[#d2691e] transition-colors"
       >
         {t('header.applications')}
       </a>
       <a
-        href="#avis"
+        href="/#avis"
         onClick={(e) => scrollToHomeAnchor(e, 'avis')}
         className="hover:text-[#d2691e] transition-colors"
       >
@@ -47,7 +54,7 @@ export default function HeaderDesktopNav({
       </a>
       {hubSettings?.showAddons && (
         <a
-          href="#boutique"
+          href="/#boutique"
           onClick={(e) => scrollToHomeAnchor(e, 'boutique')}
           className="hover:text-[#e67e22] transition-colors cursor-pointer"
         >
@@ -56,7 +63,7 @@ export default function HeaderDesktopNav({
       )}
       {hubSettings?.showPricing && (
         <a
-          href="#tarifs"
+          href="/#tarifs"
           onClick={(e) => scrollToHomeAnchor(e, 'tarifs')}
           className="hover:text-[#d2691e] transition-colors"
         >
@@ -65,8 +72,9 @@ export default function HeaderDesktopNav({
       )}
 
       <a
-        href="#equiper-mon-groupe"
+        href="/#equiper-mon-groupe"
         onClick={(e) => {
+          if (isModifiedLinkClick(e)) return;
           e.preventDefault();
           scrollToPilotAccess(activeView, onNavigate);
         }}
@@ -78,14 +86,14 @@ export default function HeaderDesktopNav({
       <LanguageSwitcher />
 
       {hubSettings?.showTutorials && (
-        <button
-          type="button"
-          onClick={() => onNavigate('tutos')}
+        <a
+          href="/tutos"
+          onClick={(e) => handleInternalLink(e, '/tutos')}
           className="hover:text-[#d2691e] transition-colors flex items-center justify-center p-1.5 rounded-full hover:bg-[#f4e8cf] cursor-pointer"
           title={t('header.nav.tutos')}
         >
           <PlayCircle className="w-4 h-4 text-[#8b4513]" />
-        </button>
+        </a>
       )}
 
       {!currentUser ? (

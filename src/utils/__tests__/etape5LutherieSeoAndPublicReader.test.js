@@ -6,6 +6,7 @@ import {
   resolveSeoMetadata,
   ORQUESTRADOR_ORIGIN,
 } from '../seoHeadManager.js';
+import { matchAppRoute } from '../routeMatcher.js';
 import {
   stripHtmlToParagraphs,
   isLutherieDocument,
@@ -15,11 +16,11 @@ import { AXE_TIERS, calculateReward } from '../axeTiers.js';
 import { resolveModerationStatus } from '../moderationFilterHelper.js';
 
 describe('Étape 5 Orquestrador — SEO, firestore.rules & lecteur public Lutherie', () => {
-  it('index.html est déverrouillé en index, follow avec canonical https://www.o-girador.com/', () => {
+  it('index.html est déverrouillé en index, follow avec canonical https://o-girador.com/', () => {
     const html = fs.readFileSync('index.html', 'utf8');
     assert.doesNotMatch(html, /noindex/i);
     assert.match(html, /<meta\s+name="robots"\s+content="index,\s*follow"\s*\/>/i);
-    assert.match(html, /<link\s+rel="canonical"\s+href="https:\/\/www\.o-girador\.com\/"\s*\/>/i);
+    assert.match(html, /<link\s+rel="canonical"\s+href="https:\/\/o-girador\.com\/"\s*\/>/i);
   });
 
   it('bascule dynamiquement index, follow (public) vs noindex, nofollow (privé) et canonical ?lutherie=', () => {
@@ -123,7 +124,8 @@ describe('Étape 5 Orquestrador — SEO, firestore.rules & lecteur public Luther
     assert.match(dataHookSrc, /recipeNotFound/);
     assert.match(catalogueSrc, /PublicCatalogueNotFoundBanner/);
     assert.match(bannerSrc, /publicCatalogue\.recipeNotFound/);
-    assert.match(routingSrc, /#tutos/);
-    assert.match(routingSrc, /#a-propos/);
+    assert.match(routingSrc, /matchAppRoute/);
+    assert.equal(matchAppRoute('/', '#tutos', '').view, 'tutos');
+    assert.equal(matchAppRoute('/', '#a-propos', '').view, 'a-propos');
   });
 });

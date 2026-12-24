@@ -3,6 +3,7 @@ import { X, PlayCircle } from 'lucide-react';
 import { useLanguage } from '../../hooks/useLanguage';
 import LanguageSwitcher from '../common/LanguageSwitcher';
 import { scrollToPilotAccess } from '../../utils/pilotNavigation';
+import { isModifiedLinkClick } from '../../utils/routeMatcher';
 import HeaderMobileAuth from './HeaderMobileAuth';
 import HeaderMobileUniverses from './HeaderMobileUniverses';
 
@@ -28,13 +29,10 @@ export default function HeaderMobileDrawer({
   const { t } = useLanguage();
   if (!isOpen) return null;
 
-  const scrollToSection = (sectionId) => {
-    if (activeView !== 'home') {
-      onNavigate('home');
-      setTimeout(() => document.getElementById(sectionId)?.scrollIntoView({ behavior: 'smooth' }), 100);
-    } else {
-      document.getElementById(sectionId)?.scrollIntoView({ behavior: 'smooth' });
-    }
+  const handleInternalLink = (e, targetPath) => {
+    if (isModifiedLinkClick(e)) return;
+    e.preventDefault();
+    onNavigate(targetPath);
     onClose();
   };
 
@@ -81,32 +79,32 @@ export default function HeaderMobileDrawer({
           <div className="space-y-2">
             <div className="text-[11px] font-bold text-[#8b4513] uppercase tracking-wider px-1 font-cordel">{t('header.mainPages')}</div>
             <nav className="flex flex-col space-y-1">
-              <button
-                type="button"
-                onClick={() => { onNavigate('home'); onClose(); }}
+              <a
+                href="/"
+                onClick={(e) => handleInternalLink(e, '/')}
                 className={`text-left px-3.5 py-2.5 rounded-lg text-xs font-bold transition-colors cursor-pointer ${activeView === 'home' ? 'bg-[#8b4513] text-[#fdf6e7] shadow' : 'text-[#4a2e1b] hover:bg-[#f4e8cf]'}`}
               >
                 {t('header.nav.home')}
-              </button>
-              <a href="#triptyque" onClick={(e) => { e.preventDefault(); scrollToSection('triptyque'); }} className="text-left px-3.5 py-2.5 rounded-lg text-xs font-semibold text-[#4a2e1b] hover:bg-[#f4e8cf]">
+              </a>
+              <a href="/#triptyque" onClick={(e) => handleInternalLink(e, '/#triptyque')} className="text-left px-3.5 py-2.5 rounded-lg text-xs font-semibold text-[#4a2e1b] hover:bg-[#f4e8cf]">
                 {t('header.nav.triptyque')}
               </a>
-              <a href="#avis" onClick={(e) => { e.preventDefault(); scrollToSection('avis'); }} className="text-left px-3.5 py-2.5 rounded-lg text-xs font-semibold text-[#4a2e1b] hover:bg-[#f4e8cf]">
+              <a href="/#avis" onClick={(e) => handleInternalLink(e, '/#avis')} className="text-left px-3.5 py-2.5 rounded-lg text-xs font-semibold text-[#4a2e1b] hover:bg-[#f4e8cf]">
                 {t('header.reviews')}
               </a>
               {hubSettings?.showPricing && (
-                <a href="#tarifs" onClick={(e) => { e.preventDefault(); scrollToSection('tarifs'); }} className="text-left px-3.5 py-2.5 rounded-lg text-xs font-semibold text-[#4a2e1b] hover:bg-[#f4e8cf]">
+                <a href="/#tarifs" onClick={(e) => handleInternalLink(e, '/#tarifs')} className="text-left px-3.5 py-2.5 rounded-lg text-xs font-semibold text-[#4a2e1b] hover:bg-[#f4e8cf]">
                   {t('header.nav.tarifs')}
                 </a>
               )}
               {hubSettings?.showTutorials && (
-                <button type="button" onClick={() => { onNavigate('tutos'); onClose(); }} className="text-left px-3.5 py-2.5 rounded-lg text-xs font-semibold text-[#4a2e1b] hover:bg-[#f4e8cf] flex items-center justify-between cursor-pointer">
+                <a href="/tutos" onClick={(e) => handleInternalLink(e, '/tutos')} className="text-left px-3.5 py-2.5 rounded-lg text-xs font-semibold text-[#4a2e1b] hover:bg-[#f4e8cf] flex items-center justify-between cursor-pointer">
                   <span>{t('header.nav.tutos')}</span>
                   <PlayCircle className="w-4 h-4 text-[#8b4513]" />
-                </button>
+                </a>
               )}
               {hubSettings?.showAddons && (
-                <a href="#boutique" onClick={(e) => { e.preventDefault(); scrollToSection('boutique'); }} className="text-left px-3.5 py-2.5 rounded-lg text-xs font-semibold text-[#4a2e1b] hover:bg-[#f4e8cf]">
+                <a href="/#boutique" onClick={(e) => handleInternalLink(e, '/#boutique')} className="text-left px-3.5 py-2.5 rounded-lg text-xs font-semibold text-[#4a2e1b] hover:bg-[#f4e8cf]">
                   {t('header.nav.boutique')}
                 </a>
               )}

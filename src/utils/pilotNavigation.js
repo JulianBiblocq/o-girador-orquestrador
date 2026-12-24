@@ -23,18 +23,22 @@ export function detectDemoArrival(search = '') {
 }
 
 /**
- * Fait défiler vers la section #equiper-mon-groupe (en revenant sur l'accueil si besoin).
+ * Fait défiler vers la section #equiper-mon-groupe (en revenant sur l'accueil `/` si besoin).
  */
 export function scrollToPilotAccess(activeView, onNavigate) {
-  if (activeView !== 'home' && typeof onNavigate === 'function') {
-    onNavigate('home');
+  if (typeof onNavigate === 'function' && activeView !== 'home') {
+    onNavigate('/#equiper-mon-groupe');
+    return;
   }
   if (typeof window === 'undefined') return;
-  window.history.replaceState(null, '', `${window.location.pathname}${window.location.search}#equiper-mon-groupe`);
+  const targetUrl = `/${window.location.search}#equiper-mon-groupe`;
+  if (`${window.location.pathname}${window.location.search}${window.location.hash}` !== targetUrl) {
+    window.history.replaceState(null, '', targetUrl);
+  }
   setTimeout(() => {
     const el = document.getElementById('equiper-mon-groupe');
     if (el) {
       el.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
-  }, activeView === 'home' ? 20 : 120);
+  }, 20);
 }

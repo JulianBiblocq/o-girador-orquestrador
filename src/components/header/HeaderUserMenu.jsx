@@ -2,6 +2,7 @@ import React from 'react';
 import { getEcosystemUrl } from '../../constants/ecosystemUrls';
 import { SHOW_AFINADOR, SHOW_DANCADOR } from '../../constants/featureFlags';
 import { useLanguage } from '../../hooks/useLanguage';
+import { isModifiedLinkClick } from '../../utils/routeMatcher';
 
 /**
  * Menu déroulant de l'espace connecté dans l'en-tête desktop.
@@ -18,13 +19,17 @@ export default function HeaderUserMenu({
 
   return (
     <div className="absolute right-0 top-full mt-2 w-48 bg-[#fdf6e7] rounded-lg shadow-xl border border-[#8b4513]/20 overflow-hidden z-50">
-      <button
-        type="button"
-        onClick={onNavigateSpace}
-        className="w-full text-left px-4 py-3 text-xs text-[#4a2e1b] font-semibold hover:bg-[#f4e8cf] transition-colors cursor-pointer border-b border-[#8b4513]/10"
+      <a
+        href="/espace-client"
+        onClick={(e) => {
+          if (isModifiedLinkClick(e)) return;
+          e.preventDefault();
+          onNavigateSpace();
+        }}
+        className="block w-full text-left px-4 py-3 text-xs text-[#4a2e1b] font-semibold hover:bg-[#f4e8cf] transition-colors cursor-pointer border-b border-[#8b4513]/10"
       >
         {t('header.accessSpace')}
-      </button>
+      </a>
       <a
         href={getEcosystemUrl('organizador')}
         onClick={(e) => onAppLaunch(e, getEcosystemUrl('organizador'), 'organizador')}

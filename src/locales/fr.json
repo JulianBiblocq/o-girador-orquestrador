@@ -582,6 +582,63 @@
       "afinador": "Référent Afinador",
       "defaultLabel": "Défaut",
       "helperText": "Laissez vide pour appliquer la valeur par défaut (Cantador : 10, Afinador : 5). Mettez 0 pour bloquer l'accès."
+    },
+    "hubDisplay": {
+      "title": "Paramètres d'Affichage de la Vitrine (Hub)",
+      "subtitle": "Activez ou désactivez les sections publiques du Hub d'accueil selon l'avancement des déploiements. Idéal pour lancer une première association en masquant les briques non finalisées.",
+      "loading": "Chargement de la configuration vitrine...",
+      "loadError": "Impossible de charger les paramètres depuis Firestore.",
+      "resetConfirm": "Voulez-vous réinitialiser tous les interrupteurs aux valeurs par défaut (tout masqué) ?",
+      "resetTooltip": "Désactiver toutes les sections",
+      "resetBtn": "Tout masquer",
+      "saveBtn": "Enregistrer les modifications",
+      "saving": "Enregistrement...",
+      "upToDate": "À jour",
+      "saveSuccess": "Paramètres vitrine enregistrés avec succès ! La page d'accueil est immédiatement synchronisée.",
+      "saveError": "Une erreur est survenue lors de l'enregistrement dans Firestore.",
+      "summaryTitle": "Aperçu de la visibilité publique actuelle",
+      "viewHome": "Voir la page d'accueil",
+      "badgeVisible": "Visible",
+      "badgeHidden": "Masqué",
+      "statusEnabled": "● Activé sur la Vitrine",
+      "statusHidden": "○ Masqué pour le public",
+      "ssotNoteTitle": "Architecture SSOT & Anti-Flash :",
+      "ssotNoteBody": "Les modifications apportées ici écrivent directement dans le document Firestore settings/hub_display. La page d'accueil applique immédiatement ces options sans rechargement de page.",
+      "preview": {
+        "title": "Accès rapide Aperçu Admin",
+        "hint": "Accessible à l'administrateur même lorsque les guides sont masqués du public",
+        "rodaHome": "Ancre Roda Accueil (/#roda-ecosysteme)",
+        "ecosysteme": "8e panneau Interconnexions (/ecosysteme)"
+      },
+      "toggles": {
+        "showPricing": {
+          "title": "Grille Tarifaire & Abonnements",
+          "description": "Affiche la section des offres d'adhésion / forfaits sur la page d'accueil publique, ainsi que les liens et boutons Tarifs dans le Hero et le Header."
+        },
+        "showAddons": {
+          "title": "Boutique d'Add-ons & Packs",
+          "description": "Affiche la boutique de packs additionnels (rythmes, répertoires, chorégraphies, varal de cordel) sur la page d'accueil et le raccourci Boutique dans la barre de navigation."
+        },
+        "showTutorials": {
+          "title": "Tutoriels & Démonstrations Vidéo",
+          "description": "Affiche la section de vidéos pédagogiques et tutoriels sur la page d'accueil, la vue /tutos et les icônes de démonstration dans le Hero et le Header."
+        },
+        "showEcosystemGuides": {
+          "title": "Guides Écosystème & Roda Interactive",
+          "description": "Publie les 7 fiches /applications/:slug, le 8e panneau /ecosysteme et la future Roda interactive d'accueil pour les visiteurs publics (toujours prévisualisables par l'administrateur)."
+        }
+      }
     }
+  },
+  "ecosystemPlaceholder": {
+    "notFoundTitle": "Application introuvable",
+    "notFoundBody": "Cette fiche applicative ne correspond à aucun outil connu de la suite O Girador.",
+    "comingSoonTitle": "Guide en préparation",
+    "comingSoonBody": "Cette fiche détaillée de l'écosystème O Girador est en cours de finalisation éditoriale et sera prochainement ouverte au public.",
+    "adminPreviewBanner": "Mode aperçu Admin — masqué du public",
+    "ecosystemTitle": "Écosystème & Interconnexions O Girador",
+    "ecosystemBody": "Vue de transition du 8e panneau d'interconnexions entre Orquestrador, Organizador, Mostrador, Sequenciador, Cantador, Afinador et Dançador.",
+    "appGuideBody": "Vue de transition de la fiche détaillée applicative (routage pathname History API prêt pour les Lots C et D).",
+    "activeAnchorLabel": "Ancre active :"
   }
 }

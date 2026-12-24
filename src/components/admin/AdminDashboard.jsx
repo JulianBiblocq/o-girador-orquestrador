@@ -24,7 +24,7 @@ import AdminModerationTab from './AdminModerationTab';
 import PilotRequestsTab from './PilotRequestsTab';
 import HubDisplaySettingsTab from './HubDisplaySettingsTab';
 
-export default function AdminDashboard() {
+export default function AdminDashboard({ onNavigatePath }) {
   const { associations, reload, addOrUpdateAssociation, removeAssociation } = useSubscriptions();
   const [searchTerm, setSearchTerm] = useState('');
   const [activeTab, setActiveTab] = useState('list');
@@ -156,7 +156,7 @@ export default function AdminDashboard() {
         {activeTab === 'artisans' && <AdminArtisans />}
         {activeTab === 'concours' && <AdminConcours associations={associations} />}
         {activeTab === 'axe' && <AxeRulesTab />}
-        {activeTab === 'vitrine' && <HubDisplaySettingsTab />}
+        {activeTab === 'vitrine' && <HubDisplaySettingsTab onNavigatePath={onNavigatePath} />}
         {activeTab === 'newsletter' && <PilotRequestsTab onPendingCountChange={setPendingPilotCount} />}
 
         <AssociationModal

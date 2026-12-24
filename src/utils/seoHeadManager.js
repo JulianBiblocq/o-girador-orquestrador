@@ -1,70 +1,21 @@
 /**
  * Gestionnaire SEO dynamique d'Orquestrador :
- * - force `noindex, nofollow` sur les vues privées (`admin`, `espace-client`, `checkout`)
- * - maintient `index, follow` et `<link rel="canonical">` sur les vues publiques
- *   et les fiches de lutherie ouvertes via `?lutherie=<doc|model>_<id>`.
+ * - aligne le domaine canonique sur `https://o-girador.com`
+ * - force `noindex, nofollow` sur les vues privées, les slugs inconnus
+ *   et les routes `/applications/:slug` + `/ecosysteme` tant que `showEcosystemGuides === false`
+ * - met à jour `<title>`, `description`, `robots`, `canonical` et balises OpenGraph.
  */
 
-export const ORQUESTRADOR_ORIGIN = 'https://www.o-girador.com';
-export const PRIVATE_VIEWS = new Set(['admin', 'espace-client', 'checkout']);
+import {
+  APP_GUIDE_SEO,
+  ORQUESTRADOR_ORIGIN,
+  STATIC_VIEW_SEO,
+  UNKNOWN_APP_SEO,
+} from './seoRoutesCatalog.js';
 
-const VIEW_META = {
-  home: {
-    fr: {
-      title: "O Girador Orquestrador — L'Écosystème des Percussions & Cultures Brésiliennes",
-      description: "Hub Central de la plateforme O Girador : Séquenceur de rythmes brésiliens, gestion d'association Bloco et univers culturels.",
-    },
-    pt: {
-      title: 'O Girador Orquestrador — Ecossistema das Percussões & Culturas Brasileiras',
-      description: 'Hub Central da plataforma O Girador: Sequenciador de ritmos brasileiros, gestão de associação e universos culturais.',
-    },
-    canonical: `${ORQUESTRADOR_ORIGIN}/`,
-  },
-  'catalogue-public': {
-    fr: {
-      title: 'Catalogue Ouvert & Fiches de Lutherie — O Girador Orquestrador',
-      description: 'Découvrez les rythmes, chorégraphies, fiches culturelles et recettes de lutherie partagés par les associations O Girador.',
-    },
-    pt: {
-      title: 'Catálogo Aberto & Fichas de Luthieria — O Girador Orquestrador',
-      description: 'Descubra ritmos, coreografias, fichas culturais e tutoriais de luthieria compartilhados pelas associações O Girador.',
-    },
-    canonical: `${ORQUESTRADOR_ORIGIN}/#catalogue-public`,
-  },
-  tutos: {
-    fr: {
-      title: 'Tutoriels — O Girador Orquestrador',
-      description: 'Guides vidéo et parcours pas à pas pour prendre en main l’écosystème O Girador.',
-    },
-    pt: {
-      title: 'Tutoriais — O Girador Orquestrador',
-      description: 'Guias e percursos passo a passo para dominar o ecossistema O Girador.',
-    },
-    canonical: `${ORQUESTRADOR_ORIGIN}/#tutos`,
-  },
-  'a-propos': {
-    fr: {
-      title: 'À propos — O Girador Orquestrador',
-      description: 'Histoire et vision artisanale derrière O Girador, la suite dédiée aux musiques et cultures brésiliennes.',
-    },
-    pt: {
-      title: 'Sobre — O Girador Orquestrador',
-      description: 'História e visão artesanal por trás do O Girador, a suíte dedicada às culturas brasileiras.',
-    },
-    canonical: `${ORQUESTRADOR_ORIGIN}/#a-propos`,
-  },
-  legal: {
-    fr: {
-      title: 'Mentions Légales & CGU — O Girador Orquestrador',
-      description: 'Mentions légales, politique de confidentialité et conditions d’utilisation de la suite O Girador.',
-    },
-    pt: {
-      title: 'Termos Legais & Privacidade — O Girador Orquestrador',
-      description: 'Avisos legais, política de privacidade e termos de uso da suíte O Girador.',
-    },
-    canonical: `${ORQUESTRADOR_ORIGIN}/#legal`,
-  },
-};
+export { ORQUESTRADOR_ORIGIN };
+
+export const PRIVATE_VIEWS = new Set(['admin', 'espace-client', 'checkout']);
 
 /** Extrait `?lutherie=doc_<id>` ou `?lutherie=model_<id>` depuis `location.search`. */
 export function parseLutherieQueryParam(search = '') {
@@ -75,28 +26,73 @@ export function parseLutherieQueryParam(search = '') {
   return { kind: match[1], id: match[2], param: `${match[1]}_${match[2]}` };
 }
 
-/** Résout les balises SEO (`robots`, `title`, `description`, `canonical`) selon la vue active. */
-export function resolveSeoMetadata({ activeView = 'home', lutherieRecipe = null, locale = 'fr' } = {}) {
+/**
+ * Résout les métadonnées SEO (`robots`, `title`, `description`, `canonical`, `ogUrl`)
+ * pour la route active.
+ */
+export function resolveSeoMetadata({
+  activeView = 'home',
+  appSlug = null,
+  isKnownAppSlug = true,
+  showEcosystemGuides = false,
+  lutherieRecipe = null,
+  locale = 'fr',
+} = {}) {
   const lang = String(locale || 'fr').toLowerCase().startsWith('pt') ? 'pt' : 'fr';
+
+  if (activeView === 'app-guide') {
+    const cleanSlug = String(appSlug || '').trim().toLowerCase();
+    const appEntry = APP_GUIDE_SEO[cleanSlug];
+    const validSlug = Boolean(isKnownAppSlug && appEntry);
+    const robots = validSlug && showEcosystemGuides ? 'index, follow' : 'noindex, nofollow';
+    const copy = validSlug ? appEntry[lang] : UNKNOWN_APP_SEO[lang];
+    const canonical = validSlug
+      ? `${ORQUESTRADOR_ORIGIN}/applications/${cleanSlug}`
+      : `${ORQUESTRADOR_ORIGIN}/`;
+    return {
+      robots,
+      title: copy.title,
+      description: copy.description,
+      canonical,
+      ogUrl: canonical,
+    };
+  }
+
+  if (activeView === 'ecosysteme') {
+    const entry = STATIC_VIEW_SEO.ecosysteme;
+    const canonical = `${ORQUESTRADOR_ORIGIN}${entry.path}`;
+    return {
+      robots: showEcosystemGuides ? 'index, follow' : 'noindex, nofollow',
+      title: entry[lang].title,
+      description: entry[lang].description,
+      canonical,
+      ogUrl: canonical,
+    };
+  }
+
   const robots = PRIVATE_VIEWS.has(activeView) ? 'noindex, nofollow' : 'index, follow';
 
   if (activeView === 'catalogue-public' && lutherieRecipe && lutherieRecipe.queryKey) {
     const rawDesc = lutherieRecipe.summaryParagraphs?.[0] || lutherieRecipe.instrument || '';
     const suffix = lang === 'pt' ? 'Luthieria | O Girador Orquestrador' : 'Lutherie | O Girador Orquestrador';
+    const canonical = `${ORQUESTRADOR_ORIGIN}/?lutherie=${encodeURIComponent(lutherieRecipe.queryKey)}`;
     return {
       robots,
       title: `${lutherieRecipe.title} — ${suffix}`,
-      description: rawDesc.slice(0, 158) || VIEW_META['catalogue-public'][lang].description,
-      canonical: `${ORQUESTRADOR_ORIGIN}/?lutherie=${encodeURIComponent(lutherieRecipe.queryKey)}`,
+      description: rawDesc.slice(0, 158) || STATIC_VIEW_SEO['catalogue-public'][lang].description,
+      canonical,
+      ogUrl: canonical,
     };
   }
 
-  const entry = VIEW_META[activeView] || VIEW_META.home;
+  const entry = STATIC_VIEW_SEO[activeView] || STATIC_VIEW_SEO.home;
+  const canonical = `${ORQUESTRADOR_ORIGIN}${entry.path}`;
   return {
     robots,
     title: entry[lang].title,
     description: entry[lang].description,
-    canonical: entry.canonical,
+    canonical,
+    ogUrl: canonical,
   };
 }
 
@@ -107,16 +103,20 @@ function upsertHeadTag(docObj, selector, createTag, attrs) {
     docObj.head.appendChild(el);
   }
   if (!el) return;
-  for (const [k, v] of Object.entries(attrs)) {
-    el.setAttribute(k, v);
+  for (const [key, value] of Object.entries(attrs)) {
+    el.setAttribute(key, value);
   }
 }
 
-/** Applique les métadonnées SEO dans le `<head>` du document. */
+/** Applique les métadonnées SEO et OpenGraph dans le `<head>` du document. */
 export function applySeoHead(meta, docObj = typeof document !== 'undefined' ? document : null) {
   if (!docObj || !meta) return;
   docObj.title = meta.title;
+  const ogUrl = meta.ogUrl || meta.canonical;
   upsertHeadTag(docObj, 'meta[name="robots"]', 'meta', { name: 'robots', content: meta.robots });
   upsertHeadTag(docObj, 'meta[name="description"]', 'meta', { name: 'description', content: meta.description });
   upsertHeadTag(docObj, 'link[rel="canonical"]', 'link', { rel: 'canonical', href: meta.canonical });
+  upsertHeadTag(docObj, 'meta[property="og:title"]', 'meta', { property: 'og:title', content: meta.title });
+  upsertHeadTag(docObj, 'meta[property="og:description"]', 'meta', { property: 'og:description', content: meta.description });
+  upsertHeadTag(docObj, 'meta[property="og:url"]', 'meta', { property: 'og:url', content: ogUrl });
 }

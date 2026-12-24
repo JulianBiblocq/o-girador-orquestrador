@@ -5,6 +5,7 @@ import { useAuth } from '../hooks/useAuth';
 import { useLanguage } from '../hooks/useLanguage';
 import { SHOW_AFINADOR, SHOW_DANCADOR } from '../constants/featureFlags';
 import { scrollToPilotAccess } from '../utils/pilotNavigation';
+import { isModifiedLinkClick } from '../utils/routeMatcher';
 
 export default function Footer({ onNavigate, onOpenAdminModal }) {
   const { currentUser } = useAuth();
@@ -12,6 +13,12 @@ export default function Footer({ onNavigate, onOpenAdminModal }) {
 
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const handleInternalLink = (e, targetPath) => {
+    if (isModifiedLinkClick(e)) return;
+    e.preventDefault();
+    onNavigate(targetPath);
   };
 
   const appsList = [
@@ -57,7 +64,11 @@ export default function Footer({ onNavigate, onOpenAdminModal }) {
             <ul className="space-y-2 text-xs text-amber-100/80">
               {appsList.map((app) => (
                 <li key={app.key}>
-                  <a href="#triptyque" className="hover:text-white transition-colors">
+                  <a
+                    href="/#triptyque"
+                    onClick={(e) => handleInternalLink(e, '/#triptyque')}
+                    className="hover:text-white transition-colors"
+                  >
                     {app.label}
                   </a>
                 </li>
@@ -92,20 +103,20 @@ export default function Footer({ onNavigate, onOpenAdminModal }) {
               {t('footer.resourcesTitle')}
             </h4>
             <div className="space-y-2 text-xs text-amber-100/80">
-              <button
-                type="button"
-                onClick={() => onNavigate('a-propos')}
+              <a
+                href="/a-propos"
+                onClick={(e) => handleInternalLink(e, '/a-propos')}
                 className="hover:text-white transition-colors font-bold text-left block cursor-pointer"
               >
                 {t('footer.aboutLink')}
-              </button>
-              <button
-                type="button"
-                onClick={() => onNavigate('legal')}
+              </a>
+              <a
+                href="/legal"
+                onClick={(e) => handleInternalLink(e, '/legal')}
                 className="hover:text-white transition-colors font-bold text-left block cursor-pointer"
               >
                 {t('footer.legalLink')}
-              </button>
+              </a>
             </div>
           </div>
         </div>
@@ -113,29 +124,37 @@ export default function Footer({ onNavigate, onOpenAdminModal }) {
         <div className="border-t border-amber-900/60 pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-amber-300/65">
           <div className="text-center sm:text-left">
             © {new Date().getFullYear()} O Girador Orquestrador — {t('footer.copyrightPrefix')}{' '}
-            <button
-              type="button"
-              onClick={() => onNavigate('a-propos')}
+            <a
+              href="/a-propos"
+              onClick={(e) => handleInternalLink(e, '/a-propos')}
               className="hover:text-amber-400 hover:underline transition-colors font-semibold cursor-pointer"
             >
               Julian Biblocq
-            </button>
+            </a>
           </div>
 
           <div className="flex items-center gap-4">
-            <button
-              type="button"
-              onClick={() => (currentUser ? onNavigate('admin') : onOpenAdminModal())}
-              className="text-amber-400/50 hover:text-amber-300 transition-colors flex items-center gap-1.5 text-xs cursor-pointer opacity-70 hover:opacity-100"
-              title={t('footer.adminSpace')}
-            >
-              {currentUser ? (
+            {currentUser ? (
+              <a
+                href="/admin"
+                onClick={(e) => handleInternalLink(e, '/admin')}
+                className="text-amber-400/50 hover:text-amber-300 transition-colors flex items-center gap-1.5 text-xs cursor-pointer opacity-70 hover:opacity-100"
+                title={t('footer.adminSpace')}
+              >
                 <ShieldCheck className="w-3.5 h-3.5 text-emerald-400" />
-              ) : (
+                <span>{t('footer.backOfficeAdmin')}</span>
+              </a>
+            ) : (
+              <button
+                type="button"
+                onClick={onOpenAdminModal}
+                className="text-amber-400/50 hover:text-amber-300 transition-colors flex items-center gap-1.5 text-xs cursor-pointer opacity-70 hover:opacity-100"
+                title={t('footer.adminSpace')}
+              >
                 <Lock className="w-3.5 h-3.5" />
-              )}
-              <span>{currentUser ? t('footer.backOfficeAdmin') : t('footer.adminSpace')}</span>
-            </button>
+                <span>{t('footer.adminSpace')}</span>
+              </button>
+            )}
 
             <button
               type="button"

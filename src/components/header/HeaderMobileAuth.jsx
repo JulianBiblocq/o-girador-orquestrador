@@ -4,6 +4,7 @@ import { getEcosystemUrl } from '../../constants/ecosystemUrls';
 import { SHOW_AFINADOR, SHOW_DANCADOR } from '../../constants/featureFlags';
 import { useLanguage } from '../../hooks/useLanguage';
 import UserAvatar from '../ui/UserAvatar';
+import { isModifiedLinkClick } from '../../utils/routeMatcher';
 
 /**
  * Bloc d'authentification et liens apps pour le tiroir mobile.
@@ -40,17 +41,19 @@ export default function HeaderMobileAuth({
 
   return (
     <div className="flex flex-col gap-1 pl-3 border-l-2 border-[#8b4513]/25">
-      <button
-        type="button"
-        onClick={() => {
-          onNavigate('espace-client');
+      <a
+        href="/espace-client"
+        onClick={(e) => {
+          if (isModifiedLinkClick(e)) return;
+          e.preventDefault();
+          onNavigate('/espace-client');
           onClose();
         }}
         className="text-left py-1.5 text-[#4a2e1b] text-xs font-bold flex items-center gap-1.5 cursor-pointer"
       >
         <UserAvatar userData={userData} currentUser={currentUser} size="sm" />
         <span>{t('header.accessSpace')}</span>
-      </button>
+      </a>
       <a href={getEcosystemUrl('organizador')} onClick={(e) => onAppLaunch(e, getEcosystemUrl('organizador'), 'organizador')} className="text-left py-1 text-[#4a2e1b] text-xs font-semibold">
         {launchingApp === 'organizador' ? connecting : 'Organizador'}
       </a>

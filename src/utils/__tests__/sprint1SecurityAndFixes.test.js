@@ -2,6 +2,7 @@ import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { resolveSeoMetadata } from '../seoHeadManager.js';
+import { matchAppRoute } from '../routeMatcher.js';
 
 describe('Sprint 1 (P0) — Verrouillage sécurité, crashs runtime & assets Orquestrador', () => {
   it('verrouille le montage de AdminDashboard derrière currentUser && isAdmin', () => {
@@ -14,7 +15,8 @@ describe('Sprint 1 (P0) — Verrouillage sécurité, crashs runtime & assets Orq
     assert.match(appSrc, /<AdminRouteGate\b/);
     assert.match(gateSrc, /<AdminLoginModal\b/);
     assert.match(loginModalSrc, /isAdmin\s*\?/);
-    assert.match(routingSrc, /window\.location\.pathname\s*===\s*'\/admin'/);
+    assert.match(routingSrc, /matchAppRoute/);
+    assert.equal(matchAppRoute('/admin', '', '').view, 'admin');
     assert.equal(resolveSeoMetadata({ activeView: 'admin' }).robots, 'noindex, nofollow');
   });
 

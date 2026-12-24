@@ -11,6 +11,7 @@ import HeaderDesktopNav from './header/HeaderDesktopNav';
 import HeaderMobileDrawer from './header/HeaderMobileDrawer';
 import { launchCrossApp } from '../utils/crossAppAuth';
 import { ECOSYSTEM_APPS_REGISTRY } from '../constants/ecosystemUrls';
+import { isModifiedLinkClick } from '../utils/routeMatcher';
 
 export default function Header({
   activeUniverse,
@@ -57,11 +58,15 @@ export default function Header({
   };
 
   const scrollToHomeAnchor = (e, sectionId) => {
-    if (activeView !== 'home') {
-      e.preventDefault();
-      onNavigate('home');
-      setTimeout(() => document.getElementById(sectionId)?.scrollIntoView({ behavior: 'smooth' }), 100);
-    }
+    if (isModifiedLinkClick(e)) return;
+    e.preventDefault();
+    onNavigate(`/#${sectionId}`);
+  };
+
+  const handleHomeBrandClick = (e) => {
+    if (isModifiedLinkClick(e)) return;
+    e.preventDefault();
+    onNavigate('/');
   };
 
   return (
@@ -69,7 +74,11 @@ export default function Header({
       <header className="sticky top-0 z-[100] bg-[#fdf6e7]/95 backdrop-blur border-b-2 border-[#4a2e1b] shadow-sm">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between h-20 gap-2 sm:gap-3">
-            <div className="flex items-center gap-2.5 sm:gap-3 cursor-pointer shrink-0" onClick={() => onNavigate('home')}>
+            <a
+              href="/"
+              onClick={handleHomeBrandClick}
+              className="flex items-center gap-2.5 sm:gap-3 cursor-pointer shrink-0"
+            >
               <img
                 src="/logos/orquestrador.png"
                 alt="Logo O Girador"
@@ -86,7 +95,7 @@ export default function Header({
                   {t('header.tagline')}
                 </p>
               </div>
-            </div>
+            </a>
 
             <div className="relative hidden xl:block">
               <button
