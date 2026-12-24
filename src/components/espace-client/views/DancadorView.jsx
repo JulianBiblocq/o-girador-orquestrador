@@ -1,13 +1,12 @@
 import React, { useState, useEffect } from 'react';
 import { db } from '../../../services/firebase';
-import { collection, query, where, getDocs, onSnapshot, doc, updateDoc } from 'firebase/firestore';
-import { ArrowLeft, Plus, Activity, Edit3, ExternalLink, Link as LinkIcon, Check, Globe, Music, PlayCircle, Trash2 } from 'lucide-react';
+import { collection, query, where, onSnapshot } from 'firebase/firestore';
+import { ArrowLeft, Plus, Activity, Edit3, ExternalLink, Link as LinkIcon, Check, Music, PlayCircle, Trash2 } from 'lucide-react';
 import DeleteConfirmModal from '../modals/DeleteConfirmModal';
 import { deleteAudioResource } from '../../../services/audioDeletionService';
-import { awardAxePoints } from '../../../services/gamificationService';
 import { launchCrossApp } from '../../../utils/crossAppAuth';
 import { getEcosystemUrl } from '../../../constants/ecosystemUrls';
-import { confirmDialog } from '../../../utils/feedbackBus';
+import { buildDancadorCatalogPath, buildDancadorChoreoEditPath } from '../../../utils/dancadorDeepLinkUtils';
 
 export default function DancadorView({ userData, associationData, onBack }) {
   const [items, setItems] = useState([]);
@@ -62,35 +61,6 @@ export default function DancadorView({ userData, associationData, onBack }) {
       showToast("Une erreur est survenue lors de la suppression.");
     } finally {
       setIsDeleting(false);
-    }
-  };
-
-  const handlePublish = async (item) => {
-    if (item.isPublic) {
-      showToast("Cette création est déjà publique !");
-      return;
-    }
-    const confirmed = await confirmDialog("Voulez-vous vraiment publier cette création dans le Terreiro ?");
-    if (!confirmed) return;
-    try {
-      const creationRef = doc(db, 'choreographies', item.id);
-      const updateData = {
-        isPublic: true,
-        authorName: associationData?.name || associationData?.nom || 'Association',
-        authorGroupId: userData.groupId
-      };
-      if (!item.rewardClaimed) updateData.rewardClaimed = true;
-      await updateDoc(creationRef, updateData);
-      if (!item.rewardClaimed) {
-        const awarded = await awardAxePoints(userData.groupId, 'create_choreography');
-        showToast(`Félicitations ! Votre création est en ligne. Vous remportez ${awarded} Points d'Axé !`);
-      } else {
-        showToast("Votre création est désormais publique !");
-      }
-      setItems(items.map(i => i.id === item.id ? { ...i, isPublic: true, rewardClaimed: true } : i));
-    } catch (error) {
-      console.error("Erreur publication:", error);
-      showToast("Une erreur est survenue lors de la publication.");
     }
   };
 
@@ -158,9 +128,16 @@ export default function DancadorView({ userData, associationData, onBack }) {
           <p className="text-[#8b4513] text-sm">Gérez et partagez les chorégraphies de votre groupe.</p>
         </div>
         <div className="flex items-center gap-3">
-          <button className="px-4 py-2 bg-white text-gray-400 font-bold text-sm rounded-lg border border-gray-200 cursor-not-allowed">
-            Voir tout le catalogue
-          </button>
+          <a
+            href={getEcosystemUrl('dancador', buildDancadorCatalogPath())}
+            onClick={(e) => { e.preventDefault(); handleOpenDancador(buildDancadorCatalogPath()); }}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1.5 px-4 py-2 bg-white text-[#8b4513] hover:bg-amber-50 font-bold text-sm rounded-lg border border-[#8b4513]/30 transition-colors cursor-pointer"
+          >
+            <span>Voir tout le catalogue</span>
+            <ExternalLink className="w-3.5 h-3.5 opacity-70" />
+          </a>
           <a 
             href={getEcosystemUrl('dancador')} 
             onClick={(e) => { e.preventDefault(); handleOpenDancador(); }}
@@ -196,7 +173,11 @@ export default function DancadorView({ userData, associationData, onBack }) {
                   <p className="text-xs text-gray-500 mt-1">{item.style || 'Général'}</p>
                 </div>
                 <div className="mt-4 flex gap-2">
-                  <button className="flex-1 flex items-center justify-center gap-1.5 py-1.5 bg-white border border-gray-200 rounded-lg text-xs font-bold text-gray-600 group-hover:border-pink-300 group-hover:text-pink-600 transition-colors cursor-not-allowed">
+                  <button
+                    type="button"
+                    onClick={() => handleOpenDancador(buildDancadorChoreoEditPath(item))}
+                    className="flex-1 flex items-center justify-center gap-1.5 py-1.5 bg-white border border-gray-200 rounded-lg text-xs font-bold text-gray-700 hover:border-pink-400 hover:text-pink-600 hover:bg-pink-50 transition-colors cursor-pointer"
+                  >
                     <Edit3 className="w-3.5 h-3.5" />
                     Éditer
                   </button>

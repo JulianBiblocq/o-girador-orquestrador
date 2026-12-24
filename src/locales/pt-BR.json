@@ -40,7 +40,7 @@
     "title": "O Ecossistema das",
     "titleHighlight": "Percussões & Coletivos Artísticos",
     "subtitle": "Cinco aplicações interconectadas para batucadas, maracatus, samba, samba-reggae, capoeira, fanfarras e coletivos artísticos: componha no Sequenciador, cante com o Cantador, afine seu batuque com o Afinador, administre seu grupo com o Organizador e ganhe visibilidade com o Mostrador.",
-    "exploreTriptyque": "Explorar as 5 Ferramentas",
+    "exploreTriptyque": "Explorar as 6 Ferramentas",
     "discoverTarifs": "Ver Planos e Preços",
     "watchDemos": "Assistir Vídeos Demonstrativos",
     "equipGroupCta": "✨ Equipar meu grupo",
@@ -73,8 +73,8 @@
   },
   "triptyque": {
     "badge": "Fichas Detalhadas",
-    "title": "As 5 Ferramentas Prontas da Suíte",
-    "subtitle": "Cinco aplicações prontas hoje mesmo para batucadas, maracatus, escolas de samba, blocos afro, grupos de capoeira, fanfarras e coletivos artísticos.",
+    "title": "As 6 Ferramentas Prontas da Suíte",
+    "subtitle": "Seis aplicações prontas hoje mesmo para batucadas, maracatus, escolas de samba, blocos afro, grupos de capoeira, fanfarras e coletivos artísticos.",
     "ctaTitle": "Pronto para abrir o espaço digital do seu grupo?",
     "ctaSubtitle": "Solicite um acesso piloto acompanhado e receba uma implantação sob medida para o seu coletivo.",
     "ctaButton": "✨ Equipar meu grupo",
@@ -179,7 +179,9 @@
       "feat3": "Captação em Vídeo: Estúdio móvel com reenquadramento automático e modo fantasma para sobrepor movimentos.",
       "feat4": "Beat Tracker: Pulsação visual alinhada automaticamente ao andamento do Sequenciador.",
       "feat5": "Dicionário Personalizado: Organização dos passos por nível para formar a biblioteca oficial da associação.",
-      "repo": "Código-Fonte"
+      "techStack": "Timeline Multipista e Formações SVG",
+      "repo": "Código-Fonte",
+      "openBtn": "Abrir"
     },
     "manager": {
       "badge": "Centro de comando",

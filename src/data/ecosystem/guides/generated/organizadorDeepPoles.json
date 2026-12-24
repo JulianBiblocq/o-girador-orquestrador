@@ -20,8 +20,8 @@
           {
             "id": "agenda-step-1",
             "title": {
-              "fr": "Création, format et statut de la date : Crée une Répétition, Prestation, Réunion ou un Atelier (date fixe ou sondage multi-créneaux) et garde le statut « Option » tant que l’engagement n’est pas validé.",
-              "pt": "Criação, formato e status da data : Crie um Ensaio, Apresentação, Reunião ou Oficina (data fixa ou enquete com várias datas) e mantenha em « Opção » até a confirmação final."
+              "fr": "Création, format et statut de la date : Crée une Répétition, Prestation, Réunion ou un Atelier (date fixe ou sondage multi-créneaux) et garde le statut « Option » tant que l’engagement n’est pas validé. Les prestations confirmées arborent une coche ✓ devant leur titre et permettent d’alerter la troupe en un clic lors de leur validation.",
+              "pt": "Criação, formato e status da data : Crie um Ensaio, Apresentação, Reunião ou Oficina (data fixa ou enquete com várias datas) e mantenha em « Opção » até a confirmação final. As apresentações confirmadas exibem um visto ✓ antes do título e permitem avisar a trupe em um clique ao validar."
             }
           },
           {
@@ -69,8 +69,8 @@
                 "pt": "1. Confirmar presença (RSVP) & consultar o roteiro"
               },
               "text": {
-                "fr": "Indique « Présent », « Absent » ou « À confirmer » sur chaque événement pour équilibrer les pupitres, et retrouve l’horaire précis, le lien GPS et la tenue demandée.",
-                "pt": "Indique « Presente », « Ausente » ou « A confirmar » em cada data para equilibrar os naipes, conferindo horário exato, localização GPS e figurino."
+                "fr": "Indique « Présent », « Absent » ou « À confirmer » sur chaque événement pour équilibrer les pupitres, et retrouve l’horaire précis, le lien GPS et la tenue demandée. Les prestations officiellement confirmées arborent une petite coche ✓ devant leur titre.",
+                "pt": "Indique « Presente », « Ausente » ou « A confirmar » em cada data para equilibrar os naipes, conferindo horário exato, localização GPS e figurino. As apresentações oficialmente confirmadas exibem um pequeno visto ✓ antes do título."
               }
             },
             {
@@ -126,8 +126,8 @@
                 "pt": "Criação, formato e status da data"
               },
               "desc": {
-                "fr": "Crée une Répétition, Prestation, Réunion ou un Atelier (date fixe ou sondage multi-créneaux) et garde le statut « Option » tant que l’engagement n’est pas validé.",
-                "pt": "Crie um Ensaio, Apresentação, Reunião ou Oficina (data fixa ou enquete com várias datas) e mantenha em « Opção » até a confirmação final."
+                "fr": "Crée une Répétition, Prestation, Réunion ou un Atelier (date fixe ou sondage multi-créneaux) et garde le statut « Option » tant que l’engagement n’est pas validé. Les prestations confirmées arborent une coche ✓ devant leur titre et permettent d’alerter la troupe en un clic lors de leur validation.",
+                "pt": "Crie um Ensaio, Apresentação, Reunião ou Oficina (data fixa ou enquete com várias datas) e mantenha em « Opção » até a confirmação final. As apresentações confirmadas exibem um visto ✓ antes do título e permitem avisar a trupe em um clique ao validar."
               }
             },
             {
@@ -1454,8 +1454,8 @@
           {
             "id": "gigs-pipeline-step-4",
             "title": {
-              "fr": "Faites progresser vos dossiers sur le Kanban et gérez devis, contrats et factures : demandez la signature de la Présidence ou de la Trésorerie, puis téléchargez ou envoyez directement les PDF signés depuis la fiche du dossier (suivi isolé par pièce).",
-              "pt": "Avance cada proposta no quadro Kanban e gerencie orçamentos, contratos e faturas: solicite a assinatura da Presidência ou Tesouraria e baixe ou envie diretamente os PDFs assinados pela ficha da proposta (acompanhamento isolado por documento)."
+              "fr": "Faites progresser vos dossiers sur le Kanban et gérez devis, contrats et factures : demandez la signature de la Présidence ou de la Trésorerie, puis téléchargez ou envoyez directement les PDF signés depuis la fiche du dossier (suivi isolé par pièce). Le passage au contrat confirmé affiche la coche ✓ sur la prestation dans l’Agenda et propose d’alerter la troupe en un clic.",
+              "pt": "Avance cada proposta no quadro Kanban e gerencie orçamentos, contratos e faturas: solicite a assinatura da Presidência ou Tesouraria e baixe ou envie diretamente os PDFs assinados pela ficha da proposta (acompanhamento isolado por documento). Ao confirmar o contrato, a apresentação exibe o visto ✓ na Programação e oferece avisar a trupe em um clique."
             }
           }
         ]
@@ -1600,8 +1600,8 @@
           {
             "id": "gigs-pipeline-step-4",
             "title": {
-              "fr": "Faites progresser vos dossiers sur le Kanban et gérez devis, contrats et factures : demandez la signature de la Présidence ou de la Trésorerie, puis téléchargez ou envoyez directement les PDF signés depuis la fiche du dossier (suivi isolé par pièce).",
-              "pt": "Avance cada proposta no quadro Kanban e gerencie orçamentos, contratos e faturas: solicite a assinatura da Presidência ou Tesouraria e baixe ou envie diretamente os PDFs assinados pela ficha da proposta (acompanhamento isolado por documento)."
+              "fr": "Faites progresser vos dossiers sur le Kanban et gérez devis, contrats et factures : demandez la signature de la Présidence ou de la Trésorerie, puis téléchargez ou envoyez directement les PDF signés depuis la fiche du dossier (suivi isolé par pièce). Le passage au contrat confirmé affiche la coche ✓ sur la prestation dans l’Agenda et propose d’alerter la troupe en un clic.",
+              "pt": "Avance cada proposta no quadro Kanban e gerencie orçamentos, contratos e faturas: solicite a assinatura da Presidência ou Tesouraria e baixe ou envie diretamente os PDFs assinados pela ficha da proposta (acompanhamento isolado por documento). Ao confirmar o contrato, a apresentação exibe o visto ✓ na Programação e oferece avisar a trupe em um clique."
             }
           }
         ]

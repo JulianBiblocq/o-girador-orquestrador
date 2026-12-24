@@ -40,7 +40,7 @@
     "title": "L'Écosystème des",
     "titleHighlight": "Percussions & Collectifs Artistiques",
     "subtitle": "Cinq applications interconnectées pour vos batucadas, maracatus, samba, samba-reggae, capoeira, fanfares et collectifs artistiques : composez sur le Sequenciador, chantez avec le Cantador, accordez votre batuque avec l'Afinador, gérez votre troupe avec l'Organizador et rayonnez grâce au Mostrador.",
-    "exploreTriptyque": "Explorer les 5 Outils",
+    "exploreTriptyque": "Explorer les 6 Outils",
     "discoverTarifs": "Découvrir les Tarifs",
     "watchDemos": "Voir les démos vidéo",
     "equipGroupCta": "✨ Équiper mon groupe",
@@ -73,8 +73,8 @@
   },
   "triptyque": {
     "badge": "Fiches Détaillées",
-    "title": "Les 5 Outils Opérationnels de la Suite",
-    "subtitle": "Cinq applications prêtes dès aujourd'hui pour les batucadas, maracatus, écoles de samba, blocos afro, groupes de capoeira, fanfares et collectifs artistiques.",
+    "title": "Les 6 Outils Opérationnels de la Suite",
+    "subtitle": "Six applications prêtes dès aujourd'hui pour les batucadas, maracatus, écoles de samba, blocos afro, groupes de capoeira, fanfares et collectifs artistiques.",
     "ctaTitle": "Prêt à lancer l'espace numérique de votre troupe ?",
     "ctaSubtitle": "Demandez un accès pilote accompagné et bénéficiez d'une ouverture sur mesure pour votre collectif.",
     "ctaButton": "✨ Équiper mon groupe",
@@ -179,7 +179,9 @@
       "feat3": "Captation Intelligente : Studio vidéo mobile avec recadrage automatique et mode \"fantôme\" pour superposer les mouvements.",
       "feat4": "Beat Tracker : Pulsation visuelle calée automatiquement sur le tempo du Sequenciador.",
       "feat5": "Dictionnaire Personnalisé : Classement des pas par niveau pour constituer la bibliothèque officielle de l'association.",
-      "repo": "Code Source"
+      "techStack": "Timeline Multi-Pistes & Formations SVG",
+      "repo": "Code Source",
+      "openBtn": "Ouvrir"
     },
     "manager": {
       "badge": "Le centre de commandement",

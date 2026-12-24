@@ -214,6 +214,13 @@
           "description": "Accordage précis des Surdos (Primeira, Segunda, Terceira), Caixas, Repiques, Tamborins, Pandeiros (peau ou nylon), Cuíca, Tantã et Agogô.",
           "badge": "Disponible",
           "url": "https://afinador.o-girador.com"
+        },
+        {
+          "id": "dancador",
+          "name": "O Girador - Dançador",
+          "description": "Studio chorégraphique interactif pour les ailes de danse, passistas et défilés de Samba.",
+          "badge": "Nouveau",
+          "url": "https://dancador.o-girador.com"
         }
       ]
     },

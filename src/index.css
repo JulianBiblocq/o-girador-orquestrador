@@ -25,12 +25,10 @@
   }
 }
 
-/* Texture papier Cordel subtile */
+/* Laisse transparaître le papier peint Cordel global monté dans App.jsx */
 .paper-texture {
-  background-color: #fdf6e7;
-  background-image: radial-gradient(#e2d5bd 0.75px, transparent 0.75px), radial-gradient(#e2d5bd 0.75px, #fdf6e7 0.75px);
-  background-size: 30px 30px;
-  background-position: 0 0, 15px 15px;
+  background-color: transparent;
+  background-image: none;
 }
 
 /* Bordure style gravure Xilogravura */

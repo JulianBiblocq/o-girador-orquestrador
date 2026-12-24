@@ -151,12 +151,23 @@ export default function TriptychCard({
           <p className="text-xs text-red-100/90 mb-6 leading-relaxed">{t('triptyque.dancador.description')}</p>
           {renderFeatures('dancador', 'bg-red-400/30 text-red-200')}
           <TriptychGuideLink slug="dancador" {...guideProps} />
+          <p className="text-[10px] font-mono text-red-100/80 mb-3">
+            {t('triptyque.dancador.techStack')}
+          </p>
         </div>
-        <div className="border-t border-white/20 pt-4 flex items-center justify-between">
+        <div className="border-t border-white/20 pt-4 flex items-center justify-between gap-2">
           <a href="https://github.com/JulianBiblocq/o-girador-dancador" target="_blank" rel="noreferrer" className="text-xs text-red-300 hover:text-white flex items-center gap-1 font-semibold">
             <Github className="w-3.5 h-3.5" /> {t('triptyque.dancador.repo')}
           </a>
-          <span className="text-[10px] font-mono text-red-200/60">React + Three.js</span>
+          <a
+            href={getEcosystemUrl('dancador')}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white text-[#991b1b] hover:bg-red-100 text-xs font-bold transition-all shadow-sm"
+          >
+            <span>{t('triptyque.dancador.openBtn')}</span>
+            <ExternalLink className="w-3.5 h-3.5" />
+          </a>
         </div>
       </div>
     );

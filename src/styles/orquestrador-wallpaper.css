@@ -1,0 +1,21 @@
+/* Papier peint Cordel commun à l'ensemble des pages d'Orquestrador */
+.orquestrador-wallpaper-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background-color: #1a1a1a;
+  -webkit-mask-image: url('/textures/pattern-maracatu-damas.svg');
+  mask-image: url('/textures/pattern-maracatu-damas.svg');
+  -webkit-mask-repeat: repeat;
+  mask-repeat: repeat;
+  -webkit-mask-size: 120px 120px;
+  mask-size: 120px 120px;
+  opacity: 0.12;
+}
+
+@media print {
+  .orquestrador-wallpaper-layer {
+    display: none;
+  }
+}

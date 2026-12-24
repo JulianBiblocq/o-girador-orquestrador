@@ -68,7 +68,9 @@ function AppContent() {
   const [bannerDismissed, setBannerDismissed] = useState(false);
 
   return (
-    <div className="min-h-screen bg-[#fdf6e7] text-[#2c1d11] font-sans selection:bg-[#8b4513] selection:text-white">
+    <div className="relative isolate min-h-screen bg-[#fdf6e7] text-[#2c1d11] font-sans selection:bg-[#8b4513] selection:text-white">
+      <div className="orquestrador-wallpaper-layer" aria-hidden="true" />
+      <div className="relative z-10">
       <PilotDemoBanner
         visible={demoArrival.isFromDemo && !bannerDismissed && activeView === 'home'}
         onAction={() => scrollToPilotAccess(activeView, handleNavigate)}
@@ -196,6 +198,7 @@ function AppContent() {
       <AdminLoginModal isOpen={adminModalOpen} onClose={() => setAdminModalOpen(false)} />
       <CartDrawer />
       <FeedbackHost />
+      </div>
     </div>
   );
 }

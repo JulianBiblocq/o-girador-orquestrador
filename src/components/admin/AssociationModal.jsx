@@ -34,7 +34,7 @@ export default function AssociationModal({ isOpen, initialData, onClose, onSave,
     membersCount: 20,
     universeId: 'maracatu',
     referencePitchHz: 440,
-    appAccess: { sequenceur: true, manager: true, vitrine: true, cantador: true, afinador: Boolean(DEFAULT_ECOSYSTEM_ACCESS.afinador), dancador: false },
+    appAccess: { sequenceur: true, manager: true, vitrine: true, cantador: true, afinador: Boolean(DEFAULT_ECOSYSTEM_ACCESS.afinador), dancador: true },
     universeAccess: { maracatu: true, batucada: false, sambareggae: false, samba: false, capoeira: false },
     quotas: buildInitialModalQuotas(),
     storage: {
@@ -73,7 +73,7 @@ export default function AssociationModal({ isOpen, initialData, onClose, onSave,
           vitrine: Boolean(initialData.appAccess?.vitrine ?? true),
           cantador: Boolean(initialData.appAccess?.cantador ?? initialData.ecosystemAccess?.cantador ?? DEFAULT_ECOSYSTEM_ACCESS.cantador),
           afinador: Boolean(initialData.appAccess?.afinador ?? initialData.ecosystemAccess?.afinador ?? DEFAULT_ECOSYSTEM_ACCESS.afinador),
-          dancador: Boolean(initialData.appAccess?.dancador ?? false)
+          dancador: Boolean(initialData.appAccess?.dancador ?? initialData.ecosystemAccess?.dancador ?? true)
         },
         universeAccess: {
           maracatu: Boolean(initialData.universeAccess?.maracatu ?? true),
