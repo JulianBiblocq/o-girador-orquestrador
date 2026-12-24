@@ -7,7 +7,7 @@ export const DEFAULT_HUB_DISPLAY_SETTINGS = {
   showPricing: false,
   showAddons: false,
   showTutorials: false,
-  showEcosystemGuides: false,
+  showEcosystemGuides: true,
 };
 
 /**

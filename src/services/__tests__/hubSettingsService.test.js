@@ -12,17 +12,17 @@ describe('Service de Configuration Vitrine (hubSettingsService)', () => {
     assert.strictEqual(HUB_DISPLAY_DOC_ID, 'hub_display');
   });
 
-  it('définit les 4 champs par défaut désactivés dont showEcosystemGuides', () => {
+  it('définit showEcosystemGuides ouvert par défaut et les 3 autres champs désactivés', () => {
     assert.deepStrictEqual(DEFAULT_HUB_DISPLAY_SETTINGS, {
       showPricing: false,
       showAddons: false,
       showTutorials: false,
-      showEcosystemGuides: false,
+      showEcosystemGuides: true,
     });
     assert.strictEqual(DEFAULT_HUB_DISPLAY_SETTINGS.showPricing, false);
     assert.strictEqual(DEFAULT_HUB_DISPLAY_SETTINGS.showAddons, false);
     assert.strictEqual(DEFAULT_HUB_DISPLAY_SETTINGS.showTutorials, false);
-    assert.strictEqual(DEFAULT_HUB_DISPLAY_SETTINGS.showEcosystemGuides, false);
+    assert.strictEqual(DEFAULT_HUB_DISPLAY_SETTINGS.showEcosystemGuides, true);
   });
 
   it('préserve showEcosystemGuides via le cache localStorage anti-flash', () => {
