@@ -7,8 +7,13 @@ import { getEcosystemUrl } from '../../constants/ecosystemUrls';
 import { launchCrossApp } from '../../utils/crossAppAuth';
 import { normalizeUniverseKey } from '../../utils/batuqueTuningSummary';
 import TriptychCardAfinadorBridges from './TriptychCardAfinadorBridges';
+import TriptychGuideLink from './TriptychGuideLink';
 
-export default function TriptychCardAfinador({ activeUniverse = 'maracatu' }) {
+export default function TriptychCardAfinador({
+  activeUniverse = 'maracatu',
+  visible = false,
+  onNavigatePath,
+}) {
   const { t } = useLanguage();
   const { currentUser } = useAuth();
   const afinadorUrl = getEcosystemUrl('afinador');
@@ -67,7 +72,7 @@ export default function TriptychCardAfinador({ activeUniverse = 'maracatu' }) {
 
         <TriptychCardAfinadorBridges />
 
-        <div className="mb-5">
+        <div className="mb-4">
           <a
             href={afinadorUrl}
             onClick={handleOpen}
@@ -79,6 +84,7 @@ export default function TriptychCardAfinador({ activeUniverse = 'maracatu' }) {
             <ExternalLink className="w-3.5 h-3.5 shrink-0 opacity-90" />
           </a>
         </div>
+        <TriptychGuideLink slug="afinador" visible={visible} onNavigatePath={onNavigatePath} />
       </div>
 
       <div className="border-t border-white/20 pt-4 flex items-center justify-between">

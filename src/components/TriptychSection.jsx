@@ -5,8 +5,13 @@ import { useLanguage } from '../hooks/useLanguage';
 import { SHOW_AFINADOR, SHOW_DANCADOR, SHOW_TERREIRO } from '../constants/featureFlags';
 import { scrollToPilotAccess } from '../utils/pilotNavigation';
 
-export default function TriptychSection({ activeUniverse = 'maracatu' }) {
+export default function TriptychSection({
+  activeUniverse = 'maracatu',
+  canViewEcosystemGuides = false,
+  onNavigatePath,
+}) {
   const { t } = useLanguage();
+  const guideProps = { canViewEcosystemGuides, onNavigatePath };
 
   return (
     <section id="triptyque" className="py-16 sm:py-20 bg-white/50 border-b-2 border-[#4a2e1b]">
@@ -24,13 +29,13 @@ export default function TriptychSection({ activeUniverse = 'maracatu' }) {
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 items-stretch">
-          <TriptychCard type="manager" />
-          <TriptychCard type="vitrine" />
-          <TriptychCard type="sequenceur" />
-          <TriptychCard type="cantador" />
-          {SHOW_AFINADOR && <TriptychCard type="afinador" activeUniverse={activeUniverse} />}
-          {SHOW_DANCADOR && <TriptychCard type="dancador" />}
-          {SHOW_TERREIRO && <TriptychCard type="terreiro" />}
+          <TriptychCard type="manager" {...guideProps} />
+          <TriptychCard type="vitrine" {...guideProps} />
+          <TriptychCard type="sequenceur" {...guideProps} />
+          <TriptychCard type="cantador" {...guideProps} />
+          {SHOW_AFINADOR && <TriptychCard type="afinador" activeUniverse={activeUniverse} {...guideProps} />}
+          {SHOW_DANCADOR && <TriptychCard type="dancador" {...guideProps} />}
+          {SHOW_TERREIRO && <TriptychCard type="terreiro" {...guideProps} />}
         </div>
 
         <div className="bg-[#f4e8cf] border-2 border-[#8b4513] rounded-2xl p-6 sm:p-8 flex flex-col md:flex-row items-center justify-between gap-4 shadow-md">

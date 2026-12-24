@@ -640,5 +640,49 @@
     "ecosystemBody": "Vue de transition du 8e panneau d'interconnexions entre Orquestrador, Organizador, Mostrador, Sequenciador, Cantador, Afinador et Dançador.",
     "appGuideBody": "Vue de transition de la fiche détaillée applicative (routage pathname History API prêt pour les Lots C et D).",
     "activeAnchorLabel": "Ancre active :"
+  },
+  "ecosystemRoda": {
+    "badge": "La Roda Interactive",
+    "title": "7 outils autonomes, un seul écosystème vivant",
+    "subtitle": "Chaque application fonctionne seule selon vos besoins, et s'interconnecte en temps réel autour de votre troupe, de votre répertoire et de votre diapason.",
+    "svgAriaLabel": "Roda interactive des 7 applications O Girador et de leurs 10 ponts d'interconnexion",
+    "idleCardTitle": "Explorer la Roda des ponts",
+    "idleCardSubtitle": "Survolez ou touchez un pont ou un médaillon pour découvrir ce qui circule.",
+    "legendBusiness": "Ponts métier en production (sens unique ou bidirectionnel)",
+    "legendHub": "Rayons SSO 1-clic, Catalogue & Axé depuis Orquestrador",
+    "legendInteraction": "Souris : survoler pour explorer, cliquer pour ouvrir. Tactile / Clavier : 1er appui pour lire, 2e appui pour ouvrir.",
+    "directionTwoWay": "Bidirectionnel",
+    "directionOneWay": "Sens unique",
+    "allSixApps": "Les 6 applications",
+    "connectedBridgesLabel": "Ponts reliés",
+    "secondTapHint": "Appuyez une 2e fois ou utilisez le bouton ci-contre",
+    "viewBridgeDetail": "Voir ce pont en détail",
+    "discoverApp": "Découvrir l'application",
+    "triptychGuideLink": "Guide complet de l'application",
+    "eighthPanelKicker": "8e panneau — Vue d'ensemble",
+    "eighthPanelTitle": "Explorer le 8e panneau : Toutes les interconnexions en détail",
+    "eighthPanelSubtitle": "Parcourez la frise complète du Fil Rouge d'une troupe et filtrez les 10 ponts réels entre nos 7 applications.",
+    "eighthPanelCta": "Ouvrir les interconnexions"
+  },
+  "ecosystemPanel": {
+    "badge": "8e Panneau — Interconnexions",
+    "title": "Comment les 7 applications O Girador dialoguent entre elles",
+    "subtitle": "Chaque outil de la suite O Girador peut être adopté indépendamment, mais dès qu'ils travaillent ensemble, votre parc instrumental, votre diapason La, vos Toadas, vos boucles et vos chorégraphies restent parfaitement synchronisés sans double saisie.",
+    "backToRoda": "Retour à la Roda",
+    "filRougeKicker": "Parcours concret de bout en bout",
+    "filRougeTitle": "Le Fil Rouge d'une Troupe en 6 étapes",
+    "filRougeSubtitle": "De la mesure d'un fût en pouces jusqu'à la scène et au rayonnement public.",
+    "jumpToBridge": "Voir le pont associé",
+    "filterLabel": "Filtrer par application",
+    "filterAll": "Toutes",
+    "bridgesCountUnit": "ponts actifs",
+    "payloadHeading": "Ce qui circule réellement",
+    "targetedBridgeBadge": "Pont ciblé",
+    "layers": {
+      "ring": "Cercle principal",
+      "satellite": "Lien vitrine",
+      "chord": "Corde directe",
+      "hub": "Moyeu SSO & Axé"
+    }
   }
 }

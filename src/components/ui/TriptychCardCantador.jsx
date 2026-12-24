@@ -3,8 +3,9 @@ import { Mic, ExternalLink } from 'lucide-react';
 import { Github } from './SocialIcons';
 import { useLanguage } from '../../hooks/useLanguage';
 import { getEcosystemUrl } from '../../constants/ecosystemUrls';
+import TriptychGuideLink from './TriptychGuideLink';
 
-export default function TriptychCardCantador() {
+export default function TriptychCardCantador({ visible = false, onNavigatePath }) {
   const { t } = useLanguage();
   const cantadorUrl = getEcosystemUrl('cantador');
 
@@ -31,7 +32,7 @@ export default function TriptychCardCantador() {
           {t('triptyque.cantador.description')}
         </p>
 
-        <div className="space-y-3 mb-8 text-xs">
+        <div className="space-y-3 mb-6 text-xs">
           {features.map((feat, idx) => (
             <div key={idx} className="flex items-start gap-2">
               <span className="w-4 h-4 rounded flex items-center justify-center shrink-0 font-bold bg-indigo-400/30 text-indigo-200">✓</span>
@@ -39,6 +40,7 @@ export default function TriptychCardCantador() {
             </div>
           ))}
         </div>
+        <TriptychGuideLink slug="cantador" visible={visible} onNavigatePath={onNavigatePath} />
       </div>
 
       <div className="border-t border-white/20 pt-4 flex items-center justify-between">

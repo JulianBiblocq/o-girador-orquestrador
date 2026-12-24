@@ -27,7 +27,8 @@ import CartDrawer from './components/shop/CartDrawer';
 import PublicCatalogue from './components/PublicCatalogue';
 import LegalView from './components/LegalView';
 import FeedbackHost from './components/common/FeedbackHost';
-import EcosystemRoutePlaceholder from './components/app-guides/EcosystemRoutePlaceholder';
+import EcosystemViewRouter from './components/app-guides/EcosystemViewRouter';
+import EcosystemRodaSection from './components/ecosystem-roda/EcosystemRodaSection';
 import { Loader2 } from 'lucide-react';
 import { useAppUpdate } from './hooks/useAppUpdate';
 import { resolveEcosystemGuidesAccess, useHubDisplaySettings } from './hooks/useHubDisplaySettings';
@@ -82,7 +83,16 @@ function AppContent() {
       {activeView === 'home' && (
         <main>
           <HeroSection activeUniverse={activeUniverse} onNavigate={handleNavigate} hubSettings={hubSettings} />
-          <TriptychSection activeUniverse={activeUniverse} />
+          <TriptychSection
+            activeUniverse={activeUniverse}
+            canViewEcosystemGuides={canViewEcosystemGuides}
+            onNavigatePath={navigateToPath}
+          />
+          <EcosystemRodaSection
+            canViewEcosystemGuides={canViewEcosystemGuides}
+            isAdminPreviewMode={isAdminPreviewMode}
+            onNavigatePath={navigateToPath}
+          />
           <PilotAccessSection utmSource={demoArrival.utmSource} utmMedium={demoArrival.utmMedium} />
           {hubSettings.showPricing && (
             <PricingSynergySection onSelectPlan={(plan) => { setActivePlan(plan); handleNavigate('checkout'); }} />
@@ -97,7 +107,7 @@ function AppContent() {
 
       {(activeView === 'app-guide' || activeView === 'ecosysteme') && (
         <main>
-          <EcosystemRoutePlaceholder
+          <EcosystemViewRouter
             view={activeView}
             appSlug={appSlug}
             isKnownAppSlug={isKnownAppSlug}
@@ -105,6 +115,7 @@ function AppContent() {
             canViewEcosystemGuides={canViewEcosystemGuides}
             isAdminPreviewMode={isAdminPreviewMode}
             onNavigateHome={() => handleNavigate('/')}
+            onNavigatePath={navigateToPath}
           />
         </main>
       )}

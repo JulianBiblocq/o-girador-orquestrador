@@ -640,5 +640,49 @@
     "ecosystemBody": "Tela de transição do 8º painel de interconexões entre Orquestrador, Organizador, Mostrador, Sequenciador, Cantador, Afinador e Dançador.",
     "appGuideBody": "Tela de transição da ficha detalhada da aplicação (roteamento pathname History API pronto para os Lotes C e D).",
     "activeAnchorLabel": "Âncora ativa:"
+  },
+  "ecosystemRoda": {
+    "badge": "A Roda Interativa",
+    "title": "7 ferramentas autônomas, um único ecossistema vivo",
+    "subtitle": "Cada aplicação funciona de forma independente conforme sua necessidade e se conecta em tempo real em torno do seu grupo, repertório e diapasão.",
+    "svgAriaLabel": "Roda interativa das 7 aplicações O Girador e suas 10 pontes de interconexão",
+    "idleCardTitle": "Explorar a Roda das pontes",
+    "idleCardSubtitle": "Passe o mouse ou toque em uma ponte ou medalhão para ver o que circula.",
+    "legendBusiness": "Pontes reais em produção (mão única ou bidirecional)",
+    "legendHub": "Raios SSO 1-clique, Catálogo & Axé a partir do Orquestrador",
+    "legendInteraction": "Mouse: passe para explorar, clique para abrir. Toque / Teclado: 1º toque para ler, 2º toque para abrir.",
+    "directionTwoWay": "Bidirecional",
+    "directionOneWay": "Mão única",
+    "allSixApps": "As 6 aplicações",
+    "connectedBridgesLabel": "Pontes conectadas",
+    "secondTapHint": "Toque uma 2ª vez ou use o botão ao lado",
+    "viewBridgeDetail": "Ver esta ponte em detalhe",
+    "discoverApp": "Descobrir a aplicação",
+    "triptychGuideLink": "Guia completo da aplicação",
+    "eighthPanelKicker": "8º painel — Visão geral",
+    "eighthPanelTitle": "Explorar o 8º painel: Todas as interconexões em detalhe",
+    "eighthPanelSubtitle": "Percorra o Fio Condutor completo de um grupo e filtre as 10 pontes reais entre nossas 7 aplicações.",
+    "eighthPanelCta": "Abrir interconexões"
+  },
+  "ecosystemPanel": {
+    "badge": "8º Painel — Interconexões",
+    "title": "Como as 7 aplicações O Girador conversam entre si",
+    "subtitle": "Cada ferramenta da suíte O Girador funciona sozinha, mas quando atuam em conjunto, o acervo de instrumentos, o diapasão Lá, as Toadas, os loops e as coreografias permanecem sincronizados sem retrabalho.",
+    "backToRoda": "Voltar à Roda",
+    "filRougeKicker": "Jornada concreta de ponta a ponta",
+    "filRougeTitle": "O Fio Condutor de um Grupo em 6 etapas",
+    "filRougeSubtitle": "Da medida de um tambor em polegadas até o palco e a divulgação pública.",
+    "jumpToBridge": "Ver ponte associada",
+    "filterLabel": "Filtrar por aplicação",
+    "filterAll": "Todas",
+    "bridgesCountUnit": "pontes ativas",
+    "payloadHeading": "O que realmente circula",
+    "targetedBridgeBadge": "Ponte em foco",
+    "layers": {
+      "ring": "Círculo principal",
+      "satellite": "Ligação vitrine",
+      "chord": "Corda direta",
+      "hub": "Eixo SSO & Axé"
+    }
   }
 }

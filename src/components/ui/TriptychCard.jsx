@@ -6,12 +6,19 @@ import { getEcosystemUrl, getOrganizadorDemoUrl } from '../../constants/ecosyste
 import TriptychCardCantador from './TriptychCardCantador';
 import TriptychCardAfinador from './TriptychCardAfinador';
 import TriptychCardVitrine from './TriptychCardVitrine';
+import TriptychGuideLink from './TriptychGuideLink';
 
-export default function TriptychCard({ type, activeUniverse = 'maracatu' }) {
+export default function TriptychCard({
+  type,
+  activeUniverse = 'maracatu',
+  canViewEcosystemGuides = false,
+  onNavigatePath,
+}) {
   const { t } = useLanguage();
-  if (type === 'cantador') return <TriptychCardCantador />;
-  if (type === 'afinador') return <TriptychCardAfinador activeUniverse={activeUniverse} />;
-  if (type === 'vitrine') return <TriptychCardVitrine />;
+  const guideProps = { visible: canViewEcosystemGuides, onNavigatePath };
+  if (type === 'cantador') return <TriptychCardCantador {...guideProps} />;
+  if (type === 'afinador') return <TriptychCardAfinador activeUniverse={activeUniverse} {...guideProps} />;
+  if (type === 'vitrine') return <TriptychCardVitrine {...guideProps} />;
 
   const renderFeatures = (typeKey, styleClass) => (
     <div className="space-y-3 mb-8 text-xs">
@@ -49,6 +56,7 @@ export default function TriptychCard({ type, activeUniverse = 'maracatu' }) {
           </p>
 
           {renderFeatures('sequenceur', 'bg-white/20 text-white')}
+          <TriptychGuideLink slug="sequenciador" {...guideProps} />
         </div>
 
         <div className="border-t border-white/20 pt-4 flex items-center justify-between gap-2">
@@ -96,7 +104,7 @@ export default function TriptychCard({ type, activeUniverse = 'maracatu' }) {
 
           {renderFeatures('manager', 'bg-[#8b4513] text-[#fdf6e7]')}
 
-          <div className="mb-6 pt-2">
+          <div className="mb-4 pt-2">
             <a
               href={getOrganizadorDemoUrl()}
               target="_blank"
@@ -107,6 +115,7 @@ export default function TriptychCard({ type, activeUniverse = 'maracatu' }) {
               <ExternalLink className="w-3.5 h-3.5 opacity-90" />
             </a>
           </div>
+          <TriptychGuideLink slug="organizador" variant="light" {...guideProps} />
         </div>
 
         <div className="border-t border-[#8b4513]/20 pt-4 flex items-center justify-between">
@@ -141,6 +150,7 @@ export default function TriptychCard({ type, activeUniverse = 'maracatu' }) {
           </h3>
           <p className="text-xs text-red-100/90 mb-6 leading-relaxed">{t('triptyque.dancador.description')}</p>
           {renderFeatures('dancador', 'bg-red-400/30 text-red-200')}
+          <TriptychGuideLink slug="dancador" {...guideProps} />
         </div>
         <div className="border-t border-white/20 pt-4 flex items-center justify-between">
           <a href="https://github.com/JulianBiblocq/o-girador-dancador" target="_blank" rel="noreferrer" className="text-xs text-red-300 hover:text-white flex items-center gap-1 font-semibold">
@@ -167,6 +177,7 @@ export default function TriptychCard({ type, activeUniverse = 'maracatu' }) {
           <h3 className="text-2xl font-black font-cordel text-white mb-2">{t('triptyque.terreiro.title')}</h3>
           <p className="text-xs text-amber-50/90 mb-6 leading-relaxed">{t('triptyque.terreiro.description')}</p>
           {renderFeatures('terreiro', 'bg-black/20 text-amber-100')}
+          <TriptychGuideLink slug="orquestrador" {...guideProps} />
         </div>
         <div className="border-t border-white/20 pt-4 flex items-center justify-between">
           <span className="text-xs text-amber-200 font-semibold">{t('triptyque.terreiro.note')}</span>
@@ -176,5 +187,5 @@ export default function TriptychCard({ type, activeUniverse = 'maracatu' }) {
     );
   }
 
-  return <TriptychCardVitrine />;
+  return <TriptychCardVitrine {...guideProps} />;
 }

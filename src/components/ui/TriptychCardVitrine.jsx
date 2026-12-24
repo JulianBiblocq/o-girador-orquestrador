@@ -2,12 +2,13 @@ import React from 'react';
 import { Globe, ExternalLink } from 'lucide-react';
 import { useLanguage } from '../../hooks/useLanguage';
 import { getMostradorDemoUrl } from '../../constants/ecosystemUrls';
+import TriptychGuideLink from './TriptychGuideLink';
 
 /**
  * Fiche de présentation de l'application Mostrador pour la section Triptyque.
  * Pointe vers la vitrine Démo v8 sans lien codé en dur vers un groupe particulier.
  */
-export default function TriptychCardVitrine() {
+export default function TriptychCardVitrine({ visible = false, onNavigatePath }) {
   const { t } = useLanguage();
   const demoUrl = getMostradorDemoUrl();
 
@@ -43,7 +44,7 @@ export default function TriptychCardVitrine() {
           ))}
         </div>
 
-        <div className="mb-6 pt-2">
+        <div className="mb-4 pt-2">
           <a
             href={demoUrl}
             target="_blank"
@@ -55,6 +56,7 @@ export default function TriptychCardVitrine() {
             <ExternalLink className="w-3.5 h-3.5 ml-0.5 opacity-80" />
           </a>
         </div>
+        <TriptychGuideLink slug="mostrador" visible={visible} onNavigatePath={onNavigatePath} />
       </div>
 
       <div className="border-t border-white/20 pt-4 flex items-center justify-between">
