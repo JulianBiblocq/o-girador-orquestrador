@@ -19,7 +19,8 @@ export default function Header({
   activeView,
   onNavigate,
   onOpenTeaser,
-  hubSettings = { showPricing: true, showAddons: true, showTutorials: true },
+  hubSettings = { showPricing: true, showAddons: true },
+  canViewEcosystemGuides = false,
 }) {
   const { t } = useLanguage();
   const { currentUser, userData, loginWithGoogle, logout } = useAuth();
@@ -137,6 +138,7 @@ export default function Header({
 
             <HeaderDesktopNav
               hubSettings={hubSettings}
+              canViewEcosystemGuides={canViewEcosystemGuides}
               activeView={activeView}
               onNavigate={onNavigate}
               scrollToHomeAnchor={scrollToHomeAnchor}
@@ -177,6 +179,7 @@ export default function Header({
         activeView={activeView}
         onNavigate={onNavigate}
         hubSettings={hubSettings}
+        canViewEcosystemGuides={canViewEcosystemGuides}
         currentUser={currentUser}
         userData={userData}
         onLogin={handleLogin}

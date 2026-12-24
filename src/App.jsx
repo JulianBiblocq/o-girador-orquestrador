@@ -13,8 +13,6 @@ import PilotAccessSection from './components/PilotAccessSection';
 import PilotDemoBanner from './components/PilotDemoBanner';
 import PricingSynergySection from './components/PricingSynergySection';
 import CreatorSection from './components/CreatorSection';
-import TutorialsSection from './components/TutorialsSection';
-import TutorialsComingSoon from './components/TutorialsComingSoon';
 import PublicNetworkSection from './components/PublicNetworkSection';
 import NewsletterSection from './components/NewsletterSection';
 import PublicReviewsSection from './components/PublicReviewsSection';
@@ -84,11 +82,17 @@ function AppContent() {
         onNavigate={handleNavigate}
         onOpenTeaser={setTeaserModalUniverse}
         hubSettings={hubSettings}
+        canViewEcosystemGuides={canViewEcosystemGuides}
       />
 
       {activeView === 'home' && (
         <main>
-          <HeroSection activeUniverse={activeUniverse} onNavigate={handleNavigate} hubSettings={hubSettings} />
+          <HeroSection
+            activeUniverse={activeUniverse}
+            onNavigate={handleNavigate}
+            hubSettings={hubSettings}
+            canViewEcosystemGuides={canViewEcosystemGuides}
+          />
           <TriptychSection
             activeUniverse={activeUniverse}
             canViewEcosystemGuides={canViewEcosystemGuides}
@@ -106,7 +110,6 @@ function AppContent() {
           {hubSettings.showAddons && <AddonsStore onNavigate={handleNavigate} />}
           <PublicNetworkSection onNavigate={handleNavigate} />
           <PublicReviewsSection onNavigate={handleNavigate} />
-          {hubSettings.showTutorials && <TutorialsSection />}
           <NewsletterSection />
         </main>
       )}
@@ -128,17 +131,6 @@ function AppContent() {
             onNavigateHome={() => handleNavigate('/')}
             onNavigatePath={navigateToPath}
           />
-        </main>
-      )}
-
-      {activeView === 'tutos' && (
-        <main className="py-6">
-          {hubSettings.showTutorials ? (
-            <TutorialsSection />
-          ) : (
-            <TutorialsComingSoon onNavigateHome={() => handleNavigate('/')} />
-          )}
-          <NewsletterSection />
         </main>
       )}
 
@@ -195,7 +187,11 @@ function AppContent() {
         </main>
       )}
 
-      <Footer onNavigate={handleNavigate} onOpenAdminModal={() => setAdminModalOpen(true)} />
+      <Footer
+        onNavigate={handleNavigate}
+        onOpenAdminModal={() => setAdminModalOpen(true)}
+        canViewEcosystemGuides={canViewEcosystemGuides}
+      />
       {teaserModalUniverse && <UniverseModal universe={teaserModalUniverse} onClose={() => setTeaserModalUniverse(null)} />}
       <AdminLoginModal isOpen={adminModalOpen} onClose={() => setAdminModalOpen(false)} />
       <CartDrawer />

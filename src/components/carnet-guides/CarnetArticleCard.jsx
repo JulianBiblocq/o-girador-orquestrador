@@ -1,5 +1,5 @@
 import React from 'react';
-import { ArrowRight, BookOpen, Camera, Hammer, Music } from 'lucide-react';
+import { ArrowRight, BookOpen, Camera, Hammer, Mic, Music } from 'lucide-react';
 import { useLanguage } from '../../hooks/useLanguage.js';
 import { isModifiedLinkClick } from '../../utils/routeMatcher.js';
 import {
@@ -19,11 +19,14 @@ export default function CarnetArticleCard({ article, effectiveLocale, onNavigate
   );
   const isTuning = article.category === 'tuning';
   const isNotation = article.category === 'notation';
+  const isVocalCulture = article.category === 'vocal-culture';
   const badgeClasses = isTuning
     ? 'bg-emerald-50 text-emerald-900 border-emerald-300'
     : isNotation
       ? 'bg-indigo-50 text-indigo-950 border-indigo-300'
-      : 'bg-amber-50 text-amber-950 border-amber-400';
+      : isVocalCulture
+        ? 'bg-violet-50 text-violet-950 border-violet-300'
+        : 'bg-amber-50 text-amber-950 border-amber-400';
 
   const handleOpen = (event) => {
     if (isModifiedLinkClick(event)) return;
@@ -42,6 +45,8 @@ export default function CarnetArticleCard({ article, effectiveLocale, onNavigate
               <Music className="w-3 h-3" />
             ) : isNotation ? (
               <BookOpen className="w-3 h-3" />
+            ) : isVocalCulture ? (
+              <Mic className="w-3 h-3" />
             ) : (
               <Hammer className="w-3 h-3" />
             )}

@@ -45,17 +45,6 @@ export const STATIC_VIEW_SEO = Object.freeze({
         'Descubra ritmos, coreografias, fichas culturais e tutoriais de luthieria compartilhados pelas associações O Girador.',
     },
   },
-  tutos: {
-    path: '/tutos',
-    fr: {
-      title: 'Tutoriels — O Girador Orquestrador',
-      description: "Guides vidéo et parcours pas à pas pour prendre en main l'écosystème O Girador.",
-    },
-    pt: {
-      title: 'Tutoriais — O Girador Orquestrador',
-      description: 'Guias e percursos passo a passo para dominar o ecossistema O Girador.',
-    },
-  },
   'a-propos': {
     path: '/a-propos',
     fr: {
@@ -87,14 +76,14 @@ export const STATIC_VIEW_SEO = Object.freeze({
 export const APP_GUIDE_SEO = Object.freeze({
   orquestrador: {
     fr: {
-      title: 'O Girador Orquestrador — Guide du Hub Central & Réseau',
+      title: 'O Girador Orquestrador — Guide du Hub Central, SSO 1-Clic & Terreiro',
       description:
-        "Pilotez votre association, accédez au catalogue ouvert, aux luthiers partenaires et au réseau des collectifs O Girador.",
+        'Tour de contrôle O Girador : compte SSO 1-clic vers les 6 satellites, pré-écoute légère du Catalogue public, Terreiro communautaire, barème Points d’Axé et cartographie /ecosysteme.',
     },
     pt: {
-      title: 'O Girador Orquestrador — Guia do Hub Central & Rede',
+      title: 'O Girador Orquestrador — Guia do Hub Central, SSO 1-Clique & Terreiro',
       description:
-        'Acompanhe sua associação, explore o catálogo aberto, artesãos parceiros e a rede de coletivos O Girador.',
+        'Torre de controle O Girador: conta SSO 1-clique para os 6 satélites, pré-escuta leve do Catálogo público, Terreiro comunitário, tabela Pontos de Axé e mapa /ecosysteme.',
     },
   },
   organizador: {
@@ -135,14 +124,14 @@ export const APP_GUIDE_SEO = Object.freeze({
   },
   cantador: {
     fr: {
-      title: 'O Girador Cantador — Guide du Laboratoire Vocal & Toadas',
+      title: 'O Girador Cantador — Guide : Cabine Vocale, Grammaire v2 & 6 Cartes Phonétiques',
       description:
-        'Studio vocal Puxador/Coro, découpage syllabique, karaoké au tempo, ambitus et accordage au diapason de la cloche.',
+        'Laboratoire vocal Puxador/Coro calé sur le diapason La [415–466 Hz] : baqueAudioUrl, Piano Roll Grammaire Vocale v2, karaoké 60 FPS, ambitus, 6 cartes phonétiques PT-BR et lexique de 31 termes.',
     },
     pt: {
-      title: 'O Girador Cantador — Guia do Laboratório Vocal & Toadas',
+      title: 'O Girador Cantador — Guia: Cabine Vocal, Gramática v2 & 6 Cartões Fonéticos',
       description:
-        'Estúdio vocal Puxador/Coro, divisão silábica, karaokê no andamento, âmbito vocal e alinhamento ao diapasão da campana.',
+        'Laboratório vocal Puxador/Coro alinhado ao diapasão Lá [415–466 Hz]: baqueAudioUrl, Piano Roll Gramática Vocal v2, karaokê 60 FPS, âmbito, 6 cartões fonéticos PT-BR e léxico de 31 termos.',
     },
   },
   afinador: {
@@ -159,14 +148,14 @@ export const APP_GUIDE_SEO = Object.freeze({
   },
   dancador: {
     fr: {
-      title: 'O Girador Dançador — Guide du Studio Chorégraphique',
+      title: 'O Girador Dançador — Guide : Chorégraphies, Formations 1 m² & Espace Élève',
       description:
-        'Construisez vos chorégraphies, cataloguez les pas par niveau et synchronisez la danse sur la pulsation du Sequenciador.',
+        'Studio chorégraphique en accès direct ouvert : table multi-pistes calée sur Sequenciador, grille métrique 1 m², orientation Face/Dos/Miroir, Studio Caméra et ralenti 0.25x–1.0x.',
     },
     pt: {
-      title: 'O Girador Dançador — Guia do Estúdio Coreográfico',
+      title: 'O Girador Dançador — Guia: Coreografias, Formações 1 m² & Área do Aluno',
       description:
-        'Monte coreografias, organize passos por nível e sincronize a dança com a pulsação do Sequenciador.',
+        'Estúdio coreográfico com acesso direto aberto: linha multifaixa alinhada ao Sequenciador, grade métrica 1 m², orientação Frente/Costas/Espelho, Estúdio Câmera e câmera lenta 0.25x–1.0x.',
     },
   },
 });

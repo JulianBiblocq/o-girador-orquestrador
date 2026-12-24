@@ -48,7 +48,7 @@ export function useAppRoutingAndSeo(
 ) {
   const [initialLutherieParam] = useState(() => parseLutherieQueryParam(window.location.search));
   const [route, setRoute] = useState(() =>
-    matchAppRoute(window.location.pathname, window.location.hash, window.location.search)
+    matchAppRoute(window.location.pathname, window.location.hash, window.location.search, { locale })
   );
   const [activeLutherieRecipe, setActiveLutherieRecipe] = useState(null);
   const lastLocaleRef = useRef(locale);
@@ -58,21 +58,23 @@ export function useAppRoutingAndSeo(
     let matched = matchAppRoute(
       window.location.pathname,
       window.location.hash,
-      window.location.search
+      window.location.search,
+      { locale }
     );
     if (matched.redirectToPath) {
       window.history.replaceState(null, '', matched.redirectToPath);
       matched = matchAppRoute(
         window.location.pathname,
         window.location.hash,
-        window.location.search
+        window.location.search,
+        { locale }
       );
     }
     setRoute(matched);
     if (shouldScrollOnAnchor && matched.sectionHash) {
       scrollToSectionOrTop(matched.sectionHash, 80);
     }
-  }, []);
+  }, [locale]);
 
   useEffect(() => {
     syncFromLocation(true);
@@ -111,10 +113,10 @@ export function useAppRoutingAndSeo(
   const navigateToPath = useCallback(
     (target, { replace = false } = {}) => {
       const parsed = parseTargetUrl(target);
-      const nextRoute = matchAppRoute(parsed.pathname, parsed.hash, parsed.search);
+      const nextRoute = matchAppRoute(parsed.pathname, parsed.hash, parsed.search, { locale });
       const effectivePath = nextRoute.redirectToPath || parsed.fullPath;
       const finalParsed = parseTargetUrl(effectivePath);
-      const finalRoute = matchAppRoute(finalParsed.pathname, finalParsed.hash, finalParsed.search);
+      const finalRoute = matchAppRoute(finalParsed.pathname, finalParsed.hash, finalParsed.search, { locale });
 
       if (finalRoute.view !== 'catalogue-public') {
         setActiveLutherieRecipe(null);
@@ -122,7 +124,7 @@ export function useAppRoutingAndSeo(
 
       const currentFullPath = `${window.location.pathname}${window.location.search}${window.location.hash}`;
       if (effectivePath !== currentFullPath) {
-        if (replace) {
+        if (replace || Boolean(nextRoute.redirectToPath)) {
           window.history.replaceState(null, '', effectivePath);
         } else {
           window.history.pushState(null, '', effectivePath);
@@ -133,7 +135,7 @@ export function useAppRoutingAndSeo(
       setRoute(finalRoute);
       scrollToSectionOrTop(finalRoute.sectionHash, changedView ? 90 : 20);
     },
-    [route.view]
+    [route.view, locale]
   );
 
   const handleNavigate = useCallback(

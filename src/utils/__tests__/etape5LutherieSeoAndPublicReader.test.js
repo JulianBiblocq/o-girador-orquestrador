@@ -26,7 +26,6 @@ describe('Étape 5 Orquestrador — SEO, firestore.rules & lecteur public Luther
   it('bascule dynamiquement index, follow (public) vs noindex, nofollow (privé) et canonical ?lutherie=', () => {
     assert.equal(resolveSeoMetadata({ activeView: 'home' }).robots, 'index, follow');
     assert.equal(resolveSeoMetadata({ activeView: 'catalogue-public' }).robots, 'index, follow');
-    assert.equal(resolveSeoMetadata({ activeView: 'tutos' }).robots, 'index, follow');
     assert.equal(resolveSeoMetadata({ activeView: 'a-propos' }).robots, 'index, follow');
     assert.equal(resolveSeoMetadata({ activeView: 'legal' }).robots, 'index, follow');
 
@@ -125,7 +124,8 @@ describe('Étape 5 Orquestrador — SEO, firestore.rules & lecteur public Luther
     assert.match(catalogueSrc, /PublicCatalogueNotFoundBanner/);
     assert.match(bannerSrc, /publicCatalogue\.recipeNotFound/);
     assert.match(routingSrc, /matchAppRoute/);
-    assert.equal(matchAppRoute('/', '#tutos', '').view, 'tutos');
+    assert.equal(matchAppRoute('/', '#tutos', '').view, 'carnet-index');
+    assert.equal(matchAppRoute('/', '#tutos', '').redirectToPath, '/guides');
     assert.equal(matchAppRoute('/', '#a-propos', '').view, 'a-propos');
   });
 });

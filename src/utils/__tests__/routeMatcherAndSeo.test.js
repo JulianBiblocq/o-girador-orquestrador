@@ -47,8 +47,12 @@ describe('Routage pathname History API & Hygiène SEO (Lots A + B)', () => {
     assert.strictEqual(about.redirectToPath, '/a-propos?utm_source=newsletter');
 
     const tutos = matchAppRoute('/', '#tutos', '');
-    assert.strictEqual(tutos.view, 'tutos');
-    assert.strictEqual(tutos.redirectToPath, '/tutos');
+    assert.strictEqual(tutos.view, 'carnet-index');
+    assert.strictEqual(tutos.redirectToPath, '/guides');
+
+    const tutosPt = matchAppRoute('/tutos', '', '', { locale: 'pt-BR' });
+    assert.strictEqual(tutosPt.view, 'carnet-index');
+    assert.strictEqual(tutosPt.redirectToPath, '/guides/pt');
   });
 
   it('préserve ?lutherie=doc_123 et les ancres d’accueil (/#triptyque, /#roda-ecosysteme)', () => {

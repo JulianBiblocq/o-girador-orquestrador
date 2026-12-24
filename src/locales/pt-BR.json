@@ -760,7 +760,7 @@
       "all": "Todos",
       "tuning": "Afinação",
       "lutherie": "Luthieria",
-      "vocal-culture": "Cultura Vocal",
+      "vocal-culture": "Canto e Cultura",
       "notation": "Notação e Bula",
       "terreiro-topic": "Terreiro"
     },
@@ -800,6 +800,12 @@
         "body": "Pratique os mesmos símbolos rítmicos em tempo real na Roda 360° e no editor multifaixa do O Girador Sequenciador.",
         "openButton": "Abrir Sequenciador",
         "guideButton": "Ficha O Girador Sequenciador"
+      },
+      "cantador": {
+        "title": "Colocar em prática no Cantador →",
+        "body": "Trabalhe seu âmbito vocal, os 6 cartões fonéticos e a Gramática Vocal v2 em cabine no diapasão oficial do O Girador Cantador.",
+        "openButton": "Abrir Cantador",
+        "guideButton": "Ficha O Girador Cantador"
       }
     },
     "notFoundTitle": "Guia não encontrado",

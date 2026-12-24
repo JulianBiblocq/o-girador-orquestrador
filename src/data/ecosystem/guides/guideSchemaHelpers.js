@@ -28,14 +28,14 @@ export function buildSequenciadorGuideMedia(id, kind, altFr, altPt) {
 }
 
 /**
- * Résout l'URL média active selon le thème préféré (`dark` ou `light`).
+ * Résout l'URL média active selon le thème demandé (priorité Mode Clair par défaut).
  */
-export function resolveMediaUrl(media, theme = 'dark') {
+export function resolveMediaUrl(media, theme = 'light') {
   if (!media) return '';
-  if (theme === 'light') {
-    return media.urlLight || media.urlDark || '';
+  if (theme === 'dark') {
+    return media.urlDark || media.url || media.urlLight || '';
   }
-  return media.urlDark || media.urlLight || '';
+  return media.urlLight || media.url || media.urlDark || '';
 }
 
 /**

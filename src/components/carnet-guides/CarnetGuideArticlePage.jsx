@@ -38,7 +38,7 @@ export default function CarnetGuideArticlePage({
   const primaryUrl = getEcosystemUrl(primarySlug);
   const primaryGuidePath = `/applications/${primarySlug}`;
   const secondaryGuidePath = secondarySlug ? `/applications/${secondarySlug}` : null;
-  const ctaBaseKey = ['afinador', 'organizador', 'sequenciador'].includes(primarySlug)
+  const ctaBaseKey = ['afinador', 'organizador', 'sequenciador', 'cantador'].includes(primarySlug)
     ? `carnet.appCta.${primarySlug}`
     : 'carnet.appCta.afinador';
 

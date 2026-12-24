@@ -1,8 +1,8 @@
-import { Compass, CreditCard, PlayCircle, ShoppingBag } from 'lucide-react';
+import { Compass, CreditCard, ShoppingBag } from 'lucide-react';
 import { ECOSYSTEM_APP_LABELS, ECOSYSTEM_APP_SLUGS } from '../../../utils/routeMatcher';
 
 /**
- * Configuration déclarative bilingue des 4 interrupteurs de visibilité vitrine (`settings/hub_display`).
+ * Configuration déclarative bilingue des 3 interrupteurs de visibilité vitrine (`settings/hub_display`).
  */
 export const HUB_DISPLAY_TOGGLES_CONFIG = Object.freeze([
   {
@@ -20,14 +20,6 @@ export const HUB_DISPLAY_TOGGLES_CONFIG = Object.freeze([
     componentName: '<AddonsStore />',
     icon: ShoppingBag,
     color: 'emerald',
-  },
-  {
-    id: 'showTutorials',
-    titleKey: 'admin.hubDisplay.toggles.showTutorials.title',
-    descriptionKey: 'admin.hubDisplay.toggles.showTutorials.description',
-    componentName: '<TutorialsSection />',
-    icon: PlayCircle,
-    color: 'blue',
   },
   {
     id: 'showEcosystemGuides',

@@ -760,7 +760,7 @@
       "all": "Tous",
       "tuning": "Accordage",
       "lutherie": "Lutherie",
-      "vocal-culture": "Culture Vocale",
+      "vocal-culture": "Chant & Culture",
       "notation": "Notation & Bula",
       "terreiro-topic": "Terreiro"
     },
@@ -800,6 +800,12 @@
         "body": "Travaillez les mêmes symboles rythmiques en temps réel dans la Roda 360° et l'éditeur multipiste d'O Girador Sequenciador.",
         "openButton": "Ouvrir Sequenciador",
         "guideButton": "Fiche O Girador Sequenciador"
+      },
+      "cantador": {
+        "title": "Mettre en pratique dans Cantador →",
+        "body": "Travaillez votre ambitus, les 6 cartes phonétiques et la Grammaire Vocale v2 en cabine sur le diapason officiel d'O Girador Cantador.",
+        "openButton": "Ouvrir Cantador",
+        "guideButton": "Fiche O Girador Cantador"
       }
     },
     "notFoundTitle": "Guide introuvable",

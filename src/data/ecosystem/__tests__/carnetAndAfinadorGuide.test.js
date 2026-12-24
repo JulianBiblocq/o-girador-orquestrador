@@ -24,7 +24,7 @@ const RULE0_FORBIDDEN_RE = /\b(?:O[\x27\u2019\u02BC\s-]*)?(?:Organizad|S[e\u00e9
 describe('Lot E1 — Carnet d’Atelier bilingue, Chaulage 24 photos & /applications/afinador', () => {
   it('synchronise les 16 articles Afinador (9 accordage + 7 lutherie) avec parité FR | PT-BR et Règle 0', () => {
     const afinadorArticles = CARNET_ARTICLES.filter((a) => a.relatedAppSlug === 'afinador');
-    assert.strictEqual(CARNET_ARTICLES.length, 17);
+    assert.strictEqual(CARNET_ARTICLES.length, 19);
     assert.strictEqual(afinadorArticles.length, 16);
     const tuningCount = afinadorArticles.filter((a) => a.category === 'tuning').length;
     const lutherieCount = afinadorArticles.filter((a) => a.category === 'lutherie').length;
@@ -33,6 +33,7 @@ describe('Lot E1 — Carnet d’Atelier bilingue, Chaulage 24 photos & /applicat
     assert.deepStrictEqual(getActiveCarnetCategories(CARNET_ARTICLES), [
       'tuning',
       'lutherie',
+      'vocal-culture',
       'notation',
     ]);
 

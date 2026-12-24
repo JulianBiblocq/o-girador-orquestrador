@@ -1,0 +1,1172 @@
+[
+  {
+    "id": "prononcer-portugais-bresilien-chante-sons-cles",
+    "category": "vocal-culture",
+    "relatedAppSlug": "cantador",
+    "secondaryAppSlug": "sequenciador",
+    "diagramId": "vocal-grammar-v2",
+    "locales": [
+      "fr",
+      "pt-BR"
+    ],
+    "seoVerified": true,
+    "universeId": "all",
+    "sourceType": "official",
+    "authorAttribution": null,
+    "slugs": {
+      "fr": "prononcer-portugais-bresilien-chante-sons-cles",
+      "pt": "pronuncia-portugues-brasileiro-cantado-sons-chave"
+    },
+    "title": {
+      "fr": "Prononcer le portugais brésilien chanté : 6 sons clés & Grammaire Vocale v2",
+      "pt": "Pronúncia do português brasileiro cantado: 6 sons-chave e Gramática Vocal v2"
+    },
+    "subtitle": {
+      "fr": "Les 6 cartes phonétiques du Nordeste & Yorùbá et la syntaxe des silences, mélismes et élisions.",
+      "pt": "Os 6 cartões fonéticos do Nordeste e Yorùbá e a sintaxe de pausas, melismas e elisões."
+    },
+    "summary": {
+      "fr": "Maîtrisez les nasales ão/-am, palatales nh/lh, x chuintant Yorùbá, finales douces -o/-e, r battu vs rr soufflé et ouvertures é/ó vs ê/ô avec le tableau complet de la Grammaire Vocale v2.",
+      "pt": "Domine as nasais ão/-am, palatais nh/lh, x chiado Yorùbá, finais leves -o/-e, r simples vs rr soprado e aberturas é/ó vs ê/ô com a tabela completa da Gramática Vocal v2."
+    },
+    "seo": {
+      "fr": {
+        "title": "Prononcer le portugais brésilien chanté (6 sons clés & Grammaire Vocale v2) | O Girador",
+        "description": "Guide pratique FR/PT-BR de diction chantée (ão/-am, nh/lh, x Yorùbá, -o/-e, r/rr, é/ó vs ê/ô) et tableau de la Grammaire Vocale v2 de Cantador."
+      },
+      "pt": {
+        "title": "Pronúncia do português brasileiro cantado (6 sons-chave e Gramática Vocal v2) | O Girador",
+        "description": "Guia prático de dicção cantada (ão/-am, nh/lh, x Yorùbá, -o/-e, r/rr, é/ó vs ê/ô) e tabela da Gramática Vocal v2 do Cantador."
+      }
+    },
+    "examplesTable": {
+      "title": {
+        "fr": "Mémento de la Grammaire Vocale v2",
+        "pt": "Resumo da Gramática Vocal v2"
+      },
+      "note": {
+        "fr": "Convention unifiée partagée par Organizador, Cantador et Sequenciador.",
+        "pt": "Convenção unificada compartilhada por Organizador, Cantador e Sequenciador."
+      },
+      "columns": [
+        {
+          "fr": "Symbole",
+          "pt": "Símbolo"
+        },
+        {
+          "fr": "Rôle musical",
+          "pt": "Papel musical"
+        },
+        {
+          "fr": "Exemple",
+          "pt": "Exemplo"
+        },
+        {
+          "fr": "Comportement",
+          "pt": "Comportamento"
+        },
+        {
+          "fr": "Note technique",
+          "pt": "Nota técnica"
+        }
+      ],
+      "rows": [
+        {
+          "instrument": {
+            "fr": "0 / 𝄽",
+            "pt": "0 / 𝄽"
+          },
+          "batterNote": {
+            "fr": "Silence vocal explicite",
+            "pt": "Silêncio vocal explícito"
+          },
+          "resonantNote": {
+            "fr": "Temps muet / soupir",
+            "pt": "Tempo mudo / pausa"
+          },
+          "interval": {
+            "fr": "Aucune ré-attaque",
+            "pt": "Sem nova articulação"
+          },
+          "character": {
+            "fr": "Filtré du défilement karaoké",
+            "pt": "Oculto na rolagem karaokê"
+          }
+        },
+        {
+          "instrument": {
+            "fr": "_",
+            "pt": "_"
+          },
+          "batterNote": {
+            "fr": "Tenue ou mélisme legato",
+            "pt": "Sustentação ou melisma legato"
+          },
+          "resonantNote": {
+            "fr": "Même syllabe prolongée",
+            "pt": "Mesma sílaba prolongada"
+          },
+          "interval": {
+            "fr": "Sans coup de glote",
+            "pt": "Sem golpe de glote"
+          },
+          "character": {
+            "fr": "Change de hauteur en liant",
+            "pt": "Muda de altura mantendo o ar"
+          }
+        },
+        {
+          "instrument": {
+            "fr": "-",
+            "pt": "-"
+          },
+          "batterNote": {
+            "fr": "Coupe syllabique interne",
+            "pt": "Divisão silábica interna"
+          },
+          "resonantNote": {
+            "fr": "MAR- CA- ÇÃO",
+            "pt": "MAR- CA- ÇÃO"
+          },
+          "interval": {
+            "fr": "Lié à <u> du Varal",
+            "pt": "Espelho do <u> do Varal"
+          },
+          "character": {
+            "fr": "Jamais utilisé comme tenue en v2",
+            "pt": "Nunca usado como pausa na v2"
+          }
+        },
+        {
+          "instrument": {
+            "fr": "'",
+            "pt": "'"
+          },
+          "batterNote": {
+            "fr": "Élision vocalique",
+            "pt": "Elisão vocálica"
+          },
+          "resonantNote": {
+            "fr": "E'O / d'água",
+            "pt": "E'O / d'água"
+          },
+          "interval": {
+            "fr": "Même subdivision",
+            "pt": "Mesma subdivisão"
+          },
+          "character": {
+            "fr": "Apostrophe ASCII normalisée",
+            "pt": "Apóstrofo ASCII normalizado"
+          }
+        },
+        {
+          "instrument": {
+            "fr": "/",
+            "pt": "/"
+          },
+          "batterNote": {
+            "fr": "Soudure de durée",
+            "pt": "Ligadura de duração"
+          },
+          "resonantNote": {
+            "fr": "4/4 · 1/4/3",
+            "pt": "4/4 · 1/4/3"
+          },
+          "interval": {
+            "fr": "Cheval sur deux temps",
+            "pt": "Entre dois tempos"
+          },
+          "character": {
+            "fr": "Préfixe de mesure liée",
+            "pt": "Prefixo de compasso ligado"
+          }
+        },
+        {
+          "instrument": {
+            "fr": "───",
+            "pt": "───"
+          },
+          "batterNote": {
+            "fr": "Extension visuelle pure",
+            "pt": "Extensão visual pura"
+          },
+          "resonantNote": {
+            "fr": "Iso-hauteur (grille UI)",
+            "pt": "Mesma altura (grade UI)"
+          },
+          "interval": {
+            "fr": "Lecture seule visuelle",
+            "pt": "Apenas referência visual"
+          },
+          "character": {
+            "fr": "Exclue des paroles karaoké",
+            "pt": "Excluída da letra karaokê"
+          }
+        },
+        {
+          "instrument": {
+            "fr": "<u>",
+            "pt": "<u>"
+          },
+          "batterNote": {
+            "fr": "Début de syllabe",
+            "pt": "Início de sílaba"
+          },
+          "resonantNote": {
+            "fr": "<u>m</u>ar<u>c</u>a<u>ç</u>ão",
+            "pt": "<u>m</u>ar<u>c</u>a<u>ç</u>ão"
+          },
+          "interval": {
+            "fr": "Bijection 1:1 avec « - »",
+            "pt": "Bijeção 1:1 com « - »"
+          },
+          "character": {
+            "fr": "Texte fluide sur le Varal",
+            "pt": "Texto fluido no Varal"
+          }
+        }
+      ]
+    },
+    "steps": [
+      {
+        "id": "phonetique-ao_am",
+        "title": {
+          "fr": "1. ão / -am (Nasale) — ão / -am",
+          "pt": "1. ão / -am (Nasal) — ão / -am"
+        },
+        "body": {
+          "fr": "Voyelle nasale ouverte qui se referme vers « a-oun » en fin de souffle. Exemples clés du répertoire : Nação, Chegaram.",
+          "pt": "Vogal nasal aberta que se fecha em direção a « a-um » no final do sopro. Exemplos-chave do repertório: Nação, Chegaram."
+        },
+        "tip": {
+          "fr": "Écoute modèle dans Cantador (Livret Treino, carte « ão / -am ») : Nação, Chegaram.",
+          "pt": "Escuta modelo no Cantador (Livreto Treino, cartão « ão / -am »): Nação, Chegaram."
+        }
+      },
+      {
+        "id": "phonetique-nh_lh",
+        "title": {
+          "fr": "2. nh / lh (Palatales) — nh / lh",
+          "pt": "2. nh / lh (Palatais) — nh / lh"
+        },
+        "body": {
+          "fr": "Consonnes palatales : « nh » [ɲ] se chante langue au palais sans voyelle « ê » parasite (Ra-i-nha) ; « lh » [ʎ] est latérale, langue large au palais proche du « gli » italien, sans détacher « l + i » en deux syllabes (Pa-lha). Exemples clés du répertoire : Ra-i-nha [ɲ], Pa-lha [ʎ].",
+          "pt": "Consoantes palatais: « nh » [ɲ] é nasal com a língua no palato, sem acrescentar vogal « ê » (Ra-i-nha); « lh » [ʎ] é lateral com a língua larga no palato (próxima ao « gli » italiano), sem separar em duas sílabas « l + i » (Pa-lha). Exemplos-chave do repertório: Ra-i-nha [ɲ], Pa-lha [ʎ]."
+        },
+        "tip": {
+          "fr": "Écoute modèle dans Cantador (Livret Treino, carte « nh / lh ») : Rainha, Palha.",
+          "pt": "Escuta modelo no Cantador (Livreto Treino, cartão « nh / lh »): Rainha, Palha."
+        }
+      },
+      {
+        "id": "phonetique-x_ch",
+        "title": {
+          "fr": "3. x (Yorùbá & Répertoire) — x ➔ CH",
+          "pt": "3. x (Yorùbá e Repertório) — x ➔ CH"
+        },
+        "body": {
+          "fr": "Prononcé « CH » [ʃ] dans les mots d’origine Yorùbá ou autochtone du répertoire (Xangô, Oxum, Axé, Puxador), bien que la lettre « x » ait d’autres prononciations ailleurs en portugais. Exemples clés du répertoire : Xangô, Oxum, Axé, Puxador.",
+          "pt": "Pronunciado como « CH » [ʃ] nas palavras de origem Yorùbá ou indígena do repertório (Xangô, Oxum, Axé, Puxador), embora a letra « x » tenha outras pronúncias em outras palavras do português. Exemplos-chave do repertório: Xangô, Oxum, Axé, Puxador."
+        },
+        "tip": {
+          "fr": "Écoute modèle dans Cantador (Livret Treino, carte « x ➔ CH ») : Xangô, Oxum, Axé, Puxador.",
+          "pt": "Escuta modelo no Cantador (Livreto Treino, cartão « x ➔ CH »): Xangô, Oxum, Axé, Puxador."
+        }
+      },
+      {
+        "id": "phonetique-final_o_e",
+        "title": {
+          "fr": "4. -o / -e en fin de mot — -o / -e",
+          "pt": "4. -o / -e no fim da palavra — -o / -e"
+        },
+        "body": {
+          "fr": "En portugais brésilien chanté, l’élévation finale atone de -o vers [ʊ] et de -e vers [ɪ] reste douce et légère afin de ne pas pincer ni fermer excessivement une fin de phrase tenue (Coro, Baque). Exemples clés du répertoire : Coro [ʊ], Baque [ɪ].",
+          "pt": "No português brasileiro cantado, a elevação final átona de -o para [ʊ] e de -e para [ɪ] permanece suave e leve, para não pinçar nem fechar demais o final de uma frase sustentada (Coro, Baque). Exemplos-chave do repertório: Coro [ʊ], Baque [ɪ]."
+        },
+        "tip": {
+          "fr": "Écoute modèle dans Cantador (Livret Treino, carte « -o / -e ») : Coro, Baque.",
+          "pt": "Escuta modelo no Cantador (Livreto Treino, cartão « -o / -e »): Coro, Baque."
+        }
+      },
+      {
+        "id": "phonetique-r_rr",
+        "title": {
+          "fr": "5. r simple vs rr / r initial — r vs rr",
+          "pt": "5. r simples vs rr / r inicial — r vs rr"
+        },
+        "body": {
+          "fr": "Le r entre deux voyelles bat un coup sec du bout de la langue (Virada) ; r initial ou rr est soufflé de la gorge (Rei, Terra). Exemples clés du répertoire : Virada, Rei, Terra.",
+          "pt": "O r entre vogais bate rápido na ponta da língua (Virada); r inicial ou rr vem soprado da garganta (Rei, Terra). Exemplos-chave do repertório: Virada, Rei, Terra."
+        },
+        "tip": {
+          "fr": "Écoute modèle dans Cantador (Livret Treino, carte « r vs rr ») : Virada, Rei, Terra.",
+          "pt": "Escuta modelo no Cantador (Livreto Treino, cartão « r vs rr »): Virada, Rei, Terra."
+        }
+      },
+      {
+        "id": "phonetique-open_closed_e_o",
+        "title": {
+          "fr": "6. é / ó ouverts vs ê / ô fermés — é/ó vs ê/ô",
+          "pt": "6. é / ó abertos vs ê / ô fechados — é/ó vs ê/ô"
+        },
+        "body": {
+          "fr": "Distinction d'ouverture de bouche : é/ó grands ouverts (Fé) contre ê/ô ronds et fermés (Nagô). Exemples clés du répertoire : Fé, Nagô.",
+          "pt": "Distinção de abertura de boca: é/ó bem abertos (Fé) contra ê/ô arredondados e fechados (Nagô). Exemplos-chave do repertório: Fé, Nagô."
+        },
+        "tip": {
+          "fr": "Écoute modèle dans Cantador (Livret Treino, carte « é/ó vs ê/ô ») : Fé, Nagô.",
+          "pt": "Escuta modelo no Cantador (Livreto Treino, cartão « é/ó vs ê/ô »): Fé, Nagô."
+        }
+      },
+      {
+        "id": "grammaire-vocale-v2",
+        "title": {
+          "fr": "Grammaire Vocale Unifiée v2 : lire les durées sans collision",
+          "pt": "Gramática Vocal Unificada v2: ler durações sem colisão"
+        },
+        "body": {
+          "fr": "Entre Organizador, Cantador et Sequenciador, chaque symbole possède un rôle unique : 0/𝄽 marque un silence explicite, _ prolonge la voyelle ou porte un mélisme legato, - découpe les syllabes internes, ' fusionne une élision vocalique, / soude une durée à cheval sur deux temps et ─── étend visuellement une note tenue.",
+          "pt": "Entre Organizador, Cantador e Sequenciador, cada símbolo tem um papel único: 0/𝄽 marca silêncio explícito, _ prolonga a vogal ou carrega melisma legato, - separa sílabas internas, ' une uma elisão vocálica, / liga durações entre dois tempos e ─── estende visualmente uma nota sustentada."
+        },
+        "tip": {
+          "fr": "Sur les fiches du Varal, la balise <u> signale le début de chaque syllabe en correspondance 1:1 avec le tiret « - » de l’Atelier Papier.",
+          "pt": "Nas fichas do Varal, a tag <u> marca o início de cada sílaba em correspondência 1:1 com o hífen « - » da Oficina de Papel."
+        }
+      }
+    ]
+  },
+  {
+    "id": "lexique-toadas-maracatu-yoruba-voix",
+    "category": "vocal-culture",
+    "relatedAppSlug": "cantador",
+    "secondaryAppSlug": "organizador",
+    "diagramId": null,
+    "locales": [
+      "fr",
+      "pt-BR"
+    ],
+    "seoVerified": true,
+    "universeId": "maracatu",
+    "sourceType": "official",
+    "authorAttribution": null,
+    "slugs": {
+      "fr": "lexique-toadas-maracatu-yoruba-voix",
+      "pt": "lexico-toadas-maracatu-yoruba-voz"
+    },
+    "title": {
+      "fr": "Lexique des Toadas : Maracatu, Yorùbá, Instruments & Voix (31 entrées)",
+      "pt": "Léxico das Toadas: Maracatu, Yorùbá, Instrumentos e Voz (31 entradas)"
+    },
+    "subtitle": {
+      "fr": "Définitions bilingues FR | PT-BR, phonétique naturelle et conseils de diction chantée.",
+      "pt": "Definições bilíngues FR | PT-BR, fonética natural e dicas de dicção cantada."
+    },
+    "summary": {
+      "fr": "Référentiel complet des 31 mots essentiels rencontrés dans les toadas de Maracatu Nação (Baque Virado et Baque Solto) : Orixás, cortège royal, Alfaia, Gonguê, Agbê / Abê, rôles vocaux et studio.",
+      "pt": "Referência completa das 31 palavras essenciais das toadas de Maracatu Nação (Baque Virado e Baque Solto): Orixás, corte real, Alfaia, Gonguê, Agbê / Abê, papéis vocais e estúdio."
+    },
+    "seo": {
+      "fr": {
+        "title": "Lexique des Toadas de Maracatu, Yorùbá & Voix (31 entrées FR/PT-BR) | O Girador",
+        "description": "Les 31 termes essentiels des toadas de Maracatu Nação : Orixás, Yorùbá/Nagô, Baque Virado vs Baque Solto, Agbê/Abê, Puxador/Coro et studio vocal."
+      },
+      "pt": {
+        "title": "Léxico das Toadas de Maracatu, Yorùbá e Voz (31 entradas) | O Girador",
+        "description": "Os 31 termos essenciais das toadas de Maracatu Nação: Orixás, Yorùbá/Nagô, Baque Virado vs Baque Solto, Agbê/Abê, Puxador/Coro e estúdio vocal."
+      }
+    },
+    "examplesTable": {
+      "title": {
+        "fr": "Index synthétique des 31 termes",
+        "pt": "Índice sintético dos 31 termos"
+      },
+      "note": {
+        "fr": "Chaque entrée inclut sa prononciation chantée et son conseil de diction extrait de Cantador.",
+        "pt": "Cada entrada traz sua pronúncia cantada e dica de dicção extraída do Cantador."
+      },
+      "columns": [
+        {
+          "fr": "Terme",
+          "pt": "Termo"
+        },
+        {
+          "fr": "Thématique",
+          "pt": "Tema"
+        },
+        {
+          "fr": "Définition",
+          "pt": "Definição"
+        },
+        {
+          "fr": "Phonétique",
+          "pt": "Fonética"
+        },
+        {
+          "fr": "Conseil de diction",
+          "pt": "Dica de dicção"
+        }
+      ],
+      "rows": [
+        {
+          "instrument": {
+            "fr": "Axé",
+            "pt": "Axé"
+          },
+          "batterNote": {
+            "fr": "Orixás & Yorùbá",
+            "pt": "Orixás e Yorùbá"
+          },
+          "resonantNote": {
+            "fr": "La force vitale sacrée, énergie et bénédiction",
+            "pt": "Força vital sagrada, energia espiritual de realização e bênção nas tradições afro-brasileiras"
+          },
+          "interval": {
+            "fr": "A-ché",
+            "pt": "A-ché"
+          },
+          "character": {
+            "fr": "X prononcé 'ch' [ʃ], accent tonique ouvert sur 'é'.",
+            "pt": "Pronuncie o « x » com som de « ch » [ʃ] e sustente o « é » final bem aberto e projetado."
+          }
+        },
+        {
+          "instrument": {
+            "fr": "Xangô",
+            "pt": "Xangô"
+          },
+          "batterNote": {
+            "fr": "Orixás & Yorùbá",
+            "pt": "Orixás e Yorùbá"
+          },
+          "resonantNote": {
+            "fr": "Orixá de la foudre royale, du feu et de la justice, patron de nombreuses Nações",
+            "pt": "Orixá do trovão real, do fogo e da justiça, patrono de muitas Nações de Maracatu"
+          },
+          "interval": {
+            "fr": "Chan-gô",
+            "pt": "Chan-gô"
+          },
+          "character": {
+            "fr": "X prononcé 'ch' [ʃ], 'ô' fermé et résonant dans le masque.",
+            "pt": "Ataque o « x » como « ch » [ʃ], nasalize « an » com apoio e mantenha o « ô » fechado e redondo."
+          }
+        },
+        {
+          "instrument": {
+            "fr": "Oxum",
+            "pt": "Oxum"
+          },
+          "batterNote": {
+            "fr": "Orixás & Yorùbá",
+            "pt": "Orixás e Yorùbá"
+          },
+          "resonantNote": {
+            "fr": "Orixá des eaux douces, de la beauté et de la fertilité",
+            "pt": "Orixá das águas doces, dos rios, da beleza, da fertilidade e da prosperidade"
+          },
+          "interval": {
+            "fr": "O-choun",
+            "pt": "O-choun"
+          },
+          "character": {
+            "fr": "Voyelle 'o' fermée, son 'ch' [ʃ], 'um' nasal comme 'oun'.",
+            "pt": "Comece com « o » fechado, articule « x » como « ch » [ʃ] e sustente a nasalidade em « um » sem fechar a garganta."
+          }
+        },
+        {
+          "instrument": {
+            "fr": "Iemanjá",
+            "pt": "Iemanjá"
+          },
+          "batterNote": {
+            "fr": "Orixás & Yorùbá",
+            "pt": "Orixás e Yorùbá"
+          },
+          "resonantNote": {
+            "fr": "Reine de la mer et des eaux salées, vénérée comme mère de nombreux Orixás dans la tradition afro-brésilienne",
+            "pt": "Rainha do mar e das águas salgadas, cultuada como mãe de muitos Orixás na tradição afro-brasileira"
+          },
+          "interval": {
+            "fr": "Ié-man-dja",
+            "pt": "Ié-man-dja"
+          },
+          "character": {
+            "fr": "Liaison fluide 'Ié', 'an' nasal brésilien, 'já' ouvert et lumineux.",
+            "pt": "Ligue « Ie » sem pausa, apoie a nasal em « man » e abra amplamente o « já » tônico no final."
+          }
+        },
+        {
+          "instrument": {
+            "fr": "Ogum",
+            "pt": "Ogum"
+          },
+          "batterNote": {
+            "fr": "Orixás & Yorùbá",
+            "pt": "Orixás e Yorùbá"
+          },
+          "resonantNote": {
+            "fr": "Orixá du fer, des forgerons et des chemins ouverts",
+            "pt": "Orixá do ferro, da forja, da tecnologia e da abertura dos caminhos"
+          },
+          "interval": {
+            "fr": "O-goun",
+            "pt": "O-goun"
+          },
+          "character": {
+            "fr": "Terminaison 'um' nasale 'oun', 'g' dur bien articulé.",
+            "pt": "Articule o « g » firme e sustente o « um » nasal com ressonância alta para atravessar as alfaias."
+          }
+        },
+        {
+          "instrument": {
+            "fr": "Iansã",
+            "pt": "Iansã"
+          },
+          "batterNote": {
+            "fr": "Orixás & Yorùbá",
+            "pt": "Orixás e Yorùbá"
+          },
+          "resonantNote": {
+            "fr": "Iansã (Oyá), Orixá des vents, des tempêtes et des éclairs (raios/relâmpagos) — tandis que la foudre royale et la justice relèvent de Xangô",
+            "pt": "Iansã (Oyá), Orixá dos ventos, das tempestades e dos raios/relâmpagos — enquanto o trovão real e a justiça pertencem a Xangô"
+          },
+          "interval": {
+            "fr": "I-an-ssan",
+            "pt": "I-an-ssan"
+          },
+          "character": {
+            "fr": "Double nasale 'an' et 'ã' franchement projetée dans le masque.",
+            "pt": "Projete as duas sílabas nasais (« an » e « sã ») para a frente da máscara, mantendo o « ã » final firme e estável."
+          }
+        },
+        {
+          "instrument": {
+            "fr": "Orixá",
+            "pt": "Orixá"
+          },
+          "batterNote": {
+            "fr": "Orixás & Yorùbá",
+            "pt": "Orixás e Yorùbá"
+          },
+          "resonantNote": {
+            "fr": "Divinité et force de la nature dans le Candomblé et le Xangô pernambucano",
+            "pt": "Divindade e força da natureza cultuada no Candomblé e no Xangô pernambucano"
+          },
+          "interval": {
+            "fr": "O-ri-cha",
+            "pt": "O-ri-cha"
+          },
+          "character": {
+            "fr": "R doux battu, X prononcé 'ch' [ʃ], 'á' final ouvert.",
+            "pt": "Bata o « r » brando com leveza, soe o « x » como « ch » [ʃ] e abra bem o « á » tônico final."
+          }
+        },
+        {
+          "instrument": {
+            "fr": "Nagô",
+            "pt": "Nagô"
+          },
+          "batterNote": {
+            "fr": "Orixás & Yorùbá",
+            "pt": "Orixás e Yorùbá"
+          },
+          "resonantNote": {
+            "fr": "Héritage culturel, religieux et linguistique Yorùbá du Nordeste brésilien",
+            "pt": "Herança cultural, religiosa e linguística iorubá presente nos terreiros e Nações do Nordeste"
+          },
+          "interval": {
+            "fr": "Na-gô",
+            "pt": "Na-gô"
+          },
+          "character": {
+            "fr": "'ô' fermé et soutenu sans diphtongue.",
+            "pt": "Mantenha o « ô » fechado e firme, sem abrir nem deixar a afinação cair no fim da sustentação."
+          }
+        },
+        {
+          "instrument": {
+            "fr": "Calunga",
+            "pt": "Calunga"
+          },
+          "batterNote": {
+            "fr": "Maracatu Nação",
+            "pt": "Maracatu Nação"
+          },
+          "resonantNote": {
+            "fr": "Poupée sacrée en bois portée par la Dama do Paço, réceptacle des ancêtres dans le Maracatu Nação",
+            "pt": "Boneca sagrada de madeira conduzida pela Dama do Paço, receptáculo da força ancestral no Maracatu Nação"
+          },
+          "interval": {
+            "fr": "Ca-loun-ga",
+            "pt": "Ca-loun-ga"
+          },
+          "character": {
+            "fr": "Syllabe 'lun' nasalisée 'loun', articulation ferme.",
+            "pt": "Apoie a sílaba tônica « lun » com nasalidade cheia e evite engolir o « ga » final."
+          }
+        },
+        {
+          "instrument": {
+            "fr": "Dama do Paço",
+            "pt": "Dama do Paço"
+          },
+          "batterNote": {
+            "fr": "Maracatu Nação",
+            "pt": "Maracatu Nação"
+          },
+          "resonantNote": {
+            "fr": "Dame du Palais portant la poupée sacrée Calunga en tête du cortège royal",
+            "pt": "Dama do Paço: figura central da corte que conduz e dança com a Calunga sagrada à frente do cortejo"
+          },
+          "interval": {
+            "fr": "Da-ma dou Pa-ssou",
+            "pt": "Da-ma dou Pa-ssou"
+          },
+          "character": {
+            "fr": "'do' adouci vers [ʊ], 'ço' doux sans pincer la finale.",
+            "pt": "Mantenha a ligação fluida em « Dama do Paço » com elevação leve do « o » átono final sem fechar demais."
+          }
+        },
+        {
+          "instrument": {
+            "fr": "Terreiro",
+            "pt": "Terreiro"
+          },
+          "batterNote": {
+            "fr": "Maracatu Nação",
+            "pt": "Maracatu Nação"
+          },
+          "resonantNote": {
+            "fr": "Lieu de culte afro-brésilien où s’ancre la tradition spirituelle du Maracatu Nação",
+            "pt": "Espaço sagrado de culto afro-brasileiro onde se enraíza a tradição espiritual do Maracatu Nação"
+          },
+          "interval": {
+            "fr": "Tèr-hê-i-rou",
+            "pt": "Tèr-hê-i-rou"
+          },
+          "character": {
+            "fr": "Double 'rr' soufflé de la gorge, 'ei' diphtongué avec précision.",
+            "pt": "Sopre o « rr » com clareza sem raspar a garganta e sustente o ditongo « ei » com estabilidade."
+          }
+        },
+        {
+          "instrument": {
+            "fr": "Maracatu",
+            "pt": "Maracatu"
+          },
+          "batterNote": {
+            "fr": "Maracatu Nação",
+            "pt": "Maracatu Nação"
+          },
+          "resonantNote": {
+            "fr": "Tradition afro-brésilienne du Pernambuco comprenant le Maracatu Nação (Baque Virado, urbain, lié aux terreiros de Xangô pernambucano et aux calungas) et le Maracatu de Baque Solto (Rural, de la Zona da Mata Norte)",
+            "pt": "Tradição afro-brasileira de Pernambuco que engloba o Maracatu Nação (Baque Virado, urbano, ligado aos terreiros de Xangô pernambucano e às calungas) e o Maracatu de Baque Solto (Rural, da Zona da Mata Norte)"
+          },
+          "interval": {
+            "fr": "Ma-ra-ca-tou",
+            "pt": "Ma-ra-ca-tou"
+          },
+          "character": {
+            "fr": "R doux battu, 'u' final profond et franc.",
+            "pt": "Articule o « r » brando em « ra » e sustente o « u » tônico final com apoio abdominal firme."
+          }
+        },
+        {
+          "instrument": {
+            "fr": "Baque Virado",
+            "pt": "Baque Virado"
+          },
+          "batterNote": {
+            "fr": "Maracatu Nação",
+            "pt": "Maracatu Nação"
+          },
+          "resonantNote": {
+            "fr": "Battement syncopé du Maracatu Nação urbain (lié aux terreiros de Xangô pernambucano et aux calungas), par opposition au Maracatu de Baque Solto (Rural) de la Zona da Mata Norte",
+            "pt": "Toque sincopado próprio do Maracatu Nação urbano (ligado aos terreiros de Xangô pernambucano e às calungas), em contraste com o Maracatu de Baque Solto (Rural) da Zona da Mata Norte"
+          },
+          "interval": {
+            "fr": "Ba-qui Vi-ra-dou",
+            "pt": "Ba-qui Vi-ra-dou"
+          },
+          "character": {
+            "fr": "'Baque' adouci vers [ɪ], 'o' final de 'virado' léger vers [ʊ].",
+            "pt": "Marque o ataque rítmico em « Ba- » e deixe o « -e » e o « -o » finais leves sem estrangular a vogal."
+          }
+        },
+        {
+          "instrument": {
+            "fr": "Nação",
+            "pt": "Nação"
+          },
+          "batterNote": {
+            "fr": "Maracatu Nação",
+            "pt": "Maracatu Nação"
+          },
+          "resonantNote": {
+            "fr": "Nation traditionnelle de Maracatu Nação liée à un couronnement royal, aux terreiros et à un lignage sacré",
+            "pt": "Nação tradicional de Maracatu ligada à coroação de corte real, aos terreiros de Xangô e a uma linhagem ancestral"
+          },
+          "interval": {
+            "fr": "Na-ssa-oun",
+            "pt": "Na-ssa-oun"
+          },
+          "character": {
+            "fr": "Terminaison '-ção' fortement nasale 'ssa-oun'.",
+            "pt": "Sustente primeiro o « ã » aberto da sílaba « -ção » e só feche para o « o » nasal no final do tempo."
+          }
+        },
+        {
+          "instrument": {
+            "fr": "Toada",
+            "pt": "Toada"
+          },
+          "batterNote": {
+            "fr": "Maracatu Nação",
+            "pt": "Maracatu Nação"
+          },
+          "resonantNote": {
+            "fr": "Poème chanté guidant la marche, les appels et les louanges de la Nação",
+            "pt": "Canto poético de chamada e resposta que conduz a marcha e as louvações da Nação"
+          },
+          "interval": {
+            "fr": "Tou-a-da",
+            "pt": "Tou-a-da"
+          },
+          "character": {
+            "fr": "Enchaînement fluide 'o-a', voyelle tonique 'a' bien ouverte.",
+            "pt": "Ligue o « to- » ao « -a- » tônico sem corte brusco e projete a vogal aberta na máscara."
+          }
+        },
+        {
+          "instrument": {
+            "fr": "Loa",
+            "pt": "Loa"
+          },
+          "batterNote": {
+            "fr": "Maracatu Nação",
+            "pt": "Maracatu Nação"
+          },
+          "resonantNote": {
+            "fr": "Chant poétique d’éloge ou d’improvisation en ouverture — présent dans le Maracatu Nação (Baque Virado urbain, lié aux terreiros de Xangô et aux calungas) comme dans le Maracatu de Baque Solto (Rural, Zona da Mata Norte)",
+            "pt": "Canto poético de saudação, louvação ou improviso na abertura — presente no Maracatu Nação (Baque Virado urbano, ligado aos terreiros de Xangô e às calungas) e nas loas do Maracatu de Baque Solto (Rural, Zona da Mata Norte)"
+          },
+          "interval": {
+            "fr": "Lou-a",
+            "pt": "Lou-a"
+          },
+          "character": {
+            "fr": "Voyelle initiale 'o' projetée, fin ouverte sur 'a'.",
+            "pt": "Apoie o « o » fechado com brilho frontal e libere o « a » final com abertura ampla e relaxada."
+          }
+        },
+        {
+          "instrument": {
+            "fr": "Mestre",
+            "pt": "Mestre"
+          },
+          "batterNote": {
+            "fr": "Maracatu Nação",
+            "pt": "Maracatu Nação"
+          },
+          "resonantNote": {
+            "fr": "Maître / Mestra dirigeant le batuque et les chants de la Nação, garant du savoir et de la transmission",
+            "pt": "Mestre ou Mestra que conduz o batuque e tira as toadas da Nação, guardião do saber e da transmissão"
+          },
+          "interval": {
+            "fr": "Mès-tri",
+            "pt": "Mès-tri"
+          },
+          "character": {
+            "fr": "'è' tonique bien ouvert, '-e' final léger vers [ɪ] sans pincer.",
+            "pt": "Abra bem o « é » tônico de « Més- » e solte o « -tre » final com « e » suave, sem engolir o « r »."
+          }
+        },
+        {
+          "instrument": {
+            "fr": "Alfaia",
+            "pt": "Alfaia"
+          },
+          "batterNote": {
+            "fr": "Instrument",
+            "pt": "Instrumento"
+          },
+          "resonantNote": {
+            "fr": "Grand tambour en bois cordé délivrant les basses profondes du baque",
+            "pt": "Grande tambor de madeira encordoado responsável pelos graves profundos do baque"
+          },
+          "interval": {
+            "fr": "Al-fa-i-a",
+            "pt": "Al-fa-i-a"
+          },
+          "character": {
+            "fr": "'L' vélaire doux, 'ai' détaché avec rebond.",
+            "pt": "Vocalize o « l » suave em « Al- » e projete o ditongo tônico « fai » com abertura franca."
+          }
+        },
+        {
+          "instrument": {
+            "fr": "Gonguê",
+            "pt": "Gonguê"
+          },
+          "batterNote": {
+            "fr": "Instrument",
+            "pt": "Instrumento"
+          },
+          "resonantNote": {
+            "fr": "Grande cloche métallique lourde en fer donnant la pulsation directrice du batuque",
+            "pt": "Grande campânula de ferro forjado que conduz a linha rítmica e o pulso do batuque"
+          },
+          "interval": {
+            "fr": "Gon-gué",
+            "pt": "Gon-gué"
+          },
+          "character": {
+            "fr": "Son 'on' nasal, 'guê' fermé et percutant.",
+            "pt": "Apoie a sílaba nasal « Gon- » e ataque « -guê » fechado com precisão rítmica."
+          }
+        },
+        {
+          "instrument": {
+            "fr": "Agbê",
+            "pt": "Agbê"
+          },
+          "batterNote": {
+            "fr": "Instrument",
+            "pt": "Instrumento"
+          },
+          "resonantNote": {
+            "fr": "Agbê (ou Abê, les deux graphies pernambucanas) : calebasse ornée d’un filet de perles, de graines (contas) ou de coquillages",
+            "pt": "Agbê (ou Abê, ambas as grafias pernambucanas): cabaça revestida por uma rede de contas, sementes ou conchas/búzios"
+          },
+          "interval": {
+            "fr": "Ag-bé",
+            "pt": "Ag-bé"
+          },
+          "character": {
+            "fr": "Attaque nette sur 'Ag-' ou 'A-', 'bê' fermé et projeté.",
+            "pt": "Articule o « g » suave (ou na forma pernambucana « Abê ») e sustente o « ê » fechado com brilho."
+          }
+        },
+        {
+          "instrument": {
+            "fr": "A Rainha",
+            "pt": "A Rainha"
+          },
+          "batterNote": {
+            "fr": "Maracatu Nação",
+            "pt": "Maracatu Nação"
+          },
+          "resonantNote": {
+            "fr": "La Reine du Maracatu, figure de souveraineté africaine couronnée dans le cortège",
+            "pt": "A Rainha do Maracatu, figura central de soberania africana coroada na corte do Maracatu Nação"
+          },
+          "interval": {
+            "fr": "A Ra-i-gna",
+            "pt": "A Ra-i-gna"
+          },
+          "character": {
+            "fr": "Consonne palatale nasale 'nh' [ɲ] sans voyelle parasite, 'i' tonique clair.",
+            "pt": "Separe o hiato « Ra-i-nha » e articule « nh » [ɲ] com a língua no palato, sem acrescentar vogal « ê »."
+          }
+        },
+        {
+          "instrument": {
+            "fr": "O Puxador",
+            "pt": "O Puxador"
+          },
+          "batterNote": {
+            "fr": "Rôle vocal",
+            "pt": "Papel vocal"
+          },
+          "resonantNote": {
+            "fr": "Soliste qui lance l’appel vocal avant la réponse du chœur : dans les Nações traditionnelles de Recife, ce rôle est assuré par le Mestre ou la Mestra (tirador(a) de toada), tandis que le terme puxador (issu du Samba) est employé dans de nombreux groupes contemporains",
+            "pt": "Solista que lança o chamado vocal antes da resposta do coro: nas Nações tradicionais do Recife, esse papel cabe ao Mestre ou à Mestra (tirador/a de toada), enquanto o termo puxador (vindo do Samba) é usado em muitos grupos contemporâneos"
+          },
+          "interval": {
+            "fr": "Ou Pou-cha-dôr",
+            "pt": "Ou Pou-cha-dôr"
+          },
+          "character": {
+            "fr": "X prononcé 'ch' [ʃ], accent tonique soutenu sur '-dôr'.",
+            "pt": "Pronuncie o « x » como « ch » [ʃ] e apoie o « ô » fechado em « -dôr » com projeção firme."
+          }
+        },
+        {
+          "instrument": {
+            "fr": "O Coro",
+            "pt": "O Coro"
+          },
+          "batterNote": {
+            "fr": "Rôle vocal",
+            "pt": "Papel vocal"
+          },
+          "resonantNote": {
+            "fr": "Le chœur du groupe qui reprend la réponse à l’unisson ou en harmonie",
+            "pt": "O coro de vozes do grupo que responde ao chamado em uníssono ou em abertura harmônica"
+          },
+          "interval": {
+            "fr": "Ou Cô-rou",
+            "pt": "Ou Cô-rou"
+          },
+          "character": {
+            "fr": "Première syllabe 'cô' ronde et fermée, '-o' final léger vers [ʊ] sans pincer.",
+            "pt": "Mantenha o primeiro « ô » redondo e fechado e suavize o « -o » final para [ʊ] sem estrangular a sustentação."
+          }
+        },
+        {
+          "instrument": {
+            "fr": "O compasso",
+            "pt": "O compasso"
+          },
+          "batterNote": {
+            "fr": "Studio & Métrique",
+            "pt": "Estúdio e Métrica"
+          },
+          "resonantNote": {
+            "fr": "La mesure musicale",
+            "pt": "Unidade métrica que organiza os tempos fortes e fracos da música"
+          },
+          "interval": {
+            "fr": "Ou com-pa-ssou",
+            "pt": "Ou com-pa-ssou"
+          },
+          "character": {
+            "fr": "Double 'ss' sifflant doux, '-o' final léger vers [ʊ].",
+            "pt": "Apoie a sílaba tônica « -pa- » e feche o « -so » final de forma leve sem perder a ressonância."
+          }
+        },
+        {
+          "instrument": {
+            "fr": "A anacruse",
+            "pt": "A anacruse"
+          },
+          "batterNote": {
+            "fr": "Studio & Métrique",
+            "pt": "Estúdio e Métrica"
+          },
+          "resonantNote": {
+            "fr": "L'anacrouse (l'élan avant le premier temps fort)",
+            "pt": "Impulso melódico ou rítmico que antecede o primeiro tempo forte do compasso"
+          },
+          "interval": {
+            "fr": "A a-na-crou-zi",
+            "pt": "A a-na-crou-zi"
+          },
+          "character": {
+            "fr": "'s' intervocalique prononcé 'z', '-e' final léger vers [ɪ].",
+            "pt": "Articule o « s » intervocálico com som de « z » e deixe o « -e » final suave sem encurtar o fôlego."
+          }
+        },
+        {
+          "instrument": {
+            "fr": "O andamento",
+            "pt": "O andamento"
+          },
+          "batterNote": {
+            "fr": "Studio & Métrique",
+            "pt": "Estúdio e Métrica"
+          },
+          "resonantNote": {
+            "fr": "Le tempo / allure métronomique de la Toada",
+            "pt": "Velocidade ou pulso metronômico (BPM) em que a Toada é conduzida"
+          },
+          "interval": {
+            "fr": "Ou an-da-men-tou",
+            "pt": "Ou an-da-men-tou"
+          },
+          "character": {
+            "fr": "Deux nasales 'an' et 'en' équilibrées, finale légère vers [ʊ].",
+            "pt": "Equilibre as duas nasais (« an » e « men ») e evite acentuar o « -to » átono no final."
+          }
+        },
+        {
+          "instrument": {
+            "fr": "A afinação",
+            "pt": "A afinação"
+          },
+          "batterNote": {
+            "fr": "Studio & Métrique",
+            "pt": "Estúdio e Métrica"
+          },
+          "resonantNote": {
+            "fr": "La justesse vocale et l’alignement des hauteurs de notes",
+            "pt": "Precisão melódica das alturas cantadas em relação à tonalidade da Toada"
+          },
+          "interval": {
+            "fr": "A a-fi-na-ssa-oun",
+            "pt": "A a-fi-na-ssa-oun"
+          },
+          "character": {
+            "fr": "Terminaison '-ção' projetée dans le masque sans serrer.",
+            "pt": "Sustente o « ã » aberto de « -ção » no centro da nota antes de fechar suavemente o ditongo nasal."
+          }
+        },
+        {
+          "instrument": {
+            "fr": "O melisma",
+            "pt": "O melisma"
+          },
+          "batterNote": {
+            "fr": "Studio & Métrique",
+            "pt": "Estúdio e Métrica"
+          },
+          "resonantNote": {
+            "fr": "Le mélisme (plusieurs notes chantées en legato sur une même syllabe)",
+            "pt": "Sequência de várias notas cantadas em legato sobre uma mesma sílaba ou vogal"
+          },
+          "interval": {
+            "fr": "Ou me-liz-ma",
+            "pt": "Ou me-liz-ma"
+          },
+          "character": {
+            "fr": "'s' prononcé 'z' avant consonne sonore, voyelles liées sans ré-attaque.",
+            "pt": "Mantenha o fluxo de ar contínuo entre as notas do melisma, sem golpear a glote a cada mudança de altura."
+          }
+        },
+        {
+          "instrument": {
+            "fr": "A elisão",
+            "pt": "A elisão"
+          },
+          "batterNote": {
+            "fr": "Studio & Métrique",
+            "pt": "Estúdio e Métrica"
+          },
+          "resonantNote": {
+            "fr": "L’élision (fusion de deux voyelles consécutives sur une même subdivision)",
+            "pt": "Fusão natural de duas vogais consecutivas na mesma subdivisão rítmica para manter a fluidez do canto"
+          },
+          "interval": {
+            "fr": "A e-li-za-oun",
+            "pt": "A e-li-za-oun"
+          },
+          "character": {
+            "fr": "En portugais chanté, deux voyelles jointes fondent souplement sur un même temps.",
+            "pt": "Una as vogais contíguas num único gesto vocal contínuo, preservando o balanço e a métrica da frase."
+          }
+        },
+        {
+          "instrument": {
+            "fr": "A tomada de voz",
+            "pt": "A tomada de voz"
+          },
+          "batterNote": {
+            "fr": "Studio & Métrique",
+            "pt": "Estúdio e Métrica"
+          },
+          "resonantNote": {
+            "fr": "La prise de son / enregistrement de la voix",
+            "pt": "Registro ou gravação de uma passagem vocal ao microfone"
+          },
+          "interval": {
+            "fr": "A tou-ma-da dji voz",
+            "pt": "A tou-ma-da dji voz"
+          },
+          "character": {
+            "fr": "Articulation claire et posée, 'z' final doux sans sifflement excessif.",
+            "pt": "Mantenha distância constante do microfone e evite soprar diretamente na cápsula nas consoantes finais."
+          }
+        },
+        {
+          "instrument": {
+            "fr": "O clique guia",
+            "pt": "O clique guia"
+          },
+          "batterNote": {
+            "fr": "Studio & Métrique",
+            "pt": "Estúdio e Métrica"
+          },
+          "resonantNote": {
+            "fr": "Le clic métronome témoin assurant la pulsation",
+            "pt": "Pulso metronômico de referência usado no fone para manter o andamento estável"
+          },
+          "interval": {
+            "fr": "Ou cli-qui gui-a",
+            "pt": "Ou cli-qui gui-a"
+          },
+          "character": {
+            "fr": "'clique' prononcé léger, 'gui-a' articulé sans raideur.",
+            "pt": "Use o clique guia no fone como apoio de pulso sem enrijecer a dicção nem antecipar os ataques."
+          }
+        }
+      ]
+    },
+    "steps": [
+      {
+        "id": "lex-orixas-yoruba",
+        "title": {
+          "fr": "Orixás & héritage Yorùbá / Nagô (8)",
+          "pt": "Orixás e herança Yorùbá / Nagô (8)"
+        },
+        "body": {
+          "fr": "Axé (A-ché) : La force vitale sacrée, énergie et bénédiction • Xangô (Chan-gô) : Orixá de la foudre royale, du feu et de la justice, patron de nombreuses Nações • Oxum (O-choun) : Orixá des eaux douces, de la beauté et de la fertilité • Iemanjá (Ié-man-dja) : Reine de la mer et des eaux salées, vénérée comme mère de nombreux Orixás dans la tradition afro-brésilienne • Ogum (O-goun) : Orixá du fer, des forgerons et des chemins ouverts • Iansã (I-an-ssan) : Iansã (Oyá), Orixá des vents, des tempêtes et des éclairs (raios/relâmpagos) — tandis que la foudre royale et la justice relèvent de Xangô • Orixá (O-ri-cha) : Divinité et force de la nature dans le Candomblé et le Xangô pernambucano • Nagô (Na-gô) : Héritage culturel, religieux et linguistique Yorùbá du Nordeste brésilien",
+          "pt": "Axé (A-ché): Força vital sagrada, energia espiritual de realização e bênção nas tradições afro-brasileiras • Xangô (Chan-gô): Orixá do trovão real, do fogo e da justiça, patrono de muitas Nações de Maracatu • Oxum (O-choun): Orixá das águas doces, dos rios, da beleza, da fertilidade e da prosperidade • Iemanjá (Ié-man-dja): Rainha do mar e das águas salgadas, cultuada como mãe de muitos Orixás na tradição afro-brasileira • Ogum (O-goun): Orixá do ferro, da forja, da tecnologia e da abertura dos caminhos • Iansã (I-an-ssan): Iansã (Oyá), Orixá dos ventos, das tempestades e dos raios/relâmpagos — enquanto o trovão real e a justiça pertencem a Xangô • Orixá (O-ri-cha): Divindade e força da natureza cultuada no Candomblé e no Xangô pernambucano • Nagô (Na-gô): Herança cultural, religiosa e linguística iorubá presente nos terreiros e Nações do Nordeste"
+        },
+        "tip": {
+          "fr": "Axé — X prononcé 'ch' [ʃ], accent tonique ouvert sur 'é'. | Xangô — X prononcé 'ch' [ʃ], 'ô' fermé et résonant dans le masque. | Oxum — Voyelle 'o' fermée, son 'ch' [ʃ], 'um' nasal comme 'oun'. | Iemanjá — Liaison fluide 'Ié', 'an' nasal brésilien, 'já' ouvert et lumineux. | Ogum — Terminaison 'um' nasale 'oun', 'g' dur bien articulé. | Iansã — Double nasale 'an' et 'ã' franchement projetée dans le masque. | Orixá — R doux battu, X prononcé 'ch' [ʃ], 'á' final ouvert. | Nagô — 'ô' fermé et soutenu sans diphtongue.",
+          "pt": "Axé — Pronuncie o « x » com som de « ch » [ʃ] e sustente o « é » final bem aberto e projetado. | Xangô — Ataque o « x » como « ch » [ʃ], nasalize « an » com apoio e mantenha o « ô » fechado e redondo. | Oxum — Comece com « o » fechado, articule « x » como « ch » [ʃ] e sustente a nasalidade em « um » sem fechar a garganta. | Iemanjá — Ligue « Ie » sem pausa, apoie a nasal em « man » e abra amplamente o « já » tônico no final. | Ogum — Articule o « g » firme e sustente o « um » nasal com ressonância alta para atravessar as alfaias. | Iansã — Projete as duas sílabas nasais (« an » e « sã ») para a frente da máscara, mantendo o « ã » final firme e estável. | Orixá — Bata o « r » brando com leveza, soe o « x » como « ch » [ʃ] e abra bem o « á » tônico final. | Nagô — Mantenha o « ô » fechado e firme, sem abrir nem deixar a afinação cair no fim da sustentação."
+        }
+      },
+      {
+        "id": "lex-maracatu-corte",
+        "title": {
+          "fr": "Maracatu Nação (Baque Virado vs Baque Solto) & cortège (10)",
+          "pt": "Maracatu Nação (Baque Virado vs Baque Solto) e corte (10)"
+        },
+        "body": {
+          "fr": "Calunga (Ca-loun-ga) : Poupée sacrée en bois portée par la Dama do Paço, réceptacle des ancêtres dans le Maracatu Nação • Dama do Paço (Da-ma dou Pa-ssou) : Dame du Palais portant la poupée sacrée Calunga en tête du cortège royal • Terreiro (Tèr-hê-i-rou) : Lieu de culte afro-brésilien où s’ancre la tradition spirituelle du Maracatu Nação • A Rainha (A Ra-i-gna) : La Reine du Maracatu, figure de souveraineté africaine couronnée dans le cortège • Maracatu (Ma-ra-ca-tou) : Tradition afro-brésilienne du Pernambuco comprenant le Maracatu Nação (Baque Virado, urbain, lié aux terreiros de Xangô pernambucano et aux calungas) et le Maracatu de Baque Solto (Rural, de la Zona da Mata Norte) • Baque Virado (Ba-qui Vi-ra-dou) : Battement syncopé du Maracatu Nação urbain (lié aux terreiros de Xangô pernambucano et aux calungas), par opposition au Maracatu de Baque Solto (Rural) de la Zona da Mata Norte • Nação (Na-ssa-oun) : Nation traditionnelle de Maracatu Nação liée à un couronnement royal, aux terreiros et à un lignage sacré • Toada (Tou-a-da) : Poème chanté guidant la marche, les appels et les louanges de la Nação • Loa (Lou-a) : Chant poétique d’éloge ou d’improvisation en ouverture — présent dans le Maracatu Nação (Baque Virado urbain, lié aux terreiros de Xangô et aux calungas) comme dans le Maracatu de Baque Solto (Rural, Zona da Mata Norte) • Mestre (Mès-tri) : Maître / Mestra dirigeant le batuque et les chants de la Nação, garant du savoir et de la transmission",
+          "pt": "Calunga (Ca-loun-ga): Boneca sagrada de madeira conduzida pela Dama do Paço, receptáculo da força ancestral no Maracatu Nação • Dama do Paço (Da-ma dou Pa-ssou): Dama do Paço: figura central da corte que conduz e dança com a Calunga sagrada à frente do cortejo • Terreiro (Tèr-hê-i-rou): Espaço sagrado de culto afro-brasileiro onde se enraíza a tradição espiritual do Maracatu Nação • A Rainha (A Ra-i-gna): A Rainha do Maracatu, figura central de soberania africana coroada na corte do Maracatu Nação • Maracatu (Ma-ra-ca-tou): Tradição afro-brasileira de Pernambuco que engloba o Maracatu Nação (Baque Virado, urbano, ligado aos terreiros de Xangô pernambucano e às calungas) e o Maracatu de Baque Solto (Rural, da Zona da Mata Norte) • Baque Virado (Ba-qui Vi-ra-dou): Toque sincopado próprio do Maracatu Nação urbano (ligado aos terreiros de Xangô pernambucano e às calungas), em contraste com o Maracatu de Baque Solto (Rural) da Zona da Mata Norte • Nação (Na-ssa-oun): Nação tradicional de Maracatu ligada à coroação de corte real, aos terreiros de Xangô e a uma linhagem ancestral • Toada (Tou-a-da): Canto poético de chamada e resposta que conduz a marcha e as louvações da Nação • Loa (Lou-a): Canto poético de saudação, louvação ou improviso na abertura — presente no Maracatu Nação (Baque Virado urbano, ligado aos terreiros de Xangô e às calungas) e nas loas do Maracatu de Baque Solto (Rural, Zona da Mata Norte) • Mestre (Mès-tri): Mestre ou Mestra que conduz o batuque e tira as toadas da Nação, guardião do saber e da transmissão"
+        },
+        "tip": {
+          "fr": "Calunga — Syllabe 'lun' nasalisée 'loun', articulation ferme. | Dama do Paço — 'do' adouci vers [ʊ], 'ço' doux sans pincer la finale. | Terreiro — Double 'rr' soufflé de la gorge, 'ei' diphtongué avec précision. | A Rainha — Consonne palatale nasale 'nh' [ɲ] sans voyelle parasite, 'i' tonique clair. | Maracatu — R doux battu, 'u' final profond et franc. | Baque Virado — 'Baque' adouci vers [ɪ], 'o' final de 'virado' léger vers [ʊ]. | Nação — Terminaison '-ção' fortement nasale 'ssa-oun'. | Toada — Enchaînement fluide 'o-a', voyelle tonique 'a' bien ouverte. | Loa — Voyelle initiale 'o' projetée, fin ouverte sur 'a'. | Mestre — 'è' tonique bien ouvert, '-e' final léger vers [ɪ] sans pincer.",
+          "pt": "Calunga — Apoie a sílaba tônica « lun » com nasalidade cheia e evite engolir o « ga » final. | Dama do Paço — Mantenha a ligação fluida em « Dama do Paço » com elevação leve do « o » átono final sem fechar demais. | Terreiro — Sopre o « rr » com clareza sem raspar a garganta e sustente o ditongo « ei » com estabilidade. | A Rainha — Separe o hiato « Ra-i-nha » e articule « nh » [ɲ] com a língua no palato, sem acrescentar vogal « ê ». | Maracatu — Articule o « r » brando em « ra » e sustente o « u » tônico final com apoio abdominal firme. | Baque Virado — Marque o ataque rítmico em « Ba- » e deixe o « -e » e o « -o » finais leves sem estrangular a vogal. | Nação — Sustente primeiro o « ã » aberto da sílaba « -ção » e só feche para o « o » nasal no final do tempo. | Toada — Ligue o « to- » ao « -a- » tônico sem corte brusco e projete a vogal aberta na máscara. | Loa — Apoie o « o » fechado com brilho frontal e libere o « a » final com abertura ampla e relaxada. | Mestre — Abra bem o « é » tônico de « Més- » e solte o « -tre » final com « e » suave, sem engolir o « r »."
+        }
+      },
+      {
+        "id": "lex-instruments",
+        "title": {
+          "fr": "Instruments du cortège (dont Agbê / Abê) (3)",
+          "pt": "Instrumentos do cortejo (incluindo Agbê / Abê) (3)"
+        },
+        "body": {
+          "fr": "Alfaia (Al-fa-i-a) : Grand tambour en bois cordé délivrant les basses profondes du baque • Gonguê (Gon-gué) : Grande cloche métallique lourde en fer donnant la pulsation directrice du batuque • Agbê (Ag-bé) : Agbê (ou Abê, les deux graphies pernambucanas) : calebasse ornée d’un filet de perles, de graines (contas) ou de coquillages",
+          "pt": "Alfaia (Al-fa-i-a): Grande tambor de madeira encordoado responsável pelos graves profundos do baque • Gonguê (Gon-gué): Grande campânula de ferro forjado que conduz a linha rítmica e o pulso do batuque • Agbê (Ag-bé): Agbê (ou Abê, ambas as grafias pernambucanas): cabaça revestida por uma rede de contas, sementes ou conchas/búzios"
+        },
+        "tip": {
+          "fr": "Alfaia — 'L' vélaire doux, 'ai' détaché avec rebond. | Gonguê — Son 'on' nasal, 'guê' fermé et percutant. | Agbê — Attaque nette sur 'Ag-' ou 'A-', 'bê' fermé et projeté.",
+          "pt": "Alfaia — Vocalize o « l » suave em « Al- » e projete o ditongo tônico « fai » com abertura franca. | Gonguê — Apoie a sílaba nasal « Gon- » e ataque « -guê » fechado com precisão rítmica. | Agbê — Articule o « g » suave (ou na forma pernambucana « Abê ») e sustente o « ê » fechado com brilho."
+        }
+      },
+      {
+        "id": "lex-roles-vocaux",
+        "title": {
+          "fr": "Rôles vocaux : Mestre/Mestra tirador(a), Puxador & Coro (2)",
+          "pt": "Papéis vocais: Mestre/Mestra tirador(a), Puxador e Coro (2)"
+        },
+        "body": {
+          "fr": "O Puxador (Ou Pou-cha-dôr) : Soliste qui lance l’appel vocal avant la réponse du chœur : dans les Nações traditionnelles de Recife, ce rôle est assuré par le Mestre ou la Mestra (tirador(a) de toada), tandis que le terme puxador (issu du Samba) est employé dans de nombreux groupes contemporains • O Coro (Ou Cô-rou) : Le chœur du groupe qui reprend la réponse à l’unisson ou en harmonie",
+          "pt": "O Puxador (Ou Pou-cha-dôr): Solista que lança o chamado vocal antes da resposta do coro: nas Nações tradicionais do Recife, esse papel cabe ao Mestre ou à Mestra (tirador/a de toada), enquanto o termo puxador (vindo do Samba) é usado em muitos grupos contemporâneos • O Coro (Ou Cô-rou): O coro de vozes do grupo que responde ao chamado em uníssono ou em abertura harmônica"
+        },
+        "tip": {
+          "fr": "O Puxador — X prononcé 'ch' [ʃ], accent tonique soutenu sur '-dôr'. | O Coro — Première syllabe 'cô' ronde et fermée, '-o' final léger vers [ʊ] sans pincer.",
+          "pt": "O Puxador — Pronuncie o « x » como « ch » [ʃ] e apoie o « ô » fechado em « -dôr » com projeção firme. | O Coro — Mantenha o primeiro « ô » redondo e fechado e suavize o « -o » final para [ʊ] sem estrangular a sustentação."
+        }
+      },
+      {
+        "id": "lex-studio-metrique",
+        "title": {
+          "fr": "Studio vocal, métrique & phrasé (8)",
+          "pt": "Estúdio vocal, métrica e fraseado (8)"
+        },
+        "body": {
+          "fr": "O compasso (Ou com-pa-ssou) : La mesure musicale • A anacruse (A a-na-crou-zi) : L'anacrouse (l'élan avant le premier temps fort) • O andamento (Ou an-da-men-tou) : Le tempo / allure métronomique de la Toada • A afinação (A a-fi-na-ssa-oun) : La justesse vocale et l’alignement des hauteurs de notes • O melisma (Ou me-liz-ma) : Le mélisme (plusieurs notes chantées en legato sur une même syllabe) • A elisão (A e-li-za-oun) : L’élision (fusion de deux voyelles consécutives sur une même subdivision) • A tomada de voz (A tou-ma-da dji voz) : La prise de son / enregistrement de la voix • O clique guia (Ou cli-qui gui-a) : Le clic métronome témoin assurant la pulsation",
+          "pt": "O compasso (Ou com-pa-ssou): Unidade métrica que organiza os tempos fortes e fracos da música • A anacruse (A a-na-crou-zi): Impulso melódico ou rítmico que antecede o primeiro tempo forte do compasso • O andamento (Ou an-da-men-tou): Velocidade ou pulso metronômico (BPM) em que a Toada é conduzida • A afinação (A a-fi-na-ssa-oun): Precisão melódica das alturas cantadas em relação à tonalidade da Toada • O melisma (Ou me-liz-ma): Sequência de várias notas cantadas em legato sobre uma mesma sílaba ou vogal • A elisão (A e-li-za-oun): Fusão natural de duas vogais consecutivas na mesma subdivisão rítmica para manter a fluidez do canto • A tomada de voz (A tou-ma-da dji voz): Registro ou gravação de uma passagem vocal ao microfone • O clique guia (Ou cli-qui gui-a): Pulso metronômico de referência usado no fone para manter o andamento estável"
+        },
+        "tip": {
+          "fr": "O compasso — Double 'ss' sifflant doux, '-o' final léger vers [ʊ]. | A anacruse — 's' intervocalique prononcé 'z', '-e' final léger vers [ɪ]. | O andamento — Deux nasales 'an' et 'en' équilibrées, finale légère vers [ʊ]. | A afinação — Terminaison '-ção' projetée dans le masque sans serrer. | O melisma — 's' prononcé 'z' avant consonne sonore, voyelles liées sans ré-attaque. | A elisão — En portugais chanté, deux voyelles jointes fondent souplement sur un même temps. | A tomada de voz — Articulation claire et posée, 'z' final doux sans sifflement excessif. | O clique guia — 'clique' prononcé léger, 'gui-a' articulé sans raideur.",
+          "pt": "O compasso — Apoie a sílaba tônica « -pa- » e feche o « -so » final de forma leve sem perder a ressonância. | A anacruse — Articule o « s » intervocálico com som de « z » e deixe o « -e » final suave sem encurtar o fôlego. | O andamento — Equilibre as duas nasais (« an » e « men ») e evite acentuar o « -to » átono no final. | A afinação — Sustente o « ã » aberto de « -ção » no centro da nota antes de fechar suavemente o ditongo nasal. | O melisma — Mantenha o fluxo de ar contínuo entre as notas do melisma, sem golpear a glote a cada mudança de altura. | A elisão — Una as vogais contíguas num único gesto vocal contínuo, preservando o balanço e a métrica da frase. | A tomada de voz — Mantenha distância constante do microfone e evite soprar diretamente na cápsula nas consoantes finais. | O clique guia — Use o clique guia no fone como apoio de pulso sem enrijecer a dicção nem antecipar os ataques."
+        }
+      }
+    ]
+  }
+]

@@ -7,9 +7,10 @@ import { SHOW_AFINADOR, SHOW_DANCADOR } from '../constants/featureFlags';
 import { scrollToPilotAccess } from '../utils/pilotNavigation';
 import { isModifiedLinkClick } from '../utils/routeMatcher';
 
-export default function Footer({ onNavigate, onOpenAdminModal }) {
+export default function Footer({ onNavigate, onOpenAdminModal, canViewEcosystemGuides = false }) {
   const { currentUser } = useAuth();
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
+  const guidesPath = String(language || 'fr').toLowerCase().startsWith('pt') ? '/guides/pt' : '/guides';
 
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -103,6 +104,15 @@ export default function Footer({ onNavigate, onOpenAdminModal }) {
               {t('footer.resourcesTitle')}
             </h4>
             <div className="space-y-2 text-xs text-amber-100/80">
+              {canViewEcosystemGuides && (
+                <a
+                  href={guidesPath}
+                  onClick={(e) => handleInternalLink(e, guidesPath)}
+                  className="hover:text-white transition-colors font-bold text-left block cursor-pointer"
+                >
+                  {t('carnet.badge')}
+                </a>
+              )}
               <a
                 href="/a-propos"
                 onClick={(e) => handleInternalLink(e, '/a-propos')}

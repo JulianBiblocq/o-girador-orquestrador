@@ -1,5 +1,5 @@
 import React from 'react';
-import { PlayCircle, LogIn, ShoppingBag, ChevronDown } from 'lucide-react';
+import { BookOpen, LogIn, ShoppingBag, ChevronDown } from 'lucide-react';
 import { useLanguage } from '../../hooks/useLanguage';
 import AxePointsBadge from '../AxePointsBadge';
 import LanguageSwitcher from '../common/LanguageSwitcher';
@@ -13,6 +13,7 @@ import { isModifiedLinkClick } from '../../utils/routeMatcher';
  */
 export default function HeaderDesktopNav({
   hubSettings,
+  canViewEcosystemGuides = false,
   activeView,
   onNavigate,
   scrollToHomeAnchor,
@@ -28,7 +29,8 @@ export default function HeaderDesktopNav({
   setShowReviewModal,
   logout,
 }) {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
+  const guidesPath = String(language || 'fr').toLowerCase().startsWith('pt') ? '/guides/pt' : '/guides';
 
   const handleInternalLink = (e, targetPath) => {
     if (isModifiedLinkClick(e)) return;
@@ -85,14 +87,14 @@ export default function HeaderDesktopNav({
 
       <LanguageSwitcher />
 
-      {hubSettings?.showTutorials && (
+      {canViewEcosystemGuides && (
         <a
-          href="/tutos"
-          onClick={(e) => handleInternalLink(e, '/tutos')}
+          href={guidesPath}
+          onClick={(e) => handleInternalLink(e, guidesPath)}
           className="hover:text-[#d2691e] transition-colors flex items-center justify-center p-1.5 rounded-full hover:bg-[#f4e8cf] cursor-pointer"
-          title={t('header.nav.tutos')}
+          title={t('carnet.badge')}
         >
-          <PlayCircle className="w-4 h-4 text-[#8b4513]" />
+          <BookOpen className="w-4 h-4 text-[#8b4513]" />
         </a>
       )}
 

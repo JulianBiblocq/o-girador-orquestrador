@@ -8,6 +8,8 @@ import {
   ZabumbaMalletsDiagramSvg,
 } from './AfinadorCraftDiagramsSvg.jsx';
 import BulaNotationDiagramSvg from './BulaNotationDiagramSvg.jsx';
+import VocalGrammarDiagramSvg from './VocalGrammarDiagramSvg.jsx';
+import DancadorStageDiagramSvg from './DancadorStageDiagramSvg.jsx';
 
 /**
  * Aiguilleur unique des schémas techniques d'atelier (Afinador & Bula percussions).
@@ -32,6 +34,10 @@ export default function AfinadorDiagramSwitch({
     diagram = <BellFilingLipDiagramSvg locale={locale} />;
   } else if (diagramId === 'bula-percussion-staff') {
     diagram = <BulaNotationDiagramSvg locale={locale} />;
+  } else if (diagramId === 'vocal-grammar-v2') {
+    diagram = <VocalGrammarDiagramSvg locale={locale} />;
+  } else if (diagramId === 'dancador-stage-orientation') {
+    diagram = <DancadorStageDiagramSvg locale={locale} />;
   }
 
   if (!diagram) return null;

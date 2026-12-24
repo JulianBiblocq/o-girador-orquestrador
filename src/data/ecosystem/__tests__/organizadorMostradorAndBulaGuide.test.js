@@ -88,10 +88,11 @@ describe('Lot E2 — Organizador, Mostrador (2 niveaux) & 17e article Bula du Ca
   });
 
   it('valide le 17e article Bula FR/PT-BR, ses 7 familles, libellés vérifiés et passerelles', () => {
-    assert.strictEqual(CARNET_ARTICLES.length, 17);
+    assert.strictEqual(CARNET_ARTICLES.length, 19);
     assert.deepStrictEqual(getActiveCarnetCategories(CARNET_ARTICLES), [
       'tuning',
       'lutherie',
+      'vocal-culture',
       'notation',
     ]);
 

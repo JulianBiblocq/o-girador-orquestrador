@@ -10,6 +10,7 @@ import { createServer } from 'vite';
 import { syncAfinadorCarnet } from './guide-sync/syncAfinadorCarnet.mjs';
 import { syncOrganizadorPoles } from './guide-sync/syncOrganizadorPoles.mjs';
 import { syncBulaNotationCarnet } from './guide-sync/syncBulaNotationCarnet.mjs';
+import { syncCantadorCarnet } from './guide-sync/syncCantadorCarnet.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -40,6 +41,10 @@ async function runSync() {
       orquestradorRoot: ORQUESTRADOR_ROOT,
       server,
     });
+    const cantadorStats = await syncCantadorCarnet({
+      orquestradorRoot: ORQUESTRADOR_ROOT,
+      server,
+    });
 
     console.log(
       `[sync:guides] Afinador : ${afinadorStats.articleCount} articles (${afinadorStats.tuningCount} accordage + ${afinadorStats.lutherieCount} lutherie | Chaulage ${afinadorStats.chaulageSteps} étapes, ${afinadorStats.chaulagePhotos} photos) -> ${afinadorStats.outputRel}`
@@ -49,6 +54,9 @@ async function runSync() {
     );
     console.log(
       `[sync:guides] Bula & Notation : ${bulaStats.articleCount} article (${bulaStats.verifiedSymbols} symboles / ${bulaStats.verifiedTechniques} techniques vérifiés) -> ${bulaStats.outputRel}`
+    );
+    console.log(
+      `[sync:guides] Cantador : ${cantadorStats.articleCount} articles (${cantadorStats.soundCardCount} cartes phonétiques + ${cantadorStats.lexiconCount} entrées lexique) -> ${cantadorStats.outputRel}`
     );
   } finally {
     await server.close();

@@ -23,11 +23,12 @@ export const ECOSYSTEM_APP_LABELS = Object.freeze({
 });
 
 const KNOWN_APP_SLUG_SET = new Set(ECOSYSTEM_APP_SLUGS);
-const NAMED_VIEWS = ['tutos', 'a-propos', 'catalogue-public', 'legal', 'admin', 'espace-client', 'checkout', 'ecosysteme'];
-const LEGACY_HASH_VIEWS = new Set(['tutos', 'a-propos', 'catalogue-public', 'legal', 'admin', 'espace-client']);
+const NAMED_VIEWS = ['a-propos', 'catalogue-public', 'legal', 'admin', 'espace-client', 'checkout', 'ecosysteme'];
+const LEGACY_HASH_VIEWS = new Set(['a-propos', 'catalogue-public', 'legal', 'admin', 'espace-client']);
 const PATHNAME_TO_VIEW = Object.freeze(Object.fromEntries(NAMED_VIEWS.map((view) => [`/${view}`, view])));
 export const VIEW_TO_PATH = Object.freeze({
   home: '/',
+  tutos: '/tutos',
   ...Object.fromEntries(NAMED_VIEWS.map((view) => [view, `/${view}`])),
 });
 
@@ -80,13 +81,25 @@ export function isModifiedLinkClick(event) {
   );
 }
 
-/** Résout `(pathname, hash, search)` vers un descripteur de route SPA normalisé. */
-export function matchAppRoute(pathname = '/', hash = '', search = '') {
+/** Résout `(pathname, hash, search, options)` vers un descripteur de route SPA normalisé. */
+export function matchAppRoute(pathname = '/', hash = '', search = '', options = {}) {
   const cleanPath = normalizePathname(pathname);
   const lowerPath = cleanPath.toLowerCase();
   const cleanHash = normalizeToken(hash, '#');
   const lowerHash = cleanHash.toLowerCase();
   const cleanSearch = normalizeToken(search, '?');
+  const isPt = String(options?.locale || 'fr').toLowerCase().startsWith('pt');
+
+  // Redirection propre des anciens tutoriels fictifs `/tutos` et `/#tutos` vers le Carnet `/guides`
+  if (lowerPath === '/tutos' || (lowerPath === '/' && lowerHash === '#tutos')) {
+    const target = isPt ? '/guides/pt' : '/guides';
+    return buildRoute({
+      view: 'carnet-index',
+      routeLocale: isPt ? 'pt-BR' : 'fr',
+      canonicalPath: target,
+      redirectToPath: `${target}${cleanSearch}`,
+    });
+  }
 
   if (lowerPath === '/applications/interconnexions') {
     return buildRoute({

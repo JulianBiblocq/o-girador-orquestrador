@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { PlayCircle, Sparkles, ArrowRight } from 'lucide-react';
+import { BookOpen, Sparkles, ArrowRight } from 'lucide-react';
 import { useLanguage } from '../hooks/useLanguage';
 import { useAuth } from '../hooks/useAuth';
 import { launchCrossApp } from '../utils/crossAppAuth';
@@ -13,12 +13,9 @@ import { SHOW_AFINADOR, SHOW_DANCADOR, SHOW_TERREIRO } from '../constants/featur
 import { fetchHeroMetrics } from '../services/cmsService';
 import { scrollToPilotAccess } from '../utils/pilotNavigation';
 
-export default function HeroSection({
-  activeUniverse,
-  onNavigate,
-  hubSettings = { showPricing: true, showTutorials: true },
-}) {
-  const { t } = useLanguage();
+export default function HeroSection({ activeUniverse, onNavigate, hubSettings = { showPricing: true }, canViewEcosystemGuides = false }) {
+  const { t, language } = useLanguage();
+  const guidesPath = String(language || 'fr').toLowerCase().startsWith('pt') ? '/guides/pt' : '/guides';
   const { currentUser } = useAuth();
   const [cmsMetrics, setCmsMetrics] = useState(null);
   const [launchingApp, setLaunchingApp] = useState(null);
@@ -96,14 +93,10 @@ export default function HeroSection({
             </a>
           )}
 
-          {hubSettings?.showTutorials && (
-            <button
-              type="button"
-              onClick={() => onNavigate('tutos')}
-              className="px-5 py-3 bg-white/60 text-[#8b4513] font-bold text-sm sm:text-base rounded-lg border-2 border-[#8b4513]/40 hover:bg-white hover:border-[#8b4513] transition-all flex items-center gap-2 shadow-sm cursor-pointer"
-            >
-              <PlayCircle className="w-5 h-5 text-[#e67e22]" />
-              <span>{t('hero.watchDemos')}</span>
+          {canViewEcosystemGuides && (
+            <button type="button" onClick={() => onNavigate(guidesPath)} className="px-5 py-3 bg-white/60 text-[#8b4513] font-bold text-sm sm:text-base rounded-lg border-2 border-[#8b4513]/40 hover:bg-white hover:border-[#8b4513] transition-all flex items-center gap-2 shadow-sm cursor-pointer">
+              <BookOpen className="w-5 h-5 text-[#e67e22]" />
+              <span>{t('carnet.badge')}</span>
             </button>
           )}
         </div>

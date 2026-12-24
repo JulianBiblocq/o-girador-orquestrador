@@ -12,8 +12,8 @@ import { buildSoftwareAppJsonLd } from './staticRouteJsonLd.js';
 import { renderAppGuideHtml, renderStaticShellHtml } from './staticRoutePreRenderer.js';
 import { buildCarnetShellDefinitions } from './carnetShellDefinitions.js';
 
-const STATIC_VIEW_KEYS = ['ecosysteme', 'a-propos', 'tutos', 'catalogue-public', 'legal'];
-const SOFTWARE_APP_JSONLD_SLUGS = new Set(['afinador', 'sequenciador', 'organizador', 'mostrador']);
+const STATIC_VIEW_KEYS = ['ecosysteme', 'a-propos', 'catalogue-public', 'legal'];
+const SOFTWARE_APP_JSONLD_SLUGS = new Set(ECOSYSTEM_APP_SLUGS);
 
 export function buildStaticShellDefinitions(articles = CARNET_ARTICLES) {
   const shells = [];
@@ -56,14 +56,14 @@ export function buildStaticShellDefinitions(articles = CARNET_ARTICLES) {
 }
 
 /**
- * Retourne la liste des routes vérifiées à publier dans `dist/sitemap.xml`.
- * Exclut automatiquement tout article portant `seoVerified === false`.
+ * Retourne la liste dédupliquée des routes vérifiées à publier dans `dist/sitemap.xml`.
+ * Exclut automatiquement `/tutos` et tout article portant `seoVerified === false`.
  */
 export function getVerifiedSitemapDynamicRoutes(articles = CARNET_ARTICLES) {
   const routes = [
+    '/',
     '/ecosysteme',
     '/a-propos',
-    '/tutos',
     '/catalogue-public',
     '/legal',
     '/guides',
@@ -81,7 +81,21 @@ export function getVerifiedSitemapDynamicRoutes(articles = CARNET_ARTICLES) {
       routes.push(`/guides/pt/${article.slugs.pt}`);
     }
   }
-  return routes;
+  return Array.from(new Set(routes));
+}
+
+/**
+ * Retourne les routes à exclure impérativement de `dist/sitemap.xml`
+ * (vues privées, 404, ancien `/tutos` et articles `seoVerified === false`).
+ */
+export function getSitemapExcludedRoutes(articles = CARNET_ARTICLES) {
+  const excluded = ['/404', '/admin', '/espace-client', '/checkout', '/tutos'];
+  for (const article of articles) {
+    if (article.seoVerified !== false) continue;
+    if (article.slugs?.fr) excluded.push(`/guides/${article.slugs.fr}`);
+    if (article.slugs?.pt) excluded.push(`/guides/pt/${article.slugs.pt}`);
+  }
+  return Array.from(new Set(excluded));
 }
 
 /**

@@ -6,6 +6,7 @@
 
 import afinadorArticles from './generated/afinadorCarnetArticles.json' with { type: 'json' };
 import notationArticles from './generated/notationCarnetArticles.json' with { type: 'json' };
+import vocalArticles from './generated/vocalCarnetArticles.json' with { type: 'json' };
 
 export const CARNET_CATEGORIES = Object.freeze([
   'tuning',
@@ -15,7 +16,11 @@ export const CARNET_CATEGORIES = Object.freeze([
   'terreiro-topic',
 ]);
 
-export const CARNET_ARTICLES = Object.freeze([...afinadorArticles, ...notationArticles]);
+export const CARNET_ARTICLES = Object.freeze([
+  ...afinadorArticles,
+  ...notationArticles,
+  ...vocalArticles,
+]);
 
 export function normalizeCarnetLocale(locale) {
   return String(locale || 'fr').toLowerCase().startsWith('pt') ? 'pt' : 'fr';

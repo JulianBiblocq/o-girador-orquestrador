@@ -3,6 +3,7 @@ import react from '@vitejs/plugin-react';
 import tailwindcss from '@tailwindcss/vite';
 import Sitemap from 'vite-plugin-sitemap';
 import staticRouteShellsPlugin, {
+  getSitemapExcludedRoutes,
   getVerifiedSitemapDynamicRoutes,
 } from './vite-plugins/staticRouteShellsPlugin.js';
 import fs from 'fs';
@@ -46,8 +47,10 @@ export default defineConfig({
     staticRouteShellsPlugin(),
     Sitemap({
       hostname: 'https://o-girador.com',
+      // Désactive le rescan des HTML statiques afin d'éviter tout doublon avec dynamicRoutes
+      extensions: ['__disable_html_scan__'],
       dynamicRoutes: getVerifiedSitemapDynamicRoutes(),
-      exclude: ['/404', '/admin', '/espace-client', '/checkout'],
+      exclude: getSitemapExcludedRoutes(),
     })
   ],
   server: {

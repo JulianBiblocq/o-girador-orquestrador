@@ -1,5 +1,5 @@
 import React from 'react';
-import { X, PlayCircle } from 'lucide-react';
+import { X, BookOpen } from 'lucide-react';
 import { useLanguage } from '../../hooks/useLanguage';
 import LanguageSwitcher from '../common/LanguageSwitcher';
 import { scrollToPilotAccess } from '../../utils/pilotNavigation';
@@ -18,6 +18,7 @@ export default function HeaderMobileDrawer({
   activeView,
   onNavigate,
   hubSettings,
+  canViewEcosystemGuides = false,
   currentUser,
   userData,
   onLogin,
@@ -26,8 +27,9 @@ export default function HeaderMobileDrawer({
   onAppLaunch,
   launchingApp,
 }) {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
   if (!isOpen) return null;
+  const guidesPath = String(language || 'fr').toLowerCase().startsWith('pt') ? '/guides/pt' : '/guides';
 
   const handleInternalLink = (e, targetPath) => {
     if (isModifiedLinkClick(e)) return;
@@ -97,10 +99,10 @@ export default function HeaderMobileDrawer({
                   {t('header.nav.tarifs')}
                 </a>
               )}
-              {hubSettings?.showTutorials && (
-                <a href="/tutos" onClick={(e) => handleInternalLink(e, '/tutos')} className="text-left px-3.5 py-2.5 rounded-lg text-xs font-semibold text-[#4a2e1b] hover:bg-[#f4e8cf] flex items-center justify-between cursor-pointer">
-                  <span>{t('header.nav.tutos')}</span>
-                  <PlayCircle className="w-4 h-4 text-[#8b4513]" />
+              {canViewEcosystemGuides && (
+                <a href={guidesPath} onClick={(e) => handleInternalLink(e, guidesPath)} className="text-left px-3.5 py-2.5 rounded-lg text-xs font-semibold text-[#4a2e1b] hover:bg-[#f4e8cf] flex items-center justify-between cursor-pointer">
+                  <span>{t('carnet.badge')}</span>
+                  <BookOpen className="w-4 h-4 text-[#8b4513]" />
                 </a>
               )}
               {hubSettings?.showAddons && (

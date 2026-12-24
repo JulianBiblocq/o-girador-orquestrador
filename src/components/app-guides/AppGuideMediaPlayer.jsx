@@ -2,11 +2,9 @@ import React, { useEffect, useState } from 'react';
 import {
   ImageOff,
   Maximize2,
-  Moon,
   Pause,
   Play,
   RefreshCw,
-  Sun,
   Volume2,
   X,
 } from 'lucide-react';
@@ -18,23 +16,22 @@ import {
 } from '../../data/ecosystem/guides/index.js';
 
 /**
- * Lecteur média unifié des fiches d'action :
- * vidéo HTML5 `.webm` avec repli hors-ligne, capture `.webp` avec lightbox `Échap`,
- * bascule thème sombre/clair et extrait audio optionnel branché sur `useAudioPreview`.
+ * Lecteur média unifié des fiches d'action (Mode Clair exclusif thème parchemin) :
+ * vidéo HTML5 `.webm` avec repli hors-ligne, capture `.webp` avec lightbox `Échap`
+ * et extrait audio optionnel branché sur `useAudioPreview`.
  */
 export default function AppGuideMediaPlayer({ card }) {
   const { t, language } = useLanguage();
   const { currentId, isPlaying, audioProgress, audioError, togglePlay } = useAudioPreview();
 
   const media = card?.media;
-  const hasThemeChoice = Boolean(media?.urlDark && media?.urlLight);
-  const [mediaTheme, setMediaTheme] = useState(media?.preferredTheme || 'dark');
   const [hasError, setHasError] = useState(false);
   const [retryCount, setRetryCount] = useState(0);
   const [lightboxOpen, setLightboxOpen] = useState(false);
 
-  const mediaUrl = resolveMediaUrl(media, mediaTheme);
-  const altText = getGuideLocalizedText(media?.alt, language) || getGuideLocalizedText(card?.title, language);
+  const mediaUrl = resolveMediaUrl(media, 'light');
+  const altText =
+    getGuideLocalizedText(media?.alt, language) || getGuideLocalizedText(card?.title, language);
 
   useEffect(() => {
     setHasError(false);
@@ -63,53 +60,24 @@ export default function AppGuideMediaPlayer({ card }) {
 
   return (
     <div className="space-y-3">
-      <div className="relative rounded-xl overflow-hidden bg-[#141211] border-2 border-[#4a2e1b] shadow-md">
-        {hasThemeChoice && (
-          <div className="absolute top-2.5 right-2.5 z-10 inline-flex items-center rounded-lg bg-[#18181b]/85 border border-amber-400/40 p-0.5 backdrop-blur-xs">
-            <button
-              type="button"
-              onClick={() => setMediaTheme('dark')}
-              className={`inline-flex items-center gap-1 px-2 py-1 rounded-md text-[11px] font-bold transition-colors cursor-pointer ${
-                mediaTheme === 'dark'
-                  ? 'bg-amber-500 text-[#18181b]'
-                  : 'text-amber-100 hover:text-white'
-              }`}
-            >
-              <Moon className="w-3 h-3" />
-              <span>{t('appGuide.themeDark')}</span>
-            </button>
-            <button
-              type="button"
-              onClick={() => setMediaTheme('light')}
-              className={`inline-flex items-center gap-1 px-2 py-1 rounded-md text-[11px] font-bold transition-colors cursor-pointer ${
-                mediaTheme === 'light'
-                  ? 'bg-amber-500 text-[#18181b]'
-                  : 'text-amber-100 hover:text-white'
-              }`}
-            >
-              <Sun className="w-3 h-3" />
-              <span>{t('appGuide.themeLight')}</span>
-            </button>
-          </div>
-        )}
-
+      <div className="relative rounded-xl overflow-hidden bg-[#fdf6e7] border-2 border-[#8b4513]/35 shadow-sm">
         {hasError || !mediaUrl ? (
-          <div className="min-h-[220px] sm:min-h-[280px] p-6 flex flex-col items-center justify-center text-center gap-3 text-amber-100">
-            <div className="w-12 h-12 rounded-full bg-amber-500/15 border border-amber-400/40 flex items-center justify-center">
-              <ImageOff className="w-6 h-6 text-amber-300" />
+          <div className="min-h-[220px] sm:min-h-[280px] p-6 flex flex-col items-center justify-center text-center gap-3 text-[#4a2e1b]">
+            <div className="w-12 h-12 rounded-full bg-[#f4e8cf] border border-[#8b4513]/35 flex items-center justify-center">
+              <ImageOff className="w-6 h-6 text-[#8b4513]" />
             </div>
-            <p className="text-sm font-black font-cordel text-amber-50">
+            <p className="text-sm font-black font-cordel text-[#4a2e1b]">
               {t('appGuide.mediaFallbackTitle')}
             </p>
-            <p className="text-xs text-amber-200/80 max-w-md">{altText}</p>
-            <p className="text-[11px] text-amber-200/65 max-w-md">
+            <p className="text-xs text-[#5c3a21] max-w-md">{altText}</p>
+            <p className="text-[11px] text-[#6e370f]/80 max-w-md">
               {t('appGuide.mediaFallbackBody')}
             </p>
             {mediaUrl && (
               <button
                 type="button"
                 onClick={() => setRetryCount((count) => count + 1)}
-                className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-[#18181b] font-bold text-xs cursor-pointer"
+                className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-[#8b4513] hover:bg-[#6e370f] text-[#fdf6e7] font-bold text-xs cursor-pointer"
               >
                 <RefreshCw className="w-3.5 h-3.5" />
                 <span>{t('appGuide.mediaRetry')}</span>
@@ -128,7 +96,7 @@ export default function AppGuideMediaPlayer({ card }) {
             preload="metadata"
             aria-label={altText}
             onError={() => setHasError(true)}
-            className="w-full max-h-[420px] object-contain bg-[#111114] block"
+            className="w-full max-h-[420px] object-contain bg-[#faf3e3] block"
           />
         ) : (
           <div className="relative group">
@@ -139,15 +107,15 @@ export default function AppGuideMediaPlayer({ card }) {
               loading="lazy"
               onError={() => setHasError(true)}
               onClick={() => setLightboxOpen(true)}
-              className="w-full max-h-[420px] object-contain bg-[#111114] block cursor-zoom-in"
+              className="w-full max-h-[420px] object-contain bg-[#faf3e3] block cursor-zoom-in"
             />
             <button
               type="button"
               onClick={() => setLightboxOpen(true)}
               aria-label={t('appGuide.zoomImage')}
-              className="absolute bottom-2.5 right-2.5 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#18181b]/85 hover:bg-[#18181b] text-amber-100 border border-amber-400/40 text-xs font-bold cursor-pointer transition-colors"
+              className="absolute bottom-2.5 right-2.5 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#fdf6e7]/95 hover:bg-white text-[#4a2e1b] border border-[#8b4513]/40 text-xs font-bold shadow-xs cursor-pointer transition-colors"
             >
-              <Maximize2 className="w-3.5 h-3.5" />
+              <Maximize2 className="w-3.5 h-3.5 text-[#8b4513]" />
               <span>{t('appGuide.zoomImage')}</span>
             </button>
           </div>
@@ -204,7 +172,7 @@ export default function AppGuideMediaPlayer({ card }) {
             src={mediaUrl}
             alt={altText}
             onClick={(event) => event.stopPropagation()}
-            className="max-w-full max-h-[88vh] object-contain rounded-xl border-2 border-amber-400/50 shadow-2xl"
+            className="max-w-full max-h-[88vh] object-contain rounded-xl border-2 border-[#c5631c]/60 shadow-2xl"
           />
         </div>
       )}
