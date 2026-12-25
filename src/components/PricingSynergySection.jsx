@@ -85,10 +85,10 @@ export default function PricingSynergySection({ onSelectPlan }) {
           </div>
           <div>
             <h4 className="text-xl font-bold font-cordel text-[#4a2e1b] mb-2">
-              💡 Le petit plus : La Boutique d'Add-ons
+              {t('tarifs.addonsBoxTitle')}
             </h4>
             <p className="text-sm text-[#8b4513] leading-relaxed">
-              <strong>Personnalisez votre écosystème à la carte !</strong> Depuis O Girador Orquestrador, accédez à notre Boutique d'Add-ons pour enrichir vos outils : achetez de nouveaux <em>Packs Rythmes</em> (par des Mestres reconnus), des <em>Packs Culture</em> (QCM & Histoire) ou des <em>Packs Chorégraphies</em> pour faire grandir votre répertoire.
+              {t('tarifs.addonsBoxBody')}
             </p>
           </div>
         </div>

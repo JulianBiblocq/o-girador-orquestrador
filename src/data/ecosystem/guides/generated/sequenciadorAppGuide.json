@@ -1,0 +1,1579 @@
+{
+  "panorama": {
+    "id": "panorama",
+    "num": "00",
+    "title": {
+      "fr": "Panorama Général",
+      "pt": "Panorama Geral"
+    },
+    "subtitle": {
+      "fr": "Vue d’ensemble de l’architecture de Sequenciador (Pratique & Studio) et de ses passerelles 100 % Cloud au sein de la suite O Girador.",
+      "pt": "Visão geral da arquitetura do Sequenciador (Prática & Estúdio) e de suas pontes 100 % em Nuvem na suíte O Girador."
+    },
+    "pillars": [
+      {
+        "id": "sequencer-song",
+        "icon": "layers",
+        "title": {
+          "fr": "Sequenciador linéaire & Mode Song",
+          "pt": "Sequenciador linear & Modo Song"
+        },
+        "description": {
+          "fr": "Grille Pistes protégée pour l’analyse verticale et Timeline DAW multipiste pour bâtir introductions, appels, breques et viradas.",
+          "pt": "Grade Pistas protegida para análise vertical e Linha do Tempo DAW multifaixa para montar introduções, chamadas, breques e viradas."
+        }
+      },
+      {
+        "id": "roda-360",
+        "icon": "disc",
+        "title": {
+          "fr": "Roda 360° temps réel",
+          "pt": "Roda 360° em tempo real"
+        },
+        "description": {
+          "fr": "Cycle concentrique autour du Temps 1 à 12h, balai de paille anticipé M+1, pas-à-pas aux flèches et baguettes animées Ao Vivo à 60 FPS.",
+          "pt": "Ciclo concêntrico em torno do Tempo 1 às 12h, vassoura antecipada M+1, passo a passo nas setas e baquetas animadas Ao Vivo a 60 FPS."
+        }
+      },
+      {
+        "id": "balanco-microtiming",
+        "icon": "waves",
+        "title": {
+          "fr": "Balanço & micro-timing par pas",
+          "pt": "Balanço & micro-timing por passo"
+        },
+        "description": {
+          "fr": "Courbes de Balanço à 16 pas capturables au pad, micro-décalage individuel, dynamique calibrée à 70 % et Banc de Lutherie 48 kHz.",
+          "pt": "Curvas de Balanço de 16 passos capturáveis no pad, microdeslocamento individual, dinâmica calibrada a 70 % e Bancada de Lutheria 48 kHz."
+        }
+      },
+      {
+        "id": "tempo-signatures",
+        "icon": "gauge",
+        "title": {
+          "fr": "Dynamiques de tempo & signatures multiples",
+          "pt": "Dinâmicas de andamento & fórmulas múltiplas"
+        },
+        "description": {
+          "fr": "Changements de métrique par mesure (4/4, 2/4, 3/4, 6/8, 12/8), rampes de BPM progressives et automations de volume sur pistes et Bus.",
+          "pt": "Mudanças de compasso livres (4/4, 2/4, 3/4, 6/8, 12/8), rampas progressivas de BPM e automações de volume em faixas e barramentos."
+        }
+      },
+      {
+        "id": "cloud-bounce-sections",
+        "icon": "cloud",
+        "title": {
+          "fr": "Double bounce Cloud & boucles /sections",
+          "pt": "Double bounce em Nuvem & loops /sections"
+        },
+        "description": {
+          "fr": "Rendu hors-ligne WAV -14 LUFS, Sections Globales bidirectionnelles (10 <-> 6 pupitres) et synchronisation directe vers Organizador, Cantador et Dançador.",
+          "pt": "Renderização offline WAV -14 LUFS, Seções Globais bidirecionais (10 <-> 6 naipes) e sincronização direta com Organizador, Cantador e Dançador."
+        }
+      }
+    ],
+    "tracks": [
+      {
+        "id": "practice",
+        "badge": {
+          "fr": "Parcours Pratique · Élève, Rue & Découverte",
+          "pt": "Percurso Prática · Aluno, Rua & Descoberta"
+        },
+        "title": {
+          "fr": "Écouter, comprendre le geste et répéter sans jamais dérégler la partition",
+          "pt": "Ouvir, compreender o gesto e ensaiar sem risco de alterar a partitura"
+        },
+        "points": {
+          "fr": [
+            "Roda 360° (balayage Progressif au balai de paille à 6h ou Par mesure à 12h), exploration pas-à-pas aux flèches ← / → en Pause et vue Pistes 100 % protégées en lecture pure.",
+            "Popover pédagogique au clic sur chaque pas : écoute du coup isolé, description technique du geste et inversion intégrale Droitier / Gaucher.",
+            "Isolation Focus instantanée au clic sur le badge coloré du nom de votre instrument, baguettes animées Ao Vivo et paroles de Toada synchronisées au centre.",
+            "Accès libre sans inscription sur Mostrador en écoute intégrale (création découverte jusqu’à 30 mesures), Tocar Junto, Speed Trainer par paliers BPM et PWA 100 % hors-ligne."
+          ],
+          "pt": [
+            "Roda 360° (varredura Progressiva com vassoura em 6h ou Por compasso às 12h), exploração passo a passo com ← / → em Pausa e visão Pistas 100 % protegidas em leitura pura.",
+            "Popover pedagógico ao clicar em cada passo: escuta isolada do toque, postura técnica e inversão integral Destro / Canhoto.",
+            "Isolamento Focus imediato ao clicar no selo colorido do nome do seu instrumento, baquetas animadas Ao Vivo e letra da Toada sincronizada no centro.",
+            "Acesso livre sem cadastro na Vitrine em escuta integral (criação descoberta até 30 compassos), Tocar Junto, Speed Trainer por patamares de BPM e PWA 100 % offline."
+          ]
+        }
+      },
+      {
+        "id": "studio",
+        "badge": {
+          "fr": "Parcours Studio · Mestre & Arrangeur",
+          "pt": "Percurso Estúdio · Mestre & Arranjador"
+        },
+        "title": {
+          "fr": "Composer, sculpter les peaux 48 kHz, arranger, scanner et publier sur 1 ou 2 écrans",
+          "pt": "Compor, esculpir peles em 48 kHz, arranjar, digitalizar e publicar em 1 ou 2 telas"
+        },
+        "points": {
+          "fr": [
+            "Onglet Éditeur Plein Écran : peinture clic gauche glissé, gomme clic droit glissé (1 Undo), Ciseau [a, b], plages Ctrl+C/X/V/D, Patchbay MIDI Learn et enregistrement ARM & REC Overdub (Live Erase).",
+            "Architecture vivante : groupes liés Maître [M] / Esclave [E] à opacité différentielle, variations d’entrée de bloc 1ª VEZ, tirages (%) et Sections Globales bidirectionnelles (10 <-> 6 instruments).",
+            "Timeline DAW, Console Master & Contrôle MIDI MCU : inversion de phase [ Ø ], Bus parallèles compressés (jauge GR), mixage physique 8 + 1 faders (8 cartouches de numéros illuminés en terracotta) et Fenêtre Satellite [ 2 ÉCRANS ].",
+            "A Oficina [O] : Banc de Lutherie (referencePitchHz), Balanço, Contrôleurs MIDI, La Presse A4 Éco-Encre & Mini-Rodas, Atelier Papier & Scan optique, Galerie des Signes & Brouillons Cloud (isDraft).",
+            "Roda prête avant d’écrire : Nouveau Morceau (Roda vide, Gabarit de Batuque, Assistant du Mestre en 3 étapes), escouades ×2 à ×5 avec Meneur #1 et La Place 140° en miroir de la Console."
+          ],
+          "pt": [
+            "Aba Editor em Tela Cheia: pintura com arrasto esquerdo, borracha direita (1 Undo), Tesoura [a, b], trechos Ctrl+C/X/V/D, Patchbay MIDI Learn e gravação ARM & REC Overdub (Live Erase).",
+            "Arquitetura viva: grupos Mestre [M] / Escravo [E] com opacidade diferencial, variações de entrada de bloco 1ª VEZ, sorteios (%) e Seções Globais bidirecionais (10 <-> 6 instrumentos).",
+            "Timeline DAW, Console Master & Controle MIDI MCU: inversão de fase [ Ø ], Bus paralelos com compressor (medidor GR), mixagem física 8 + 1 faders (8 selos numéricos destacados em terracota) e Janela Satélite [ 2 TELAS ].",
+            "A Oficina [O]: Bancada de Lutheria (referencePitchHz), Balanço, Controladores MIDI, A Prensa A4 Eco-Tinta & Mini-Rodas, Atelier Papel & Scan óptico, Galeria de Sinais & Rascunhos em Nuvem (isDraft).",
+            "Roda pronta antes de escrever: Nova Toada (Roda vazia, Modelo de Batuque, Assistente do Mestre em 3 etapas), naipes multiplicados ×2 a ×5 com Líder #1 e A Praça 140° em espelho da Mesa."
+          ]
+        }
+      }
+    ]
+  },
+  "poles": [
+    {
+      "id": "pole-1",
+      "num": "01",
+      "title": {
+        "fr": "Écouter, Isoler & Répéter",
+        "pt": "Ouvir, Isolar & Ensaiar"
+      },
+      "subtitle": {
+        "fr": "Lire le Baque à 360° ou à plat en sécurité totale, analyser chaque frappe au Popover et s’entraîner en autonomie.",
+        "pt": "Ler o Baque em 360° ou em grade linear com total segurança, analisar cada golpe no Popover e ensaiar com autonomia."
+      },
+      "cards": [
+        {
+          "id": "p1-1",
+          "code": "P1-1",
+          "poleId": "pole-1",
+          "level": "practice",
+          "shortcut": {
+            "fr": "Espace · ← / → · RODA",
+            "pt": "Espaço · ← / → · RODA"
+          },
+          "title": {
+            "fr": "Explorer la Roda 360°, le Pas-à-Pas (← / →) & le Popover pédagogique",
+            "pt": "Explorar a Roda 360°, o Passo a Passo (← / →) & o Popover pedagógico"
+          },
+          "goal": {
+            "fr": "Visualiser le cycle circulaire du Batuque, décomposer chaque pas au ralenti et inspecter chaque geste sans jamais altérer le morceau.",
+            "pt": "Visualizar o ciclo circular do Batuque, decompor cada passo quadro a quadro e inspecionar cada gesto sem risco de alterar a música."
+          },
+          "context": {
+            "fr": "Le Maracatu et les musiques de cortège s’organisent en cycles concentriques où chaque pupitre répond aux autres autour du Temps 1 (12h). La Roda est 100 % verrouillée en lecture analytique pour éviter toute fausse manipulation en répétition.",
+            "pt": "O Maracatu e os ritmos de cortejo giram em ciclos concêntricos em torno do Tempo 1 (12h). A Roda é 100 % protegida em leitura analítica para impedir toques acidentais durante o ensaio."
+          },
+          "steps": {
+            "fr": [
+              "Appuyez sur [Espace] pour lancer ou figer la lecture en Pause (arrêt sur image exact) ; utilisez [Shift + Espace] pour un Stop à 12h, ou [Entrée] / [Home] pour revenir au début (boucle de section ou Mesure 1).",
+              "En Pause ou à l’Arrêt sur la Roda, appuyez sur les flèches [←] et [→] pour explorer le Baque pas-à-pas : chaque appui déplace l’aiguille d’un cran, fait sonner les percussions actives (y compris les doubles coups Ra), anime le balai +180° et déclenche le geste des baguettes Ao Vivo.",
+              "Choisissez votre lecture visuelle : en mode Progressif, le balai de paille (décalé de 6h derrière la baguette) révèle à l’avance les pas de la mesure suivante (M+1) ; en mode Par mesure, toute la roue bascule d’un bloc à 12h.",
+              "Pendant la lecture, cliquez sur une autre mesure du ruban supérieur pour armer la transition au prochain 12h, ou cliquez sur n’importe quel pas de la Roda pour ouvrir sa fiche Popover pédagogique."
+            ],
+            "pt": [
+              "Pressione [Espaço] para iniciar ou congelar a reprodução em Pausa (parada exata no passo); use [Shift + Espaço] para Stop às 12h, ou [Enter] / [Home] para voltar ao início (loop de seção ou Compasso 1).",
+              "Em Pausa ou Stop na Roda, use as setas [←] e [→] para explorar o Baque passo a passo: cada toque avança ou recua a agulha um passo, toca as percussões ativas (incluindo toques duplos Rá), move a vassoura +180° e aciona o gesto das baquetas Ao Vivo.",
+              "Escolha o modo visual: no modo Progressivo, a vassoura de palha (defasada em 6h atrás da baqueta) antecipa os passos do compasso seguinte (M+1); no modo Por compasso, a roda inteira vira às 12h.",
+              "Durante a reprodução, clique em outro compasso na barra superior para armar a transição às próximas 12h, ou clique em qualquer passo da Roda para abrir sua ficha Popover pedagógica."
+            ]
+          },
+          "tip": {
+            "fr": "Figez la Roda avec [Espace] juste avant une virada puis avancez cran par cran avec [→] : vous observez simultanément le croisement des mains Ao Vivo et l’ouverture du balai de paille avant de relancer la lecture pile depuis ce pas.",
+            "pt": "Congele a Roda com [Espaço] logo antes de uma virada e avance passo a passo com [→]: você analisa simultaneamente o cruzamento das mãos Ao Vivo e a abertura da vassoura de palha antes de retomar a música exatamente desse passo."
+          },
+          "diagramId": null,
+          "audioSampleUrl": null,
+          "media": {
+            "kind": "video",
+            "urlLight": "https://sequenciador.o-girador.com/guide/p1-1-light.webm",
+            "preferredTheme": "light",
+            "alt": {
+              "fr": "Roda 360° en lecture fluide avec baguettes Ao Vivo et ouverture du Popover pédagogique sur un pas",
+              "pt": "Roda 360° em reprodução fluida com baquetas Ao Vivo e abertura do Popover pedagógico num passo"
+            }
+          }
+        },
+        {
+          "id": "p1-2",
+          "code": "P1-2",
+          "poleId": "pole-1",
+          "level": "practice",
+          "shortcut": {
+            "fr": "PISTES · < / >",
+            "pt": "PISTAS · < / >"
+          },
+          "title": {
+            "fr": "Lire l’alignement vertical dans la vue Pistes linéaire",
+            "pt": "Ler o alinhamento vertical na visão Pistas linear"
+          },
+          "goal": {
+            "fr": "Comparer d’un coup d’œil les appuis simultanés entre Gonguê, Caixas, Alfaias, Agbê, Mineiro et Toada.",
+            "pt": "Comparar num relance os apoios verticais entre Gonguê, Caixas, Alfaias, Agbê, Mineiro e Toada."
+          },
+          "context": {
+            "fr": "Complémentaire à la Roda circulaire, la grille linéaire met en évidence les emboîtements verticaux à la double-croche près (par exemple comment la mise en vibration gauche e de l’Alfaia précède le coup fort droit D face au Gonguê).",
+            "pt": "Complementar à Roda circular, a grade linear evidencia o encaixe vertical de cada semicolcheia (por exemplo, como o toque leve esquerdo e da Alfaia prepara o golpe forte D diante do Gonguê)."
+          },
+          "steps": {
+            "fr": [
+              "Cliquez sur l’onglet [ PISTES ] dans la barre supérieure pour déplier la partition linéaire synchronisée mesure par mesure.",
+              "Reculez ou avancez d’une mesure entière au clavier via [<] et [>] (ou [,] et [.]) pour analyser tranquillement un passage.",
+              "Repérez l’opacité différentielle sur les pupitres liés : un fond atténué (~42 %) indique un pas hérité du Maître, tandis qu’un bloc 100 % opaque signale une variation propre de l’esclave.",
+              "Cliquez sur n’importe quelle case (simple ou scindée en double coup Ra [a, b]) pour ouvrir sa fiche pédagogique détaillée."
+            ],
+            "pt": [
+              "Clique na aba [ PISTAS ] na barra superior para abrir a partitura linear sincronizada compasso por compasso.",
+              "Volte ou avance um compasso inteiro pelo teclado com [<] e [>] (ou [,] e [.]) para estudar um trecho com calma.",
+              "Observe a opacidade diferencial nas faixas vinculadas: fundo suave (~42 %) indica herança do Mestre, enquanto bloco 100 % opaco destaca variação própria da escrava.",
+              "Clique em qualquer célula (simples ou dividida em toque duplo Rá [a, b]) para abrir sua ficha pedagógica completa."
+            ]
+          },
+          "tip": {
+            "fr": "Comme la Roda, la vue Pistes interdit toute modification accidentelle au clic : toute écriture se fait volontairement dans l’onglet Éditeur.",
+            "pt": "Assim como a Roda, a visão Pistas impede qualquer edição acidental por clique: toda escrita acontece intencionalmente na aba Editor."
+          },
+          "diagramId": null,
+          "audioSampleUrl": null,
+          "media": {
+            "kind": "image",
+            "urlLight": "https://sequenciador.o-girador.com/guide/p1-2-light.webp",
+            "preferredTheme": "light",
+            "alt": {
+              "fr": "Grille linéaire Pistes affichant l’alignement vertical des mesures M et M+1 du Batuque",
+              "pt": "Grade linear Pistas exibindo o alinhamento vertical dos compassos M e M+1 do Batuque"
+            }
+          }
+        },
+        {
+          "id": "p1-3",
+          "code": "P1-3",
+          "poleId": "pole-1",
+          "level": "practice",
+          "shortcut": {
+            "fr": "Focus · S / M",
+            "pt": "Focus · S / M"
+          },
+          "title": {
+            "fr": "Isoler son instrument en 1 clic, Mode Gaucher & Baguettes Ao Vivo",
+            "pt": "Isolar seu instrumento em 1 clique, Modo Canhoto & Baquetas Ao Vivo"
+          },
+          "goal": {
+            "fr": "Mettre son pupitre en lumière auditive et visuelle, adapté à sa propre latéralité.",
+            "pt": "Destacar sonora e visualmente seu naipe, adaptado à sua própria lateralidade."
+          },
+          "context": {
+            "fr": "Dans un Batuque complet, l’oreille doit apprendre à ancrer sa phrase sur un repère stable (souvent le Gonguê ou le Marcante) tout en visualisant la main réelle qui attaque chaque temps.",
+            "pt": "Num Batuque completo, o ouvido precisa firmar sua frase sobre uma referência estável (como o Gonguê ou o Marcante) visualizando a mão exata que ataca cada tempo."
+          },
+          "steps": {
+            "fr": [
+              "En Mode Pratique, cliquez directement sur le badge coloré du nom d’un instrument dans la colonne de gauche pour activer ou désactiver immédiatement le Mode Focus sur ce pupitre (ou utilisez le bouton [ Focus ], Solo [S] et Mute [M] pour choisir Mon Pupitre + Référence).",
+              "Sur une carte de piste en vue Roda, cliquez sur l’icône des baguettes pour activer le calque Ao Vivo : le mouvement physique (mailloche, bacalhau, paume d’Agbê ou cloche unique du Gonguê) s’anime à 60 FPS.",
+              "Sur la piste Toada, cliquez sur l’icône microphone pour afficher ou masquer les paroles synchronisées au centre de la Roda.",
+              "Ouvrez votre Avatar en haut à droite > Mon Profil & Préférences pour basculer entre Droitier et Gaucher : lettres visuelles, animations Ao Vivo et textes pédagogiques s’inversent de concert."
+            ],
+            "pt": [
+              "No Modo Prática, clique diretamente no selo colorido do nome de um instrumento na coluna da esquerda para ativar ou desativar na hora o Modo Focus nesse naipe (ou use o botão [ Focus ], Solo [S] e Mudo [M] para escolher Meu Naipe + Referência).",
+              "Num cartão de pista na Roda, ative o ícone das baquetas para ver a camada Ao Vivo: o gesto físico real (maçaneta, bacalhau, palma do Agbê ou campana única do Gonguê) anima a 60 FPS.",
+              "Na faixa Toada, clique no ícone de microfone para exibir ou ocultar a letra sincronizada no centro da Roda.",
+              "Abra seu Avatar no canto superior direito > Meu Perfil & Preferências para alternar entre Destro e Canhoto: letras visuais, animações Ao Vivo e textos pedagógicos invertem-se juntos."
+            ]
+          },
+          "tip": {
+            "fr": "Travaillez toujours votre pupitre en gardant au moins le Gonguê ou le Marcante en référence dans le Focus afin de ressentir le placement réel du contretemps.",
+            "pt": "Estude sempre seu naipe mantendo ao menos o Gonguê ou o Marcante como referência no Focus para sentir o encaixe real do contratempo."
+          },
+          "diagramId": null,
+          "audioSampleUrl": null,
+          "media": {
+            "kind": "image",
+            "urlLight": "https://sequenciador.o-girador.com/guide/p1-3-light.webp",
+            "preferredTheme": "light",
+            "alt": {
+              "fr": "Mode Focus actif sur un pupitre avec contrôles Solo et Mute, baguettes Ao Vivo et affichage Gaucher",
+              "pt": "Modo Focus ativo num naipe com controles Solo e Mudo, baquetas Ao Vivo e exibição Canhoto"
+            }
+          }
+        },
+        {
+          "id": "p1-4",
+          "code": "P1-4",
+          "poleId": "pole-1",
+          "level": "practice",
+          "shortcut": {
+            "fr": "Entraînement · L",
+            "pt": "Treino · L"
+          },
+          "title": {
+            "fr": "Pratiquer en Tocar Junto, Speed Trainer & Défis du Mestre",
+            "pt": "Praticar no Tocar Junto, Speed Trainer & Desafios do Mestre"
+          },
+          "goal": {
+            "fr": "Jouer son instrument acoustique par-dessus le Batuque et consolider l’endurance palier par palier.",
+            "pt": "Tocar seu instrumento acústico junto com o Batuque e consolidar a precisão patamar por patamar."
+          },
+          "context": {
+            "fr": "Pour passer de la compréhension visuelle au geste maîtrisé en cortège, il faut pouvoir couper uniquement le son de son tambour tout en conservant le guide visuel et monter le tempo progressivement sans crispation.",
+            "pt": "Para passar da leitura visual ao toque firme no cortejo, é essencial silenciar apenas o som do próprio tambor mantendo o guia visual e subir o andamento sem tensão."
+          },
+          "steps": {
+            "fr": [
+              "Cliquez sur [ Entraînement ] dans la barre de transport inférieure gauche pour ouvrir l’atelier de répétition.",
+              "Dans l’onglet Jouer avec (Tocar Junto), sélectionnez votre pupitre : son canal audio devient muet (seul ou toute sa famille), tandis que ses pas et ses baguettes Ao Vivo continuent de vous guider.",
+              "Choisissez entre Base pure (amorce 1ª VEZ + motif maître sans tirages aléatoires) ou Jeu libre avec variations.",
+              "Dans Vitesse & Paliers (ou Défis & Carnet), réglez la plage de mesures, le BPM de départ, le BPM cible et le pas d’accélération (+1, +2 ou +4 BPM) : à l’arrêt, le morceau retrouve automatiquement son tempo nominal."
+            ],
+            "pt": [
+              "Clique em [ Treino ] na barra de transporte inferior esquerda para abrir a oficina de estudo.",
+              "Na aba Tocar Junto, escolha seu naipe: o áudio dele fica mudo (individual ou toda a família), enquanto os passos e as baquetas Ao Vivo continuam guiando você.",
+              "Escolha entre Base pura (entrada 1ª VEZ + frase mestra sem sorteios) ou Jogo livre com variações.",
+              "Em Velocidade & Patamares (ou Desafios & Caderno), defina os compassos, BPM inicial, BPM alvo e aceleração (+1, +2 ou +4 BPM): ao parar, o andamento original é restaurado automaticamente."
+            ]
+          },
+          "tip": {
+            "fr": "Ciblez 2 ou 4 mesures autour d’une virada exigeante avec la boucle [L] et validez 4 tours de maintien au tempo cible avant de passer à l’enchaînement complet.",
+            "pt": "Isole 2 ou 4 compassos de uma virada exigente com o loop [L] e sustente 4 voltas limpas no andamento alvo antes de tocar a música inteira."
+          },
+          "diagramId": null,
+          "audioSampleUrl": null,
+          "media": {
+            "kind": "video",
+            "urlLight": "https://sequenciador.o-girador.com/guide/p1-4-light.webm",
+            "preferredTheme": "light",
+            "alt": {
+              "fr": "Atelier Entraînement combinant Tocar Junto et Speed Trainer avec réglage des paliers BPM",
+              "pt": "Oficina de Treino combinando Tocar Junto e Speed Trainer com ajuste dos patamares de BPM"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "pole-2",
+      "num": "02",
+      "title": {
+        "fr": "Écrire ses Rythmes",
+        "pt": "Escrever seus Ritmos"
+      },
+      "subtitle": {
+        "fr": "Composer dans l’onglet Éditeur : peinture glissée, plages de pas, dynamique, variations, MIDI Learn et enregistrement REC Overdub.",
+        "pt": "Compor na aba Editor: pintura arrastada, seleção de trechos, dinâmica, variações, MIDI Learn e gravação REC Overdub."
+      },
+      "cards": [
+        {
+          "id": "p2-1",
+          "code": "P2-1",
+          "poleId": "pole-2",
+          "level": "studio",
+          "shortcut": {
+            "fr": "Clic G/D · Molette · Plein Écran",
+            "pt": "Clique E/D · Roda · Tela Cheia"
+          },
+          "title": {
+            "fr": "Peindre, gommer en 1 Undo, scinder au Ciseau & Plein Écran",
+            "pt": "Pintar, apagar em 1 Undo, dividir com Tesoura & Tela Cheia"
+          },
+          "goal": {
+            "fr": "Saisir les frappes officielles de chaque instrument avec une ergonomie Studio rapide et précise.",
+            "pt": "Escrever os toques oficiais de cada instrumento com rapidez e precisão de estúdio."
+          },
+          "context": {
+            "fr": "Toute l’écriture percussive est concentrée dans l’onglet Éditeur afin d’offrir une surface dédiée où chaque instrument expose uniquement ses vraies articulations acoustiques (sans lettre parasite).",
+            "pt": "Toda a escrita percussiva concentra-se na aba Editor, oferecendo uma bancada dedicada onde cada instrumento exibe apenas suas articulações acústicas reais."
+          },
+          "steps": {
+            "fr": [
+              "Passez en Mode Studio (via MENU), cliquez sur l’onglet [ ÉDITEUR ] ou sur le badge d’une piste, puis cliquez sur l’icône [ Plein Écran ] en haut à droite pour déployer tout l’espace de travail.",
+              "Sélectionnez un outil de frappe dans le Dock inférieur (ou tapez sa lettre clavier : d/e/g/a/p/t en faible, Shift+Lettre en fort ; au Timbal, MAJ = Droite et min = Gauche), puis maintenez le clic gauche glissé pour peindre plusieurs pas.",
+              "Maintenez le clic droit glissé pour gommer toute une série de pas d’un seul geste (enregistré comme 1 seul Undo Ctrl+Z), ou faites tourner la molette / [↑][↓] sur un pas pour basculer sa nuance.",
+              "Activez l’outil Ciseau du Dock (ou Alt + Clic sur une case) pour scinder un pas en double coup successif [a, b] (Ra, ex. D/E ou d/I)."
+            ],
+            "pt": [
+              "Ative o Modo Estúdio (pelo MENU), abra a aba [ EDITOR ] ou clique no selo de uma faixa, e clique em [ Tela Cheia ] no canto superior direito para ampliar a grade.",
+              "Escolha um toque no Dock inferior (ou digite sua letra: d/e/g/a/p/t para fraco, Shift+Letra para forte; no Timbal, MAI = Direita e min = Esquerda) e arraste com o botão esquerdo para pintar vários passos.",
+              "Arraste com o botão direito para apagar vários passos num único gesto (registrado como 1 só Undo Ctrl+Z), ou gire a roda do mouse / [↑][↓] sobre um passo para alternar a nuance.",
+              "Use a ferramenta Tesoura no Dock (ou Alt + Clique numa célula) para dividir um passo em toque duplo sucessivo [a, b] (Rá, ex. D/E ou d/I)."
+            ]
+          },
+          "tip": {
+            "fr": "Sur grand écran en mode Plein Écran, l’inspecteur déploie côte à côte toutes les paires de frappes de l’instrument (ex. Abafado A et Bacalhau I sur Alfaia, ou Rimshot A/a sur Caixa).",
+            "pt": "Em monitores amplos no modo Tela Cheia, o inspetor exibe lado a lado todos os pares do instrumento (como Abafado A e Bacalhau I na Alfaia, ou Rimshot A/a na Caixa)."
+          },
+          "diagramId": null,
+          "audioSampleUrl": null,
+          "media": {
+            "kind": "video",
+            "urlLight": "https://sequenciador.o-girador.com/guide/p2-1-light.webm",
+            "preferredTheme": "light",
+            "alt": {
+              "fr": "Onglet Éditeur montrant la peinture glissée de pas, la gomme et la scission en double coup Ra au Ciseau",
+              "pt": "Aba Editor mostrando pintura arrastada de passos, borracha e divisão em toque duplo Rá com a Tesoura"
+            }
+          }
+        },
+        {
+          "id": "p2-2",
+          "code": "P2-2",
+          "poleId": "pole-2",
+          "level": "studio",
+          "shortcut": {
+            "fr": "Ctrl+C / X / V / D",
+            "pt": "Ctrl+C / X / V / D"
+          },
+          "title": {
+            "fr": "Sélectionner une plage de pas, Copier/Coller & Dupliquer à la suite",
+            "pt": "Selecionar trecho de passos, Copiar/Colar & Duplicar em seguida"
+          },
+          "goal": {
+            "fr": "Manipuler des cellules rythmiques entières en préservant leurs silences internes et leurs accents.",
+            "pt": "Manipular células rítmicas completas preservando suas pausas internas e acentuações."
+          },
+          "context": {
+            "fr": "Construire un motif de 16 ou 32 pas repose souvent sur la répétition ou le décalage d’une cellule de 4 ou 8 pas (comme la malha de Caixa ou le balancement P/t du Mineiro).",
+            "pt": "Construir um padrão de 16 ou 32 passos muitas vezes parte da repetição ou deslocamento de uma célula de 4 ou 8 passos (como a malha da Caixa ou o vaivém P/t do Mineiro)."
+          },
+          "steps": {
+            "fr": [
+              "Activez le bouton [ Sélect. ] dans le Dock inférieur, ou maintenez directement Ctrl/Cmd + Clic glissé (ou Shift + Clic) sur la grille de pas ; Ctrl+A sélectionne toute la mesure.",
+              "Utilisez [ Ctrl+C ] pour copier ou [ Ctrl+X ] pour couper la plage encadrée (les pas doubles [a, b], vélocités et micro-timings sont embarqués).",
+              "Cliquez sur le pas d’ancrage souhaité (dans le même motif ou un autre) et appuyez sur [ Ctrl+V ] pour coller en respectant les écarts relatifs.",
+              "Appuyez sur [ Ctrl+D ] (ou cliquez sur [ + Dupliquer ] dans la barre de sélection) pour répéter immédiatement la plage juste après elle-même."
+            ],
+            "pt": [
+              "Ative o botão [ Selec. ] no Dock inferior, ou use diretamente Ctrl/Cmd + arrasto (ou Shift + Clique) sobre a grade; Ctrl+A seleciona o compasso inteiro.",
+              "Use [ Ctrl+C ] para copiar ou [ Ctrl+X ] para recortar o trecho demarcado (incluindo passos divididos [a, b], volumes e micro-timings).",
+              "Clique no passo de destino (no mesmo padrão ou em outro) e pressione [ Ctrl+V ] para colar respeitando os intervalos relativos.",
+              "Pressione [ Ctrl+D ] (ou clique em [ + Duplicar ] na barra de seleção) para repetir imediatamente a célula logo em seguida."
+            ]
+          },
+          "tip": {
+            "fr": "Dès que vous recliquez sur un pinceau de frappe dans le Dock inférieur, la barre de sélection se referme d’elle-même pour vous redonner le crayon.",
+            "pt": "Assim que você clica novamente num pincel de toque no Dock inferior, a barra de seleção fecha sozinha devolvendo o modo de pintura."
+          },
+          "diagramId": null,
+          "audioSampleUrl": null,
+          "media": {
+            "kind": "video",
+            "urlLight": "https://sequenciador.o-girador.com/guide/p2-2-light.webm",
+            "preferredTheme": "light",
+            "alt": {
+              "fr": "Sélection d’une plage de pas en surbrillance puis duplication immédiate sur les temps suivants",
+              "pt": "Seleção de um trecho de passos em destaque seguida de duplicação imediata nos tempos seguintes"
+            }
+          }
+        },
+        {
+          "id": "p2-3",
+          "code": "P2-3",
+          "poleId": "pole-2",
+          "level": "studio",
+          "shortcut": {
+            "fr": "70 % · Decay · Micro-timing",
+            "pt": "70 % · Decay · Micro-timing"
+          },
+          "title": {
+            "fr": "Sculpter la Dynamique (70 %), le Decay & les nuances par pas",
+            "pt": "Esculpir a Dinâmica (70 %), o Decay & as nuances por passo"
+          },
+          "goal": {
+            "fr": "Façonner le poids acoustique, la longueur de peau et le placement fin de chaque frappe ou plage de pas.",
+            "pt": "Moldar o peso acústico, a sustentação da pele e o posicionamento fino de cada golpe ou trecho."
+          },
+          "context": {
+            "fr": "Dans Sequenciador, la vélocité nominale d’un pas est calibrée à 70 %, préservant +3,1 dB de réserve dynamique naturelle jusqu’à 100 % pour faire ressortir les appels sans jamais saturer le bus Master.",
+            "pt": "No Sequenciador, a velocidade nominal de um passo é calibrada em 70 %, preservando +3,1 dB de margem dinâmica até 100 % para destacar chamadas sem saturar o Master."
+          },
+          "steps": {
+            "fr": [
+              "Sélectionnez un pas isolé (ou une plage de plusieurs pas) dans l’onglet Éditeur pour afficher ses paramètres dans l’inspecteur latéral droit.",
+              "Ajustez le Volume autour du nominal 70 % : abaissez les ghost-notes de soutien (35–55 %) et poussez les appels décisifs vers 90–100 %.",
+              "Dosez le Decay (longueur de résonance de peau ou d’étouffement) et le Micro-timing individuel pour faire respirer l’articulation.",
+              "Sur un pas scindé au Ciseau [a, b], cliquez sur le sous-pas gauche ou droit afin de sculpter séparément l’attaque d’amorce et le rebond."
+            ],
+            "pt": [
+              "Selecione um passo isolado (ou um trecho de passos) na aba Editor para abrir seus parâmetros no inspetor lateral direito.",
+              "Ajuste o Volume em torno do nominal 70 % : suavize as notas fantasmas de apoio (35–55 %) e eleve as chamadas principais para 90–100 %.",
+              "Regule o Decay (tempo de ressonância ou abafamento da pele) e o Micro-timing individual para refinar a articulação.",
+              "Num passo dividido pela Tesoura [a, b], clique na metade esquerda ou direita para esculpir separadamente o ataque inicial e o rebote."
+            ]
+          },
+          "tip": {
+            "fr": "Chaque frappe de l’inspecteur propose aussi un bouton rapide [ Learn ] et un accès direct vers le Patchbay complet (voir fiches P2-5 pour le MIDI Learn et P2-6 pour l’enregistrement ARM & REC).",
+            "pt": "Cada golpe do inspetor também traz um atalho [ Learn ] e acesso direto ao Patchbay completo (confira as fichas P2-5 para MIDI Learn e P2-6 para gravação ARM & REC)."
+          },
+          "diagramId": null,
+          "audioSampleUrl": null,
+          "media": {
+            "kind": "image",
+            "urlLight": "https://sequenciador.o-girador.com/guide/p2-3-light.webp",
+            "preferredTheme": "light",
+            "alt": {
+              "fr": "Inspecteur latéral de frappe réglant le Volume nominal 70 %, le Decay et les nuances fines par pas",
+              "pt": "Inspetor lateral de golpe ajustando o Volume nominal de 70 %, o Decay e as nuances finas por passo"
+            }
+          }
+        },
+        {
+          "id": "p2-4",
+          "code": "P2-4",
+          "poleId": "pole-2",
+          "level": "studio",
+          "shortcut": {
+            "fr": "1ª VEZ · % · [M]/[E]",
+            "pt": "1ª VEZ · % · [M]/[E]"
+          },
+          "title": {
+            "fr": "Programmer Variations, Règle 1ª VEZ & Liaisons Maître/Esclave",
+            "pt": "Programar Variações, Regra 1ª VEZ & Vínculos Mestre/Escravo"
+          },
+          "goal": {
+            "fr": "Faire respirer la tourne et synchroniser les appels/réponses entre pupitres liés.",
+            "pt": "Dar vida orgânica à levada e sincronizar chamadas e respostas entre faixas vinculadas."
+          },
+          "context": {
+            "fr": "En situation réelle, un pupitre ne répète pas mécaniquement la même mesure : l’entrée d’un bloc possède souvent une attaque spécifique (1ª VEZ), et le Marcante entraîne Meião et Repique dans ses appels.",
+            "pt": "Na rua, um naipe não repete mecanicamente o mesmo compasso: a entrada de um bloco costuma ter um ataque próprio (1ª VEZ), e o Marcante puxa Meião e Repique nas chamadas."
+          },
+          "steps": {
+            "fr": [
+              "Dans l’onglet Éditeur, ajoutez une ou plusieurs sous-variations au motif courant : ne modifiez que les pas qui changent par rapport à la phrase maîtresse.",
+              "Activez le badge [ 1ª VEZ ] sur une variation d’amorce : elle sera jouée prioritairement sur la 1re mesure de chaque nouveau bloc contigu de ce motif dans la Timeline.",
+              "Activez le dé et réglez les pourcentages (%) des autres sous-variations pour que le moteur les tire au sort sur les mesures suivantes du bloc.",
+              "Liez vos pistes en groupe Maître [M] / Esclave [E] (ex. Meião/Repique liés à Marcante, ou Tarol lié à Caixa) : les pas hérités s’affichent à ~42 % d’opacité et les réponses propres à 100 %."
+            ],
+            "pt": [
+              "No Editor, crie subvariações para o padrão atual alterando apenas os passos que mudam em relação à base mestra.",
+              "Ative o selo [ 1ª VEZ ] numa variação de entrada: ela tocará prioritariamente no 1º compasso de cada novo bloco contínuo desse padrão na Linha do Tempo.",
+              "Ative o dado e defina as probabilidades (%) das demais subvariações para sorteio orgânico nos compassos seguintes do bloco.",
+              "Vincule faixas em grupo Mestre [M] / Escravo [E] (ex. Meião/Repique ao Marcante, ou Tarol à Caixa): passos herdados aparecem a ~42 % e respostas próprias a 100 %."
+            ]
+          },
+          "tip": {
+            "fr": "En mode d’entraînement Base pure, les tirages aléatoires (%) se mettent en veille mais l’amorce 1ª VEZ est fidèlement conservée pour travailler les vraies rentrées.",
+            "pt": "No modo de estudo Base pura, os sorteios (%) silenciam, mas a entrada 1ª VEZ é preservada para treinar as viradas reais de abertura."
+          },
+          "diagramId": null,
+          "audioSampleUrl": null,
+          "media": {
+            "kind": "image",
+            "urlLight": "https://sequenciador.o-girador.com/guide/p2-4-light.webp",
+            "preferredTheme": "light",
+            "alt": {
+              "fr": "Variations 1ª VEZ et pourcentages de tirage avec opacité différentielle Maître et Esclave",
+              "pt": "Variações 1ª VEZ e probabilidades em porcentagem com opacidade diferencial Mestre e Escravo"
+            }
+          }
+        },
+        {
+          "id": "p2-5",
+          "code": "P2-5",
+          "poleId": "pole-2",
+          "level": "studio",
+          "shortcut": {
+            "fr": "O -> Apprentissage MIDI",
+            "pt": "O -> Aprendizado MIDI"
+          },
+          "title": {
+            "fr": "Assigner chaque frappe aux pads ou touches MIDI (MIDI Learn)",
+            "pt": "Associar cada toque aos pads ou teclas MIDI (MIDI Learn)"
+          },
+          "goal": {
+            "fr": "Configurer son kit sur mesure dans le Patchbay MIDI pour jouer les vraies articulations au pad ou au clavier.",
+            "pt": "Configurar seu kit sob medida no Patchbay MIDI para tocar as articulações reais nos pads ou no teclado."
+          },
+          "context": {
+            "fr": "Associer librement les frappes des instruments (D, d, e, A, G...) aux pads d'un multipad ou aux touches d'un clavier pour jouer sans latence par-dessus la Roda et préparer l'enregistrement en direct.",
+            "pt": "Conecte livremente os toques dos instrumentos (D, d, e, A, G...) aos pads ou teclas do controlador para tocar ao vivo sobre a Roda e preparar a gravação em tempo real."
+          },
+          "steps": {
+            "fr": [
+              "Ouvrez A Oficina [O] -> Contrôleurs MIDI (ou le raccourci MIDI de l'inspecteur) et activez le bouton Apprentissage MIDI.",
+              "Cliquez à l'écran sur la lettre de la frappe à associer (par exemple D ou e sur le tambour voulu), puis frappez le pad ou la touche choisie sur votre contrôleur : l'assignation est mémorisée instantanément dans le navigateur.",
+              "Désactivez Apprentissage MIDI et jouez librement pendant que la Roda tourne : chaque coup déclenche le moteur audio sans latence et illumine la frappe correspondante à l'écran.",
+              "Gérez votre configuration dans le tableau du Patchbay (Note MIDI -> Instrument + Frappe) : cliquez sur [ X ] pour effacer une ligne isolée ou sur Effacer toutes les assignations pour repartir à zéro."
+            ],
+            "pt": [
+              "Abra A Oficina [O] -> Controladores MIDI (ou o atalho MIDI do inspetor) e ative o botão Aprendizado MIDI.",
+              "Clique na letra do toque desejado na tela (por exemplo D ou e) e bata no pad ou tecla correspondente do controlador : o vínculo é memorizado na hora no navegador.",
+              "Desative Aprendizado MIDI e toque livremente com a Roda girando : cada golpe aciona o motor de áudio sem latência e ilumina a letra correspondente na interface.",
+              "Revise seus vínculos na tabela do Patchbay (Nota MIDI -> Instrumento + Toque) : clique em [ X ] para remover uma linha específica ou em Limpar todas as associações antes de montar um novo kit."
+            ]
+          },
+          "tip": {
+            "fr": "Pour saisir les notes mélodiques d'une Toada dans l'onglet Éditeur, laissez l'apprentissage de percussions désactivé : sélectionnez un pas vocal, jouez directement la hauteur au clavier maître et avancez avec les flèches Gauche et Droite.",
+            "pt": "Para escrever notas melódicas na Toada na aba Editor, mantenha o aprendizado de percussão desligado : selecione um passo vocal, toque a altura no teclado e avance com as setas Esquerda e Direita."
+          },
+          "diagramId": null,
+          "audioSampleUrl": null,
+          "media": {
+            "kind": "video",
+            "urlLight": "https://sequenciador.o-girador.com/guide/p2-5-light.webm",
+            "preferredTheme": "light",
+            "alt": {
+              "fr": "Apprentissage MIDI dans A Oficina associant les frappes D et e au Patchbay avec flash sur les pastilles",
+              "pt": "Aprendizado MIDI em A Oficina associando os toques D e e ao Patchbay com destaque luminoso nos selos"
+            }
+          }
+        },
+        {
+          "id": "p2-6",
+          "code": "P2-6",
+          "poleId": "pole-2",
+          "level": "studio",
+          "shortcut": {
+            "fr": "ARM · R (REC) · Suppr / Retour arr.",
+            "pt": "ARM · R (REC) · Del / Backspace"
+          },
+          "title": {
+            "fr": "Enregistrer ses frappes en direct en boucle (ARM & REC Overdub)",
+            "pt": "Gravar toques ao vivo em loop (ARM & REC Overdub)"
+          },
+          "goal": {
+            "fr": "Construire un motif percussif couche après couche en temps réel et corriger à la volée sans couper le cycle.",
+            "pt": "Construir um padrão percussivo camada por camada em tempo real e limpar passos na hora sem interromper o ciclo."
+          },
+          "context": {
+            "fr": "Capturer le geste naturel aux pads ou au clavier dans l'onglet Éditeur pendant que le motif tourne en boucle, en superposant les passes avec quantification automatique.",
+            "pt": "Capture a levada natural nos pads ou no teclado na aba Editor enquanto o padrão gira em loop, somando camadas a cada volta com quantização automática."
+          },
+          "steps": {
+            "fr": [
+              "Ouvrez l'Éditeur d'un pupitre de percussion et cliquez sur ARM sur la carte du motif à enregistrer (un seul motif est armé à la fois et se désarme automatiquement à la fermeture de l'Éditeur).",
+              "Lancez Loop dans la barre supérieure pour faire tourner le motif en continu, puis enclenchez REC (R) à la souris, avec la touche R ou via le bouton Record du contrôleur MIDI (note MCU 95).",
+              "Jouez vos frappes assignées en temps réel : chaque coup est entendu instantanément et inscrit sur le pas le plus proche en surimpression (Loop Overdub) sans écraser les passes précédentes.",
+              "Maintenez Suppr ou Backspace pendant la lecture (Live Erase) pour gommer à la volée tous les pas traversés par la tête de lecture sans interrompre la boucle."
+            ],
+            "pt": [
+              "Abra o Editor de uma percussão e clique em ARM no cartão do padrão que deseja gravar (apenas um padrão fica armado por vez, desarmando automaticamente ao fechar o Editor).",
+              "Acione Loop na barra superior para girar o motivo continuamente e ative REC (R) pelo botão na tela, pela tecla R ou pelo botão Record do controlador MIDI (nota MCU 95).",
+              "Toque seus pads ou teclas em tempo real : cada golpe é ouvido na hora e gravado no passo mais próximo em modo sobreposição (Loop Overdub), somando novas camadas sem apagar as notas anteriores.",
+              "Segure Del ou Backspace durante a reprodução (Live Erase) para limpar em tempo real os passos atravessados pela agulha sem parar o loop."
+            ]
+          },
+          "tip": {
+            "fr": "Sur les pistes vocales (Puxador et Coro du bus Toada), l'enregistrement bascule sur une prise micro en boucle fermée : 1 mesure de décompte capturant l'anacrouse, coupe nette en fin de motif et calage visuel sur la ligne rouge du Temps 1.",
+            "pt": "Nas pistas vocais (Puxador e Coro do bus Toada), a gravação opera como tomada de microfone em ciclo fechado : 1 compasso de contagem capturando a anacruse, corte exato no fim do padrão e alinhamento na linha vermelha do Tempo 1."
+          },
+          "diagramId": null,
+          "audioSampleUrl": null,
+          "media": {
+            "kind": "video",
+            "urlLight": "https://sequenciador.o-girador.com/guide/p2-6-light.webm",
+            "preferredTheme": "light",
+            "alt": {
+              "fr": "Enregistrement ARM et REC en boucle dans l’onglet Éditeur avec surimpression Overdub et gomme Live Erase",
+              "pt": "Gravação ARM e REC em loop na aba Editor com sobreposição Overdub e limpeza Live Erase"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "pole-3",
+      "num": "03",
+      "title": {
+        "fr": "Arranger & Chanter",
+        "pt": "Arranjar & Cantar"
+      },
+      "subtitle": {
+        "fr": "Bâtir le conducteur multipiste et les Sections Globales dans la Timeline DAW, sculpter tempos, chanter la Toada et travailler sur 2 écrans.",
+        "pt": "Construir o arranjo e as Seções Globais na Linha do Tempo DAW, moldar andamentos, cantar a Toada e trabalhar em 2 telas."
+      },
+      "cards": [
+        {
+          "id": "p3-1",
+          "code": "P3-1",
+          "poleId": "pole-3",
+          "level": "studio",
+          "shortcut": {
+            "fr": "Tab · Sections · Ctrl+D",
+            "pt": "Tab · Seções · Ctrl+D"
+          },
+          "title": {
+            "fr": "Conducteur Timeline DAW & Sections Globales bidirectionnelles (10 <-> 6)",
+            "pt": "Condutor na Linha do Tempo DAW & Seções Globais bidirecionais (10 <-> 6)"
+          },
+          "goal": {
+            "fr": "Enchaîner introductions, bases, appels, breques et viradas et réutiliser ses sections entre formations.",
+            "pt": "Encadear introduções, bases, chamadas, breques e viradas e reutilizar seções entre formações."
+          },
+          "context": {
+            "fr": "Là où la Roda montre l’intérieur d’une mesure à la loupe circulaire, la Timeline offre la vue panoramique horizontale de toute l’œuvre et permet d’échanger des Sections Globales complètes quelle que soit la taille de formation.",
+            "pt": "Enquanto a Roda revela o interior de um compasso em 360°, a Linha do Tempo exibe toda a música horizontalmente e permite trocar Seções Globais completas entre qualquer formação."
+          },
+          "steps": {
+            "fr": [
+              "Appuyez sur [Tab] (ou cliquez sur l’onglet [ SÉQUENCEUR ]) pour basculer entre la Roda et la Timeline multipiste ; utilisez Ctrl + Molette pour zoomer ou dézoomer.",
+              "Double-cliquez sur une cellule de mesure pour assigner ou créer un motif, tirez la poignée droite d’un bloc pour l’étirer, ou dupliquez une sélection via [Ctrl+D] ([Ctrl+C / X / V], [Suppr]).",
+              "Posez des marqueurs de sections nommés (ex. Intro, Baque Virado, Convenção) sur la règle supérieure et encadrez une zone de boucle avec [L].",
+              "Sauvegardez ou importez des Sections Globales Cloud bidirectionnelles (10 <-> 6 instruments) : choisissez l’arbitrage [ Insérer | Écraser ] à la mesure cible et laissez le moteur créer automatiquement les éventuelles pistes manquantes (+N) tout en préservant les liaisons Maître/Esclave."
+            ],
+            "pt": [
+              "Pressione [Tab] (ou clique na aba [ SEQUENCIADOR ]) para alternar entre a Roda e a Linha do Tempo multifaixa; use Ctrl + Roda do mouse para ajustar o zoom.",
+              "Dê um duplo clique numa célula de compasso para escolher ou criar um padrão, arraste a borda direita de um bloco para estendê-lo, ou duplique trechos com [Ctrl+D] ([Ctrl+C / X / V], [Delete]).",
+              "Adicione marcadores nomeados de seção (ex. Intro, Baque Virado, Convenção) na régua superior e ative uma região de loop com [L].",
+              "Salve ou importe Seções Globais na Nuvem de forma bidirecional (10 <-> 6 instrumentos): escolha entre [ Inserir | Sobrescrever ] no compasso desejado com criação automática das pistas faltantes (+N) e preservação dos vínculos Mestre/Escravo."
+            ]
+          },
+          "tip": {
+            "fr": "Chaque fois qu’un motif recommence après un autre motif différent, sa variation 1ª VEZ se déclenche automatiquement sur la 1re mesure de ce nouveau bloc contigu.",
+            "pt": "Sempre que um padrão recomeça após outro padrão diferente, sua variação 1ª VEZ dispara automaticamente no 1º compasso desse novo bloco contínuo."
+          },
+          "diagramId": null,
+          "audioSampleUrl": null,
+          "media": {
+            "kind": "video",
+            "urlLight": "https://sequenciador.o-girador.com/guide/p3-1-light.webm",
+            "preferredTheme": "light",
+            "alt": {
+              "fr": "Conducteur Timeline DAW avec sections colorées et arbitrage Insérer ou Écraser sur une plage occupée",
+              "pt": "Condutor na Linha do Tempo DAW com seções coloridas e escolha Inserir ou Sobrescrever em área ocupada"
+            }
+          }
+        },
+        {
+          "id": "p3-2",
+          "code": "P3-2",
+          "poleId": "pole-3",
+          "level": "studio",
+          "shortcut": {
+            "fr": "4/4 · 2/4 · 12/8 · BPM",
+            "pt": "4/4 · 2/4 · 12/8 · BPM"
+          },
+          "title": {
+            "fr": "Signatures libres par mesure & Rampes de Tempo / Automation",
+            "pt": "Fórmulas livres por compasso & Rampas de Tempo / Automação"
+          },
+          "goal": {
+            "fr": "Écrire des cassures métriques (relances en 2/4, passages ternaires 12/8), accélérations et crescendos.",
+            "pt": "Escrever quebras métricas (retomadas em 2/4, trechos em 12/8), acelerações de cortejo e crescendos."
+          },
+          "context": {
+            "fr": "Une convenção ou une relance coupe fréquemment un 4/4 par une mesure courte en 2/4 ou une montée progressive de BPM ; le moteur audio recalcule les subdivisions sans jamais perdre la pulsation.",
+            "pt": "Uma convenção ou retomada frequentemente corta um 4/4 com um compasso curto em 2/4 ou uma subida progressiva de BPM; o motor recalcula tudo sem perder o pulso."
+          },
+          "steps": {
+            "fr": [
+              "Cliquez sur l’indicateur de métrique d’une mesure dans la règle supérieure de la Timeline pour choisir 4/4, 2/4, 3/4, 6/8 ou 12/8 (ainsi que triolets ou sextolets par temps dans l’Éditeur).",
+              "Cliquez sur la valeur de BPM d’une mesure pour fixer un changement brusque ou tracer une rampe d’accélération / ralentissement linéaire ou en courbe douce.",
+              "Cliquez sur l’icône de courbe d’une piste ou d’un Bus de pupitre pour déplier sa piste d’automation de volume.",
+              "Ajoutez et glissez vos points d’automation pour sculpter une montée de Caixas en Barulho ou un fondu de sortie."
+            ],
+            "pt": [
+              "Clique na fórmula de compasso na régua superior da Linha do Tempo para definir 4/4, 2/4, 3/4, 6/8 ou 12/8 (além de tercinas ou sextinas por tempo no Editor).",
+              "Clique no BPM de um compasso para aplicar mudança imediata ou desenhar uma rampa linear ou suave de aceleração / desaceleração.",
+              "Clique no ícone de curva numa faixa ou Canal de Bus para abrir sua linha de automação de volume.",
+              "Crie e arraste pontos de automação para desenhar crescendos de Caixas em Barulho ou fades de encerramento."
+            ]
+          },
+          "tip": {
+            "fr": "Lors d’un passage d’une mesure 4/4 à une mesure 2/4, la Roda adapte d’elle-même ses quartiers angulaires et son balayage anticipé M+1.",
+            "pt": "Na passagem de um compasso 4/4 para 2/4, a Roda adapta automaticamente seus setores angulares e a antecipação M+1."
+          },
+          "diagramId": null,
+          "audioSampleUrl": null,
+          "media": {
+            "kind": "image",
+            "urlLight": "https://sequenciador.o-girador.com/guide/p3-2-light.webp",
+            "preferredTheme": "light",
+            "alt": {
+              "fr": "Signatures métriques libres par mesure et courbes d’automation de Tempo et de Volume sur la Timeline",
+              "pt": "Fórmulas de compasso livres e curvas de automação de Andamento e Volume na Linha do Tempo"
+            }
+          }
+        },
+        {
+          "id": "p3-3",
+          "code": "P3-3",
+          "poleId": "pole-3",
+          "level": "studio",
+          "shortcut": {
+            "fr": "P / C / _ / / / 0",
+            "pt": "P / C / _ / / / 0"
+          },
+          "title": {
+            "fr": "Écrire la Toada (Grammaire v2), l’Anacrouse & relier Cantador",
+            "pt": "Escrever a Toada (Gramática v2), a Anacruse & conectar o Cantador"
+          },
+          "goal": {
+            "fr": "Poser le dialogue Puxador / Coro, les mélismes liés, les levées vocales et le karaoké.",
+            "pt": "Programar o diálogo Puxador / Coro, os melismas ligados, as levadas em anacruse e o karaokê."
+          },
+          "context": {
+            "fr": "Dans le chant traditionnel, le Puxador lance souvent la Toada en levée (anacrouse) quelques temps avant l’entrée tonitruante du Batuque. Sequenciador partage la Grammaire Vocale Unifiée v2 avec Cantador et Organizador.",
+            "pt": "No canto tradicional, o Puxador costuma puxar a Toada em anacruse antes da entrada forte do Batuque. O Sequenciador compartilha a Gramática Vocal Unificada v2 com o Cantador e o Organizador."
+          },
+          "steps": {
+            "fr": [
+              "Ouvrez le Bus Toada dans l’onglet Éditeur et choisissez le rôle vocal : Puxador (P, voix soliste d’appel) ou Coro (C, réponse collective du groupe).",
+              "Saisissez les syllabes et les hauteurs au clavier piano en appliquant la grammaire v2 : [ _ ] prolonge ou module la voyelle sans ré-attaque (mélisme legato), [ / ] soude une durée à cheval sur deux temps, et [ 0 ] pose un silence vocal explicite.",
+              "Activez la zone Pre-Roll (anacrouse) à gauche de la mesure 1 lorsque le chant démarre à découvert avant le premier temps des tambours.",
+              "Cliquez sur Importer depuis Cantador pour récupérer les paroles syllabées, l’ambitus et les prises vocales du groupe, puis suivez le karaoké synchronisé dans l’onglet Toada du panneau droit."
+            ],
+            "pt": [
+              "Abra o Bus Toada na aba Editor e escolha o papel vocal: Puxador (P, chamada solista) ou Coro (C, resposta coletiva do grupo).",
+              "Insira sílabas e notas pelo piano aplicando a gramática v2: [ _ ] prolonga ou move a nota na mesma vogal sem novo ataque (melisma), [ / ] solda durações entre tempos e [ 0 ] marca um silêncio vocal explícito.",
+              "Ative a faixa de Pré-Roll (anacruse) à esquerda do compasso 1 quando a voz entra antes do primeiro tempo do Batuque.",
+              "Use Importar do Cantador para trazer letras silabadas, tessitura e vozes gravadas do grupo, acompanhando o karaokê sincronizado na aba Toada do painel direito."
+            ]
+          },
+          "tip": {
+            "fr": "En Toada, la touche [0] n’efface pas l’ancre de syllabe : elle insère proprement une respiration (silence vocal explicite) qui coupe la tenue précédente.",
+            "pt": "Na Toada, a tecla [0] não apaga a âncora da sílaba: ela insere uma respiração limpa (silêncio vocal explícito) encerrando a nota sustentada."
+          },
+          "diagramId": null,
+          "audioSampleUrl": null,
+          "media": {
+            "kind": "image",
+            "urlLight": "https://sequenciador.o-girador.com/guide/p3-3-light.webp",
+            "preferredTheme": "light",
+            "alt": {
+              "fr": "Bus Toada dans l’onglet Éditeur réunissant Puxador et Coro, pré-roll d’anacrouse et paroles v2",
+              "pt": "Bus Toada na aba Editor reunindo Puxador e Coro, pré-roll de anacruse e letras v2"
+            }
+          }
+        },
+        {
+          "id": "p3-4",
+          "code": "P3-4",
+          "poleId": "pole-3",
+          "level": "studio",
+          "shortcut": {
+            "fr": "2 ÉCRANS",
+            "pt": "2 TELAS"
+          },
+          "title": {
+            "fr": "Déployer le Poste Studio Multi-Écrans (Fenêtre Satellite)",
+            "pt": "Expandir a Estação Multi-Telas (Janela Satélite Estúdio)"
+          },
+          "goal": {
+            "fr": "Afficher simultanément la Roda ou la Timeline sur l’Écran 1 et le Mixeur ou l’Éditeur sur l’Écran 2.",
+            "pt": "Exibir simultaneamente a Roda ou a Linha do Tempo na Tela 1 e o Mixador ou Editor na Tela 2."
+          },
+          "context": {
+            "fr": "En séance d’arrangement ou de projection en salle de répétition, séparer la vue d’ensemble du conducteur et l’outil de retouche fine supprime tout aller-retour d’onglets.",
+            "pt": "Em sessões de arranjo ou projeção em sala de ensaio, separar a visão global do condutor e a ferramenta de edição fina elimina trocas constantes de abas."
+          },
+          "steps": {
+            "fr": [
+              "Cliquez sur le bouton [ 2 ÉCRANS ] dans la barre supérieure et choisissez la surface à détacher : Mixage, Édition ou A Oficina.",
+              "Glissez la Fenêtre Satellite ouverte vers votre second moniteur (y compris un écran disposé au-dessus à coordonnée verticale négative) : sa géométrie est mémorisée.",
+              "Depuis l’en-tête de la Fenêtre Satellite, basculez librement entre Mixeur, Éditeur et A Oficina sans quitter votre Roda ou votre Timeline sur l’Écran 1.",
+              "Cliquez sur Ré-ancrer (ou refermez la fenêtre Satellite) pour rassembler instantanément tout l’espace de travail sur un seul écran."
+            ],
+            "pt": [
+              "Clique no botão [ 2 TELAS ] na barra superior e escolha a superfície a destacar: Mixagem, Edição ou A Oficina.",
+              "Arraste a Janela Satélite para o segundo monitor (inclusive monitores posicionados acima com coordenada Y negativa): a posição fica memorizada.",
+              "Pelo topo da Janela Satélite, alterne livremente entre Mixador, Editor e A Oficina mantendo a Roda ou a Linha do Tempo fixa na Tela 1.",
+              "Clique em Reancorar (ou feche a janela Satélite) para reunir todo o estúdio novamente em uma única tela."
+            ]
+          },
+          "tip": {
+            "fr": "Dans A Oficina [O] > Système > Espaces Bureau, lancez en 1 clic les 3 Modes Studio clés en main (Mixage, Édition, A Oficina) ou réinitialisez les coordonnées mémorisées de l’Écran 2.",
+            "pt": "Em A Oficina [O] > Sistema > Espaços Desktop, acione em 1 clique os 3 Modos Estúdio prontos (Mixagem, Edição, A Oficina) ou redefina as coordenadas memorizadas da Tela 2."
+          },
+          "diagramId": null,
+          "audioSampleUrl": null,
+          "media": {
+            "kind": "image",
+            "urlLight": "https://sequenciador.o-girador.com/guide/p3-4-light.webp",
+            "preferredTheme": "light",
+            "alt": {
+              "fr": "Menu Multi-Écrans Studio ouvert depuis le bouton 2 ÉCRANS de l’en-tête principal",
+              "pt": "Menu Multi-Telas Estúdio aberto a partir do botão 2 TELAS no cabeçalho principal"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "pole-4",
+      "num": "04",
+      "title": {
+        "fr": "Accorder, Balanço & Mixer",
+        "pt": "Afinar, Balanço & Mixar"
+      },
+      "subtitle": {
+        "fr": "Régler la lutherie des peaux 48 kHz, sculpter le Balanço, mixer en Bus ou aux faders MIDI et calibrer le Bluetooth.",
+        "pt": "Ajustar a lutheria das peles em 48 kHz, moldar o Balanço, mixar em Bus ou com faders MIDI e calibrar o Bluetooth."
+      },
+      "cards": [
+        {
+          "id": "p4-1",
+          "code": "P4-1",
+          "poleId": "pole-4",
+          "level": "studio",
+          "shortcut": {
+            "fr": "O > Lutherie",
+            "pt": "O > Lutheria"
+          },
+          "title": {
+            "fr": "Accorder ses tambours sur le Banc de Lutherie 48 kHz",
+            "pt": "Afinar os tambores na Bancada de Lutheria 48 kHz"
+          },
+          "goal": {
+            "fr": "Étager harmonieusement Marcante, Meião, Repique, Caixas et la cloche unique du Gonguê.",
+            "pt": "Escalonar com harmonia Marcante, Meião, Repique, Caixas e a campana única do Gonguê."
+          },
+          "context": {
+            "fr": "La signature sonore d’un groupe naît de l’intervalle d’accordage entre ses trois tailles d’Alfaias, du grain de timbre de ses Caixas/Tarol et de la résonance de son Gonguê en fer forgé.",
+            "pt": "A identidade sonora de um grupo nasce do intervalo de afinação entre seus três tamanhos de Alfaias, da tensão de esteira das Caixas/Tarol e do ferro do Gonguê."
+          },
+          "steps": {
+            "fr": [
+              "Appuyez sur [O] pour ouvrir A Oficina, puis sélectionnez Son & Balanço > Lutherie & Peaux.",
+              "Réglez l’accordage fin (en demi-tons et Hz) et l’enveloppe de résonance de chaque tambour afin de séparer nettement le grave du Marcante, le corps du Meião et le chant du Repique.",
+              "Écoutez les fûts isolément ou en accord groupé, et vérifiez la cohérence avec le diapason de référence du morceau (referencePitchHz, 440 Hz par défaut).",
+              "Appliquez ou sauvegardez un profil acoustique pour retrouver instantanément la couleur de peaux de votre groupe."
+            ],
+            "pt": [
+              "Pressione [O] para abrir A Oficina e selecione Som & Balanço > Lutheria & Peles.",
+              "Ajuste a afinação fina (em semitons e Hz) e a ressonância de cada tambor para separar com clareza o grave do Marcante, o centro do Meião e o agudo do Repique.",
+              "Ouça os tambores isolados ou em conjunto e confira a coerência com o diapasão de referência da música (referencePitchHz, padrão 440 Hz).",
+              "Aplique ou salve um perfil acústico para recuperar instantaneamente a assinatura de peles do seu grupo."
+            ]
+          },
+          "tip": {
+            "fr": "Aligner le diapason referencePitchHz entre la lutherie du Batuque et la Toada garantit que le Gonguê et les voix chantent naturellement dans la même justesse.",
+            "pt": "Alinhar o referencePitchHz entre a lutheria do Batuque e a Toada garante que o Gonguê e as vozes soem naturalmente afinados."
+          },
+          "diagramId": null,
+          "audioSampleUrl": null,
+          "media": {
+            "kind": "image",
+            "urlLight": "https://sequenciador.o-girador.com/guide/p4-1-light.webp",
+            "preferredTheme": "light",
+            "alt": {
+              "fr": "Banc de Lutherie 48 kHz dans A Oficina avec accordage fin en demi-tons, Hz et tenue de peau",
+              "pt": "Bancada de Lutheria 48 kHz em A Oficina com afinação fina em semitons, Hz e sustentação de pele"
+            }
+          }
+        },
+        {
+          "id": "p4-2",
+          "code": "P4-2",
+          "poleId": "pole-4",
+          "level": "studio",
+          "shortcut": {
+            "fr": "O > Balanço",
+            "pt": "O > Balanço"
+          },
+          "title": {
+            "fr": "Sculpter ou capturer au pad le Balanço micro-temporel",
+            "pt": "Esculpir ou capturar no pad o Balanço microtemporal"
+          },
+          "goal": {
+            "fr": "Insuffler l’élasticité rythmique vivante propre à chaque Nação et chaque style.",
+            "pt": "Imprimir a elasticidade rítmica viva característica de cada Nação e estilo."
+          },
+          "context": {
+            "fr": "Un Baque joué sur une grille mathématique stricte paraît rigide : la respiration traditionnelle vient d’un léger placement micro-temporel des subdivisions intermédiaires (malha de Caixa, va-et-vient d’Agbê et de Mineiro).",
+            "pt": "Um Baque cravado numa grade matemática fria soa rígido: o suingue tradicional nasce do microdeslocamento orgânico das subdivisões intermediárias (malha da Caixa, Agbê e Mineiro)."
+          },
+          "steps": {
+            "fr": [
+              "Ouvrez A Oficina [O] > Son & Balanço > Balanço (ou utilisez le sélecteur Balanço directement depuis l’onglet Éditeur).",
+              "Parcourez les courbes de Balanço de référence ou tapez quelques mesures à la main sur le pad de capture pour extraire votre propre ressenti.",
+              "Dosez le pourcentage d’intensité globale pour asseoir le rebond sans déstabiliser le Temps 1.",
+              "Affinez si besoin un décalage ou un profil de Balanço spécifique par piste (par exemple une malha de Caixa légèrement tirée face à des Alfaias bien posées au fond du temps)."
+            ],
+            "pt": [
+              "Abra A Oficina [O] > Som & Balanço > Balanço (ou use o seletor de Balanço diretamente na aba Editor).",
+              "Explore as curvas de Balanço de referência ou toque alguns compassos no pad de captura para extrair sua própria pulsação.",
+              "Ajuste a intensidade global em porcentagem para dar peso ao balanço sem deslocar o Tempo 1.",
+              "Refine se desejar um perfil individual por faixa (como uma malha de Caixa característica sobre Alfaias firmes no fundo do tempo)."
+            ]
+          },
+          "tip": {
+            "fr": "Écoutez la Caixa et le Mineiro ensemble en Solo pendant que vous dosez le Balanço : c’est là que la fusion du tapis de doubles-croches se révèle immédiatement.",
+            "pt": "Escute a Caixa e o Mineiro juntos em Solo enquanto ajusta o Balanço: é ali que a fusão da malha de semicolcheias aparece na hora."
+          },
+          "diagramId": null,
+          "audioSampleUrl": null,
+          "media": {
+            "kind": "image",
+            "urlLight": "https://sequenciador.o-girador.com/guide/p4-2-light.webp",
+            "preferredTheme": "light",
+            "alt": {
+              "fr": "Éditeur de Balanço micro-temporel à 16 pas dans A Oficina",
+              "pt": "Editor de Balanço microtemporal de 16 passos em A Oficina"
+            }
+          }
+        },
+        {
+          "id": "p4-3",
+          "code": "P4-3",
+          "poleId": "pole-4",
+          "level": "studio",
+          "shortcut": {
+            "fr": "MIXEUR · Ø · COMP · Mono",
+            "pt": "MIXADOR · Ø · COMP · Mono"
+          },
+          "title": {
+            "fr": "Console de Mixage : Phase [ Ø ], Compresseur de Bus parallèle & Master",
+            "pt": "Mesa de Mixagem : Fase [ Ø ], Compressor de Bus paralelo & Master"
+          },
+          "goal": {
+            "fr": "Équilibrer l’assise des graves, la cohésion de chaque pupitre et la compatibilité sur enceintes de rue.",
+            "pt": "Equilibrar o peso dos graves, a coesão de cada naipe e a clareza em caixas de som de rua."
+          },
+          "context": {
+            "fr": "Une répétition diffusée sur une sonorisation mono ou une enceinte portable exige un alignement de phase irréprochable entre tambours graves et une compression parallèle musicale par famille d’instruments.",
+            "pt": "Um ensaio amplificado em sistema mono ou caixa portátil exige alinhamento de fase impecável entre tambores graves e compressão paralela musical por família de instrumentos."
+          },
+          "steps": {
+            "fr": [
+              "Cliquez sur l’onglet [ MIXEUR ] pour afficher toutes les tranches (identifiées par le contour coloré propre de chaque instrument, même lié à un Maître).",
+              "Ajustez fader, panoramique bipolaire, coupe-bas [ 80Hz ] et son bouton voisin d’inversion de phase [ Ø ], égaliseur 3 bandes (Graves, Médiums, Aigus) et envois Reverb / Saturation.",
+              "Sur les Bus pliables (ex. Bus Alfaias, Bus Caixas, Bus Sementes), activez le Compresseur de Bus parallèle [ COMP ] avec jauge de réduction de gain [ GR ] en temps réel et ses 4 archétypes Maracatu dédiés.",
+              "Sculptez la dynamique finale dans le Rack MASTER (EQ, Glue Compressor, Limiteur, VU-mètres RMS/Peak) et enclenchez [ Mono ] pour vérifier la tenue de phase sur une seule enceinte."
+            ],
+            "pt": [
+              "Clique na aba [ MIXADOR ] para visualizar todos os canais (identificados pelo contorno colorido próprio de cada instrumento, mesmo vinculado a um Mestre).",
+              "Ajuste fader, pan bipolar, corte de graves [ 80Hz ] e o botão vizinho de inversão de fase [ Ø ], equalizador de 3 bandas (Graves, Médios, Agudos) e envios de Reverb / Saturação.",
+              "Nos Canais de Bus retráteis (ex. Bus Alfaias, Bus Caixas, Bus Sementes), ative o Compressor de Bus paralelo [ COMP ] com medidor de redução [ GR ] em tempo real e seus 4 arquétipos Maracatu.",
+              "Finalize no Rack MASTER (EQ, Glue Compressor, Limiter, medidores RMS/Peak) e ative o botão [ Mono ] para conferir a soma de fase em caixa única."
+            ]
+          },
+          "tip": {
+            "fr": "Un double-clic sur n’importe quel fader ou potentiomètre rotatif de la console le ramène immédiatement à sa position nominale neutre (0 dB / centre).",
+            "pt": "Um duplo clique em qualquer fader ou botão giratório da mesa restaura na hora sua posição nominal neutra (0 dB / centro)."
+          },
+          "diagramId": null,
+          "audioSampleUrl": null,
+          "media": {
+            "kind": "video",
+            "urlLight": "https://sequenciador.o-girador.com/guide/p4-3-light.webm",
+            "preferredTheme": "light",
+            "alt": {
+              "fr": "Console Mixeur en lecture avec faders de Bus, VU-mètres animés, inversion de phase Ø et jauge ambrée GR",
+              "pt": "Mesa Mixador em reprodução com faders de Bus, medidores VU animados, inversão de fase Ø e medidor âmbar GR"
+            }
+          }
+        },
+        {
+          "id": "p4-4",
+          "code": "P4-4",
+          "poleId": "pole-4",
+          "level": "practice",
+          "shortcut": {
+            "fr": "O > Audio · Mode Éco",
+            "pt": "O > Áudio · Modo Eco"
+          },
+          "title": {
+            "fr": "Calibrer une enceinte Bluetooth & préserver 60 FPS en Mode Éco",
+            "pt": "Calibrar caixa Bluetooth & manter 60 FPS no Modo Eco"
+          },
+          "goal": {
+            "fr": "Synchroniser à la milliseconde l’impact visuel des baguettes sans fil et soulager les tablettes modestes.",
+            "pt": "Sincronizar ao milissegundo o impacto visual em caixas sem fio e poupar energia no tablet."
+          },
+          "context": {
+            "fr": "Les enceintes Bluetooth introduisent un délai matériel de transmission (souvent 80 à 220 ms). Sequenciador garde l’horloge audio immuable et recale l’image pour que l’œil et l’oreille frappent ensemble.",
+            "pt": "Caixas Bluetooth adicionam um atraso físico de transmissão (geralmente 80 a 220 ms). O Sequenciador mantém o relógio de áudio intacto e alinha a imagem para olho e ouvido baterem juntos."
+          },
+          "steps": {
+            "fr": [
+              "Cliquez sur le badge de sortie audio près du transport ou ouvrez A Oficina [O] > Système > Sorties Audio.",
+              "Choisissez votre profil d’écoute : Casque / Filaire (0 ms), Haut-parleur intégré ou Enceinte Bluetooth.",
+              "Utilisez l’assistant de calage visuel ou par détection acoustique pour aligner exactement le rebond des baguettes Ao Vivo et de la Roda sur le son perçu.",
+              "Sur smartphone ou tablette ancienne, ouvrez A Oficina [O] > Système > Mode Éco pour alléger les effets graphiques tout en conservant 100 % de la qualité audio 48 kHz."
+            ],
+            "pt": [
+              "Clique no selo de saída de áudio perto do transporte ou abra A Oficina [O] > Sistema > Saídas de Áudio.",
+              "Selecione seu perfil de escuta: Fone com fio (0 ms), Alto-falante interno ou Caixa Bluetooth.",
+              "Use o assistente de alinhamento visual ou por pulso acústico para cravar o impacto das baquetas Ao Vivo e da Roda com o som ouvido.",
+              "Em celulares ou tablets mais antigos, abra A Oficina [O] > Sistema > Modo Eco para aliviar os efeitos gráficos mantendo 100 % da qualidade de áudio em 48 kHz."
+            ]
+          },
+          "tip": {
+            "fr": "La pastille discrète sur le bouton A Oficina reflète en direct la fluidité graphique (60 FPS) de votre appareil sans jamais perturber la lecture.",
+            "pt": "O indicador discreto no botão A Oficina mostra em tempo real a fluidez gráfica (60 FPS) do aparelho sem interferir na reprodução."
+          },
+          "diagramId": null,
+          "audioSampleUrl": null,
+          "media": {
+            "kind": "image",
+            "urlLight": "https://sequenciador.o-girador.com/guide/p4-4-light.webp",
+            "preferredTheme": "light",
+            "alt": {
+              "fr": "Assistant de calibration visuelle Bluetooth et réglages du Mode Éco dans A Oficina",
+              "pt": "Assistente de calibração visual Bluetooth e ajustes do Modo Eco em A Oficina"
+            }
+          }
+        },
+        {
+          "id": "p4-5",
+          "code": "P4-5",
+          "poleId": "pole-4",
+          "level": "studio",
+          "shortcut": {
+            "fr": "O -> Contrôleurs MIDI (MCU)",
+            "pt": "O -> Controladores MIDI (MCU)"
+          },
+          "title": {
+            "fr": "Piloter le transport et les commandes Studio depuis un contrôleur MIDI",
+            "pt": "Controlar o transporte e os comandos Studio por controlador MIDI"
+          },
+          "goal": {
+            "fr": "Commander Play, Stop, REC, Boucle, Undo et Sauvegarde en protocole universel MCU ou par apprentissage dédié.",
+            "pt": "Comandar Play, Stop, REC, Loop, Undo e Salvamento pelo protocolo universal MCU ou por aprendizado dedicado."
+          },
+          "context": {
+            "fr": "Déclencher la lecture, l'enregistrement, le métronome ou la sauvegarde directement depuis un clavier maître ou une surface USB, sans lâcher ses baguettes.",
+            "pt": "Acione reprodução, gravação, metrônomo e salvamento direto de um teclado controlador USB, sem soltar as baquetas nem voltar ao mouse."
+          },
+          "steps": {
+            "fr": [
+              "Branchez votre contrôleur MIDI en USB : Sequenciador écoute automatiquement tous les ports et les 16 canaux (vérifiez la pastille verte de connexion dans A Oficina [O] -> Contrôleurs MIDI).",
+              "Basculez votre clavier en mode DAW (protocole Mackie Control Universal / MCU) pour activer Play (note 94), Stop (93), Record (95), Retour / Avance rapide (91 / 92) et Boucle (86) sans déclencher aucun son parasite.",
+              "Sur un contrôleur compatible MCU (ex. KeyLab Essential), pilotez aussi directement Save (80, ouvre la sauvegarde), Undo (81, annuler), Punch (88, pré-roll) et Metronome (89).",
+              "Pour un contrôleur hors standard MCU, cliquez sur Apprendre en face des 5 commandes de transport dans le panneau Contrôleurs MIDI puis pressez le bouton physique souhaité."
+            ],
+            "pt": [
+              "Conecte o controlador MIDI via USB : o Sequenciador escuta todas as portas e os 16 canais automaticamente (confira o indicador verde em A Oficina [O] -> Controladores MIDI).",
+              "Ative o modo DAW (padrão Mackie Control Universal / MCU) no controlador para usar imediatamente Play (nota 94), Stop (93), Record (95), Retroceder / Avançar (91 / 92) e Loop (86) sem disparar sons acidentais.",
+              "Em controladores compatíveis com MCU (ex. KeyLab Essential), acione também Save (80, abre o modal de salvamento), Undo (81, desfazer), Punch (88, pré-contagem) e Metronome (89).",
+              "Caso seu aparelho não siga o padrão MCU, clique em Aprender ao lado dos 5 comandos de transporte no painel Controladores MIDI e pressione o botão físico desejado."
+            ]
+          },
+          "tip": {
+            "fr": "Repassez le clavier maître du mode DAW vers un programme User / Analog Lab lorsque vous jouez chromatiquement sur le synthétiseur de la Toada, afin que les octaves graves ne déclenchent pas le transport.",
+            "pt": "Alterne o teclado do modo DAW para um programa User / Analog Lab quando quiser tocar notas melódicas no sintetizador da Toada, evitando que teclas graves acionem atalhos de transporte."
+          },
+          "diagramId": null,
+          "audioSampleUrl": null,
+          "media": {
+            "kind": "image",
+            "urlLight": "https://sequenciador.o-girador.com/guide/p4-5-light.webp",
+            "preferredTheme": "light",
+            "alt": {
+              "fr": "Panneau Contrôleurs MIDI dans A Oficina avec pastille verte active, Patchbay et commandes de transport MCU",
+              "pt": "Painel Controladores MIDI em A Oficina com indicador verde ativo, Patchbay e controles de transporte MCU"
+            }
+          }
+        },
+        {
+          "id": "p4-6",
+          "code": "P4-6",
+          "poleId": "pole-4",
+          "level": "studio",
+          "shortcut": {
+            "fr": "Faders 1-9 · Part 1/2 · Bank",
+            "pt": "Faders 1-9 · Part 1/2 · Bank"
+          },
+          "title": {
+            "fr": "Mixer au fader physique et naviguer par banques de pistes",
+            "pt": "Mixar com faders físicos e navegar por bancos de canais"
+          },
+          "goal": {
+            "fr": "Piloter volumes, panoramiques et groupes pliables sans latence sur toute la console.",
+            "pt": "Controlar volumes, panoramas e barramentos retráteis sem latência em toda a mesa."
+          },
+          "context": {
+            "fr": "Équilibrer volumes, panoramiques et bus à l'oreille avec 8 + 1 faders physiques à 60 FPS, même sur une Roda complète dépassant 8 pupitres.",
+            "pt": "Equilibre volumes, panoramas e barramentos de ouvido com 8 + 1 faders físicos a 60 FPS, mesmo em projetos com mais de 8 pistas."
+          },
+          "steps": {
+            "fr": [
+              "Ouvrez l'onglet Mixeur : chaque tranche garde son numéro fixe dans le projet (01, 02, BUS 03, 06), tandis que les 8 cartouches de numéros illuminés en terracotta signalent les 8 tranches visibles pilotées par vos faders.",
+              "Déplacez les faders 1 à 8 pour ajuster le volume des pistes actives, le fader 9 pour le Master permanent, et tournez les potentiomètres 1 à 8 pour ouvrir le panoramique stéréo (-100 % à +100 %).",
+              "Au-delà de 8 pistes visibles, décalez la fenêtre tranche par tranche avec Part 2 / Prev (-1, note MCU 48) et Part 1 / Next (+1, note 49), ou sautez par page de 8 tranches avec Live / Bank (+8, notes 46 / 47).",
+              "Repliez un dossier de Bus pour exclure ses pistes enfants masquées du routage MIDI et concentrer immédiatement vos 8 faders physiques sur les groupes et pupitres visibles."
+            ],
+            "pt": [
+              "Abra a aba Mixer : cada canal mantém sua numeração fixa no projeto (01, 02, BUS 03, 06), enquanto os 8 selos numéricos destacados em terracota indicam os 8 canais visíveis controlados pelos faders.",
+              "Mova os faders 1 a 8 para ajustar o volume dos canais ativos, o fader 9 para o Master fixo, e gire os knobs 1 a 8 para posicionar o panorama estéreo (-100 % a +100 %).",
+              "Acima de 8 canais visíveis, desloque a janela canal por canal com Part 2 / Prev (-1, nota MCU 48) e Part 1 / Next (+1, nota 49), ou salte de 8 em 8 canais com Live / Bank (+8, notas 46 / 47).",
+              "Recolha uma pasta de Bus para excluir suas pistas-filhas ocultas do roteamento MIDI e concentrar os 8 faders físicos diretamente nos grupos e instrumentos visíveis."
+            ]
+          },
+          "tip": {
+            "fr": "En fin d'arrangement, repliez vos bus de pupitres (Alfaias, Caixas, Toada) : vos 8 premiers faders contrôlent alors tout l'équilibre du groupe d'un seul geste sans changer de banque.",
+            "pt": "Na mixagem final, recolha todos os barramentos de naipe (Alfaias, Caixas, Toada) : seus 8 primeiros faders controlarão o equilíbrio inteiro do grupo sem precisar trocar de banco."
+          },
+          "diagramId": null,
+          "audioSampleUrl": null,
+          "media": {
+            "kind": "video",
+            "urlLight": "https://sequenciador.o-girador.com/guide/p4-6-light.webm",
+            "preferredTheme": "light",
+            "alt": {
+              "fr": "Mixeur piloté au fader MIDI avec repli de Bus, 8 cartouches de numéros illuminés en terracotta et navigation de banques",
+              "pt": "Mixer controlado por faders MIDI com pasta de Bus recolhida, 8 selos numéricos destacados em terracota e navegação de bancos"
+            }
+          }
+        },
+        {
+          "id": "p4-7",
+          "code": "P4-7",
+          "poleId": "pole-4",
+          "level": "studio",
+          "shortcut": {
+            "fr": "Badge [ ×N ] · Axe + Écart",
+            "pt": "Selo [ ×N ] · Eixo + Desvio"
+          },
+          "title": {
+            "fr": "Multiplier un pupitre (×2 à ×5), Meneur #1 & Axe du Pupitre + Écart",
+            "pt": "Multiplicar um naipe (×2 a ×5), Líder #1 & Eixo do Naipe + Desvio"
+          },
+          "goal": {
+            "fr": "Faire sonner plusieurs musiciens sur une même tranche et voir d’un coup d’œil où chacun se place dans le stéréo.",
+            "pt": "Fazer vários músicos soarem numa mesma faixa e ver num relance onde cada um se posiciona no estéreo."
+          },
+          "context": {
+            "fr": "Un pupitre de rue n’est jamais un seul tambour : Marcante jusqu’à ×5 ; Meião, Repique, Caixa, Tarol, Timbal, Gonguê, Agbê et Mineiro jusqu’à ×4. Chaque musicien reçoit un micro-accordage naturel (±2,5 cents au plus sur les peaux), un léger décalage d’attaque, et le niveau du groupe est compensé pour ne jamais saturer le Master. Apito et voix (Puxador, Coro, Toada) restent à ×1.",
+            "pt": "Um naipe de rua nunca é um só tambor: Marcante até ×5; Meião, Repique, Caixa, Tarol, Timbal, Gonguê, Agbê e Mineiro até ×4. Cada músico recebe uma microafinação natural (no máximo ±2,5 cents nas peles), um leve desvio de ataque, e o nível do grupo é compensado para nunca saturar o Master. Apito e vozes (Puxador, Coro, Toada) ficam em ×1."
+          },
+          "steps": {
+            "fr": [
+              "Dans l’onglet MIXEUR (ou l’Éditeur d’instrument), cliquez le badge [ ×N ] à côté de PAN : le Mini-Mixeur de Pupitre s’ouvre. Réglez l’effectif avec [ - ] et [ + ] (×5 sur Marcante, ×4 sur les autres percussions) ou posez une disposition rapide : En arc, En colonne, Quinconce rue.",
+              "Placez l’Axe du Pupitre avec la barre Bascule Globale (Pan Tranche) : elle décale tout le groupe d’un bloc. Double-cliquez la barre ou appuyez sur [ Centrer (C) ] pour remettre l’axe au centre. Si une automation de Pan est active, la barre est verrouillée : débrayez [ A ] sur la tranche.",
+              "Réglez ensuite chaque musicien, du Meneur #1 jusqu’à #N, avec son propre PAN (l’Écart) et son fader individuel. Sa position réelle est toujours Sortie = Axe + Écart, bornée à G100 ou D100 : la tranche du musicien affiche par exemple « Écart +20 -> Sortie D45 ».",
+              "Contrôlez le résultat dans le cône 140° intégré (sur PC) : le rayon pointillé marque l’Axe, les pions nets sont vos musiciens (#1 porte l’étoile), les autres pupitres de la Roda apparaissent en filigrane. Glissez un pion : Écart et fader suivent en direct. Un pion à bord pointillé et un cartouche d’alerte signalent le plafond G100 ou D100 ; les repères autour du bouton PAN de la tranche suivent aussi chaque musicien."
+            ],
+            "pt": [
+              "Na aba MIXADOR (ou no Editor do instrumento), clique no selo [ ×N ] ao lado de PAN: o Mini-Mixer do Naipe abre. Ajuste o efetivo com [ - ] e [ + ] (×5 no Marcante, ×4 nas demais percussões) ou aplique uma disposição rápida: Em arco, Em coluna, Quincôncio.",
+              "Posicione o Eixo do Naipe com a barra Eixo Global (Pan da Faixa): ela desloca o grupo inteiro de uma vez. Dê duplo clique na barra ou use [ Centralizar (C) ] para voltar o eixo ao centro. Com automação de Pan ativa, a barra fica travada: desative [ A ] na faixa.",
+              "Depois ajuste cada músico, do Líder #1 até #N, com seu próprio PAN (o Desvio) e seu fader individual. A posição real é sempre Saída = Eixo + Desvio, limitada a E100 ou D100: a faixa do músico mostra por exemplo « Desvio +20 -> Saída D45 ».",
+              "Confira o resultado no cone 140° integrado (no PC): o raio pontilhado marca o Eixo, os pinos nítidos são seus músicos (#1 leva a estrela), e os outros naipes da Roda aparecem em marca d’água. Arraste um pino: Desvio e fader acompanham ao vivo. Pino com borda pontilhada e selo de alerta indicam o limite E100 ou D100; as marcas ao redor do botão PAN da faixa também acompanham cada músico."
+            ]
+          },
+          "tip": {
+            "fr": "Avec l’Axe à G80 et deux musiciens écartés de -30 et +30, le premier colle au plafond G100 et le second sort à G50 : ils sonnent tous deux à gauche. Recentrez l’Axe avec [ Centrer (C) ] puis réécartez. En Mode Éco strict, seuls #1 et #2 sonnent.",
+            "pt": "Com o Eixo em E80 e dois músicos afastados em -30 e +30, o primeiro bate no limite E100 e o segundo sai em E50: ambos soam à esquerda. Recentralize o Eixo com [ Centralizar (C) ] e afaste de novo. No Modo Eco estrito, só #1 e #2 soam."
+          },
+          "diagramId": null,
+          "audioSampleUrl": null,
+          "media": {
+            "kind": "video",
+            "urlLight": "https://sequenciador.o-girador.com/guide/p4-7-light.webm",
+            "preferredTheme": "light",
+            "alt": {
+              "fr": "Mini-Mixeur de Pupitre unifié : Bascule Globale recentrée, cône 140° avec filigrane de la Roda et lecture Écart -> Sortie par musicien",
+              "pt": "Mini-Mixer do Naipe unificado: Eixo Global recentralizado, cone 140° com marca d’água da Roda e leitura Desvio -> Saída por músico"
+            }
+          }
+        },
+        {
+          "id": "p4-8",
+          "code": "P4-8",
+          "poleId": "pole-4",
+          "level": "studio",
+          "shortcut": {
+            "fr": "MIXEUR · La Place 140°",
+            "pt": "MIXADOR · A Praça 140°"
+          },
+          "title": {
+            "fr": "Spatialiser le Batuque sur « La Place » (140°) en miroir avec la Console",
+            "pt": "Espacializar o Batuque n’« A Praça » (140°) em espelho com a Mesa"
+          },
+          "goal": {
+            "fr": "Placer chaque pupitre dans l’espace : angle = panoramique, distance = fader, sans aucun gain caché.",
+            "pt": "Posicionar cada naipe no espaço: ângulo = panorama, distância = fader, sem nenhum ganho escondido."
+          },
+          "context": {
+            "fr": "La Place est la scène vue du Mestre : le repère MESTRE est en bas au centre et les pupitres s’étalent sur un cône de 140° (70° à gauche, 70° à droite). C’est un miroir 1:1 de la Console : tout glissé met à jour le PAN et le fader de la tranche, et tout réglage de la Console déplace le pion.",
+            "pt": "A Praça é o palco visto pelo Mestre: a marca MESTRE fica embaixo no centro e os naipes se distribuem num cone de 140° (70° para a esquerda, 70° para a direita). É um espelho 1:1 da Mesa: cada arrasto atualiza o PAN e o fader da faixa, e cada ajuste da Mesa move o pino."
+          },
+          "steps": {
+            "fr": [
+              "Dans l’onglet MIXEUR, sur la tranche Master, cliquez le radar de panoramique ou le bouton [ La Place (140°) ] pour ouvrir la scène (Échap pour fermer). Un pion = un pupitre ; un pupitre multiplié (×2 à ×5) affiche un pion par musicien, #1 étant le Meneur.",
+              "Glissez un pion à gauche ou à droite : l’angle (de 70° à gauche à 70° à droite) pilote le panoramique de G100 à D100. Le cartouche sur le pion et la bulle de lecture donnent la valeur exacte du PAN et du fader.",
+              "Glissez-le vers le MESTRE (proche) ou vers le bord (loin) : la distance pilote directement le fader, de +6 dB tout près à -18 dB tout au bord, l’arc marqué 0 dB servant de repère. Aucun gain caché : ce que vous lisez sur La Place est ce que fait le fader de la Console.",
+              "Lisez les liaisons : les fils pointillés relient une piste Maître à ses Esclaves et le Meneur #1 à ses partenaires. Sous automation active, l’axe concerné est verrouillé (cadenas) et seul l’autre axe bouge. Apito, Puxador et Coro ne sont pas déplaçables : ils restent ancrés sur MESTRE (icône Apito), avec le suffixe PUXADOR et les flancs CORO quand une Toada est active."
+            ],
+            "pt": [
+              "Na aba MIXADOR, na faixa Master, clique no radar de panorama ou no botão [ A Praça (140°) ] para abrir o palco (Esc para fechar). Um pino = um naipe; um naipe multiplicado (×2 a ×5) mostra um pino por músico, sendo #1 o Líder.",
+              "Arraste um pino para a esquerda ou a direita: o ângulo (de 70° à esquerda a 70° à direita) comanda o panorama de E100 a D100. O selo sobre o pino e a dica de leitura mostram o valor exato do PAN e do fader.",
+              "Arraste-o em direção ao MESTRE (perto) ou para a borda (longe): a distância comanda diretamente o fader, de +6 dB bem perto a -18 dB na borda, com o arco marcado 0 dB como referência. Nenhum ganho escondido: o que você lê n’A Praça é o que o fader da Mesa faz.",
+              "Leia as ligações: os fios pontilhados ligam uma faixa Mestre às suas Escravas e o Líder #1 aos seus parceiros. Com automação ativa, o eixo afetado fica travado (cadeado) e só o outro eixo se move. Apito, Puxador e Coro não se movem: ficam ancorados no MESTRE (ícone do Apito), com o sufixo PUXADOR e os flancos CORO quando há Toada ativa."
+            ]
+          },
+          "tip": {
+            "fr": "Un glissé compte pour un seul Ctrl+Z. Pour caler d’abord l’axe d’un pupitre multiplié, ouvrez plutôt son Mini-Mixeur [ ×N ] (fiche P4-7), puis revenez sur La Place pour juger l’ensemble du Batuque.",
+            "pt": "Um arrasto conta como um único Ctrl+Z. Para acertar primeiro o eixo de um naipe multiplicado, abra antes o seu Mini-Mixer [ ×N ] (ficha P4-7) e depois volte n’A Praça para avaliar o Batuque inteiro."
+          },
+          "diagramId": null,
+          "audioSampleUrl": null,
+          "media": {
+            "kind": "video",
+            "urlLight": "https://sequenciador.o-girador.com/guide/p4-8-light.webm",
+            "preferredTheme": "light",
+            "alt": {
+              "fr": "La Place 140° ouverte depuis le Master : glisser un pupitre en angle et en distance avec lecture du panoramique et du fader en miroir de la Console",
+              "pt": "A Praça 140° aberta pelo Master: arrastar um naipe em ângulo e distância com leitura de pan e fader em espelho da Mesa"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "pole-5",
+      "num": "05",
+      "title": {
+        "fr": "Créer, Scanner & Exporter",
+        "pt": "Criar, Digitalizar & Exportar"
+      },
+      "subtitle": {
+        "fr": "Imprimer partitions et Mini-Rodas A4 Éco-Encre, scanner des feuilles manuscrites, graver les signaux et publier sur le Cloud.",
+        "pt": "Imprimir partituras e Mini-Rodas A4 Eco-Tinta, digitalizar folhas à mão, gravar sinais e publicar na Nuvem."
+      },
+      "cards": [
+        {
+          "id": "p5-5",
+          "code": "P5-5",
+          "poleId": "pole-5",
+          "level": "studio",
+          "shortcut": {
+            "fr": "MENU > Créer une roda",
+            "pt": "MENU > Criar uma roda"
+          },
+          "title": {
+            "fr": "Créer et préparer sa Roda : Roda vide, Gabarit de Batuque, Assistant du Mestre & Partition",
+            "pt": "Criar e preparar sua Roda: Roda vazia, Modelo de Batuque, Assistente do Mestre & Partitura"
+          },
+          "goal": {
+            "fr": "Choisir la bonne porte d’entrée avant d’écrire le premier pas et partir d’une Roda déjà équilibrée.",
+            "pt": "Escolher a porta de entrada certa antes de escrever o primeiro passo e partir de uma Roda já equilibrada."
+          },
+          "context": {
+            "fr": "Avant la partition, il faut une formation : qui joue, où, à quel niveau, avec quel Balanço. La fenêtre Nouveau Morceau réunit quatre portes d’entrée selon que vous partez de rien, d’un Baque déjà mixé, d’une mise en scène guidée ou d’une feuille de papier.",
+            "pt": "Antes da partitura, é preciso uma formação: quem toca, onde, em que nível, com qual Balanço. A janela Nova Toada reúne quatro portas de entrada conforme você parta do zero, de um Baque já mixado, de uma montagem guiada ou de uma folha de papel."
+          },
+          "steps": {
+            "fr": [
+              "Ouvrez MENU > Créer une roda (Mode Studio) : la fenêtre Nouveau Morceau propose Créer Roda vide, Assistant du Mestre, Partir d’un gabarit et Importer Partition. Créer Roda vide efface tout et repart d’une page blanche : sauvegardez d’abord le morceau en cours.",
+              "Partir d’un Gabarit de Batuque : choisissez un gabarit de la liste (Studio ou privé) puis Charger ce gabarit. Vous obtenez les pistes, volumes, pans, EQ, FX, liaisons Bus et ordre de la Roda déjà mixés, avec une grille vierge prête à remplir. Sans gabarit mémorisé, un message vous l’indique.",
+              "Assistant du Mestre en 3 étapes : 1. La Place (posez ou glissez les instruments sur le cône 140°, Formations Express, Apito, Chant, et écoutez leur place en stéréo et en profondeur) ; 2. Son & Balanço (fondation rythmique, jeu des Alfaias, Banc de Lutherie, adhérence du Balanço par pupitre) ; 3. Structure & Signes (squelette de la Timeline, identité du morceau, Signes du Mestre). Terminez par Faire sonner la Roda !",
+              "Importer Partition numérise une feuille manuscrite ou imprimée dans l’Atelier Papier (fiche P5-2). Astuce : une fois votre formation au point, mémorisez-la en Gabarit avec le bouton Gabarit du Baque de la tranche Master, ou depuis A Oficina [O] > Mes Gabarits (fiche P5-4), pour la retrouver en 1 clic."
+            ],
+            "pt": [
+              "Abra MENU > Criar uma roda (Modo Estúdio): a janela Nova Toada oferece Criar Roda vazia, Assistente do Mestre, Partir de um modelo e Importar Partitura. Criar Roda vazia apaga tudo e recomeça do zero: salve antes a música em andamento.",
+              "Partir de um Modelo de Batuque: escolha um modelo da lista (Estúdio ou privado) e use Carregar este modelo. Você recebe faixas, volumes, pans, EQ, FX, vínculos de Bus e ordem da Roda já mixados, com uma grade vazia pronta para preencher. Sem modelo memorizado, uma mensagem avisa.",
+              "Assistente do Mestre em 3 etapas: 1. O Palco (posicione ou arraste os instrumentos no cone 140°, Formações Rápidas, Apito, Canto, e ouça o lugar deles em estéreo e em profundidade); 2. Som & Balanço (fundação rítmica, jogo das Alfaias, Bancada de Lutheria, aderência ao Balanço por naipe); 3. Estrutura & Sinais (esqueleto da Linha do Tempo, identidade da música, Sinais do Mestre). Termine com Fazer soar a Roda!",
+              "Importar Partitura digitaliza uma folha manuscrita ou impressa no Atelier Papel (ficha P5-2). Dica: com a formação afinada, memorize-a como Modelo pelo botão Modelo do Baque da faixa Master, ou em A Oficina [O] > Meus Modelos (ficha P5-4), para reencontrá-la em 1 clique."
+            ]
+          },
+          "tip": {
+            "fr": "Dans l’Assistant, Écouter ma Roda joue la formation en direct avant de valider : déplacez un pion pendant l’écoute pour régler le stéréo et la profondeur, exactement comme sur La Place.",
+            "pt": "No Assistente, Ouvir minha Roda toca a formação ao vivo antes de validar: mova um pino durante a escuta para acertar o estéreo e a profundidade, exatamente como n’A Praça."
+          },
+          "diagramId": null,
+          "audioSampleUrl": null,
+          "media": {
+            "kind": "video",
+            "urlLight": "https://sequenciador.o-girador.com/guide/p5-5-light.webm",
+            "preferredTheme": "light",
+            "alt": {
+              "fr": "Fenêtre Nouveau Morceau avec ses quatre portes d’entrée puis ouverture de l’Assistant du Mestre sur La Place",
+              "pt": "Janela Nova Toada com as quatro portas de entrada e abertura do Assistente do Mestre no Palco"
+            }
+          }
+        },
+        {
+          "id": "p5-1",
+          "code": "P5-1",
+          "poleId": "pole-5",
+          "level": "studio",
+          "shortcut": {
+            "fr": "Tablature · O > La Presse",
+            "pt": "Tablatura · O > A Prensa"
+          },
+          "title": {
+            "fr": "Imprimer Tablatures Linéaires & Planches de Mini-Rodas A4 Éco-Encre",
+            "pt": "Imprimir Tablaturas Lineares & Pranchas de Mini-Rodas A4 Eco-Tinta"
+          },
+          "goal": {
+            "fr": "Générer des supports papier A4 nets, complets et économes en encre pour tout le groupe.",
+            "pt": "Gerar folhas A4 nítidas, completas e econômicas em tinta para todo o grupo."
+          },
+          "context": {
+            "fr": "Certains élèves mémorisent mieux sur une tablature horizontale continue, d’autres sur des roues visuelles. La Presse réunit les deux formats avec une légende officielle sans contradiction.",
+            "pt": "Alguns alunos memorizam melhor numa tablatura horizontal contínua, outros em rodas visuais. A Prensa reúne ambos os formatos com legenda oficial unificada."
+          },
+          "steps": {
+            "fr": [
+              "Ouvrez MENU > Tablature / Partition ou A Oficina [O] > Édition & Scène > La Presse (et sur mobile, Menu Outils > Imprimer les partitions).",
+              "En mode Partition Linéaire, filtrez tout le conducteur ou votre pupitre seul : la mise en page adapte le nombre de mesures par ligne et joint la légende complète des 8 pupitres.",
+              "Basculez sur Planche de Mini-Rodas A4 pour imprimer 8 ou 12 roues par feuille sur fond blanc éco-encre, avec opacité différentielle Maître/Esclave fidèle.",
+              "Choisissez le mode Condensé automatique (factorisation M.X–Y ×N avec distinction des rentrées 1ª VEZ) ou composez votre sélection sur mesure dans le Panier de mesures."
+            ],
+            "pt": [
+              "Abra MENU > Tablatura / Partitura ou A Oficina [O] > Edição & Palco > A Prensa (e no celular, Menu > Imprimir partituras).",
+              "No modo Partitura Linear, escolha o condutor completo ou apenas seu naipe: a diagramação ajusta os compassos por linha e anexa a legenda oficial dos 8 naipes.",
+              "Alterne para Prancha de Mini-Rodas A4 para imprimir 8 ou 12 rodas por folha em fundo branco eco-tinta, preservando a opacidade diferencial Mestre/Escravo.",
+              "Use o modo Condensado automático (agrupamento M.X–Y ×N destacando entradas 1ª VEZ) ou monte sua folha personalizada na Cesta de compassos."
+            ]
+          },
+          "tip": {
+            "fr": "Imprimez également la Légende Complète A4 depuis l’Atelier Papier pour l’afficher sur le mur du local de répétition.",
+            "pt": "Imprima também a Legenda Completa A4 pela Oficina Papel para fixar no mural do espaço de ensaio."
+          },
+          "diagramId": null,
+          "audioSampleUrl": null,
+          "media": {
+            "kind": "image",
+            "urlLight": "https://sequenciador.o-girador.com/guide/p5-1-light.webp",
+            "preferredTheme": "light",
+            "alt": {
+              "fr": "Aperçu d’une Planche de Mini-Rodas A4 éco-encre dans La Presse d’A Oficina",
+              "pt": "Pré-visualização de uma Prancha de Mini-Rodas A4 eco-tinta em A Prensa d’A Oficina"
+            }
+          }
+        },
+        {
+          "id": "p5-2",
+          "code": "P5-2",
+          "poleId": "pole-5",
+          "level": "studio",
+          "shortcut": {
+            "fr": "O > Atelier Papier",
+            "pt": "O > Atelier Papel"
+          },
+          "title": {
+            "fr": "Imprimer une Feuille Vierge & Scanner une Partition Manuscrite",
+            "pt": "Imprimir Folha em Branco & Digitalizar Partitura Manuscrita"
+          },
+          "goal": {
+            "fr": "Écrire un arrangement au stylo sur le terrain puis le convertir en morceau jouable par détection optique.",
+            "pt": "Anotar um arranjo à caneta no ensaio e convertê-lo em música tocável por detecção óptica."
+          },
+          "context": {
+            "fr": "En répétition de rue, noter une idée sur papier quadrillé est souvent immédiat. Les gabarits calibrés à repères optiques relient directement le carnet du Mestre au moteur de Sequenciador.",
+            "pt": "No ensaio de rua, anotar uma ideia no papel quadriculado é imediato. Os modelos calibrados com marcas ópticas ligam o caderno do Mestre direto ao Sequenciador."
+          },
+          "steps": {
+            "fr": [
+              "Dans A Oficina [O] > Édition & Scène > Atelier Papier & Scan, choisissez Partition Batuque (Grille 32×25 paysage ou fiches A/B/C/D) ou Atelier Papier du Chant (Toada), puis imprimez en A4.",
+              "Notez vos frappes en respectant les 5 Règles d’Or de la Légende Papier : barres de temps | franches, double barre horizontale sur le I (Bacalhau), barre croisée du t (Mineiro), slash D/E pour les pas scindés et double barre finale ||.",
+              "Photographiez la feuille (depuis l’onglet Scanner sur PC ou Scan & Imports sur mobile), ajustez le recadrage aux 4 carrés optiques et lancez l’assistant de transcription.",
+              "Vérifiez les éventuels points de vigilance signalés d’un clic dans le popover du pupitre, sauvegardez votre brouillon de scan sur le Cloud ou injectez directement dans le Sequenciador."
+            ],
+            "pt": [
+              "Em A Oficina [O] > Edição & Palco > Atelier Papel & Scan, escolha Partitura Batuque (Grade 32×25 paisagem ou folhas A/B/C/D) ou Atelier Papel do Canto (Toada) e imprima em A4.",
+              "Escreva os toques seguindo as 5 Regras de Ouro: barras de tempo | longas, dois traços horizontais no I (Bacalhau), corte nítido no t (Mineiro), barra inclinada D/E nos duplos e barra dupla final ||.",
+              "Fotografe a página (na aba Scanner no PC ou Scan & Importações no celular), alinhe o recorte nas 4 marcas ópticas e acione o assistente de transcrição.",
+              "Revise eventuais pontos de atenção clicando no popover do naipe, salve o rascunho na Nuvem ou injete diretamente no sequenciador."
+            ]
+          },
+          "tip": {
+            "fr": "Sur une sous-ligne de variation (↳), laissez les carreaux inchangés vides pour hériter du Maître, et tracez un tiret (-) uniquement là où vous voulez forcer un vrai silence.",
+            "pt": "Numa sublinha de variação (↳), deixe em branco as casas que repetem o Mestre e use o traço (-) apenas onde quiser forçar um silêncio real."
+          },
+          "diagramId": null,
+          "audioSampleUrl": null,
+          "media": {
+            "kind": "image",
+            "urlLight": "https://sequenciador.o-girador.com/guide/p5-2-light.webp",
+            "preferredTheme": "light",
+            "alt": {
+              "fr": "Modale Atelier Papier réunissant l’impression de fiches vierges A4 et la détection optique par scan",
+              "pt": "Modal Atelier Papel reunindo impressão de folhas em branco A4 e detecção óptica por digitalização"
+            }
+          }
+        },
+        {
+          "id": "p5-3",
+          "code": "P5-3",
+          "poleId": "pole-5",
+          "level": "studio",
+          "shortcut": {
+            "fr": "O > Signaux · Galerie",
+            "pt": "O > Sinais · Galeria"
+          },
+          "title": {
+            "fr": "Signaux Visuels du Mestre, Labo Photo & Galerie des Signes intégrée",
+            "pt": "Sinais Visuais do Mestre, Labo Foto & Galeria de Sinais integrada"
+          },
+          "goal": {
+            "fr": "Graver, retoucher et uniformiser les gestes d’appel au centre de la Roda comme dans la rue.",
+            "pt": "Gravar, retocar e padronizar os gestos de chamada no centro da Roda como no cortejo real."
+          },
+          "context": {
+            "fr": "Dans un cortège bruyant, le Mestre dirige le Batuque autant par le geste codifié des mains et des bras que par l’Apito. Sequenciador grave ces gestes en esthétique Xilogravura au cœur de la Roda.",
+            "pt": "No cortejo, o Mestre comanda o Batuque tanto pelos gestos codificados de mãos e braços quanto pelo Apito. O Sequenciador grava esses sinais em estilo Xilogravura no centro da Roda."
+          },
+          "steps": {
+            "fr": [
+              "Ouvrez A Oficina [O] > Édition & Scène > Signaux du Mestre (ou l’onglet Signaux du panneau droit, ou Signes du Mestre sur mobile) et capturez une photo fixe ou une séquence sur 4 temps.",
+              "Activez le détourage automatique, sculptez les curseurs de gravure sur bois Cordel (Luminosité, Seuil Noir, Contours Sobel, Grain bois, Cadrage sur les mains) et mémorisez vos profils de réglages sauvegardés.",
+              "Depuis la Galerie des Signes intégrée, rouvrez n’importe quel signe existant pour une retouche a posteriori ou utilisez [ Copier style ] pour appliquer instantanément le même rendu à une nouvelle photo.",
+              "Dans la Timeline ou le panneau Signaux, associez chaque signe à la mesure d’appel souhaitée : il s’affichera au médaillon central juste à temps pour préparer les musiciens."
+            ],
+            "pt": [
+              "Abra A Oficina [O] > Edição & Palco > Sinais do Mestre (ou a aba Sinais no painel direito, ou Sinais do Mestre no celular) e capture 1 foto fixa ou sequência de 4 tempos.",
+              "Ative o recorte automático, ajuste os controles de gravura Cordel (Brilho, Limiar preto, Contornos Sobel, Veio da madeira, Enquadramento das mãos) e salve seus perfis de ajustes favoritos.",
+              "Pela Galeria de Sinais integrada, reabra qualquer sinal para retoque posterior ou use [ Copiar estilo ] para aplicar exatamente a mesma estética a uma nova foto.",
+              "Na Linha do Tempo ou no painel Sinais, vincule cada sinal ao compasso da chamada: ele surgirá no medalhão central preparando os músicos."
+            ]
+          },
+          "tip": {
+            "fr": "Combiner un profil de réglages sauvegardé et [ Copier style ] dans la Galerie permet d’harmoniser en quelques secondes toute la collection visuelle de votre Nação.",
+            "pt": "Combinar um perfil salvo com [ Copiar estilo ] na Galeria permite padronizar em segundos toda a coleção visual da sua Nação."
+          },
+          "diagramId": null,
+          "audioSampleUrl": null,
+          "media": {
+            "kind": "image",
+            "urlLight": "https://sequenciador.o-girador.com/guide/p5-3-light.webp",
+            "preferredTheme": "light",
+            "alt": {
+              "fr": "Galerie des Signes du Mestre et Labo Photo en gravure Cordel depuis A Oficina",
+              "pt": "Galeria de Sinais do Mestre e Labo Foto em gravura Cordel a partir d’A Oficina"
+            }
+          }
+        },
+        {
+          "id": "p5-4",
+          "code": "P5-4",
+          "poleId": "pole-5",
+          "level": "studio",
+          "shortcut": {
+            "fr": "Sauvegarder · WAV · Cloud",
+            "pt": "Salvar · WAV · Nuvem"
+          },
+          "title": {
+            "fr": "Cloud 100 %, Accès Invité (30 mes.), Brouillons (isDraft) & Bounce WAV",
+            "pt": "Nuvem 100 %, Acesso Visitante (30 comp.), Rascunhos (isDraft) & WAV"
+          },
+          "goal": {
+            "fr": "Publier ses arrangements sans aucun fichier local, exporter un master -14 LUFS et gérer les droits d’accès.",
+            "pt": "Publicar arranjos sem arquivos locais, exportar áudio master -14 LUFS e gerir permissões."
+          },
+          "context": {
+            "fr": "Sequenciador élimine tout échange fragile de fichiers .json locaux : le catalogue Cloud distingue les morceaux Vitrine ouverts à tous, les brouillons de travail et le répertoire officiel du groupe.",
+            "pt": "O Sequenciador elimina arquivos .json locais frágeis: o catálogo em Nuvem separa a Vitrine aberta a todos, os rascunhos de trabalho e o repertório oficial do grupo."
+          },
+          "steps": {
+            "fr": [
+              "En accès libre sans compte, écoutez intégralement tous les morceaux de Mostrador (isShowcase) et composez jusqu’à 30 mesures ; la connexion gratuite offre 2 emplacements Cloud privés.",
+              "Ouvrez MENU > Sauvegarder le morceau (ou Mettre à jour) pour publier dans le catalogue de votre groupe ; activez Brouillon (isDraft) tant que le chantier doit rester visible uniquement des Mestres et Éditeurs.",
+              "Ouvrez MENU > Tablature / Partition (Exportation Tablature & Audio) pour exporter en ~1–2 s un rendu hors-ligne .wav (-14 LUFS stéréo sans perte) du morceau complet ou d’un cycle du Baque.",
+              "Sauvegardez vos formations types dans A Oficina [O] > Mes Gabarits et publiez le Cloud Bounce vers Organizador (fiches du Varal) et Dançador."
+            ],
+            "pt": [
+              "Em acesso livre sem cadastro, ouça na íntegra todas as músicas da Vitrine (isShowcase) e crie até 30 compassos; uma conta gratuita oferece 2 espaços privados na Nuvem.",
+              "Abra MENU > Salvar música (ou Atualizar música) para gravar no catálogo do grupo; ative Rascunho (isDraft) enquanto o arranjo dever ficar restrito a Mestres e Editores.",
+              "Abra MENU > Tablatura / Partitura (Exportar Partitura & Áudio) para gerar em ~1–2 s um arquivo offline .wav (-14 LUFS estéreo sem perdas) da música completa ou de um ciclo do Baque.",
+              "Salve suas formações favoritas em A Oficina [O] > Meus Modelos e publique o Cloud Bounce para o Organizador (fichas do Varal) e para o Dançador."
+            ]
+          },
+          "tip": {
+            "fr": "Définissez le morceau d’accueil par défaut de votre groupe via l’étoile du sélecteur de catalogue afin que chaque membre tombe immédiatement sur le chantier du moment.",
+            "pt": "Defina a música padrão do seu grupo pela estrela no catálogo para que cada integrante abra diretamente o repertório em estudo."
+          },
+          "diagramId": null,
+          "audioSampleUrl": null,
+          "media": {
+            "kind": "image",
+            "urlLight": "https://sequenciador.o-girador.com/guide/p5-4-light.webp",
+            "preferredTheme": "light",
+            "alt": {
+              "fr": "Modale d’exportation Tablature et rendu hors-ligne WAV -14 LUFS du morceau ou d’un cycle du Baque",
+              "pt": "Modal de exportação de Partitura e renderização offline WAV -14 LUFS da música ou de um ciclo do Baque"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

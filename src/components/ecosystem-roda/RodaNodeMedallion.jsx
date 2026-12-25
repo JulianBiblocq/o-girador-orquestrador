@@ -2,8 +2,8 @@ import React, { useRef } from 'react';
 import { resolveLocalizedField } from '../../data/ecosystem/index.js';
 
 /**
- * Médaillon SVG Cordel représentant une des 7 applications O Girador sur la Roda.
- * Gère le survol souris, l'appui tactile 2-temps et l'activation clavier (Entrée/Espace).
+ * Médaillon SVG façon gravure sur bois représentant O Girador (moyeu central)
+ * ou l'un des 6 outils autour de la Roda.
  */
 export default function RodaNodeMedallion({
   node,
@@ -19,9 +19,10 @@ export default function RodaNodeMedallion({
   const lastPointerTypeRef = useRef('mouse');
   const { x, y, r, kind } = position;
   const isHub = kind === 'hub';
+  const displayName = isHub ? 'O Girador' : node.name;
   const roleLabel = resolveLocalizedField(node.roleTag, language);
   const clipId = `roda-clip-${node.slug}`;
-  const bannerWidth = isHub ? 132 : kind === 'satellite' ? 104 : 118;
+  const bannerWidth = isHub ? 124 : kind === 'satellite' ? 104 : 118;
   const bannerY = y + r + 14;
 
   const handlePointerDown = (event) => {
@@ -45,7 +46,7 @@ export default function RodaNodeMedallion({
     <g
       role="button"
       tabIndex={0}
-      aria-label={`O Girador ${node.name} — ${roleLabel}`}
+      aria-label={isHub ? `O Girador — ${roleLabel}` : `O Girador ${node.name} — ${roleLabel}`}
       onPointerDown={handlePointerDown}
       onClick={handleClick}
       onKeyDown={handleKeyDown}
@@ -55,8 +56,8 @@ export default function RodaNodeMedallion({
       onBlur={onLeaveNode}
       style={{
         cursor: 'pointer',
-        opacity: isDimmed ? 0.3 : 1,
-        transition: 'opacity 180ms ease, transform 180ms ease',
+        opacity: isDimmed ? 0.5 : 1,
+        transition: 'opacity 180ms ease',
         outline: 'none',
       }}
     >
@@ -66,42 +67,49 @@ export default function RodaNodeMedallion({
         </clipPath>
       </defs>
 
-      {(isHighlighted || isSelected) && (
+      {isSelected && (
         <circle
           cx={x}
           cy={y}
           r={r + 8}
           fill="none"
-          stroke={isHub ? '#d97706' : node.palette.accent}
-          strokeWidth={isSelected ? 4 : 3}
-          strokeDasharray={isSelected ? undefined : '5 4'}
+          stroke="#4a2e1b"
+          strokeWidth={2.4}
           opacity={0.9}
         />
       )}
 
-      {/* Halo bois gravé extérieur */}
+      {!isSelected && isHighlighted && (
+        <circle
+          cx={x}
+          cy={y}
+          r={r + 6}
+          fill="none"
+          stroke="#8b4513"
+          strokeWidth={1.6}
+          opacity={0.55}
+        />
+      )}
+
       <circle
         cx={x}
         cy={y}
         r={r + 2}
-        fill={node.palette.bg}
-        stroke={isSelected || isHighlighted ? node.palette.accent : node.palette.border}
-        strokeWidth={isHub ? 4 : 3}
+        fill={isHub ? '#fdf6e7' : node.palette.bg}
+        stroke={isSelected ? '#2c1d11' : node.palette.border}
+        strokeWidth={isHub ? 3.2 : isSelected ? 3 : 2.2}
       />
 
-      {/* Liseré intérieur xilogravura */}
       <circle
         cx={x}
         cy={y}
         r={r - 4}
-        fill={node.palette.bg}
+        fill={isHub ? '#f4e8cf' : node.palette.bg}
         stroke={node.palette.border}
-        strokeWidth={1.2}
-        strokeDasharray="3 2"
-        opacity={0.75}
+        strokeWidth={1}
+        opacity={0.65}
       />
 
-      {/* Logo circulaire net de l'application */}
       <image
         href={node.logoPath}
         x={x - (r - 8)}
@@ -112,7 +120,6 @@ export default function RodaNodeMedallion({
         clipPath={`url(#${clipId})`}
       />
 
-      {/* Cartouche de nom Cordel sous le médaillon */}
       <g>
         <rect
           x={x - bannerWidth / 2}
@@ -120,21 +127,21 @@ export default function RodaNodeMedallion({
           width={bannerWidth}
           height={24}
           rx={12}
-          fill={isSelected || isHighlighted ? node.palette.border : '#fdf6e7'}
-          stroke={node.palette.border}
-          strokeWidth={2}
+          fill={isSelected ? '#4a2e1b' : '#fdf6e7'}
+          stroke={isSelected ? '#2c1d11' : '#8b4513'}
+          strokeWidth={1.6}
         />
         <text
           x={x}
           y={bannerY + 4}
           textAnchor="middle"
-          fontSize={isHub ? 12.5 : 11.5}
+          fontSize={isHub ? 12 : 11.2}
           fontWeight="800"
           fontFamily="'Cinzel', serif"
-          fill={isSelected || isHighlighted ? '#fdf6e7' : '#2c1d11'}
+          fill={isSelected ? '#fdf6e7' : '#2c1d11'}
           style={{ pointerEvents: 'none', userSelect: 'none' }}
         >
-          {node.name}
+          {displayName}
         </text>
       </g>
     </g>

@@ -69,12 +69,10 @@ describe('Guide Sequenciador — 5 pôles, 27 fiches bilingues, médias distants
 
         const expectedExt = card.media.kind === 'video' ? '.webm' : '.webp';
         assert.ok(card.media.kind === 'video' || card.media.kind === 'image');
-        assert.ok(card.media.urlDark.startsWith(`${SEQUENCIADOR_MEDIA_BASE_URL}/`));
-        assert.ok(card.media.urlDark.endsWith(`-dark${expectedExt}`));
+        assert.equal(card.media.preferredTheme, 'light');
         assert.ok(card.media.urlLight.startsWith(`${SEQUENCIADOR_MEDIA_BASE_URL}/`));
         assert.ok(card.media.urlLight.endsWith(`-light${expectedExt}`));
         assertValidBilingualField(card.media.alt, `${card.id}.media.alt`);
-        assert.equal(resolveMediaUrl(card.media, 'dark'), card.media.urlDark);
         assert.equal(resolveMediaUrl(card.media, 'light'), card.media.urlLight);
       }
     }
@@ -109,8 +107,8 @@ describe('Option 1 (Zéro Bloc Vide plateformes) & Registre des 7 applications c
     );
   });
 
-  it('retourne un guide valide sans erreur pour chacun des 7 slugs canoniques et null pour un inconnu', () => {
-    assert.equal(ECOSYSTEM_APP_SLUGS.length, 7);
+  it('retourne un guide valide sans erreur pour chacun des 6 slugs canoniques et null pour orquestrador/inconnu', () => {
+    assert.equal(ECOSYSTEM_APP_SLUGS.length, 6);
     for (const slug of ECOSYSTEM_APP_SLUGS) {
       const guide = getAppGuideBySlug(slug);
       assert.ok(guide, `Guide manquant pour ${slug}`);
@@ -121,6 +119,7 @@ describe('Option 1 (Zéro Bloc Vide plateformes) & Registre des 7 applications c
       assert.equal(getReadyPlatforms(guide).length, 1, `Plateforme prête manquante pour ${slug}`);
     }
 
+    assert.equal(getAppGuideBySlug('orquestrador'), null);
     assert.equal(getAppGuideBySlug('inconnu'), null);
   });
 

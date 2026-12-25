@@ -11,7 +11,8 @@ import { awardAxePoints } from '../../../services/gamificationService';
 import presetsDump from '../../../presets_dump.json';
 import { launchCrossApp } from '../../../utils/crossAppAuth';
 import { getEcosystemUrl } from '../../../constants/ecosystemUrls';
-import { isLegacySamambaiaGroup, buildGroupQueryVariants } from '../../../utils/tenantGroupHelpers';
+import { buildGroupQueryVariants } from '../../../utils/tenantGroupHelpers';
+import { hasPackAccess } from './healthStatsHelpers';
 import HealthRhythmsModal from './HealthRhythmsModal';
 import HealthChoreosModal from './HealthChoreosModal';
 export default function GlobalHealthStats({ userData, associationData }) {
@@ -22,32 +23,7 @@ export default function GlobalHealthStats({ userData, associationData }) {
   const storageRhythmsRef = useRef([]);
   const audioMastersRef = useRef([]);
   const choreoAudioListRef = useRef([]);
-  const hasPack = (packId) => {
-    if (associationData?.isAdmin || associationData?.role === 'admin') return true;
-    if (userData?.isSystemAdmin === true || userData?.role === 'super-admin' || userData?.role === 'mestre') return true;
-    if (associationData?.appAccess?.[packId] === true) return true;
-    const packs = associationData?.unlockedPacks || [];
-
-    // Hiérarchie des forfaits : integrale (4) > gestion (3) > createur (2) > decouverte (1)
-    let userMaxLevel = 1;
-    for (const p of packs) {
-      if (p.includes('integrale')) userMaxLevel = Math.max(userMaxLevel, 4);
-      else if (p.includes('gestion')) userMaxLevel = Math.max(userMaxLevel, 3);
-      else if (p.includes('createur') || p.includes('association') || p.includes('essentiel')) userMaxLevel = Math.max(userMaxLevel, 2);
-    }
-
-    // Niveau requis par fonctionnalité
-    const levelMap = {
-      'ecosysteme': 4, 'dancador': 4, 'integrale': 4,
-      'manager': 3, 'vitrine': 3, 'gestion': 3,
-      'sequenceur': 2, 'createur': 2, 'association': 2, 'essentiel': 2
-    };
-    const requiredLevel = levelMap[packId] || 5;
-
-    // Match direct OU hiérarchie
-    if (packs.some(p => p.includes(packId))) return true;
-    return userMaxLevel >= requiredLevel;
-  };
+  const hasPack = (packId) => hasPackAccess(packId, associationData, userData);
   const [stats, setStats] = useState({
     activeMembers: 0,
     pupitres: [],
@@ -421,9 +397,6 @@ export default function GlobalHealthStats({ userData, associationData }) {
       setLoading(false);
       return;
     }
-
-    const canonicalGroupId = rawGroupId ? String(rawGroupId).trim().toLowerCase() : '';
-    const isSamambaia = isLegacySamambaiaGroup(canonicalGroupId);
     const effectiveMestreId = userData?.mestreId || associationData?.mestreId || null;
     const groupVariants = buildGroupQueryVariants(rawGroupId);
 
@@ -877,26 +850,28 @@ export default function GlobalHealthStats({ userData, associationData }) {
         }
 
         // B. Fichiers Audio Séquenceur (Storage)
-        try {
-          const primaryGroup = groupVariants[0] || 'Samambaia';
-          const folderRef = ref(storage, `documents/${primaryGroup}/sequencer`);
-          const res = await listAll(folderRef);
-          const storageItems = [];
-          res.items.forEach(item => {
-            const isJson = /\.json$/i.test(item.name);
-            storageItems.push({
-              id: item.name,
-              label: item.name.replace(/^\d+_/, '').replace(/\.(json|mp3|wav|ogg|m4a|aac)$/i, ''),
-              date: parseInt(item.name.split('_')[0]) || 0,
-              type: isJson ? 'section' : 'storage',
-              isPublic: false,
-              storagePath: `documents/${primaryGroup}/sequencer/${item.name}`,
-              source: 'storage'
+        const primaryGroup = groupVariants[0];
+        if (primaryGroup) {
+          try {
+            const folderRef = ref(storage, `documents/${primaryGroup}/sequencer`);
+            const res = await listAll(folderRef);
+            const storageItems = [];
+            res.items.forEach(item => {
+              const isJson = /\.json$/i.test(item.name);
+              storageItems.push({
+                id: item.name,
+                label: item.name.replace(/^\d+_/, '').replace(/\.(json|mp3|wav|ogg|m4a|aac)$/i, ''),
+                date: parseInt(item.name.split('_')[0]) || 0,
+                type: isJson ? 'section' : 'storage',
+                isPublic: false,
+                storagePath: `documents/${primaryGroup}/sequencer/${item.name}`,
+                source: 'storage'
+              });
             });
-          });
-          storageRhythmsRef.current = storageItems;
-        } catch (storageErr) {
-          console.warn('[STORAGE] Error fetching audio files from storage:', storageErr);
+            storageRhythmsRef.current = storageItems;
+          } catch (storageErr) {
+            console.warn('[STORAGE] Error fetching audio files from storage:', storageErr);
+          }
         }
 
         // Déclencher la reconstruction après chargement Storage

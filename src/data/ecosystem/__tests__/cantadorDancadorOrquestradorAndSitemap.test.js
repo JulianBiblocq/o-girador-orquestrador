@@ -12,7 +12,6 @@ import {
 import {
   CANTADOR_GUIDE,
   DANCADOR_GUIDE,
-  ORQUESTRADOR_GUIDE,
   getAppGuideBySlug,
   getReadyPlatforms,
   resolveMediaUrl,
@@ -34,9 +33,9 @@ function assertCleanRule0(value, label, { allowDrumKitBateria = false } = {}) {
   assert.doesNotMatch(toCheckBateria, /\b[Bb]ateria\b/, `Violation lexique Bateria : ${label}`);
 }
 
-describe('Lot E3 — 7 Fiches Complètes, Articles 18 & 19 Cantador, Mode Clair, Purge Tutos & Sitemap', () => {
-  it('valide que les 7 slugs canoniques possèdent tous une fiche complète, FR/PT-BR et Règle 0', () => {
-    assert.strictEqual(ECOSYSTEM_APP_SLUGS.length, 7);
+describe('6 Fiches Complètes, Articles 18 & 19 Cantador, Mode Clair, Purge Tutos & Sitemap (51 routes)', () => {
+  it('valide que les 6 slugs canoniques possèdent tous une fiche complète, FR/PT-BR et Règle 0', () => {
+    assert.strictEqual(ECOSYSTEM_APP_SLUGS.length, 6);
     for (const slug of ECOSYSTEM_APP_SLUGS) {
       const guide = getAppGuideBySlug(slug);
       assert.ok(guide, `Fiche manquante : ${slug}`);
@@ -52,16 +51,8 @@ describe('Lot E3 — 7 Fiches Complètes, Articles 18 & 19 Cantador, Mode Clair,
         for (const card of pole.cards) {
           assert.ok(card.title.fr && card.title.pt);
           assert.ok(card.steps.fr.length >= 3 && card.steps.pt.length >= 3);
-          if (
-            slug !== 'sequenciador' &&
-            slug !== 'cantador' &&
-            slug !== 'dancador' &&
-            slug !== 'afinador' &&
-            slug !== 'organizador' &&
-            slug !== 'mostrador'
-          ) {
-            assert.strictEqual(card.media, null, `Média factice interdit sur ${slug}/${card.id}`);
-          }
+          assert.ok(card.media?.urlLight, `Média manquant sur ${slug}/${card.id}`);
+          assert.equal(card.media.preferredTheme, 'light');
         }
       }
 
@@ -76,7 +67,7 @@ describe('Lot E3 — 7 Fiches Complètes, Articles 18 & 19 Cantador, Mode Clair,
 
     assert.strictEqual(getAppGuideBySlug('cantador'), CANTADOR_GUIDE);
     assert.strictEqual(getAppGuideBySlug('dancador'), DANCADOR_GUIDE);
-    assert.strictEqual(getAppGuideBySlug('orquestrador'), ORQUESTRADOR_GUIDE);
+    assert.strictEqual(getAppGuideBySlug('orquestrador'), null);
     assert.strictEqual(getEcosystemUrl(DANCADOR_GUIDE.ctaUrlKey), 'https://dancador.o-girador.com');
   });
 
@@ -154,7 +145,12 @@ describe('Lot E3 — 7 Fiches Complètes, Articles 18 & 19 Cantador, Mode Clair,
     }
   });
 
-  it('garantit la déduplication stricte du sitemap et l’exclusion de /404, /admin, /tutos et non vérifiés', () => {
+  it('garantit exactement 51 routes vérifiées dans le sitemap et l’exclusion de /applications/orquestrador', () => {
+    const verifiedRoutes = getVerifiedSitemapDynamicRoutes(CARNET_ARTICLES);
+    assert.strictEqual(verifiedRoutes.length, 51);
+    assert.strictEqual(new Set(verifiedRoutes).size, 51);
+    assert.ok(!verifiedRoutes.includes('/applications/orquestrador'));
+
     const fakeUnverified = {
       id: 'draft-test',
       seoVerified: false,
@@ -168,7 +164,7 @@ describe('Lot E3 — 7 Fiches Complètes, Articles 18 & 19 Cantador, Mode Clair,
     assert.ok(!dynRoutes.includes('/guides/brouillon-test'));
 
     const excluded = getSitemapExcludedRoutes([...CARNET_ARTICLES, fakeUnverified]);
-    for (const forbidden of ['/404', '/admin', '/tutos', '/guides/brouillon-test', '/guides/pt/rascunho-teste']) {
+    for (const forbidden of ['/404', '/admin', '/tutos', '/applications/orquestrador', '/guides/brouillon-test', '/guides/pt/rascunho-teste']) {
       assert.ok(excluded.includes(forbidden), `Route non exclue : ${forbidden}`);
     }
   });

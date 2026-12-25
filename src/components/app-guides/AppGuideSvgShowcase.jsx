@@ -5,7 +5,6 @@ import OrganizadorSvgShowcase from './diagrams/OrganizadorSvgShowcase.jsx';
 import MostradorSvgShowcase from './diagrams/MostradorSvgShowcase.jsx';
 import VocalGrammarDiagramSvg from './diagrams/VocalGrammarDiagramSvg.jsx';
 import DancadorStageDiagramSvg from './diagrams/DancadorStageDiagramSvg.jsx';
-import OrquestradorSvgShowcase from './diagrams/OrquestradorSvgShowcase.jsx';
 
 /**
  * Aiguilleur des gravures SVG vitrines des fiches applicatives `/applications/:slug`.
@@ -28,9 +27,6 @@ export default function AppGuideSvgShowcase({ slug = 'sequenciador', language = 
   }
   if (slug === 'dancador') {
     return <DancadorStageDiagramSvg language={language} />;
-  }
-  if (slug === 'orquestrador') {
-    return <OrquestradorSvgShowcase language={language} />;
   }
   return null;
 }

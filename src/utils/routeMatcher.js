@@ -1,24 +1,22 @@
 import { parseLutherieQueryParam } from './seoHeadManager.js';
 
-/** Liste canonique des 7 slugs applicatifs de l'écosystème O Girador. */
+/** Liste canonique des 6 slugs applicatifs réels de l'écosystème O Girador. */
 export const ECOSYSTEM_APP_SLUGS = Object.freeze([
-  'orquestrador',
   'organizador',
   'mostrador',
+  'afinador',
   'sequenciador',
   'cantador',
-  'afinador',
   'dancador',
 ]);
 
 /** Libellés officiels (orthographe brésilienne pure — Règle 0). */
 export const ECOSYSTEM_APP_LABELS = Object.freeze({
-  orquestrador: 'Orquestrador',
   organizador: 'Organizador',
   mostrador: 'Mostrador',
+  afinador: 'Afinador',
   sequenciador: 'Sequenciador',
   cantador: 'Cantador',
-  afinador: 'Afinador',
   dancador: 'Dançador',
 });
 
@@ -110,6 +108,15 @@ export function matchAppRoute(pathname = '/', hash = '', search = '', options = 
     });
   }
 
+  if (lowerPath === '/applications/orquestrador') {
+    return buildRoute({
+      view: 'home',
+      sectionHash: cleanHash,
+      canonicalPath: '/',
+      redirectToPath: `/${cleanSearch}${cleanHash}`,
+    });
+  }
+
   if (lowerPath.startsWith('/applications/')) {
     const appSlug = safeDecodeSlug(cleanPath.slice('/applications/'.length).split('/')[0] || '');
     return buildRoute({
@@ -173,7 +180,12 @@ export function matchAppRoute(pathname = '/', hash = '', search = '', options = 
     if (parseLutherieQueryParam(cleanSearch)) {
       return buildRoute({ view: 'catalogue-public', sectionHash: cleanHash, canonicalPath: '/catalogue-public' });
     }
-    const sectionHash = lowerHash === '#inscription-gratuite' ? '#equiper-mon-groupe' : cleanHash;
+    const sectionHash =
+      lowerHash === '#inscription-gratuite'
+        ? '#equiper-mon-groupe'
+        : lowerHash === '#triptyque'
+          ? '#roda-ecosysteme'
+          : cleanHash;
     return buildRoute({ view: 'home', sectionHash, canonicalPath: '/' });
   }
 

@@ -43,7 +43,7 @@ export default function Footer({ onNavigate, onOpenAdminModal, canViewEcosystemG
                 className="w-9 h-9 rounded-full border border-amber-500 object-cover"
               />
               <span className="font-extrabold text-lg text-white font-cordel">
-                O GIRADOR ORQUESTRADOR
+                O GIRADOR
               </span>
             </div>
             <p className="text-xs text-amber-200/75 leading-relaxed">
@@ -63,17 +63,20 @@ export default function Footer({ onNavigate, onOpenAdminModal, canViewEcosystemG
               {t('footer.ecosystemTitle')}
             </h4>
             <ul className="space-y-2 text-xs text-amber-100/80">
-              {appsList.map((app) => (
-                <li key={app.key}>
-                  <a
-                    href="/#triptyque"
-                    onClick={(e) => handleInternalLink(e, '/#triptyque')}
-                    className="hover:text-white transition-colors"
-                  >
-                    {app.label}
-                  </a>
-                </li>
-              ))}
+              {appsList.map((app) => {
+                const targetPath = canViewEcosystemGuides ? `/applications/${app.key}` : '/#roda-ecosysteme';
+                return (
+                  <li key={app.key}>
+                    <a
+                      href={targetPath}
+                      onClick={(e) => handleInternalLink(e, targetPath)}
+                      className="hover:text-white transition-colors"
+                    >
+                      {app.label}
+                    </a>
+                  </li>
+                );
+              })}
             </ul>
           </div>
 
@@ -89,7 +92,7 @@ export default function Footer({ onNavigate, onOpenAdminModal, canViewEcosystemG
                     className={`text-[9px] uppercase px-1.5 py-0.5 rounded font-bold shrink-0 ${
                       u.status === 'active'
                         ? 'bg-green-800 text-green-200'
-                        : 'bg-amber-800 text-amber-200'
+                        : 'bg-amber-950/70 text-amber-200/80 border border-amber-700/40'
                     }`}
                   >
                     {t(`universes.${u.id}.badge`)}
@@ -114,6 +117,13 @@ export default function Footer({ onNavigate, onOpenAdminModal, canViewEcosystemG
                 </a>
               )}
               <a
+                href="/catalogue-public"
+                onClick={(e) => handleInternalLink(e, '/catalogue-public')}
+                className="hover:text-white transition-colors font-bold text-left block cursor-pointer"
+              >
+                {t('header.catalogue')}
+              </a>
+              <a
                 href="/a-propos"
                 onClick={(e) => handleInternalLink(e, '/a-propos')}
                 className="hover:text-white transition-colors font-bold text-left block cursor-pointer"
@@ -133,7 +143,7 @@ export default function Footer({ onNavigate, onOpenAdminModal, canViewEcosystemG
 
         <div className="border-t border-amber-900/60 pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-amber-300/65">
           <div className="text-center sm:text-left">
-            © {new Date().getFullYear()} O Girador Orquestrador — {t('footer.copyrightPrefix')}{' '}
+            © {new Date().getFullYear()} O Girador — {t('footer.copyrightPrefix')}{' '}
             <a
               href="/a-propos"
               onClick={(e) => handleInternalLink(e, '/a-propos')}

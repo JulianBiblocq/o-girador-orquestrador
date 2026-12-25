@@ -11,7 +11,13 @@ export default function UniverseModal({ universe, onClose }) {
   const subtitle = t(`universes.${universe.id}.subtitle`);
   const teaserTitle = t(`universes.${universe.id}.teaser.title`, t('universeModal.teaserTitleFallback'));
   const teaserDesc = t(`universes.${universe.id}.teaser.description`, universe.teaser?.description || '');
-  const feats = [1, 2, 3].map((i) => t(`universes.${universe.id}.teaser.feat${i}`)).filter(Boolean);
+  const feats = [1, 2, 3]
+    .map((i) => {
+      const key = `universes.${universe.id}.teaser.feat${i}`;
+      const val = t(key, '');
+      return val && val !== key ? val : null;
+    })
+    .filter(Boolean);
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm animate-fade-in">
@@ -28,7 +34,9 @@ export default function UniverseModal({ universe, onClose }) {
           <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-700 text-white text-xs font-bold uppercase tracking-wider">
             <Clock className="w-3.5 h-3.5" />
             <span>
-              {badge} • {t('universeModal.plannedRelease')} {universe.teaser?.plannedRelease || t('universeModal.soon')}
+              {universe.teaser?.plannedRelease
+                ? `${badge} • ${t('universeModal.plannedRelease')} ${universe.teaser.plannedRelease}`
+                : badge}
             </span>
           </div>
           <h2 className="text-2xl sm:text-3xl font-extrabold text-[#4a2e1b] font-cordel">{name}</h2>

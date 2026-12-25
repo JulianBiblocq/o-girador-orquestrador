@@ -8,8 +8,8 @@ import { SHOW_AFINADOR, SHOW_DANCADOR, SHOW_TERREIRO } from './featureFlags.js';
 export { SHOW_AFINADOR, SHOW_DANCADOR, SHOW_TERREIRO };
 
 export const ECOSYSTEM_DOMAINS = Object.freeze({
-  hub: 'https://www.o-girador.com',
-  orquestrador: 'https://www.o-girador.com',
+  hub: 'https://o-girador.com',
+  orquestrador: 'https://o-girador.com',
   sequenciador: 'https://sequenciador.o-girador.com',
   organizador: 'https://organizador.o-girador.com',
   mostrador: 'https://mostrador.o-girador.com',

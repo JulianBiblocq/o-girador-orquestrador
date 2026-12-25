@@ -42,17 +42,14 @@ describe('Ouverture publique Dançador & Papier peint Cordel (Orquestrador)', ()
     }
   });
 
-  it('met à jour TriptychCard (sans Three.js, avec ouverture directe) et les locales FR | PT-BR', () => {
-    const cardSrc = fs.readFileSync(path.join(repoRoot, 'src/components/ui/TriptychCard.jsx'), 'utf8');
+  it('expose Dançador dans RodaAppSummaryCard et universeAppSummaries sans Three.js', () => {
+    const cardSrc = fs.readFileSync(path.join(repoRoot, 'src/components/ecosystem-roda/RodaAppSummaryCard.jsx'), 'utf8');
+    const summarySrc = fs.readFileSync(path.join(repoRoot, 'src/data/ecosystem/universeAppSummaries.js'), 'utf8');
     assert.equal(cardSrc.includes('Three.js'), false);
-    assert.ok(cardSrc.includes("t('triptyque.dancador.techStack')"));
-    assert.ok(cardSrc.includes("t('triptyque.dancador.openBtn')"));
-    assert.ok(cardSrc.includes("getEcosystemUrl('dancador')"));
-
-    const fr = JSON.parse(fs.readFileSync(path.join(repoRoot, 'src/locales/fr.json'), 'utf8'));
-    const pt = JSON.parse(fs.readFileSync(path.join(repoRoot, 'src/locales/pt-BR.json'), 'utf8'));
-    assert.ok(fr.triptyque.dancador.techStack && pt.triptyque.dancador.techStack);
-    assert.ok(fr.triptyque.dancador.openBtn && pt.triptyque.dancador.openBtn);
+    assert.equal(summarySrc.includes('Three.js'), false);
+    assert.ok(cardSrc.includes('getUniverseAppSummary'));
+    assert.ok(cardSrc.includes('getEcosystemUrl(summary.slug)'));
+    assert.equal(fs.existsSync(path.join(repoRoot, 'src/components/ui/TriptychCard.jsx')), false);
   });
 
   it('supprime tout cursor-not-allowed dans DancadorView et câble les deep-links SSO', () => {

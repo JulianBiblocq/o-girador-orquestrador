@@ -30,9 +30,9 @@ function assertCleanBilingualText(obj, label) {
 }
 
 describe('SSOT Écosystème O Girador — Intégrité référentielle & parité FR | PT-BR', () => {
-  it('couvre exactement les 7 slugs canoniques de ECOSYSTEM_APP_SLUGS', () => {
+  it('couvre exactement les 6 slugs canoniques plus le moyeu central orquestrador', () => {
     const nodeSlugs = ECOSYSTEM_NODES.map((node) => node.slug).sort();
-    const expectedSlugs = [...ECOSYSTEM_APP_SLUGS].sort();
+    const expectedSlugs = [...ECOSYSTEM_APP_SLUGS, 'orquestrador'].sort();
     assert.deepEqual(nodeSlugs, expectedSlugs);
 
     for (const node of ECOSYSTEM_NODES) {

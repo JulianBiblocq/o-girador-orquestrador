@@ -5,14 +5,13 @@ import { ECOSYSTEM_APP_SLUGS, matchAppRoute } from '../routeMatcher.js';
 import { ORQUESTRADOR_ORIGIN, applySeoHead, resolveSeoMetadata } from '../seoHeadManager.js';
 
 describe('Routage pathname History API & Hygiène SEO (Lots A + B)', () => {
-  it('résout les 7 slugs applicatifs canoniques sous /applications/:slug', () => {
+  it('résout les 6 slugs applicatifs canoniques sous /applications/:slug et redirige /applications/orquestrador', () => {
     assert.deepStrictEqual(ECOSYSTEM_APP_SLUGS, [
-      'orquestrador',
       'organizador',
       'mostrador',
+      'afinador',
       'sequenciador',
       'cantador',
-      'afinador',
       'dancador',
     ]);
     for (const slug of ECOSYSTEM_APP_SLUGS) {
@@ -23,6 +22,11 @@ describe('Routage pathname History API & Hygiène SEO (Lots A + B)', () => {
       assert.strictEqual(res.canonicalPath, `/applications/${slug}`);
       assert.strictEqual(res.redirectToPath, null);
     }
+
+    const oldOrq = matchAppRoute('/applications/orquestrador', '', '');
+    assert.strictEqual(oldOrq.view, 'home');
+    assert.strictEqual(oldOrq.redirectToPath, '/');
+    assert.strictEqual(oldOrq.canonicalPath, '/');
   });
 
   it('marque un slug inconnu et résout /ecosysteme avec ancre #pont-...', () => {
@@ -55,14 +59,14 @@ describe('Routage pathname History API & Hygiène SEO (Lots A + B)', () => {
     assert.strictEqual(tutosPt.redirectToPath, '/guides/pt');
   });
 
-  it('préserve ?lutherie=doc_123 et les ancres d’accueil (/#triptyque, /#roda-ecosysteme)', () => {
+  it('préserve ?lutherie=doc_123 et normalise /#triptyque vers #roda-ecosysteme', () => {
     const lutherie = matchAppRoute('/', '', '?lutherie=doc_123');
     assert.strictEqual(lutherie.view, 'catalogue-public');
     assert.strictEqual(lutherie.redirectToPath, null);
 
     const triptyque = matchAppRoute('/', '#triptyque', '');
     assert.strictEqual(triptyque.view, 'home');
-    assert.strictEqual(triptyque.sectionHash, '#triptyque');
+    assert.strictEqual(triptyque.sectionHash, '#roda-ecosysteme');
 
     const roda = matchAppRoute('/', '#roda-ecosysteme', '');
     assert.strictEqual(roda.view, 'home');

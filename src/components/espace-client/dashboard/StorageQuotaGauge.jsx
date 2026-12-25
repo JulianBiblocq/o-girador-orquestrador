@@ -14,11 +14,12 @@ import {
   inferQuotaFromPacks,
   STORAGE_TIERS
 } from '../../../utils/storageTiers';
+import { buildGroupQueryVariants } from '../../../utils/tenantGroupHelpers';
 
 export default function StorageQuotaGauge({ groupId, associationData, onUpgrade, className = '' }) {
   const rawGroupId = String(groupId || associationData?.groupId || '').trim();
-  const canonicalGroupId = rawGroupId.toLowerCase();
-  const effectiveGroupId = canonicalGroupId === 'samambaia' ? 'Samambaia' : rawGroupId;
+  const groupVariants = buildGroupQueryVariants(rawGroupId);
+  const effectiveGroupId = groupVariants[0] || rawGroupId;
   
   const [storageData, setStorageData] = useState({
     usedBytes: Number(associationData?.storage?.usedBytes || 0),

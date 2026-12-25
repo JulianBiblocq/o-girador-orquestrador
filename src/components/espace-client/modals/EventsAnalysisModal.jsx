@@ -5,15 +5,10 @@ import { db } from '../../../services/firebase';
 import { launchCrossApp } from '../../../utils/crossAppAuth';
 import { getEcosystemUrl } from '../../../constants/ecosystemUrls';
 import { buildGroupQueryVariants } from '../../../utils/tenantGroupHelpers';
-
-const getTypeColor = (type) => {
-  const t = type?.toLowerCase() || '';
-  if (t.includes('prestation') || t.includes('concert')) return 'bg-orange-100 text-orange-800 border-orange-200';
-  if (t.includes('répétition') || t.includes('repetition') || t.includes('ensaio')) return 'bg-blue-100 text-blue-800 border-blue-200';
-  if (t.includes('réunion') || t.includes('reunion') || t.includes('ag')) return 'bg-purple-100 text-purple-800 border-purple-200';
-  if (t.includes('atelier') || t.includes('workshop')) return 'bg-emerald-100 text-emerald-800 border-emerald-200';
-  return 'bg-gray-100 text-gray-800 border-gray-200';
-};
+import {
+  extractEventDateString,
+  getEventTypeBadgeColor as getTypeColor,
+} from './eventsAnalysisHelpers';
 
 export default function EventsAnalysisModal({ groupId, onClose }) {
   const [loading, setLoading] = useState(true);
@@ -40,15 +35,7 @@ export default function EventsAnalysisModal({ groupId, onClose }) {
 
       snapshot.forEach(docSnap => {
         const evt = docSnap.data();
-        let dateStr = '';
-
-        if (evt.date && typeof evt.date.toDate === 'function') {
-          dateStr = evt.date.toDate().toLocaleDateString('en-CA');
-        } else if (evt.date && typeof evt.date === 'string') {
-          dateStr = evt.date.split('T')[0];
-        } else if (evt.dateString) {
-          dateStr = evt.dateString.split('T')[0];
-        }
+        const dateStr = extractEventDateString(evt);
 
         const eventItem = { ...evt, id: docSnap.id, normalizedDateStr: dateStr };
 

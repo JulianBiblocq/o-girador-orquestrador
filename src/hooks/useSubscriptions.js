@@ -20,7 +20,7 @@ export function useSubscriptions() {
           deduplicatedMap.set(key, assoc);
         } else {
           const current = deduplicatedMap.get(key);
-          if (assoc.id === 'Samambaia' || Object.keys(assoc).length > Object.keys(current).length) {
+          if (Object.keys(assoc).length > Object.keys(current).length) {
             deduplicatedMap.set(key, assoc);
           }
         }

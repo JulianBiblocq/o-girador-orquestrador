@@ -9,27 +9,27 @@ export const STATIC_VIEW_SEO = Object.freeze({
   home: {
     path: '/',
     fr: {
-      title: "O Girador Orquestrador — L'Écosystème des Percussions & Cultures Brésiliennes",
+      title: 'O Girador — Six outils pour les groupes de percussions brésiliennes',
       description:
-        "Hub Central de la plateforme O Girador : Séquenceur de rythmes brésiliens, gestion d'association Bloco et univers culturels.",
+        'Une suite d’outils pensée pour les groupes de percussions brésiliennes : rythmes, chants, accordage, vie du groupe, site public et chorégraphies.',
     },
     pt: {
-      title: 'O Girador Orquestrador — Ecossistema das Percussões & Culturas Brasileiras',
+      title: 'O Girador — Seis ferramentas para grupos de percussão brasileira',
       description:
-        'Hub Central da plataforma O Girador: Sequenciador de ritmos brasileiros, gestão de associação e universos culturais.',
+        'Um conjunto de ferramentas pensado para os grupos de percussão brasileira: ritmos, cantos, afinação, organização do grupo, site público e coreografias.',
     },
   },
   ecosysteme: {
     path: '/ecosysteme',
     fr: {
-      title: 'Écosystème & Interconnexions — O Girador Orquestrador',
+      title: 'Utiliser les 6 outils ensemble — O Girador',
       description:
-        "Découvrez comment les 7 applications O Girador s'interconnectent en temps réel autour de votre troupe, de votre répertoire et de votre diapason.",
+        'Découvrez comment le diapason, les rythmes, les chants, les chorégraphies et l’agenda circulent entre les six outils O Girador.',
     },
     pt: {
-      title: 'Ecossistema & Interconexões — O Girador Orquestrador',
+      title: 'Usar as 6 ferramentas juntas — O Girador',
       description:
-        'Descubra como as 7 aplicações O Girador se conectam em tempo real em torno do seu grupo, repertório e diapasão.',
+        'Descubra como o diapasão, os ritmos, os cantos, as coreografias e a agenda circulam entre as seis ferramentas O Girador.',
     },
   },
   'catalogue-public': {
@@ -74,18 +74,6 @@ export const STATIC_VIEW_SEO = Object.freeze({
 });
 
 export const APP_GUIDE_SEO = Object.freeze({
-  orquestrador: {
-    fr: {
-      title: 'O Girador Orquestrador — Guide du Hub Central, SSO 1-Clic & Terreiro',
-      description:
-        'Tour de contrôle O Girador : compte SSO 1-clic vers les 6 satellites, pré-écoute légère du Catalogue public, Terreiro communautaire, barème Points d’Axé et cartographie /ecosysteme.',
-    },
-    pt: {
-      title: 'O Girador Orquestrador — Guia do Hub Central, SSO 1-Clique & Terreiro',
-      description:
-        'Torre de controle O Girador: conta SSO 1-clique para os 6 satélites, pré-escuta leve do Catálogo público, Terreiro comunitário, tabela Pontos de Axé e mapa /ecosysteme.',
-    },
-  },
   organizador: {
     fr: {
       title: 'O Girador Organizador — Guide Complet : 12 Pôles, Agenda, Bula & Lutherie',

@@ -37,8 +37,10 @@ export default function HeaderMobileUniverses({ activeUniverse, onUniverseClick,
               </div>
             </div>
             <span
-              className={`text-[9px] uppercase font-bold px-1.5 py-0.5 rounded ${
-                uni.status === 'active' ? 'bg-green-700 text-white' : 'bg-amber-700 text-white'
+              className={`text-[9px] uppercase font-bold px-1.5 py-0.5 rounded shrink-0 ${
+                uni.status === 'active'
+                  ? 'bg-green-700 text-white'
+                  : 'bg-[#f4e8cf] text-[#8b4513] border border-[#8b4513]/30'
               }`}
             >
               {t(`universes.${uni.id}.badge`)}

@@ -75,12 +75,12 @@ export const ECOSYSTEM_FIL_ROUGE_STEPS = Object.freeze([
     secondarySlug: 'orquestrador',
     bridgeAnchorId: 'pont-organizador-mostrador',
     title: {
-      fr: 'Rayonnement Mostrador & Tour de contrôle',
-      pt: 'Vitrine Mostrador & Torre de controle',
+      fr: 'Rayonnement Mostrador & Espace du groupe',
+      pt: 'Vitrine Mostrador & Espaço do grupo',
     },
     description: {
-      fr: 'Mostrador publie dates et dossiers pro vers le public, pendant qu’Orquestrador orchestre SSO, Terreiro et Points d’Axé.',
-      pt: 'O Mostrador publica datas e dossiês pro ao público, enquanto o Orquestrador orquestra SSO, Terreiro e Pontos de Axé.',
+      fr: 'Mostrador publie dates et dossiers pro vers le public, pendant qu’O Girador relie le compte du groupe, le Terreiro et les Points d’Axé.',
+      pt: 'O Mostrador publica datas e dossiês pro ao público, enquanto o O Girador reúne a conta do grupo, o Terreiro e os Pontos de Axé.',
     },
   },
 ]);

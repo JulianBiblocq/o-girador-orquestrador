@@ -1,15 +1,10 @@
 /**
- * Fiche complète de l'application O Girador Sequenciador (Lot D).
- * Assemble le Panorama (Pôle 0), les 5 pôles desktop (27 fiches d'action)
+ * Fiche complète de l'application O Girador Sequenciador (synchronisée depuis `o-girador-sequenciador`).
+ * Assemble le Panorama (Pôle 0), les 5 pôles desktop (27 fiches d'action, médias Mode Clair)
  * et le schéma bi-plateforme natif (desktop prête, mobile planifiée).
  */
 
-import { SEQ_POLE_0_PANORAMA } from './seqPole0Panorama.js';
-import { SEQ_POLE_1 } from './seqPole1.js';
-import { SEQ_POLE_2 } from './seqPole2.js';
-import { SEQ_POLE_3 } from './seqPole3.js';
-import { SEQ_POLE_4 } from './seqPole4.js';
-import { SEQ_POLE_5 } from './seqPole5.js';
+import sequenciadorAppGuide from '../generated/sequenciadorAppGuide.json' with { type: 'json' };
 
 export const SEQUENCIADOR_GUIDE = Object.freeze({
   slug: 'sequenciador',
@@ -31,7 +26,7 @@ export const SEQUENCIADOR_GUIDE = Object.freeze({
     Object.freeze({ fr: 'Répétition, Rue & Studio', pt: 'Ensaio, Rua & Estúdio' }),
   ]),
   ctaUrlKey: 'sequenciador',
-  panorama: SEQ_POLE_0_PANORAMA,
+  panorama: Object.freeze(sequenciadorAppGuide.panorama),
   baseHighlights: Object.freeze([]),
   platforms: Object.freeze([
     Object.freeze({
@@ -41,13 +36,7 @@ export const SEQUENCIADOR_GUIDE = Object.freeze({
         pt: 'Versão Computador',
       }),
       status: 'ready',
-      poles: Object.freeze([
-        SEQ_POLE_1,
-        SEQ_POLE_2,
-        SEQ_POLE_3,
-        SEQ_POLE_4,
-        SEQ_POLE_5,
-      ]),
+      poles: Object.freeze(sequenciadorAppGuide.poles),
     }),
     Object.freeze({
       id: 'mobile',

@@ -225,7 +225,7 @@ export function buildBaseAppGuide(slug) {
     name: node.name,
     isComplete: false,
     hasSvgShowcase: false,
-    theme: node.slug === 'orquestrador' ? 'dark' : 'light',
+    theme: 'light',
     tagline: node.roleTag,
     intro: Object.freeze({
       fr: seo?.fr?.description || node.roleTag.fr,

@@ -6,10 +6,10 @@ import { slugifyAssociationId } from '../utils/slugUtils';
 const INITIAL_DEMO_GROUPS = [
   {
     id: 'asso-01',
-    name: 'Batuque Samambaia (Roda de Maracatu)',
-    city: 'Nantes / Rennes',
-    contactEmail: 'contact@samambaia-maracatu.fr',
-    contactName: 'Mestre Nico',
+    name: 'Nação Estrela do Maracatu',
+    city: 'Nantes / Recife',
+    contactEmail: 'contact@estrela-maracatu.demo',
+    contactName: 'Mestre Caio',
     planType: 'annual',
     startDate: '2026-01-01',
     endDate: '2026-12-31',
@@ -24,7 +24,7 @@ const INITIAL_DEMO_GROUPS = [
       capoeira: true,
       samba: false
     },
-    customDomain: 'www.samambaia-maracatu.fr',
+    customDomain: 'estrela-maracatu.o-girador.com',
     createdAt: new Date().toISOString()
   },
   {

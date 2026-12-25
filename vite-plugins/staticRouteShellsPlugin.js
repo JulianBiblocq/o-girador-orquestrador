@@ -89,7 +89,7 @@ export function getVerifiedSitemapDynamicRoutes(articles = CARNET_ARTICLES) {
  * (vues privées, 404, ancien `/tutos` et articles `seoVerified === false`).
  */
 export function getSitemapExcludedRoutes(articles = CARNET_ARTICLES) {
-  const excluded = ['/404', '/admin', '/espace-client', '/checkout', '/tutos'];
+  const excluded = ['/404', '/admin', '/espace-client', '/checkout', '/tutos', '/applications/orquestrador'];
   for (const article of articles) {
     if (article.seoVerified !== false) continue;
     if (article.slugs?.fr) excluded.push(`/guides/${article.slugs.fr}`);

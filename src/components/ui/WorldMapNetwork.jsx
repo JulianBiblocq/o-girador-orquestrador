@@ -3,6 +3,7 @@ import { MapContainer, TileLayer, Marker, Popup, useMap } from 'react-leaflet';
 import 'leaflet/dist/leaflet.css';
 import L from 'leaflet';
 import { useLanguage } from '../../hooks/useLanguage';
+import { getEcosystemUrl } from '../../constants/ecosystemUrls';
 
 const getMarkerIcon = (universeId) => {
   let color = '#4a2e1b'; 
@@ -78,7 +79,7 @@ export default function WorldMapNetwork({ associations = [] }) {
                     (assoc.customDomains && assoc.customDomains.length > 0) ? (assoc.customDomains[0].startsWith('http') ? assoc.customDomains[0] : `https://${assoc.customDomains[0]}`) :
                     assoc.customDomain ? (assoc.customDomain.startsWith('http') ? assoc.customDomain : `https://${assoc.customDomain}`) :
                     assoc.website ? (assoc.website.startsWith('http') ? assoc.website : `https://${assoc.website}`) :
-                    `https://mostrador.o-girador.com/?tenant=${encodeURIComponent(assoc.id)}`
+                    getEcosystemUrl('mostrador', `/?tenant=${encodeURIComponent(assoc.id)}`)
                   } 
                   target="_blank" 
                   rel="noreferrer"

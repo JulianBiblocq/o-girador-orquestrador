@@ -6,10 +6,10 @@
 export const ECOSYSTEM_NODES = Object.freeze([
   {
     slug: 'orquestrador',
-    name: 'Orquestrador',
+    name: 'O Girador',
     roleTag: {
-      fr: 'Hub central, SSO & Terreiro',
-      pt: 'Hub central, SSO & Terreiro',
+      fr: 'Accès du groupe & Carnet d’atelier',
+      pt: 'Acesso do grupo & Caderno de oficina',
     },
     logoPath: '/logos/orquestrador.png',
     palette: {

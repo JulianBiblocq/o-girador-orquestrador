@@ -493,8 +493,8 @@ export default function AssociationModal({ isOpen, initialData, onClose, onSave,
                 <option value="maracatu">Maracatu de Baque Virado</option>
                 <option value="batucada">Batucada</option>
                 <option value="sambareggae">Samba-Reggae & Blocos Afro</option>
-                <option value="samba">Bateria & Samba</option>
-                <option value="capoeira">Capoeira Regional & Angola</option>
+                <option value="samba">Bateria de Samba</option>
+                <option value="capoeira">Capoeira</option>
               </select>
             </div>
           </div>
@@ -706,7 +706,7 @@ export default function AssociationModal({ isOpen, initialData, onClose, onSave,
                 </div>
 
                 <div className="flex items-center justify-between p-2 bg-[#fdf6e7] rounded border border-gray-200">
-                  <span className="font-semibold text-gray-800">Bateria & Samba</span>
+                  <span className="font-semibold text-gray-800">Bateria de Samba</span>
                   <button
                     type="button"
                     onClick={() => toggleUniverse('samba')}
@@ -721,7 +721,7 @@ export default function AssociationModal({ isOpen, initialData, onClose, onSave,
                 </div>
 
                 <div className="flex items-center justify-between p-2 bg-[#fdf6e7] rounded border border-gray-200">
-                  <span className="font-semibold text-gray-800">Capoeira Regional & Angola</span>
+                  <span className="font-semibold text-gray-800">Capoeira</span>
                   <button
                     type="button"
                     onClick={() => toggleUniverse('capoeira')}

@@ -89,7 +89,7 @@ export default function LegalView({ onNavigateHome }) {
                   <ul className="list-disc pl-5 mt-2 space-y-1">
                     <li><strong>{copy.mentions.publisherLabel}</strong> Julian Biblocq</li>
                     <li><strong>{copy.mentions.contactLabel}</strong> <a href="mailto:contact@o-girador.com" className="text-[#8b4513] hover:underline">contact@o-girador.com</a></li>
-                    <li><strong>{copy.mentions.siteLabel}</strong> <a href="https://www.o-girador.com" className="text-[#8b4513] hover:underline">https://www.o-girador.com</a></li>
+                    <li><strong>{copy.mentions.siteLabel}</strong> <a href="https://o-girador.com" className="text-[#8b4513] hover:underline">https://o-girador.com</a></li>
                   </ul>
                   <h3 className="text-xl font-bold text-gray-900 mt-8 mb-3">{copy.mentions.hostTitle}</h3>
                   <p>{copy.mentions.hostBody}</p>

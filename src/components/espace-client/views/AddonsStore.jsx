@@ -7,6 +7,11 @@ import { db } from '../../../services/firebase';
 import { doc, updateDoc, increment, collection, getDocs, query, where } from 'firebase/firestore';
 import { useCurrency } from '../../../context/CurrencyContext';
 import { notify, confirmDialog } from '../../../utils/feedbackBus';
+import {
+  getAddonUniverseBadgeStyle as getUniverseBadgeStyle,
+  getAddonUniverseName as getUniverseName,
+  getAddonAppLabel as getAppLabel,
+} from './addonsStoreHelpers';
 
 export default function AddonsStore({ associationData, onBack }) {
   const [loading, setLoading] = useState(true);
@@ -67,39 +72,6 @@ export default function AddonsStore({ associationData, onBack }) {
     }
   };
 
-  const getUniverseBadgeStyle = (universeId) => {
-    switch (universeId) {
-      case 'maracatu': return 'bg-amber-100 text-amber-800 border-amber-200';
-      case 'batucada': return 'bg-cyan-100 text-cyan-800 border-cyan-200';
-      case 'sambareggae': return 'bg-amber-100 text-amber-800 border-amber-200';
-      case 'samba': return 'bg-emerald-100 text-emerald-800 border-emerald-200';
-      case 'capoeira': return 'bg-orange-100 text-orange-800 border-orange-200';
-      case 'universal': return 'bg-purple-100 text-purple-800 border-purple-200';
-      default: return 'bg-gray-100 text-gray-800 border-gray-200';
-    }
-  };
-
-  const getUniverseName = (universeId) => {
-    switch (universeId) {
-      case 'maracatu': return 'Maracatu';
-      case 'batucada': return 'Batucada';
-      case 'sambareggae': return 'Samba-Reggae';
-      case 'samba': return 'Samba';
-      case 'capoeira': return 'Capoeira';
-      case 'universal': return 'Universel';
-      default: return universeId;
-    }
-  };
-
-  const getAppLabel = (appId) => {
-    switch (appId) {
-      case 'sequenceur': return 'Séquenceur';
-      case 'dancador': return 'Dançador';
-      case 'manager': return 'Organizador';
-      default: return 'O Girador';
-    }
-  };
-
   const PackCard = ({ pack, isRecommended }) => (
     <div className={`bg-white rounded-xl border flex flex-col h-full overflow-hidden transition-all group ${isRecommended ? 'border-amber-200 hover:shadow-lg hover:border-amber-400' : 'border-gray-200 hover:shadow-md hover:border-gray-300'}`}>
       <div className={`p-5 flex-1 flex flex-col ${isRecommended ? 'bg-gradient-to-br from-[#fdf6e7] to-white' : ''}`}>
@@ -155,7 +127,7 @@ export default function AddonsStore({ associationData, onBack }) {
               className={`flex items-center gap-1.5 px-3 py-1.5 font-bold text-xs rounded-lg transition-all ${
                 points >= pack.pricePoints 
                   ? 'bg-amber-100 text-amber-700 hover:bg-amber-200 border border-amber-300 shadow-sm cursor-pointer' 
-                  : 'bg-gray-100 text-gray-400 border border-gray-200 cursor-not-allowed opacity-70'
+                  : 'bg-gray-100 text-gray-400 border border-gray-200 cursor-default opacity-70'
               }`}
             >
               <Sparkles className="w-3.5 h-3.5" />

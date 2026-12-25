@@ -32,8 +32,8 @@ export const HUB_DISPLAY_TOGGLES_CONFIG = Object.freeze([
 ]);
 
 /**
- * Liens rapides d'aperçu Administrateur vers la future Roda d'accueil,
- * le 8e panneau d'interconnexions et les 7 fiches applicatives.
+ * Liens rapides d'aperçu Administrateur vers la Roda d'accueil,
+ * la page d'interconnexions et les 6 fiches d'outils.
  */
 export const ADMIN_PREVIEW_MAIN_LINKS = Object.freeze([
   {

@@ -1,5 +1,6 @@
 import React, { useEffect } from 'react';
 import { getAppGuideBySlug } from '../../data/ecosystem/guides/index.js';
+import AppGuideStickyBar from './AppGuideStickyBar.jsx';
 import AppGuideHero from './AppGuideHero.jsx';
 import AppGuideHighlightsAndSvg from './AppGuideHighlightsAndSvg.jsx';
 import AppGuideInteractiveWorkshop from './AppGuideInteractiveWorkshop.jsx';
@@ -7,8 +8,9 @@ import AppGuideDeepAccordion from './AppGuideDeepAccordion.jsx';
 import AppGuideBridgesStrip from './AppGuideBridgesStrip.jsx';
 
 /**
- * Gabarit complet d'une fiche applicative `/applications/:slug` en Vue « Atelier Interactif ».
- * Combine Hero identitaire, Panorama / schéma SVG Cordel, Atelier interactif et ponts actifs.
+ * Gabarit d'une fiche applicative `/applications/:slug` :
+ * bandeau épinglé, en-tête compact, atelier interactif dès le haut d'écran,
+ * puis panorama, bibliothèque d'atelier et liens entre outils.
  */
 export default function AppGuidePage({
   appSlug,
@@ -36,22 +38,26 @@ export default function AppGuidePage({
   if (!guide) return null;
 
   return (
-    <section className="paper-texture py-8 sm:py-12 px-4">
-      <div className="max-w-7xl mx-auto space-y-8">
-        <AppGuideHero
-          guide={guide}
-          isAdminPreviewMode={isAdminPreviewMode}
-          onNavigatePath={onNavigatePath}
-        />
+    <div className="paper-texture">
+      <AppGuideStickyBar guide={guide} onNavigatePath={onNavigatePath} />
 
-        <AppGuideHighlightsAndSvg guide={guide} />
+      <section className="py-5 sm:py-7 px-4">
+        <div className="max-w-7xl mx-auto space-y-7">
+          <AppGuideHero
+            guide={guide}
+            isAdminPreviewMode={isAdminPreviewMode}
+            onNavigatePath={onNavigatePath}
+          />
 
-        <AppGuideInteractiveWorkshop guide={guide} />
+          <AppGuideInteractiveWorkshop guide={guide} />
 
-        <AppGuideDeepAccordion guide={guide} onNavigatePath={onNavigatePath} />
+          <AppGuideHighlightsAndSvg guide={guide} />
 
-        <AppGuideBridgesStrip slug={guide.slug} onNavigatePath={onNavigatePath} />
-      </div>
-    </section>
+          <AppGuideDeepAccordion guide={guide} onNavigatePath={onNavigatePath} />
+
+          <AppGuideBridgesStrip slug={guide.slug} onNavigatePath={onNavigatePath} />
+        </div>
+      </section>
+    </div>
   );
 }

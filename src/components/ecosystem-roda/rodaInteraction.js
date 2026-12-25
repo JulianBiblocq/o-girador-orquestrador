@@ -20,7 +20,9 @@ export function resolveRodaInteraction({
   const targetPath =
     kind === 'bridge'
       ? `/ecosysteme#${anchorId || `pont-${id}`}`
-      : `/applications/${id}`;
+      : id === 'orquestrador'
+        ? '/'
+        : `/applications/${id}`;
 
   const nextSelected = { kind, id };
 

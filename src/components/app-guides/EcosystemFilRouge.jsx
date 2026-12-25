@@ -15,7 +15,7 @@ export default function EcosystemFilRouge({ language, t, onNavigatePath, onFocus
   const handleAppLink = (event, slug) => {
     if (isModifiedLinkClick(event)) return;
     event.preventDefault();
-    onNavigatePath(`/applications/${slug}`);
+    onNavigatePath(slug === 'orquestrador' ? '/' : `/applications/${slug}`);
   };
 
   return (
@@ -68,7 +68,7 @@ export default function EcosystemFilRouge({ language, t, onNavigatePath, onFocus
                     )}
                     {secondaryNode && (
                       <a
-                        href={`/applications/${secondaryNode.slug}`}
+                        href={secondaryNode.slug === 'orquestrador' ? '/' : `/applications/${secondaryNode.slug}`}
                         onClick={(e) => handleAppLink(e, secondaryNode.slug)}
                         className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-white border border-[#8b4513]/30 text-[11px] font-bold text-[#4a2e1b] hover:bg-[#f4e8cf] transition-colors"
                       >

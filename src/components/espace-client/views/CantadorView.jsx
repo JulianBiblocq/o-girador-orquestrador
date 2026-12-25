@@ -1,13 +1,15 @@
 import React from 'react';
 import { Mic, ArrowLeft, ExternalLink, Sparkles, Music, Volume2 } from 'lucide-react';
+import { useLanguage } from '../../../hooks/useLanguage';
 import { launchCrossApp } from '../../../utils/crossAppAuth';
 import { getEcosystemUrl } from '../../../constants/ecosystemUrls';
 import ToadaPacksManager from './toada-packs/ToadaPacksManager';
 
 export default function CantadorView({ onBack, groupId }) {
+  const { t } = useLanguage();
+
   const handleLaunchCantador = () => {
-    const url = getEcosystemUrl('cantador');
-    launchCrossApp(url, { appKey: 'cantador', appLabel: 'Cantador (Atelier Vocal)' });
+    launchCrossApp(getEcosystemUrl('cantador'), { appKey: 'cantador', appLabel: 'Cantador' });
   };
 
   return (
@@ -15,9 +17,10 @@ export default function CantadorView({ onBack, groupId }) {
       <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 bg-[#231713] p-5 rounded-2xl border-2 border-[#9a3412]/50 shadow-lg">
         <div className="flex items-center gap-3">
           <button
+            type="button"
             onClick={onBack}
             className="p-2 bg-stone-900 hover:bg-stone-800 text-stone-300 rounded-xl border border-[#8b4513]/40 transition-colors cursor-pointer"
-            title="Retour au tableau de bord"
+            title={t('cockpit.cantador.backTitle')}
           >
             <ArrowLeft className="w-4 h-4" />
           </button>
@@ -26,18 +29,22 @@ export default function CantadorView({ onBack, groupId }) {
           </div>
           <div>
             <h3 className="font-cordel text-xl font-bold text-[#fdf6e7] flex items-center gap-2">
-              Cantador <span className="text-xs px-2 py-0.5 rounded bg-[#9a3412]/60 text-[#fbbf24] border border-[#c88a2b] font-sans">Oficina Vocal</span>
+              Cantador{' '}
+              <span className="text-xs px-2 py-0.5 rounded bg-[#9a3412]/60 text-[#fbbf24] border border-[#c88a2b] font-sans">
+                {t('cockpit.cantador.badge')}
+              </span>
             </h3>
-            <p className="text-xs text-[#d4b895]">Atelier vocal autonome : Toadas, Karaoké & guides de chant Puxador/Coro</p>
+            <p className="text-xs text-[#d4b895]">{t('cockpit.cantador.subtitle')}</p>
           </div>
         </div>
 
         <button
+          type="button"
           onClick={handleLaunchCantador}
           className="w-full sm:w-auto px-5 py-2.5 bg-gradient-to-r from-[#9a3412] to-[#c25e38] hover:from-[#c25e38] hover:to-[#9a3412] text-white font-bold font-cordel text-sm rounded-xl border border-[#c88a2b]/60 shadow-md transition-all flex items-center justify-center gap-2 cursor-pointer"
         >
           <Sparkles className="w-4 h-4 text-[#fbbf24]" />
-          <span>Ouvrir dans Cantador</span>
+          <span>{t('cockpit.cantador.openBtn')}</span>
           <ExternalLink className="w-3.5 h-3.5 ml-1 opacity-80" />
         </button>
       </div>
@@ -46,31 +53,25 @@ export default function CantadorView({ onBack, groupId }) {
         <div className="bg-[#fdf6e7] border-2 border-[#8b4513]/20 p-4 rounded-xl space-y-2">
           <div className="flex items-center gap-2 text-[#9a3412] font-bold text-sm">
             <Volume2 className="w-4 h-4 text-[#0f766e]" />
-            <span>Puxador & Coro</span>
+            <span>{t('cockpit.cantador.card1Title')}</span>
           </div>
-          <p className="text-xs text-[#4a2e1b] leading-relaxed">
-            Séparation visuelle et guides audios dynamiques pour alterner naturellement le meneur et le chœur.
-          </p>
+          <p className="text-xs text-[#4a2e1b] leading-relaxed">{t('cockpit.cantador.card1Body')}</p>
         </div>
 
         <div className="bg-[#fdf6e7] border-2 border-[#8b4513]/20 p-4 rounded-xl space-y-2">
           <div className="flex items-center gap-2 text-[#9a3412] font-bold text-sm">
             <Music className="w-4 h-4 text-[#c88a2b]" />
-            <span>Toada Karaoké</span>
+            <span>{t('cockpit.cantador.card2Title')}</span>
           </div>
-          <p className="text-xs text-[#4a2e1b] leading-relaxed">
-            Défilement dynamique des paroles au tempo et synchronisation avec les pistes d'accompagnement.
-          </p>
+          <p className="text-xs text-[#4a2e1b] leading-relaxed">{t('cockpit.cantador.card2Body')}</p>
         </div>
 
         <div className="bg-[#fdf6e7] border-2 border-[#8b4513]/20 p-4 rounded-xl space-y-2">
           <div className="flex items-center gap-2 text-[#9a3412] font-bold text-sm">
             <Sparkles className="w-4 h-4 text-[#0f766e]" />
-            <span>Packs de Chants</span>
+            <span>{t('cockpit.cantador.card3Title')}</span>
           </div>
-          <p className="text-xs text-[#4a2e1b] leading-relaxed">
-            Exportez vos packs de toadas vers Sequenciador et partagez vos compositions avec vos pupitres.
-          </p>
+          <p className="text-xs text-[#4a2e1b] leading-relaxed">{t('cockpit.cantador.card3Body')}</p>
         </div>
       </div>
 

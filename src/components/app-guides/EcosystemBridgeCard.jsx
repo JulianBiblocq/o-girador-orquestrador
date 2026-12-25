@@ -8,7 +8,7 @@ import { isModifiedLinkClick } from '../../utils/routeMatcher.js';
 
 function AppMiniPill({ node, onNavigatePath }) {
   if (!node) return null;
-  const href = `/applications/${node.slug}`;
+  const href = node.slug === 'orquestrador' ? '/' : `/applications/${node.slug}`;
   const handleClick = (event) => {
     if (isModifiedLinkClick(event)) return;
     event.preventDefault();

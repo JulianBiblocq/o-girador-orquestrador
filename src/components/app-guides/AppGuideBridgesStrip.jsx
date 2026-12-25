@@ -115,7 +115,7 @@ export default function AppGuideBridgesStrip({ slug, onNavigatePath }) {
                   <ArrowRight className="w-3.5 h-3.5" />
                 </a>
 
-                {counterpartNode && (
+                {counterpartNode && counterpartNode.slug !== 'orquestrador' && (
                   <a
                     href={`/applications/${counterpartNode.slug}`}
                     onClick={handleSpaNav(`/applications/${counterpartNode.slug}`)}

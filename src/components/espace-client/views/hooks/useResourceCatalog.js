@@ -6,6 +6,7 @@
 import { useState, useEffect, useCallback, useMemo } from 'react';
 import { collection, query, where, limit, getDocs, doc, updateDoc, serverTimestamp } from 'firebase/firestore';
 import { db } from '../../../../services/firebase';
+import { buildGroupQueryVariants } from '../../../../utils/tenantGroupHelpers';
 
 // Cache mémoire transverse pour éviter les re-lectures Firestore lors des changements d'onglets
 const catalogCache = new Map();
@@ -25,17 +26,10 @@ export function useResourceCatalog(collectionName = 'presets', userProfile = nul
   const rawGroup = userProfile?.groupId ? String(userProfile.groupId).trim() : '';
   const canonicalGroup = rawGroup.toLowerCase();
 
-  // Détection Samambaia et repli Mestre
-  const isSamambaia = canonicalGroup === 'samambaia' || userProfile?.mestreId === 'iA0SweEHyOPzAPGIDVZdeKAV2mk1';
-  const effectiveMestreId = userProfile?.mestreId || (isSamambaia ? 'iA0SweEHyOPzAPGIDVZdeKAV2mk1' : null);
+  const effectiveMestreId = userProfile?.mestreId || null;
 
   // Variantes de groupId pour requêter Firestore avec tolérance
-  const groupIdVariants = useMemo(() => {
-    const variants = rawGroup
-      ? [rawGroup, canonicalGroup, ...(isSamambaia ? ['Samambaia', 'samambaia'] : [])]
-      : (isSamambaia ? ['Samambaia', 'samambaia'] : []);
-    return Array.from(new Set(variants)).filter(Boolean);
-  }, [rawGroup, canonicalGroup, isSamambaia]);
+  const groupIdVariants = useMemo(() => buildGroupQueryVariants(rawGroup), [rawGroup]);
 
   // Clé unique pour le cache local
   const cacheKey = `${collectionName}_${userUid || 'anon'}_${rawGroup || 'nogroup'}`;

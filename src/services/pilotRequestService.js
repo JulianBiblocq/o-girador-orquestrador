@@ -7,23 +7,28 @@ import {
   serverTimestamp,
 } from 'firebase/firestore';
 import { db } from './firebase';
+import {
+  normalizePilotUniverseForFirestore,
+  buildPilotMessageWithUniverse,
+} from '../components/pilot/pilotFormConstants';
 
 /**
  * Enregistre une demande d'accès pilote accompagné dans /pilot_requests.
  * Ne masque jamais les erreurs Firestore afin d'éviter tout faux succès.
  */
 export async function submitPilotRequest(payload) {
+  const rawUniverse = String(payload.universe || 'maracatu').trim();
   const docData = {
     groupName: String(payload.groupName || '').trim(),
-    universe: String(payload.universe || 'maracatu').trim(),
+    universe: normalizePilotUniverseForFirestore(rawUniverse),
     cityCountry: String(payload.cityCountry || '').trim(),
     groupSize: String(payload.groupSize || '15_35').trim(),
     contactName: String(payload.contactName || '').trim(),
     contactRole: String(payload.contactRole || 'mestre_direction').trim(),
     email: String(payload.email || '').trim().toLowerCase(),
     phone: String(payload.phone || '').trim(),
-    desiredTools: Array.isArray(payload.desiredTools) ? payload.desiredTools : [],
-    message: String(payload.message || '').trim(),
+    desiredTools: Array.isArray(payload.desiredTools) ? payload.desiredTools.slice(0, 6) : [],
+    message: buildPilotMessageWithUniverse(rawUniverse, payload.message),
     rgpdConsent: true,
     status: 'pending',
     utmSource: String(payload.utmSource || '').trim(),

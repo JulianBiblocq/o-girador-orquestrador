@@ -50,23 +50,3 @@
   text-shadow: 0.5px 0.5px 0px rgba(139, 42, 26, 0.2);
 }
 
-/* Flux lumineux doux le long des ponts de la Roda interactive */
-@keyframes rodaDashFlow {
-  from {
-    stroke-dashoffset: 48;
-  }
-  to {
-    stroke-dashoffset: 0;
-  }
-}
-
-.roda-flow-path {
-  animation: rodaDashFlow 2.6s linear infinite;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .roda-flow-path {
-    animation: none;
-  }
-}
-

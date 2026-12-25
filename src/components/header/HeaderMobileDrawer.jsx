@@ -44,10 +44,7 @@ export default function HeaderMobileDrawer({
       <div className="relative w-4/5 max-w-sm bg-[#fdf6e7] border-l-4 border-[#8b4513] h-full shadow-2xl p-6 overflow-y-auto flex flex-col justify-between z-10">
         <div className="space-y-5">
           <div className="flex items-center justify-between border-b-2 border-[#4a2e1b]/20 pb-4">
-            <div className="flex items-center gap-2">
-              <span className="text-xl">🥁</span>
-              <span className="font-extrabold text-base text-[#4a2e1b] font-cordel">{t('header.menuTitle')}</span>
-            </div>
+            <span className="font-extrabold text-base text-[#4a2e1b] font-cordel">{t('header.menuTitle')}</span>
             <div className="flex items-center gap-2">
               <LanguageSwitcher />
               <button
@@ -67,7 +64,7 @@ export default function HeaderMobileDrawer({
               onClose();
               scrollToPilotAccess(activeView, onNavigate);
             }}
-            className="w-full py-2.5 px-4 bg-[#8b4513] hover:bg-[#6e370f] text-[#fdf6e7] font-extrabold text-xs rounded-xl shadow-md border-2 border-[#4a2e1b] cursor-pointer text-center"
+            className="w-full py-2.5 px-4 bg-[#8b4513] hover:bg-[#6e370f] text-[#fdf6e7] font-bold text-xs rounded-xl border-2 border-[#4a2e1b] cursor-pointer text-center"
           >
             {t('header.equipGroup')}
           </button>
@@ -88,26 +85,26 @@ export default function HeaderMobileDrawer({
               >
                 {t('header.nav.home')}
               </a>
-              <a href="/#triptyque" onClick={(e) => handleInternalLink(e, '/#triptyque')} className="text-left px-3.5 py-2.5 rounded-lg text-xs font-semibold text-[#4a2e1b] hover:bg-[#f4e8cf]">
-                {t('header.nav.triptyque')}
+              <a href="/#roda-ecosysteme" onClick={(e) => handleInternalLink(e, '/#roda-ecosysteme')} className="text-left px-3.5 py-2.5 rounded-lg text-xs font-semibold text-[#4a2e1b] hover:bg-[#f4e8cf]">
+                {t('header.applications')}
               </a>
-              <a href="/#avis" onClick={(e) => handleInternalLink(e, '/#avis')} className="text-left px-3.5 py-2.5 rounded-lg text-xs font-semibold text-[#4a2e1b] hover:bg-[#f4e8cf]">
-                {t('header.reviews')}
-              </a>
-              {hubSettings?.showPricing && (
-                <a href="/#tarifs" onClick={(e) => handleInternalLink(e, '/#tarifs')} className="text-left px-3.5 py-2.5 rounded-lg text-xs font-semibold text-[#4a2e1b] hover:bg-[#f4e8cf]">
-                  {t('header.nav.tarifs')}
-                </a>
-              )}
               {canViewEcosystemGuides && (
                 <a href={guidesPath} onClick={(e) => handleInternalLink(e, guidesPath)} className="text-left px-3.5 py-2.5 rounded-lg text-xs font-semibold text-[#4a2e1b] hover:bg-[#f4e8cf] flex items-center justify-between cursor-pointer">
-                  <span>{t('carnet.badge')}</span>
+                  <span>{t('header.carnet')}</span>
                   <BookOpen className="w-4 h-4 text-[#8b4513]" />
                 </a>
               )}
+              <a href="/catalogue-public" onClick={(e) => handleInternalLink(e, '/catalogue-public')} className="text-left px-3.5 py-2.5 rounded-lg text-xs font-semibold text-[#4a2e1b] hover:bg-[#f4e8cf]">
+                {t('header.catalogue')}
+              </a>
               {hubSettings?.showAddons && (
                 <a href="/#boutique" onClick={(e) => handleInternalLink(e, '/#boutique')} className="text-left px-3.5 py-2.5 rounded-lg text-xs font-semibold text-[#4a2e1b] hover:bg-[#f4e8cf]">
-                  {t('header.nav.boutique')}
+                  {t('header.shop')}
+                </a>
+              )}
+              {hubSettings?.showPricing && (
+                <a href="/#tarifs" onClick={(e) => handleInternalLink(e, '/#tarifs')} className="text-left px-3.5 py-2.5 rounded-lg text-xs font-semibold text-[#4a2e1b] hover:bg-[#f4e8cf]">
+                  {t('header.pricing')}
                 </a>
               )}
             </nav>

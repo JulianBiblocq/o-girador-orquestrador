@@ -1,4 +1,5 @@
 import { useEffect } from 'react';
+import { useLanguage } from './useLanguage';
 
 export const CURRENT_VERSION = typeof __APP_VERSION__ !== 'undefined' ? __APP_VERSION__ : '1.1.5';
 
@@ -8,8 +9,9 @@ export const CURRENT_VERSION = typeof __APP_VERSION__ !== 'undefined' ? __APP_VE
  * et lors du retour au premier plan de l'onglet.
  */
 export function useAppUpdate() {
+  const { t } = useLanguage();
+
   useEffect(() => {
-    // 🛡️ Garde de développement : ne pas sonder en local
     if (import.meta.env.DEV) return;
 
     let hasChecked = false;
@@ -37,15 +39,19 @@ export function useAppUpdate() {
       const banner = document.createElement('div');
       banner.id = 'ogirador-app-update-banner';
       banner.className = 'fixed bottom-4 left-1/2 -translate-x-1/2 z-[9999] bg-[#1c1613] text-[#fdf6e7] px-4 py-3 rounded-2xl border-2 border-amber-500 shadow-2xl flex items-center gap-3 font-cordel text-xs animate-in fade-in slide-in-from-bottom-2';
+      const title = t('cockpit.appUpdate.title').replace('{version}', newVersion);
+      const description = t('cockpit.appUpdate.description');
+      const btnLabel = t('cockpit.appUpdate.button');
+
       banner.innerHTML = `
         <span class="text-base">✨</span>
         <div>
-          <strong class="text-amber-400 block font-bold">Mise à jour disponible (${newVersion})</strong>
-          <span class="text-stone-300 text-[11px]">Rechargez pour bénéficier des dernières améliorations.</span>
+          <strong class="text-amber-400 block font-bold">${title}</strong>
+          <span class="text-stone-300 text-[11px]">${description}</span>
         </div>
         <div class="flex items-center gap-1.5 ml-2">
           <button id="ogirador-update-btn" class="px-3 py-1 bg-amber-600 hover:bg-amber-500 text-stone-950 font-bold rounded-lg transition-colors cursor-pointer text-xs">
-            Mettre à jour
+            ${btnLabel}
           </button>
           <button id="ogirador-update-dismiss" class="p-1 text-stone-400 hover:text-stone-200 cursor-pointer">
             ✕
@@ -105,5 +111,5 @@ export function useAppUpdate() {
       const banner = document.getElementById('ogirador-app-update-banner');
       if (banner) banner.remove();
     };
-  }, []);
+  }, [t]);
 }

@@ -7,12 +7,13 @@ import { useAuth } from '../../hooks/useAuth';
 import MestreUpsellModal from './MestreUpsellModal';
 import MestreTopBarTileIcon from './MestreTopBarTileIcon';
 
-/** Barre de navigation supérieure du Hub (App Switcher) */
+/** Barre de navigation supérieure de l'espace du groupe */
 export default function MestreTopBar({ associationData, activeTab, setActiveTab }) {
   const [lockedAppClicked, setLockedAppClicked] = useState(null);
-  const { language } = useLanguage();
+  const { t } = useLanguage();
   const { currentUser, userData } = useAuth();
-  const isPt = language === 'pt-BR' || language === 'pt';
+  const effectiveUser = currentUser;
+  const effectiveUserData = userData;
 
   const combinedLogoUrl =
     associationData?.branding?.combinedLogoUrl || associationData?.combinedLogoUrl || null;
@@ -63,56 +64,56 @@ export default function MestreTopBar({ associationData, activeTab, setActiveTab 
     descTextHover: 'group-hover:text-amber-200',
   };
 
-  // Liste des applications et outils du Hub
+  // Liste des applications et outils du Hub (i18n cockpit.topBar.*)
   const apps = [
     {
-      id: 'dashboard', label: 'Accueil', desc: "Vue d'ensemble", iconUrl: '/logos/dashboard.png', isOwned: true,
+      id: 'dashboard', label: t('cockpit.topBar.dashboard.label'), desc: t('cockpit.topBar.dashboard.desc'), iconUrl: '/logos/dashboard.png', isOwned: true,
       colorActive: 'bg-[#8b4513] border-amber-500', colorHover: 'hover:bg-[#6e370f] hover:border-amber-400',
       textActive: 'text-amber-400', textHover: 'group-hover:text-amber-400', descTextActive: 'text-amber-200', descTextHover: 'group-hover:text-amber-200'
     },
     {
-      id: 'manager', label: 'Organizador', desc: 'Gestion & Association', iconUrl: combinedLogoUrl || rawAssocLogoUrl || '/logos/organizador.png', isOwned: hasPack('manager'), url: getEcosystemUrl('organizador'),
+      id: 'manager', label: t('cockpit.topBar.manager.label'), desc: t('cockpit.topBar.manager.desc'), iconUrl: combinedLogoUrl || rawAssocLogoUrl || '/logos/organizador.png', isOwned: hasPack('manager'), url: getEcosystemUrl('organizador'),
       colorActive: 'bg-[#fdf6e7] border-[#d4b895]', colorHover: 'hover:bg-[#fdf6e7] hover:border-[#d4b895]',
       textActive: 'text-[#4a2e1b]', textHover: 'group-hover:text-[#4a2e1b]', descTextActive: 'text-[#8b4513]', descTextHover: 'group-hover:text-[#8b4513]'
     },
     {
-      id: 'sequenceur', label: 'Sequenciador', desc: 'Création Audio', iconUrl: '/logos/sequenciador.png', isOwned: hasPack('sequenceur'), url: getEcosystemUrl('sequenceur'),
+      id: 'sequenceur', label: t('cockpit.topBar.sequenceur.label'), desc: t('cockpit.topBar.sequenceur.desc'), iconUrl: '/logos/sequenciador.png', isOwned: hasPack('sequenceur'), url: getEcosystemUrl('sequenceur'),
       colorActive: 'bg-[#1a1a1a] border-[#000000]', colorHover: 'hover:bg-[#1a1a1a] hover:border-[#000000]',
       textActive: 'text-white', textHover: 'group-hover:text-white', descTextActive: 'text-gray-300', descTextHover: 'group-hover:text-gray-300'
     },
     {
-      id: 'dancador', label: 'Dançador', desc: 'Studio Chorégraphique', iconUrl: '/logos/dancador.png', isOwned: hasPack('dancador'), enabled: SHOW_DANCADOR, url: getEcosystemUrl('dancador'),
+      id: 'dancador', label: t('cockpit.topBar.dancador.label'), desc: t('cockpit.topBar.dancador.desc'), iconUrl: '/logos/dancador.png', isOwned: hasPack('dancador'), enabled: SHOW_DANCADOR, url: getEcosystemUrl('dancador'),
       colorActive: 'bg-[#b22222] border-[#8b0000]', colorHover: 'hover:bg-[#b22222] hover:border-[#8b0000]',
       textActive: 'text-white', textHover: 'group-hover:text-white', descTextActive: 'text-red-100', descTextHover: 'group-hover:text-red-100'
     },
     {
-      id: 'cantador', label: 'Cantador', desc: isPt ? 'Oficina Vocal' : 'Atelier Vocal', iconUrl: '/logos/cantador.png', isOwned: hasPack('cantador'), url: getEcosystemUrl('cantador'),
+      id: 'cantador', label: t('cockpit.topBar.cantador.label'), desc: t('cockpit.topBar.cantador.desc'), iconUrl: '/logos/cantador.png', isOwned: hasPack('cantador'), url: getEcosystemUrl('cantador'),
       colorActive: 'bg-[#3730a3] border-indigo-400', colorHover: 'hover:bg-[#312e81] hover:border-indigo-300',
       textActive: 'text-indigo-200', textHover: 'group-hover:text-indigo-200', descTextActive: 'text-indigo-100', descTextHover: 'group-hover:text-indigo-100'
     },
     {
-      id: 'afinador', label: 'Afinador', desc: isPt ? 'Afinação do Batuque' : 'Accordage du Batuque', title: isPt ? 'Afinador — Afinação & Identidade do Batuque' : 'Afinador — Empreinte & Accordage du Batuque', iconUrl: '/logos/afinador.png', isOwned: hasPack('afinador'), enabled: SHOW_AFINADOR, url: getEcosystemUrl('afinador'),
+      id: 'afinador', label: t('cockpit.topBar.afinador.label'), desc: t('cockpit.topBar.afinador.desc'), title: t('cockpit.topBar.afinador.title'), iconUrl: '/logos/afinador.png', isOwned: hasPack('afinador'), enabled: SHOW_AFINADOR, url: getEcosystemUrl('afinador'),
       colorActive: 'bg-[#0f766e] border-amber-400', colorHover: 'hover:bg-[#115e59] hover:border-amber-300',
       textActive: 'text-amber-200', textHover: 'group-hover:text-amber-200', descTextActive: 'text-teal-100', descTextHover: 'group-hover:text-teal-100'
     },
     {
-      id: 'vitrine', label: 'Mostrador', desc: 'Site Public', iconUrl: rawAssocLogoUrl || '/logos/mostrador.png', isOwned: hasPack('vitrine'), url: getEcosystemUrl('mostrador'),
+      id: 'vitrine', label: t('cockpit.topBar.vitrine.label'), desc: t('cockpit.topBar.vitrine.desc'), iconUrl: rawAssocLogoUrl || '/logos/mostrador.png', isOwned: hasPack('vitrine'), url: getEcosystemUrl('mostrador'),
       colorActive: 'bg-[#d2691e] border-[#b05819]', colorHover: 'hover:bg-[#d2691e] hover:border-[#b05819]',
       textActive: 'text-white', textHover: 'group-hover:text-white', descTextActive: 'text-orange-100', descTextHover: 'group-hover:text-orange-100'
     },
     {
-      id: 'terreiro', label: 'Terreiro', desc: 'Communauté', isIcon: true, isOwned: true, enabled: SHOW_TERREIRO,
+      id: 'terreiro', label: t('cockpit.topBar.terreiro.label'), desc: t('cockpit.topBar.terreiro.desc'), isIcon: true, isOwned: true, enabled: SHOW_TERREIRO,
       iconComponent: <Flame className="w-8 h-8 text-white group-hover:scale-110 transition-transform" />,
       colorActive: 'bg-[#b05819] border-amber-400', colorHover: 'hover:bg-[#d2691e] hover:border-amber-300',
       textActive: 'text-white', textHover: 'group-hover:text-white', descTextActive: 'text-amber-100', descTextHover: 'group-hover:text-amber-100'
     },
     {
-      id: 'boutique', label: 'Boutique', desc: 'Packs & Modules', isIcon: true, isOwned: true,
+      id: 'boutique', label: t('cockpit.topBar.boutique.label'), desc: t('cockpit.topBar.boutique.desc'), isIcon: true, isOwned: true,
       iconComponent: <Store className="w-8 h-8 text-amber-200 group-hover:scale-110 transition-transform" />,
       ...goldStyle
     },
     {
-      id: 'profile', label: 'Mon Espace', desc: 'Identité & Quotas', isAvatar: true, isOwned: true,
+      id: 'profile', label: t('cockpit.topBar.profile.label'), desc: t('cockpit.topBar.profile.desc'), isAvatar: true, isOwned: true,
       ...goldStyle
     }
   ].filter(app => app.enabled !== false);
@@ -143,7 +144,7 @@ export default function MestreTopBar({ associationData, activeTab, setActiveTab 
                   ? activeTab === app.id
                     ? `${app.colorActive} shadow-md transform scale-[1.02]`
                     : `bg-[#5c3a21] border-[#8b4513]/50 cursor-pointer shadow-sm ${app.colorHover}`
-                  : 'bg-[#3d2516] border-[#4a2e1b] opacity-60 grayscale cursor-not-allowed'
+                  : 'bg-[#3d2516] border-[#4a2e1b] opacity-60 grayscale cursor-pointer hover:opacity-80'
               } flex-1 min-w-[75px] md:max-w-none`}
             >
               <div className="relative mb-2 flex items-center justify-center h-10 w-10 shrink-0">
@@ -151,8 +152,8 @@ export default function MestreTopBar({ associationData, activeTab, setActiveTab 
                   app={app}
                   combinedLogoUrl={combinedLogoUrl}
                   rawAssocLogoUrl={rawAssocLogoUrl}
-                  currentUser={currentUser}
-                  userData={userData}
+                  currentUser={effectiveUser}
+                  userData={effectiveUserData}
                 />
                 {!app.isOwned && (
                   <div className="absolute -top-1 -right-1 bg-gray-800 text-gray-300 p-1 rounded-full shadow-lg">

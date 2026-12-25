@@ -8,7 +8,6 @@ import { AudioPreviewProvider } from './hooks/useAudioPreview';
 import { useLanguage } from './hooks/useLanguage';
 import Header from './components/Header';
 import HeroSection from './components/HeroSection';
-import TriptychSection from './components/TriptychSection';
 import PilotAccessSection from './components/PilotAccessSection';
 import PilotDemoBanner from './components/PilotDemoBanner';
 import PricingSynergySection from './components/PricingSynergySection';
@@ -95,12 +94,8 @@ function AppContent() {
             hubSettings={hubSettings}
             canViewEcosystemGuides={canViewEcosystemGuides}
           />
-          <TriptychSection
-            activeUniverse={activeUniverse}
-            canViewEcosystemGuides={canViewEcosystemGuides}
-            onNavigatePath={navigateToPath}
-          />
           <EcosystemRodaSection
+            activeUniverse={activeUniverse}
             canViewEcosystemGuides={canViewEcosystemGuides}
             isAdminPreviewMode={isAdminPreviewMode}
             onNavigatePath={navigateToPath}
@@ -169,7 +164,7 @@ function AppContent() {
 
       {activeView === 'espace-client' && (
         <main>
-          <EspaceClient onNavigateHome={() => handleNavigate('home')} />
+          <EspaceClient onNavigateHome={() => handleNavigate('home')} onNavigatePath={navigateToPath} />
         </main>
       )}
 

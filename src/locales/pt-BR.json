@@ -2,48 +2,50 @@
   "header": {
     "title": "O GIRADOR",
     "subtitle": "Orquestrador",
-    "tagline": "O Ecossistema das Percussões & Culturas Brasileiras",
+    "tagline": "Seis ferramentas para grupos de percussão brasileira",
     "universeLabel": "Universo",
-    "changeUniverse": "Mudar de Universo Cultural",
-    "applications": "Aplicações",
+    "changeUniverse": "Mudar de universo",
+    "applications": "As ferramentas",
     "reviews": "Avaliações",
     "shop": "Loja",
     "pricing": "Planos",
     "login": "Entrar",
-    "mySpace": "Meu Espaço",
-    "accessSpace": "Acessar meu espaço",
+    "mySpace": "Meu grupo",
+    "accessSpace": "Espaço do grupo",
     "connecting": "Conectando...",
     "leaveReview": "Enviar avaliação",
     "logout": "Sair",
     "openMenu": "Abrir menu",
     "closeMenu": "Fechar menu",
     "menuLabel": "Menu",
-    "menuTitle": "Menu de Navegação",
-    "mainPages": "Páginas Principais",
+    "menuTitle": "Navegação",
+    "mainPages": "Páginas principais",
     "resources": "Recursos",
-    "equipGroup": "✨ Equipar meu grupo",
+    "equipGroup": "Inscrever um grupo",
     "viewCart": "Ver carrinho",
-    "mostradorLabel": "Mostrador (Vitrine)",
+    "mostradorLabel": "Mostrador (Site público)",
     "nav": {
       "home": "Início",
-      "triptyque": "As 5 Aplicações",
-      "tarifs": "Planos & Acesso",
-      "tutos": "Tutoriais",
-      "boutique": "Loja & Extensões",
-      "creator": "Criador",
-      "admin": "Painel /admin",
-      "login": "Entrar"
-    }
+      "triptyque": "As 6 ferramentas",
+      "tarifs": "Planos & acesso",
+      "tutos": "Caderno de oficina",
+      "boutique": "Loja",
+      "creator": "Sobre",
+      "admin": "Administração",
+      "login": "Meu grupo"
+    },
+    "carnet": "Caderno de oficina",
+    "catalogue": "Catálogo aberto"
   },
   "hero": {
     "badge": "Universo",
-    "title": "O Ecossistema das",
-    "titleHighlight": "Percussões & Coletivos Artísticos",
-    "subtitle": "Cinco aplicações interconectadas para batucadas, maracatus, samba, samba-reggae, capoeira, fanfarras e coletivos artísticos: componha no Sequenciador, cante com o Cantador, afine seu batuque com o Afinador, administre seu grupo com o Organizador e ganhe visibilidade com o Mostrador.",
-    "exploreTriptyque": "Explorar as 6 Ferramentas",
-    "discoverTarifs": "Ver Planos e Preços",
-    "watchDemos": "Assistir Vídeos Demonstrativos",
-    "equipGroupCta": "✨ Equipar meu grupo",
+    "title": "As ferramentas do seu grupo de",
+    "titleHighlight": "percussão brasileira",
+    "subtitle": "Ritmos, cantos, afinação, organização do grupo, site público e coreografias reunidos em torno do seu repertório.",
+    "exploreTriptyque": "Descobrir as 6 ferramentas",
+    "discoverTarifs": "Participação & planos",
+    "watchDemos": "Ver os guias",
+    "equipGroupCta": "Inscrever um grupo",
     "demoBadge": "Testar a demo",
     "afinadorFreeBadge": "Acesso livre",
     "metrics": {
@@ -74,10 +76,10 @@
   "triptyque": {
     "badge": "Fichas Detalhadas",
     "title": "As 6 Ferramentas Prontas da Suíte",
-    "subtitle": "Seis aplicações prontas hoje mesmo para batucadas, maracatus, escolas de samba, blocos afro, grupos de capoeira, fanfarras e coletivos artísticos.",
-    "ctaTitle": "Pronto para abrir o espaço digital do seu grupo?",
-    "ctaSubtitle": "Solicite um acesso piloto acompanhado e receba uma implantação sob medida para o seu coletivo.",
-    "ctaButton": "✨ Equipar meu grupo",
+    "subtitle": "Seis ferramentas prontas hoje para grupos de Maracatu de Baque Virado, Bloco de Rua, Bateria de Samba, Samba-Reggae & Blocos Afro e Capoeira.",
+    "ctaTitle": "Pronto para abrir o espaço do seu grupo?",
+    "ctaSubtitle": "Peça acompanhamento para preparar com calma o espaço compartilhado do grupo.",
+    "ctaButton": "Inscrever um grupo",
     "cantador": {
       "badge": "Oficina Vocal",
       "title": "O Girador Cantador",
@@ -184,9 +186,9 @@
       "openBtn": "Abrir"
     },
     "manager": {
-      "badge": "Centro de comando",
+      "badge": "Organização do grupo",
       "title": "O Girador Organizador",
-      "description": "A plataforma sob medida para gerir o dia a dia, a logística e as finanças de um grupo ou associação.",
+      "description": "Uma ferramenta pensada para cuidar da rotina, do acervo e das contas de um grupo ou associação de percussão.",
       "feat1": "Pessoas & Presenças: Diretório de membros por naipe e controle de presença nos ensaios e apresentações.",
       "feat2": "Espaços Pessoais: Cada integrante acessa sua agenda, empréstimos e evolução pedagógica pelo celular.",
       "feat3": "Direção Artística (Varal): Biblioteca compartilhada de partituras, mapas de palco interativos, quizzes e repertórios.",
@@ -219,27 +221,28 @@
     }
   },
   "pilotBanner": {
-    "message": "Acabou de testar a demo do O Girador? Solicite a abertura acompanhada do espaço do seu grupo!",
-    "cta": "✨ Equipar meu grupo",
+    "message": "Acabou de testar o O Girador? Peça a abertura do espaço do seu grupo.",
+    "cta": "Inscrever um grupo",
     "closeLabel": "Fechar aviso de boas-vindas"
   },
   "pilotForm": {
-    "badge": "Acesso Piloto Acompanhado",
-    "title": "Equipe seu grupo com o O Girador",
-    "subtitle": "Conte um pouco sobre seu coletivo (batucada, maracatu, samba, samba-reggae, capoeira, fanfarra ou grupo artístico): preparamos seu espaço e acompanhamos os primeiros passos.",
+    "badge": "Inscrição de um grupo",
+    "title": "Inscreva seu grupo no O Girador",
+    "subtitle": "Conte sobre o seu grupo (Maracatu de Baque Virado, Bloco de Rua, Bateria de Samba, Samba-Reggae & Blocos Afro ou Capoeira): preparamos seu espaço e acompanhamos o início.",
     "groupNameLabel": "Nome do grupo / associação *",
-    "groupNamePlaceholder": "Ex: Bloco Sol Nascente, Baque da Vila, Fanfarra...",
+    "groupNamePlaceholder": "Ex: Bloco Sol Nascente, Baque da Vila...",
     "universeLabel": "Universo principal *",
     "universes": {
-      "maracatu": "Maracatu",
-      "batucada_samba": "Batucada / Samba",
-      "sambareggae": "Samba-Reggae",
+      "maracatu": "Maracatu de Baque Virado",
+      "batucada": "Bloco de Rua",
+      "samba": "Bateria de Samba",
+      "sambareggae": "Samba-Reggae & Blocos Afro",
       "capoeira": "Capoeira",
-      "fanfare_other": "Fanfarra / Outro coletivo"
+      "other_percussion": "Outro grupo de percussão"
     },
     "cityCountryLabel": "Cidade & País *",
     "cityCountryPlaceholder": "Ex: Recife, Brasil ou Nantes, França",
-    "groupSizeLabel": "Tamanho do coletivo *",
+    "groupSizeLabel": "Tamanho do grupo *",
     "sizes": {
       "lt15": "Menos de 15 membros",
       "15_35": "15 a 35 membros",
@@ -263,7 +266,8 @@
       "organizador_mostrador": "Organizador + Mostrador",
       "sequenciador": "Sequenciador",
       "cantador": "Cantador",
-      "afinador": "Afinador"
+      "afinador": "Afinador",
+      "dancador": "Dançador"
     },
     "messageLabel": "Conte-nos suas necessidades (opcional)",
     "messagePlaceholder": "Número de naipes, calendário de ensaios, desafios de organização ou dúvidas...",
@@ -283,21 +287,21 @@
       "body": "Entraremos em contato em breve por e-mail para conversar sobre o seu coletivo e preparar a abertura acompanhada do espaço do grupo.",
       "nextStepsTitle": "Quais são os próximos passos?",
       "step1": "Contato personalizado para entender seus naipes, calendário e prioridades.",
-      "step2": "Criação e configuração inicial do espaço seguro (Organizador, Mostrador, Sequenciador, Cantador, Afinador).",
+      "step2": "Criação e configuração inicial do espaço seguro (Organizador, Mostrador, Sequenciador, Cantador, Afinador, Dançador).",
       "step3": "Sessão de boas-vindas com a diretoria e mestres para começar com tranquilidade.",
       "anotherBtn": "Enviar outra solicitação"
     }
   },
   "tarifs": {
-    "badge": "Planos para Todas as Vontades",
-    "title": "Um Plano Adaptado a Cada Prática",
-    "subtitle": "Do praticante individual ao grande coletivo percussivo, aproveite as ferramentas do ecossistema com condições acessíveis.",
-    "annual": "Faturamento Anual",
-    "monthly": "Faturamento Mensal",
-    "annualBadge": "2 meses grátis (~20% de economia)",
+    "badge": "Participação & planos",
+    "title": "Um plano adaptado a cada prática",
+    "subtitle": "Do músico individual ao grande grupo de percussão, planos simples adaptados a associações.",
+    "annual": "Faturamento anual",
+    "monthly": "Faturamento mensal",
+    "annualBadge": "2 meses grátis",
     "monthlyBadge": "Sem fidelidade",
     "synergy": {
-      "badge": "A Força da Sinergia",
+      "badge": "Usar as ferramentas juntas",
       "title": "Por que integrar Sequenciador, Organizador, Cantador, Afinador & Mostrador?",
       "description": "As aplicações trabalham juntas: prepare seus ritmos e partituras no Sequenciador, ensaie as vozes no Cantador, calibre seus tambores no Afinador, gerencie ensaios no Organizador e publique as datas no Mostrador sem retrabalho!",
       "feat1Title": "Sincronização de Agendas",
@@ -311,12 +315,13 @@
       "boxTitle": "Ecossistema Completo",
       "boxText": "Projetado para a fluidez dos coletivos musicais e associações.",
       "demoBtn": "Solicitar acesso piloto"
-    }
+    },
+    "addonsBoxTitle": "Loja de cadernos e pacotes adicionais",
+    "addonsBoxBody": "A partir do O Girador, amplie seu repertório com pacotes de ritmos, fichas culturais ou coreografias preparadas por educadores e mestres."
   },
   "newsletter": {
-    "badge": "Fique na Roda",
-    "title": "Inscreva-se na Newsletter O Girador",
-    "subtitle": "Receba novidades das ferramentas, novas toadas e dicas práticas de organização para coletivos.",
+    "title": "Boletim da oficina O Girador",
+    "subtitle": "Novas fichas de luthieria, ritmos compartilhados e novidades das ferramentas (envio pontual, sem spam).",
     "placeholder": "seu.email@exemplo.com",
     "button": "Inscrever-se",
     "sending": "Enviando...",
@@ -330,9 +335,9 @@
   },
   "network": {
     "title": "A comunidade O Girador pelo mundo",
-    "subtitle": "Conheça os grupos de Maracatu, Batucada, Samba, Samba-Reggae e Capoeira que utilizam nosso ecossistema para organizar, criar e compartilhar sua cultura.",
-    "ctaText": "Seu coletivo quer entrar nesse movimento? Solicite o acesso piloto acompanhado.",
-    "ctaButton": "✨ Equipar meu grupo",
+    "subtitle": "Conheça os grupos de Maracatu de Baque Virado, Bloco de Rua, Bateria de Samba, Samba-Reggae & Blocos Afro e Capoeira que utilizam nosso ecossistema para organizar, criar e compartilhar sua cultura.",
+    "ctaText": "Seu grupo quer entrar no O Girador? Peça a abertura do seu espaço.",
+    "ctaButton": "Inscrever um grupo",
     "viewVitrine": "Ver vitrine →",
     "defaultAssoc": "Associação"
   },
@@ -349,9 +354,9 @@
   "espaceClient": {
     "loadingSpace": "Carregando seu espaço...",
     "creatingSpace": "Criando seu espaço...",
-    "restrictedTitle": "Acesso Restrito",
-    "restrictedImport": "Entre na sua conta para importar esta criação ao seu repertório.",
-    "restrictedDefault": "Você precisa estar conectado para acessar este espaço.",
+    "restrictedTitle": "Espaço do grupo",
+    "restrictedImport": "Entre na sua conta para importar esta criação ao repertório do seu grupo.",
+    "restrictedDefault": "Entre na sua conta para acessar as ferramentas e o repertório compartilhado do seu grupo.",
     "continueGoogle": "Continuar com Google",
     "backHome": "Voltar ao início",
     "paymentSuccess": "Pagamento confirmado! Seus conteúdos foram liberados.",
@@ -404,13 +409,13 @@
     "universal": "Universal"
   },
   "footer": {
-    "brandDescription": "A caixa de ferramentas pensada para gerir, criar, afinar e divulgar batucadas, maracatus, escolas de samba, blocos afro, capoeira e fanfarras.",
-    "ecosystemTitle": "Ecossistema",
-    "universesTitle": "Universos Culturais",
+    "brandDescription": "Um conjunto de ferramentas pensado para os grupos de percussão brasileira.",
+    "ecosystemTitle": "As 6 ferramentas",
+    "universesTitle": "Universos",
     "resourcesTitle": "Recursos & Legal",
-    "aboutLink": "Sobre o Criador",
-    "legalLink": "Aviso Legal & Termos",
-    "equipGroupCta": "✨ Equipar meu grupo",
+    "aboutLink": "Sobre",
+    "legalLink": "Aviso legal & termos",
+    "equipGroupCta": "Inscrever um grupo",
     "copyrightPrefix": "Desenvolvido para as culturas percussivas por",
     "adminSpace": "Área Admin",
     "backOfficeAdmin": "Painel Admin",
@@ -431,22 +436,43 @@
       "badge": "Ativo"
     },
     "batucada": {
-      "name": "Batucada Festiva",
-      "subtitle": "Percussões de Rua & Batucada Associativa",
-      "badge": "Ativo"
+      "name": "Bloco de Rua",
+      "subtitle": "Percussão de Rua & Bloco Associativo",
+      "badge": "Em breve",
+      "teaser": {
+        "title": "Em breve no Ecossistema",
+        "description": "Um universo dedicado aos grupos de Bloco de Rua: ritmos de rua, breques, afinação de surdos, caixas, repiques e agogôs, e organização dos cortejos.",
+        "feat1": "Sequências e breques por naipe (Surdos 1/2/3, Caixa, Repique)",
+        "feat2": "Afinação dos tambores e consonância no Agogô multi-bocas",
+        "feat3": "Gestão da agenda de cortejos, do acervo e da vitrine pública"
+      }
     },
     "sambareggae": {
       "name": "Samba-Reggae & Blocos Afro",
       "subtitle": "Ritmos Baianos, Salvador & Tambores Afro",
-      "badge": "Ativo"
+      "badge": "Em breve",
+      "teaser": {
+        "title": "Em breve no Ecossistema",
+        "description": "Um universo dedicado aos Blocos Afro: grooves e levadas afro-baianas, escalonamento de surdos (Fundo, Dobra, Resposta), timbais e coreografias de rua.",
+        "feat1": "Sequenciador de surdos e breques de Samba-Reggae",
+        "feat2": "Escalonamento dos Surdos (Fundo, Meio, Virado), Timbais e Bacurinhas",
+        "feat3": "Gestão dos ensaios, coreografias de rua e vitrine do bloco"
+      }
     },
     "samba": {
-      "name": "Samba & Escola de Samba",
+      "name": "Bateria de Samba",
       "subtitle": "Samba-Enredo, Roda de Samba & Levadas Cariocas",
-      "badge": "Ativo"
+      "badge": "Em breve",
+      "teaser": {
+        "title": "Em breve no Ecossistema",
+        "description": "Um universo dedicado à Bateria de Samba: levadas, bossas e convenções por naipe, afinação precisa de surdos e tamborins, e oficina vocal de sambas-enredo.",
+        "feat1": "Sequenciador de levadas, bossas e convenções por naipe",
+        "feat2": "Afinação dos Surdos (Primeira, Segunda, Terceira), Caixas, Tamborins e Pandeiros",
+        "feat3": "Oficina vocal para Sambas-Enredo e gestão das alas de desfile"
+      }
     },
     "capoeira": {
-      "name": "Capoeira Regional & Angola",
+      "name": "Capoeira",
       "subtitle": "Arte Marcial, Música & Roda",
       "badge": "Em breve",
       "teaser": {
@@ -609,9 +635,9 @@
       "preview": {
         "title": "Acesso rápido Prévia Admin",
         "hint": "Acessível ao administrador mesmo quando os guias estão ocultos para o público",
-        "rodaHome": "Âncora Roda Início (/#roda-ecosysteme)",
-        "ecosysteme": "8º painel Interconexões (/ecosysteme)",
-        "carnetGuides": "Caderno de Oficina & Cultura (/guides/pt)"
+        "rodaHome": "Roda inicial (/#roda-ecosysteme)",
+        "ecosysteme": "Usar as ferramentas juntas (/ecosysteme)",
+        "carnetGuides": "Caderno de oficina (/guides/pt)"
       },
       "toggles": {
         "showPricing": {
@@ -628,7 +654,7 @@
         },
         "showEcosystemGuides": {
           "title": "Guias do Ecossistema & Roda Interativa",
-          "description": "Publica as 7 fichas /applications/:slug, o 8º painel /ecosysteme e a futura Roda interativa inicial para visitantes públicos (sempre visíveis em prévia para o administrador)."
+          "description": "Publica as 6 fichas /applications/:slug, a página /ecosysteme e a Roda inicial para visitantes (sempre visíveis em prévia para o administrador)."
         }
       }
     }
@@ -640,37 +666,42 @@
     "comingSoonBody": "Esta ficha detalhada do ecossistema O Girador está em finalização editorial e será aberta ao público em breve.",
     "adminPreviewBanner": "Modo prévia Admin — oculto para o público",
     "ecosystemTitle": "Ecossistema & Interconexões O Girador",
-    "ecosystemBody": "Tela de transição do 8º painel de interconexões entre Orquestrador, Organizador, Mostrador, Sequenciador, Cantador, Afinador e Dançador.",
+    "ecosystemBody": "Visão geral das trocas entre as 6 ferramentas O Girador.",
     "appGuideBody": "Tela de transição da ficha detalhada da aplicação (roteamento pathname History API pronto para os Lotes C e D).",
     "activeAnchorLabel": "Âncora ativa:"
   },
   "ecosystemRoda": {
-    "badge": "A Roda Interativa",
-    "title": "7 ferramentas autônomas, um único ecossistema vivo",
-    "subtitle": "Cada aplicação funciona de forma independente conforme sua necessidade e se conecta em tempo real em torno do seu grupo, repertório e diapasão.",
-    "svgAriaLabel": "Roda interativa das 7 aplicações O Girador e suas 10 pontes de interconexão",
-    "idleCardTitle": "Explorar a Roda das pontes",
-    "idleCardSubtitle": "Passe o mouse ou toque em uma ponte ou medalhão para ver o que circula.",
-    "legendBusiness": "Pontes reais em produção (mão única ou bidirecional)",
-    "legendHub": "Raios SSO 1-clique, Catálogo & Axé a partir do Orquestrador",
-    "legendInteraction": "Mouse: passe para explorar, clique para abrir. Toque / Teclado: 1º toque para ler, 2º toque para abrir.",
-    "directionTwoWay": "Bidirecional",
+    "badge": "As 6 ferramentas",
+    "title": "6 ferramentas complementares, um mesmo repertório vivo",
+    "subtitle": "Cada ferramenta pode ser usada sozinha conforme a necessidade e compartilha diapasão, músicas e agenda quando conectadas.",
+    "svgAriaLabel": "Roda das 6 ferramentas O Girador e suas trocas",
+    "idleCardTitle": "Explorar a Roda das trocas",
+    "idleCardSubtitle": "Passe o mouse ou toque em uma ferramenta para ver o que ela traz ao grupo.",
+    "legendBusiness": "Trocas entre as seis ferramentas (mão única ou dupla)",
+    "legendHub": "Conta única, Catálogo aberto e Pontos de Axé",
+    "legendInteraction": "Mouse: passe para ver, clique para fixar.",
+    "directionTwoWay": "Mão dupla",
     "directionOneWay": "Mão única",
-    "allSixApps": "As 6 aplicações",
-    "connectedBridgesLabel": "Pontes conectadas",
+    "allSixApps": "As 6 ferramentas",
+    "connectedBridgesLabel": "Trocas conectadas",
     "secondTapHint": "Toque uma 2ª vez ou use o botão ao lado",
-    "viewBridgeDetail": "Ver esta ponte em detalhe",
-    "discoverApp": "Descobrir a aplicação",
-    "triptychGuideLink": "Guia completo da aplicação",
-    "eighthPanelKicker": "8º painel — Visão geral",
-    "eighthPanelTitle": "Explorar o 8º painel: Todas as interconexões em detalhe",
-    "eighthPanelSubtitle": "Percorra o Fio Condutor completo de um grupo e filtre as 10 pontes reais entre nossas 7 aplicações.",
-    "eighthPanelCta": "Abrir interconexões"
+    "viewBridgeDetail": "Ver esta troca em detalhe",
+    "discoverApp": "Descobrir a ferramenta",
+    "triptychGuideLink": "Descrição e manual da ferramenta",
+    "eighthPanelKicker": "Usar as ferramentas juntas",
+    "eighthPanelTitle": "Como as seis ferramentas trabalham juntas",
+    "eighthPanelSubtitle": "Percorra a rotina de um grupo e filtre as trocas entre nossas seis ferramentas.",
+    "eighthPanelCta": "Ver todas as trocas",
+    "selectedBadge": "Selecionado",
+    "viewManualCta": "Ver descrição e manual",
+    "openGroupSpace": "Meu grupo",
+    "interactionHint": "Passe o mouse em um medalhão para ver o resumo ou clique para fixar.",
+    "discreteConnectionsLink": "Ver como o diapasão, os ritmos, os cantos e a agenda circulam entre as seis ferramentas"
   },
   "ecosystemPanel": {
-    "badge": "8º Painel — Interconexões",
-    "title": "Como as 7 aplicações O Girador conversam entre si",
-    "subtitle": "Cada ferramenta da suíte O Girador funciona sozinha, mas quando atuam em conjunto, o acervo de instrumentos, o diapasão Lá, as Toadas, os loops e as coreografias permanecem sincronizados sem retrabalho.",
+    "badge": "Usar as ferramentas juntas",
+    "title": "Como as 6 ferramentas O Girador conversam entre si",
+    "subtitle": "Cada ferramenta O Girador funciona sozinha, mas juntas mantêm seu acervo de instrumentos, diapasão Lá, cantos, loops e coreografias alinhados sem retrabalho.",
     "backToRoda": "Voltar à Roda",
     "filRougeKicker": "Jornada concreta de ponta a ponta",
     "filRougeTitle": "O Fio Condutor de um Grupo em 6 etapas",
@@ -695,10 +726,10 @@
   },
   "appGuide": {
     "backToRoda": "Voltar à Roda",
-    "openEcosystemBridges": "Interconexões",
-    "quickSwitchLabel": "Navegação rápida das 7 aplicações O Girador",
-    "openAppCta": "Abrir aplicação",
-    "equipGroupCta": "Equipar meu grupo",
+    "openEcosystemBridges": "Trocas",
+    "quickSwitchLabel": "Navegação para as outras 5 ferramentas O Girador",
+    "openAppCta": "Abrir ferramenta",
+    "equipGroupCta": "Inscrever um grupo",
     "panoramaKicker": "Panorama & Pilares",
     "tracksKicker": "Dois percursos complementares",
     "svgShowcaseKicker": "Diagrama de arquitetura Cordel",
@@ -749,7 +780,9 @@
     "bridgesTitle": "Pontes ativas com as outras aplicações",
     "bridgesSubtitle": "Todas as pontes de dados e sincronização em produção ligadas a esta ferramenta.",
     "viewBridgeInPanel": "Ver esta ponte em /ecosysteme",
-    "openConnectedApp": "Ficha da aplicação"
+    "openConnectedApp": "Ficha da aplicação",
+    "backHome": "Início",
+    "openNamedApp": "Abrir {name}"
   },
   "carnet": {
     "badge": "Caderno de Oficina & Cultura",
@@ -812,5 +845,262 @@
     },
     "notFoundTitle": "Guia não encontrado",
     "notFoundBody": "Este guia de oficina não existe ou foi movido no Caderno O Girador."
+  },
+  "cockpit": {
+    "header": {
+      "defaultGroupName": "Meu grupo",
+      "axePointsShort": "pts de Axé"
+    },
+    "appUpdate": {
+      "title": "Atualização disponível ({version})",
+      "description": "Recarregue para aproveitar as últimas melhorias.",
+      "button": "Atualizar"
+    },
+    "topBar": {
+      "dashboard": {
+        "label": "Início",
+        "desc": "Visão geral"
+      },
+      "manager": {
+        "label": "Organizador",
+        "desc": "Gestão & Associação"
+      },
+      "sequenceur": {
+        "label": "Sequenciador",
+        "desc": "Criação de Áudio"
+      },
+      "dancador": {
+        "label": "Dançador",
+        "desc": "Estúdio Coreográfico"
+      },
+      "cantador": {
+        "label": "Cantador",
+        "desc": "Oficina Vocal"
+      },
+      "afinador": {
+        "label": "Afinador",
+        "desc": "Afinação do Batuque",
+        "title": "Afinador — Afinação & Identidade do Batuque"
+      },
+      "vitrine": {
+        "label": "Mostrador",
+        "desc": "Site Público"
+      },
+      "terreiro": {
+        "label": "Terreiro",
+        "desc": "Comunidade"
+      },
+      "boutique": {
+        "label": "Loja",
+        "desc": "Pacotes & Módulos"
+      },
+      "profile": {
+        "label": "Meu Espaço",
+        "desc": "Identidade & Cotas"
+      }
+    },
+    "dashboard": {
+      "title": "Espaço do grupo",
+      "freemiumTitle": "Boas-vindas!",
+      "freemiumBody": "Seu grupo agora está visível no mapa da comunidade.",
+      "subtitle": "Encontre aqui a identidade do seu grupo, seus integrantes e as ferramentas compartilhadas."
+    },
+    "notifications": {
+      "allGoodTitle": "Tudo em dia",
+      "allGoodBody": "Nenhuma ação urgente necessária.",
+      "revisionHeading": "Ajustes sugeridos em « {title} »",
+      "defaultReason": "Ajustes sugeridos",
+      "defaultRevisionMsg": "A equipe editorial deixou orientações para finalizar a ficha.",
+      "reviewButton": "Ver orientações",
+      "pendingOne": "{count} novo integrante aguardando",
+      "pendingMany": "{count} novos integrantes aguardando",
+      "pendingBody": "Sua validação é necessária para aprovar esses cadastros.",
+      "manageAccess": "Gerenciar acessos",
+      "reasons": {
+        "incomplete_technical": "Detalhes técnicos",
+        "cultural_ref": "Referências culturais",
+        "upgrade_eligible": "Elegível a nível superior",
+        "audio_quality": "Qualidade de áudio & ajuste"
+      }
+    },
+    "organizador": {
+      "back": "Voltar ao painel",
+      "subtitle": "Organize os eventos e a agenda da associação.",
+      "fullAgenda": "Abrir agenda completa",
+      "createEvent": "Criar evento",
+      "upcomingTitle": "Próximos Eventos",
+      "defaultTitle": "Evento",
+      "manage": "Gerenciar",
+      "empty": "Nenhum evento futuro.",
+      "planFirst": "Agendar meu primeiro evento"
+    },
+    "sequenciador": {
+      "back": "Voltar ao painel",
+      "title": "Sequenciador",
+      "subtitle": "Crie e arranje os ritmos da sua associação.",
+      "viewCatalog": "Ver todo o catálogo",
+      "compose": "Compor um ritmo",
+      "tabs": {
+        "presets": "Músicas",
+        "sections": "Seções",
+        "patterns": "Padrões"
+      },
+      "emptyTitle": "Nenhum item encontrado em {tab}.",
+      "emptyBody": "Ajuste seus filtros ou crie novos ritmos no Sequenciador.",
+      "itemType": "o recurso",
+      "toastDeleted": "O recurso foi removido do catálogo.",
+      "toastError": "Ocorreu um erro ao excluir."
+    },
+    "cantador": {
+      "backTitle": "Voltar ao painel",
+      "badge": "Oficina Vocal",
+      "subtitle": "Oficina vocal autônoma: Toadas, Karaokê & guias de canto Puxador/Coro",
+      "openBtn": "Abrir no Cantador",
+      "card1Title": "Puxador & Coro",
+      "card1Body": "Separação visual e guias de áudio dinâmicos para alternar naturalmente entre puxador e coro.",
+      "card2Title": "Toada Karaokê",
+      "card2Body": "Rolagem dinâmica das letras no andamento e sincronização com as faixas de acompanhamento.",
+      "card3Title": "Pacotes de Cantos",
+      "card3Body": "Exporte seus pacotes de toadas para o Sequenciador e compartilhe com seus naipes.",
+      "packsTitle": "Banco de Pacotes Vocais (toada_packs)",
+      "searchPlaceholder": "Buscar um pacote...",
+      "loading": "Carregando catálogo vocal...",
+      "empty": "Nenhum pacote vocal encontrado. Publique suas composições pelo Cantador.",
+      "deleteTitle": "Confirmar exclusão",
+      "deleteBody": "Deseja realmente excluir o pacote « {name} »? Essa ação removerá permanentemente o documento e todos os arquivos WAV no Storage.",
+      "cancel": "Cancelar",
+      "confirmDelete": "Excluir definitivamente",
+      "toastDeleted": "Pacote « {name} » excluído ({count} arquivo(s) de áudio limpo(s)).",
+      "toastError": "Erro ao excluir o pacote."
+    },
+    "dancador": {
+      "back": "Voltar ao painel",
+      "title": "Dançador",
+      "subtitle": "Gerencie e compartilhe as coreografias do seu grupo.",
+      "viewCatalog": "Ver todo o catálogo",
+      "createChoreo": "Criar coreografia",
+      "recentTitle": "Coreografias recentes",
+      "untitled": "Sem título",
+      "defaultStyle": "Geral",
+      "edit": "Editar",
+      "shareChoreo": "Compartilhar coreografia",
+      "deleteChoreo": "Excluir coreografia",
+      "emptyChoreos": "Você ainda não criou nenhuma coreografia.",
+      "createFirst": "Criar minha primeira coreografia",
+      "audioMastersTitle": "Masters de Áudio (Últimas gravações)",
+      "untitledAudio": "Faixa sem nome",
+      "unknownBpm": "BPM desconhecido",
+      "listen": "Ouvir",
+      "shareAudio": "Compartilhar áudio",
+      "deleteAudio": "Excluir áudio",
+      "emptyAudios": "Nenhuma gravação de áudio disponível.",
+      "typeAudio": "o arquivo de áudio",
+      "typeChoreo": "a coreografia",
+      "toastCopied": "Link de compartilhamento copiado!",
+      "toastAudioDeleted": "O arquivo de áudio foi excluído.",
+      "toastChoreoDeleted": "A coreografia foi excluída.",
+      "toastError": "Ocorreu um erro ao excluir."
+    },
+    "vitrine": {
+      "back": "Voltar ao painel",
+      "title": "Mostrador",
+      "subtitle": "Gerencie sua presença pública e suas novidades.",
+      "writeNews": "Escrever novidade",
+      "newsTitle": "Novidades recentes",
+      "untitledNews": "Novidade sem título",
+      "emptyContent": "Sem conteúdo",
+      "edit": "Editar",
+      "emptyNews": "Você ainda não publicou nenhuma novidade.",
+      "publishFirst": "Publicar minha primeira novidade",
+      "publicEventsTitle": "Eventos exibidos publicamente",
+      "defaultEvent": "Evento",
+      "viewOnShowcase": "Ver na vitrine",
+      "emptyEvents": "Nenhum evento público no momento."
+    },
+    "terreiro": {
+      "back": "Voltar ao painel",
+      "title": "O Terreiro",
+      "subtitle": "O ponto de encontro do seu ecossistema. Descubra outros grupos, encontre artesãos parceiros e participe dos desafios da comunidade.",
+      "networkTitle": "A rede de grupos",
+      "worldBadge": "Mundo Inteiro",
+      "defaultGroup": "Associação",
+      "visitShowcase": "Visitar vitrine",
+      "pioneersTitle": "Vocês são os pioneiros!",
+      "pioneersBody": "Ainda não há outros grupos cadastrados no universo « {universe} ». A comunidade está só começando.",
+      "artisansTitle": "Mercado dos Artesãos",
+      "artisansSubtitle": "Parceiros selecionados para apoiar a sua associação.",
+      "universalBadge": "Universal",
+      "memberAdvantage": "Vantagem Integrante",
+      "promoCode": "Código:",
+      "forumTitle": "Mural de Trocas",
+      "forumPlaceholder": "Compartilhe uma ideia com o universo {universe}...",
+      "justNow": "Agora mesmo",
+      "deletePostTitle": "Excluir minha mensagem",
+      "deleteConfirm": "Excluir esta mensagem?",
+      "forumEmpty": "Seja o primeiro a iniciar uma conversa neste universo!",
+      "patronsTitle": "Mural dos Mecenas",
+      "patronsSubtitle": "As associações que mais compartilham criações com a rede.",
+      "yourAxePoints": "Seus pontos de Axé",
+      "emptyLeaderboard": "Nenhuma associação acumulou pontos de contribuição ainda.",
+      "firstPatronCta": "Seja o primeiro! Compartilhe um ritmo ou coreografia.",
+      "axeTiersTitle": "Tabela oficial de Pontos de Axé (5 níveis)",
+      "tierMeta": "Importação {cost} · Dividendo +{dividend}",
+      "tiers": {
+        "varal": "Varal",
+        "lutherie": "Luthieria",
+        "sequence": "Sequência",
+        "combo": "Combo",
+        "bundle": "Bundle"
+      },
+      "bank": {
+        "title": "Banco de Trocas (Varal Público)",
+        "subtitle": "Enriqueça seu repertório com fichas culturais e tutoriais compartilhados.",
+        "balance": "Saldo: {points} pts de Axé",
+        "filterAll": "Tudo",
+        "filterCulture": "Cultura",
+        "filterFabrication": "Fabricação",
+        "filterToada": "Toadas",
+        "loading": "Carregando Varal...",
+        "empty": "Nenhum documento encontrado.",
+        "byAuthor": "Por {author}",
+        "untitled": "Sem título",
+        "defaultDesc": "Ficha compartilhada pela comunidade.",
+        "yourCreation": "Sua criação",
+        "alreadyUnlocked": "Já está no seu repertório",
+        "previewAdopt": "Prévia & Adotar"
+      }
+    },
+    "profile": {
+      "back": "Voltar ao painel",
+      "title": "Configurações da Associação",
+      "subtitle": "Gerencie sua identidade visual, contatos e preferências de privacidade.",
+      "identitySection": "Identidade & Contato",
+      "privacySection": "Preferências & Privacidade",
+      "nameLabel": "Nome da associação",
+      "namePlaceholder": "Ex.: Nação Estrela do Maracatu",
+      "sloganLabel": "Slogan / Frase de destaque",
+      "sloganPlaceholder": "Ex.: O ritmo na veia",
+      "emailLabel": "E-mail público",
+      "phoneLabel": "Telefone de contato",
+      "facebookPlaceholder": "Link da página",
+      "instagramPlaceholder": "@sua_conta",
+      "customDomainLabel": "Domínio Personalizado (Vitrine)",
+      "customDomainHint": "Se preenchido, o mapa mundial redirecionará para este domínio público em vez da URL padrão Mostrador.",
+      "addressLabel": "Endereço de Ensaio",
+      "addressPlaceholder": "Endereço completo (exibição no mapa)",
+      "mapIframeTitle": "Mapa Google Maps",
+      "logoLabel": "Logo da associação",
+      "logoAlt": "Prévia do logo",
+      "logoChange": "Trocar logo",
+      "logoUpload": "Clique para enviar",
+      "logoHint": "PNG, JPG (Máx 2MB)",
+      "terreiroTitle": "Aparecer no diretório do Terreiro",
+      "terreiroBody": "Se ativado, sua associação ficará visível para outros grupos do seu universo na aba Terreiro (Comunidade).",
+      "saved": "Salvo!",
+      "saving": "Salvando...",
+      "saveBtn": "Salvar alterações",
+      "logoTooLarge": "A imagem é muito grande (máx 2MB).",
+      "saveError": "Erro ao salvar."
+    }
   }
 }

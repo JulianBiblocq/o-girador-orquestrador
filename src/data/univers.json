@@ -65,15 +65,24 @@
     },
     {
       "id": "batucada",
-      "name": "Batucada Festive",
+      "name": "Batucada",
       "subtitle": "Percussions de Rue & Batucada Associative",
-      "tagline": "L'énergie festive et le partage des rythmes de rue et de batucada dans votre collectif.",
-      "description": "Percussions de rue, batucada festive associative",
-      "status": "active",
-      "badge": "Actif",
+      "tagline": "L'énergie et le partage des rythmes de rue et de batucada dans votre groupe.",
+      "description": "Percussions de rue, batucada associative",
+      "status": "coming_soon",
+      "badge": "Bientôt",
+      "teaser": {
+        "title": "Bientôt dans l'Écosystème",
+        "description": "Un univers dédié aux groupes de Batucada : rythmes de rue, breaks (breques), accordage des surdos, caixas, repiques et agogôs, et organisation de vos sorties.",
+        "features": [
+          "Séquences et breaks multi-pupitres (Surdos 1/2/3, Caixa, Repique)",
+          "Accordage des fûts et consonance sur Agogô multi-cloches",
+          "Gestion de l'agenda des défilés, du matériel et de la vitrine publique"
+        ]
+      },
       "theme": {
-        "name": "Batucada Festive",
-        "description": "Esthétique solaire, vive et festive des percussions de rue.",
+        "name": "Batucada",
+        "description": "Esthétique solaire et vive des percussions de rue.",
         "primaryColor": "#0891b2",
         "secondaryColor": "#f59e0b",
         "accentColor": "#06b6d4",
@@ -121,8 +130,17 @@
       "subtitle": "Rythmes Bahianais, Salvador & Tambours Afro",
       "tagline": "La puissance tellurique et militante des Blocos Afro de Salvador de Bahia.",
       "description": "Rythmes bahianais, Salvador",
-      "status": "active",
-      "badge": "Actif",
+      "status": "coming_soon",
+      "badge": "Bientôt",
+      "teaser": {
+        "title": "Bientôt dans l'Écosystème",
+        "description": "Un univers dédié aux Blocos Afro : grooves et levadas afro-bahianaises, étagement des surdos (Fundo, Dobra, Resposta), timbais et chorégraphies de rue.",
+        "features": [
+          "Séquenceur multi-surdos et breaks de Samba-Reggae",
+          "Étagement des Surdos (Fundo, Meio, Virado), Timbais et Bacurinhas",
+          "Gestion des répétitions, chorégraphies de rue et vitrine du bloco"
+        ]
+      },
       "theme": {
         "name": "Axé Panafricain",
         "primaryColor": "#b45309",
@@ -168,12 +186,21 @@
     },
     {
       "id": "samba",
-      "name": "Samba & Escola de Samba",
+      "name": "Bateria de Samba",
       "subtitle": "Samba Enredo, Roda de Samba & Levadas Cariocas",
       "tagline": "La précision des naipes cariocas, du Samba Enredo à la Roda de Samba.",
-      "description": "Samba Enredo, Escola de Samba & Roda",
-      "status": "active",
-      "badge": "Actif",
+      "description": "Samba Enredo, Bateria de Samba & Roda",
+      "status": "coming_soon",
+      "badge": "Bientôt",
+      "teaser": {
+        "title": "Bientôt dans l'Écosystème",
+        "description": "Un univers dédié à la Bateria de Samba : levadas, bossas et convenções par naipe, accordage précis des surdos et tamborins, et atelier vocal de sambas-enredo.",
+        "features": [
+          "Séquenceur de levadas, bossas et convenções par naipe",
+          "Accordage des Surdos (Primeira, Segunda, Terceira), Caixas, Tamborins et Pandeiros",
+          "Atelier vocal pour Sambas-Enredo et gestion des ailes de défilé"
+        ]
+      },
       "theme": {
         "name": "Passarela Carioca",
         "primaryColor": "#15803d",
@@ -226,7 +253,7 @@
     },
     {
       "id": "capoeira",
-      "name": "Capoeira Regional & Angola",
+      "name": "Capoeira",
       "subtitle": "Art Martial, Musique & Roda",
       "tagline": "L'art de la ginga, les toques de Berimbau et la poésie de la Roda à portée de main.",
       "status": "coming_soon",

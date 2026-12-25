@@ -105,23 +105,23 @@ export const ECOSYSTEM_CHORD_AND_HUB_BRIDGES = Object.freeze([
     direction: 'two-way',
     layer: 'hub',
     shortLabel: {
-      fr: 'SSO 1-clic, Catalogue & Axé',
-      pt: 'SSO 1-clique, Catálogo & Axé',
+      fr: 'Compte unique, Catalogue & Axé',
+      pt: 'Conta única, Catálogo & Axé',
     },
     summary: {
-      fr: "Moyeu central de la suite, Orquestrador assure l'authentification unique en 1 clic vers les six applications satellites, la pré-écoute légère de la bibliothèque Cloud, le partage communautaire Terreiro et les récompenses en Points d'Axé.",
-      pt: 'Eixo central da suíte, o Orquestrador garante autenticação única em 1 clique para as seis aplicações satélites, pré-escuta leve da biblioteca Cloud, partilha comunitária Terreiro e recompensas em Pontos de Axé.',
+      fr: "Porte d'entrée d'O Girador, ce lien assure l'accès en un clic aux six outils du groupe, la pré-écoute du Catalogue partagé, les échanges du Terreiro et les Points d'Axé.",
+      pt: 'Porta de entrada do O Girador, esta ligação garante acesso em um clique às seis ferramentas do grupo, pré-escuta do Catálogo aberto, trocas do Terreiro e Pontos de Axé.',
     },
     payloadItems: {
       fr: [
-        'Authentification unique (SSO 1-clic) entre les 7 applications O Girador',
-        'Pré-écoute légère du Catalogue Ouvert et diffusion des fiches partagées',
-        'Partage culturel Terreiro et attribution des récompenses en Points d’Axé',
+        'Connexion unique entre les six outils O Girador',
+        'Pré-écoute légère du Catalogue partagé et diffusion des fiches',
+        'Partage culturel Terreiro et récompenses en Points d’Axé',
       ],
       pt: [
-        'Autenticação única (SSO 1-clique) entre as 7 aplicações O Girador',
-        'Pré-escuta leve do Catálogo Aberto e difusão de fichas compartilhadas',
-        'Partilha cultural no Terreiro e concessão de recompensas em Pontos de Axé',
+        'Conexão única entre as seis ferramentas O Girador',
+        'Pré-escuta leve do Catálogo aberto e difusão de fichas',
+        'Partilha cultural no Terreiro e recompensas em Pontos de Axé',
       ],
     },
   },

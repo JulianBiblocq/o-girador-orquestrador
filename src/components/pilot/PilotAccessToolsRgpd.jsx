@@ -19,7 +19,7 @@ export default function PilotAccessToolsRgpd({
     <>
       <div>
         <span className={labelClass}>{t('pilotForm.toolsLabel')}</span>
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5">
           {PILOT_TOOLS.map((tool) => {
             const checked = form.desiredTools.includes(tool);
             return (

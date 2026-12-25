@@ -36,9 +36,8 @@ export default function AdminGuestForm({
   const lockedAssocName = lockedAssoc ? (lockedAssoc.name || lockedAssoc.nom) : groupId;
 
   const selectableAssociations = associations.filter(a => {
-    const gid = (a.groupId || a.id || '').toLowerCase();
     if (isTrial || role === 'pro') {
-      return gid !== 'samambaia' && gid !== 'samambaia-maracatu';
+      return !a.excludeFromTrial && !a.isProtectedPilot;
     }
     return true;
   });
