@@ -5,9 +5,11 @@
 
 import { ECOSYSTEM_NODES } from '../index.js';
 import {
+  AFINADOR_MEDIA_BASE_URL,
   CANTADOR_MEDIA_BASE_URL,
   DANCADOR_MEDIA_BASE_URL,
   SEQUENCIADOR_MEDIA_BASE_URL,
+  buildAfinadorGuideMedia,
   buildBaseAppGuide,
   buildCantadorGuideMedia,
   buildDancadorGuideMedia,
@@ -53,6 +55,7 @@ export function getAppGuideBySlug(slug) {
 
 export {
   AFINADOR_GUIDE,
+  AFINADOR_MEDIA_BASE_URL,
   CANTADOR_GUIDE,
   CANTADOR_MEDIA_BASE_URL,
   DANCADOR_GUIDE,
@@ -62,6 +65,7 @@ export {
   ORQUESTRADOR_GUIDE,
   SEQUENCIADOR_GUIDE,
   SEQUENCIADOR_MEDIA_BASE_URL,
+  buildAfinadorGuideMedia,
   buildBaseAppGuide,
   buildCantadorGuideMedia,
   buildDancadorGuideMedia,

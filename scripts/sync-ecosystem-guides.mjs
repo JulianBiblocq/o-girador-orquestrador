@@ -8,6 +8,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createServer } from 'vite';
 import { syncAfinadorCarnet } from './guide-sync/syncAfinadorCarnet.mjs';
+import { syncAfinadorGuide } from './guide-sync/syncAfinadorGuide.mjs';
 import { syncOrganizadorPoles } from './guide-sync/syncOrganizadorPoles.mjs';
 import { syncBulaNotationCarnet } from './guide-sync/syncBulaNotationCarnet.mjs';
 import { syncCantadorCarnet } from './guide-sync/syncCantadorCarnet.mjs';
@@ -35,6 +36,10 @@ async function runSync() {
       orquestradorRoot: ORQUESTRADOR_ROOT,
       server,
     });
+    const afinadorGuideStats = await syncAfinadorGuide({
+      orquestradorRoot: ORQUESTRADOR_ROOT,
+      server,
+    });
     const organizadorStats = await syncOrganizadorPoles({
       orquestradorRoot: ORQUESTRADOR_ROOT,
       server,
@@ -58,6 +63,9 @@ async function runSync() {
 
     console.log(
       `[sync:guides] Afinador : ${afinadorStats.articleCount} articles (${afinadorStats.tuningCount} accordage + ${afinadorStats.lutherieCount} lutherie | Chaulage ${afinadorStats.chaulageSteps} étapes, ${afinadorStats.chaulagePhotos} photos) -> ${afinadorStats.outputRel}`
+    );
+    console.log(
+      `[sync:guides] Afinador Guide : ${afinadorGuideStats.poleCount} pôles, ${afinadorGuideStats.cardCount} fiches, ${afinadorGuideStats.verifiedMediaCount} médias HD vérifiés, ${afinadorGuideStats.bridgeCount} ponts -> ${afinadorGuideStats.outputRel}`
     );
     console.log(
       `[sync:guides] Organizador : ${organizadorStats.poleCount} pôles, ${organizadorStats.organizadorGuideCount} guides -> ${organizadorStats.orgOutRel} | Mostrador : ${organizadorStats.mostradorGuideCount} guides -> ${organizadorStats.mosOutRel}`

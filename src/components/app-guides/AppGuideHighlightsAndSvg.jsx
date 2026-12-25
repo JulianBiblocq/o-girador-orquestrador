@@ -1,5 +1,6 @@
 import React from 'react';
 import {
+  BookOpen,
   CheckCircle2,
   Cloud,
   Compass,
@@ -19,6 +20,7 @@ import { getGuideLocalizedText } from '../../data/ecosystem/guides/index.js';
 import AppGuideSvgShowcase from './AppGuideSvgShowcase.jsx';
 
 const PILLAR_ICONS = Object.freeze({
+  book: BookOpen,
   layers: Layers,
   disc: Disc,
   waves: Waves,

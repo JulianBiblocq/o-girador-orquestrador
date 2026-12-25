@@ -155,20 +155,19 @@ describe('Lot E1 — Carnet d’Atelier bilingue, Chaulage 24 photos & /applicat
     assert.strictEqual(monoShell.alternates.some((a) => a.hreflang === 'fr'), false);
   });
 
-  it('valide /applications/afinador : 4 pôles, 12 fiches Option A et 16 entrées Niveau 2', () => {
+  it('valide /applications/afinador : 5 pôles, 16 fiches synchronisées urlLight et 16 entrées Niveau 2', () => {
     const guide = getAppGuideBySlug('afinador');
     assert.strictEqual(guide, AFINADOR_GUIDE);
     assert.strictEqual(guide.isComplete, true);
     assert.strictEqual(guide.hasSvgShowcase, true);
 
     const poles = guide.platforms[0].poles;
-    assert.strictEqual(poles.length, 4);
+    assert.strictEqual(poles.length, 5);
     const cards = poles.flatMap((p) => p.cards);
-    assert.strictEqual(cards.length, 12);
+    assert.strictEqual(cards.length, 16);
 
-    // Option A : zéro URL média factice
     for (const card of cards) {
-      assert.strictEqual(card.media, null);
+      assert.ok(card.media?.urlLight?.startsWith('https://afinador.o-girador.com/guide/'));
       assert.ok(card.title.fr && card.title.pt);
       assert.ok(card.steps.fr.length >= 3 && card.steps.pt.length >= 3);
     }

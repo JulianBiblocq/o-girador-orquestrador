@@ -1,0 +1,972 @@
+{
+  "panorama": {
+    "id": "panorama",
+    "num": "00",
+    "title": {
+      "fr": "Panorama Afinador",
+      "pt": "Panorama Afinador"
+    },
+    "subtitle": {
+      "fr": "Vue d’ensemble de l’accordeur acoustique, de ses 4 piliers et de ses 2 parcours.",
+      "pt": "Visão geral do afinador acústico, seus 4 pilares e 2 percursos."
+    },
+    "promise": {
+      "fr": "Afinador mesure les transitoires rapides des percussions brésiliennes grâce à StrikeGate, équilibre chaque tirant en étoile, déduit le diapason La sur la cloche et synchronise toute la troupe avec Organizador, Sequenciador, Cantador et Orquestrador.",
+      "pt": "O Afinador mede transientes rápidos das percussões brasileiras com o StrikeGate, equilibra cada tirante em estrela, deduz o diapasão Lá pela campana e sincroniza todo o grupo com Organizador, Sequenciador, Cantador e Orquestrador."
+    },
+    "pillars": [
+      {
+        "id": "parc-troupe",
+        "icon": "layers",
+        "title": {
+          "fr": "Parc de Troupe & Séries",
+          "pt": "Acervo do Grupo & Séries"
+        },
+        "description": {
+          "fr": "Retrouvez vos fûts numérotés, vos diamètres en pouces et vos séries physiques distinctes synchronisés depuis Organizador.",
+          "pt": "Acesse seus tambores numerados, diâmetros em polegadas e séries físicas distintas sincronizados a partir do Organizador."
+        }
+      },
+      {
+        "id": "peaux-tirants",
+        "icon": "disc",
+        "title": {
+          "fr": "Peaux, Cordes & Tirants",
+          "pt": "Peles, Cordas & Tirantes"
+        },
+        "description": {
+          "fr": "Lecture anti-bruit StrikeGate, équilibrage en étoile pair ou impair et suivi double peau Frappe / Résonance.",
+          "pt": "Leitura anti-ruído StrikeGate, equilíbrio em estrela par ou ímpar e controle duplo Batedeira / Resposta."
+        }
+      },
+      {
+        "id": "cloche-catalogue",
+        "icon": "gauge",
+        "title": {
+          "fr": "Diapason Cloche & Catalogue",
+          "pt": "Diapasão Campana & Catálogo"
+        },
+        "description": {
+          "fr": "Calculez le La sur cloche (427–453 Hz auto, 415–466 Hz manuel) et accordez en solo sans toucher au Cloud.",
+          "pt": "Calcule o Lá pela campana (427–453 Hz auto, 415–466 Hz manual) e afine em solo sem alterar a Nuvem."
+        }
+      },
+      {
+        "id": "atelier-ponts",
+        "icon": "book",
+        "title": {
+          "fr": "Spectre, Atelier & Ponts",
+          "pt": "Espectro, Oficina & Pontes"
+        },
+        "description": {
+          "fr": "16 guides de lutherie et fiches de terrain, projets spectraux partageables et ponts SSO vers toute la suite O Girador.",
+          "pt": "16 guias de luthieria e fichas de oficina, projetos espectrais compartilháveis e pontes SSO para toda a suíte O Girador."
+        }
+      }
+    ],
+    "tracks": [
+      {
+        "id": "musician",
+        "badge": {
+          "fr": "Parcours Musicien",
+          "pt": "Percurso Músico"
+        },
+        "title": {
+          "fr": "Accorder son instrument en 2 minutes avant la répétition",
+          "pt": "Afinar seu instrumento em 2 minutos antes do ensaio"
+        },
+        "points": {
+          "fr": [
+            "Ouvrez votre fût attribué dans Ma troupe ou choisissez librement un instrument dans Catalogue.",
+            "Frappez calmement à 20–35 cm du micro : StrikeGate isole la fondamentale utile malgré le bruit ambiant.",
+            "Égalisez la couronne en étoile puis vérifiez le duo Frappe / Résonance sur vos fûts à double peau."
+          ],
+          "pt": [
+            "Abra seu tambor atribuído em Minha tropa ou escolha livremente um instrumento no Catálogo.",
+            "Toque com calma a 20–35 cm do microfone: o StrikeGate isola a fundamental útil apesar do ruído ambiente.",
+            "Iguale a coroa em estrela e confira a dupla Batedeira / Resposta nos tambores de duas peles."
+          ]
+        }
+      },
+      {
+        "id": "mestre",
+        "badge": {
+          "fr": "Parcours Mestre / Référent Parc",
+          "pt": "Percurso Mestre / Referente de Acervo"
+        },
+        "title": {
+          "fr": "Sceller le diapason officiel et piloter tout le parc de la troupe",
+          "pt": "Selar o diapasão oficial e cuidar de todo o acervo do grupo"
+        },
+        "points": {
+          "fr": [
+            "Mesurez le Gonguê ou Agogô de référence pour fixer le La officiel (`referencePitchHz`) de la troupe.",
+            "Séparez les séries physiques (ex. Tarols 14\" Baque vs Agudo) et gérez les fiches de lutherie par fût.",
+            "Publiez les cibles vers Sequenciador et Cantador et traitez les demandes de changement de peau."
+          ],
+          "pt": [
+            "Meça o Gonguê ou Agogô de referência para definir o Lá oficial (`referencePitchHz`) do grupo.",
+            "Separe as séries físicas (ex.: Taróis 14\" Baque vs Agudo) e atualize as fichas de luthieria por tambor.",
+            "Publique os alvos para Sequenciador e Cantador e valide os avisos de troca de pele."
+          ]
+        }
+      }
+    ]
+  },
+  "poles": [
+    {
+      "id": "pole-1",
+      "num": "01",
+      "title": {
+        "fr": "Parc de Troupe & Séries",
+        "pt": "Acervo do Grupo & Séries"
+      },
+      "subtitle": {
+        "fr": "Synchroniser vos pupitres, distinguer les séries physiques et suivre chaque fût nommé.",
+        "pt": "Sincronizar os naipes, separar séries físicas e acompanhar cada tambor numerado."
+      },
+      "cards": [
+        {
+          "id": "af-01",
+          "code": "AF-01",
+          "orquestradorId": "af-01-connexion-groupe",
+          "poleId": "pole-1",
+          "level": "practice",
+          "shortcut": null,
+          "title": {
+            "fr": "Explorer le parc de troupe & mode démo 1-clic",
+            "pt": "Explorar o acervo do grupo e modo demo em 1 clique"
+          },
+          "goal": {
+            "fr": "Retrouver tous les pupitres et fûts de la troupe, ou tester immédiatement en mode démo hors-ligne.",
+            "pt": "Encontrar todos os naipes e tambores do grupo, ou testar imediatamente em modo demo offline."
+          },
+          "context": {
+            "fr": "Avec une session Cloud, Afinador charge le parc depuis Organizador. Sans compte, la démo ouvre une troupe Maracatu complète à La = 444,0 Hz sans écriture Cloud.",
+            "pt": "Com sessão na Nuvem, o Afinador carrega o acervo de Organizador. Sem conta, a demo abre um grupo de Maracatu completo em Lá = 444,0 Hz sem gravar na Nuvem."
+          },
+          "steps": {
+            "fr": [
+              "Ouvrez la porte « Ma troupe » depuis l’accueil.",
+              "Connectez-vous à votre groupe ou cliquez sur « Explorer une troupe de démonstration ».",
+              "Vérifiez le sceau de troupe et le diapason actif dans l’en-tête Cordel."
+            ],
+            "pt": [
+              "Abra a porta \"Minha tropa\" na tela inicial.",
+              "Conecte-se ao seu grupo ou clique em \"Explorar um grupo de demonstração\".",
+              "Confira o selo do grupo e o diapasão ativo no cabeçalho Cordel."
+            ]
+          },
+          "tip": {
+            "fr": "En mode démo, aucune donnée n’est envoyée à Firestore : vous pouvez expérimenter librement.",
+            "pt": "No modo demo, nenhum dado é enviado ao Firestore: você pode explorar à vontade."
+          },
+          "diagramId": null,
+          "bridgeId": null,
+          "sourceBridgeId": null,
+          "audioSampleUrl": null,
+          "media": {
+            "kind": "video",
+            "urlLight": "https://afinador.o-girador.com/guide/af-01-light.webm",
+            "preferredTheme": "light",
+            "alt": {
+              "fr": "Ouverture du parc de troupe et activation du mode démo 1-clic",
+              "pt": "Abertura do acervo do grupo e ativação do modo demo em 1 clique"
+            }
+          }
+        },
+        {
+          "id": "af-02",
+          "code": "AF-02",
+          "orquestradorId": "af-02-futs-diametres-pouces",
+          "poleId": "pole-1",
+          "level": "practice",
+          "shortcut": null,
+          "title": {
+            "fr": "Lire un fût attribué, son diamètre et sa cible individuelle",
+            "pt": "Ler um tambor atribuído, seu diâmetro e alvo individual"
+          },
+          "goal": {
+            "fr": "Accorder le bon fût physique avec sa cible propre et ses repères de lutherie.",
+            "pt": "Afinar o tambor físico correto com seu alvo próprio e suas referências de luthieria."
+          },
+          "context": {
+            "fr": "Votre fût emprunté remonte dans « Mon accès rapide ». Un Mestre peut aussi fixer une surcharge individuelle sur un fût précis sans modifier toute la série.",
+            "pt": "Seu tambor emprestado sobe em \"Meu acesso rápido\". O Mestre também pode ajustar um alvo individual em um tambor específico sem alterar toda a série."
+          },
+          "steps": {
+            "fr": [
+              "Repérez le badge « ★ Mon fût » ou la pastille « Cible perso » dans la liste du parc.",
+              "Touchez le fût pour ouvrir directement son banc avec son diamètre en pouces.",
+              "En tant que Mestre ou Référent, ouvrez « Fiche fût » pour ajuster sa note cible individuelle."
+            ],
+            "pt": [
+              "Identifique o selo \"★ Meu tambor\" ou \"Alvo indiv.\" na lista do acervo.",
+              "Toque no tambor para abrir sua bancada já configurada com o diâmetro em polegadas.",
+              "Como Mestre ou Referente, abra \"Ficha do tambor\" para ajustar o alvo individual."
+            ]
+          },
+          "tip": {
+            "fr": "Lorsqu’un instrument passe en atelier de réparation, un bandeau rappelle de réinitialiser ses repères si la peau a changé.",
+            "pt": "Quando um instrumento passa por manutenção, um aviso lembra de redefinir os pontos se a pele foi trocada."
+          },
+          "diagramId": null,
+          "bridgeId": null,
+          "sourceBridgeId": null,
+          "audioSampleUrl": null,
+          "media": {
+            "kind": "image",
+            "urlLight": "https://afinador.o-girador.com/guide/af-02-light.webp",
+            "preferredTheme": "light",
+            "alt": {
+              "fr": "Cartes de fûts nommés avec badge Mon fût et surcharge individuelle",
+              "pt": "Cartões de tambores nomeados com selo Meu tambor e alvo individual"
+            }
+          }
+        },
+        {
+          "id": "af-03",
+          "code": "AF-03",
+          "orquestradorId": "af-03-series-physiques-famille",
+          "poleId": "pole-1",
+          "level": "studio",
+          "shortcut": null,
+          "title": {
+            "fr": "Séparer plusieurs séries physiques dans une même famille",
+            "pt": "Separar várias séries físicas em uma mesma família"
+          },
+          "goal": {
+            "fr": "Attribuer des notes cibles distinctes à deux groupes de fûts (ex. Tarols 14\" Baque vs Agudo).",
+            "pt": "Definir alvos distintos para dois conjuntos de tambores (ex.: Taróis 14\" Baque vs Agudo)."
+          },
+          "context": {
+            "fr": "Chaque série possède sa propre fréquence cible et un seul drapeau de référence transmis vers Sequenciador.",
+            "pt": "Cada série mantém sua própria frequência alvo e uma referência oficial transmitida ao Sequenciador."
+          },
+          "steps": {
+            "fr": [
+              "Dans la vue parc, appuyez sur « + Série » sur la famille concernée.",
+              "Saisissez le nom de la nouvelle série (ex. « Série Agudo ») et cochez si elle devient référence.",
+              "Rattachez chaque fût physique à sa série depuis sa Fiche fût."
+            ],
+            "pt": [
+              "Na lista do acervo, toque em \"+ Série\" na família desejada.",
+              "Informe o nome da nova série (ex.: \"Série Aguda\") e marque se ela será a referência.",
+              "Vincule cada tambor físico à sua série pela Ficha do tambor."
+            ]
+          },
+          "tip": {
+            "fr": "Séparer les séries évite de sur-tendre une peau d’un grand diamètre pour rejoindre un fût plus aigu.",
+            "pt": "Separar séries evita tensionar demais a pele de um casco grande para alcançar um tambor mais agudo."
+          },
+          "diagramId": null,
+          "bridgeId": null,
+          "sourceBridgeId": null,
+          "audioSampleUrl": null,
+          "media": {
+            "kind": "image",
+            "urlLight": "https://afinador.o-girador.com/guide/af-03-light.webp",
+            "preferredTheme": "light",
+            "alt": {
+              "fr": "Deux séries physiques distinctes de Tarols 14 pouces dans le parc",
+              "pt": "Duas séries físicas distintas de Taróis 14 polegadas no acervo"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "pole-2",
+      "num": "02",
+      "title": {
+        "fr": "Peaux, Cordes & Tirants",
+        "pt": "Peles, Cordas & Tirantes"
+      },
+      "subtitle": {
+        "fr": "Maîtriser StrikeGate, équilibrer la couronne en étoile et accorder deux peaux.",
+        "pt": "Dominar o StrikeGate, equilibrar a coroa em estrela e afinar duas peles."
+      },
+      "cards": [
+        {
+          "id": "af-04",
+          "code": "AF-04",
+          "orquestradorId": "af-04-strikegate-impulsionnel",
+          "poleId": "pole-2",
+          "level": "practice",
+          "shortcut": null,
+          "title": {
+            "fr": "Capturer la note globale avec StrikeGate",
+            "pt": "Captar a nota global com StrikeGate"
+          },
+          "goal": {
+            "fr": "Obtenir une lecture stable en Hz et cents même dans une salle de répétition bruyante.",
+            "pt": "Obter leitura estável em Hz e cents mesmo em uma sala de ensaio movimentada."
+          },
+          "context": {
+            "fr": "StrikeGate isole automatiquement la fenêtre utile après l’attaque et ignore les partiels parasites ou les bruits faibles.",
+            "pt": "O StrikeGate isola automaticamente a janela útil após o impacto e descarta harmônicos falsos ou ruídos baixos."
+          },
+          "steps": {
+            "fr": [
+              "Placez le téléphone à 20–35 cm du fût et activez le bouton Micro en bas de l’écran.",
+              "Frappez des coups nets espacés d’environ une seconde.",
+              "Ajustez le seuil micro (Auto / Manuel) uniquement si la salle est très réverbérante."
+            ],
+            "pt": [
+              "Posicione o celular a 20–35 cm do tambor e ative o botão Microfone na barra inferior.",
+              "Dê golpes firmes com cerca de um segundo de intervalo.",
+              "Ajuste o limiar do microfone (Auto / Manual) apenas se a sala tiver muita reverberação."
+            ]
+          },
+          "tip": {
+            "fr": "Étouffez la peau opposée avec la main lors d’une mesure isolée pour limiter les battements parasites.",
+            "pt": "Apoie a mão na pele oposta ao medir uma face isolada para reduzir batimentos indesejados."
+          },
+          "diagramId": null,
+          "bridgeId": null,
+          "sourceBridgeId": null,
+          "audioSampleUrl": null,
+          "media": {
+            "kind": "video",
+            "urlLight": "https://afinador.o-girador.com/guide/af-04-light.webm",
+            "preferredTheme": "light",
+            "alt": {
+              "fr": "Lecture impulsionnelle StrikeGate et cadran Cordel",
+              "pt": "Leitura impulsiva StrikeGate e mostrador Cordel"
+            }
+          }
+        },
+        {
+          "id": "af-05",
+          "code": "AF-05",
+          "orquestradorId": "af-05-couronne-etoile-tirants",
+          "poleId": "pole-2",
+          "level": "practice",
+          "shortcut": null,
+          "title": {
+            "fr": "Équilibrer la couronne de tirants en étoile",
+            "pt": "Equilibrar a coroa de tirantes em estrela"
+          },
+          "goal": {
+            "fr": "Supprimer les battements et centrer le timbre sur tout le pourtour du cerclage.",
+            "pt": "Eliminar batimentos e centralizar o timbre em toda a volta do aro."
+          },
+          "context": {
+            "fr": "L’ordre en étoile s’adapte aux couronnes paires et impaires (6, 7, 8, 10, 12 tirants) et signale tout point trop tendu.",
+            "pt": "A sequência em estrela adapta-se a coroas pares e ímpares (6, 7, 8, 10, 12 tirantes) e aponta qualquer ponto alto demais."
+          },
+          "steps": {
+            "fr": [
+              "Basculez sur le mode Bords / Tirants puis suivez la numérotation affichée sur le disque.",
+              "Tapotez doucement à 2–3 cm du cerclage devant chaque tirant.",
+              "Agissez par huitièmes de tour sur les points opposés jusqu’à voir la couronne équilibrée."
+            ],
+            "pt": [
+              "Ative o modo Bordas / Tirantes e siga a numeração exibida na coroa.",
+              "Bata de leve a 2–3 cm do aro diante de cada tirante.",
+              "Ajuste em oitavos de volta nos pontos opostos até a coroa ficar equilibrada."
+            ]
+          },
+          "tip": {
+            "fr": "Sur une peau animale à cordes, de petits écarts organiques entre échine et ventre restent normaux.",
+            "pt": "No couro animal com cordas, pequenas diferenças orgânicas entre espinhaço e barriga são normais."
+          },
+          "diagramId": "star_tension_pattern",
+          "bridgeId": null,
+          "sourceBridgeId": null,
+          "audioSampleUrl": null,
+          "media": {
+            "kind": "image",
+            "urlLight": "https://afinador.o-girador.com/guide/af-05-light.webp",
+            "preferredTheme": "light",
+            "alt": {
+              "fr": "Couronne de tirants Cordel avec séquence en étoile",
+              "pt": "Coroa de tirantes Cordel com sequência em estrela"
+            }
+          }
+        },
+        {
+          "id": "af-06",
+          "code": "AF-06",
+          "orquestradorId": "af-06-alfaia-croisement-frappe-resonance",
+          "poleId": "pole-2",
+          "level": "studio",
+          "shortcut": null,
+          "title": {
+            "fr": "Piloter les deux peaux : Frappe ↔ Résonance",
+            "pt": "Controlar as duas peles: Batedeira ↔ Resposta"
+          },
+          "goal": {
+            "fr": "Sculpter la projection et la tenue d’une Caixa, d’un Tarol ou d’une Zabumba sans mélange de cibles.",
+            "pt": "Ajustar a projeção e a sustentação de Caixa, Tarol ou Zabumba sem misturar alvos."
+          },
+          "context": {
+            "fr": "Le bouton de retournement mémorise séparément la cible, la couronne et les repères de chaque peau.",
+            "pt": "O botão de alternância salva separadamente o alvo, a coroa e os pontos de calibração de cada pele."
+          },
+          "steps": {
+            "fr": [
+              "Touchez le bandeau de face active pour basculer entre Peau de frappe et Peau de résonance.",
+              "Commencez par égaliser la peau fine de résonance puis retournez le fût sur la frappe.",
+              "Utilisez le son témoin pour écouter l’intervalle entre les deux faces."
+            ],
+            "pt": [
+              "Toque no seletor de face ativa para alternar entre Pele batedeira e Pele de resposta.",
+              "Iguale primeiro a pele fina de resposta e depois vire o tambor para a batedeira.",
+              "Use o som guia para conferir o intervalo entre as duas faces."
+            ]
+          },
+          "tip": {
+            "fr": "Sur Caixa ou caisse claire, vérifiez le réglage très doux près du timbre pour éviter d’étouffer la réponse.",
+            "pt": "Na Caixa, bata bem de leve na pele de resposta com a esteira solta para evitar leitura abafada."
+          },
+          "diagramId": "alfaia_rope_crossing",
+          "bridgeId": null,
+          "sourceBridgeId": null,
+          "audioSampleUrl": null,
+          "media": {
+            "kind": "image",
+            "urlLight": "https://afinador.o-girador.com/guide/af-06-light.webp",
+            "preferredTheme": "light",
+            "alt": {
+              "fr": "Sélecteur double peau Frappe et Résonance sur Caixa 14 pouces",
+              "pt": "Seletor de duas peles Batedeira e Resposta na Caixa 14 polegadas"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "pole-3",
+      "num": "03",
+      "title": {
+        "fr": "Cloche, Diapason La & Catalogue Solo",
+        "pt": "Campana, Diapasão Lá & Catálogo Solo"
+      },
+      "subtitle": {
+        "fr": "Aligner la troupe sur sa cloche réelle et explorer librement tous les archétypes.",
+        "pt": "Alinhar o grupo à campana real e explorar livremente todos os arquétipos."
+      },
+      "cards": [
+        {
+          "id": "af-07",
+          "code": "AF-07",
+          "orquestradorId": "af-07-cloche-diapason-la",
+          "poleId": "pole-3",
+          "level": "studio",
+          "shortcut": null,
+          "title": {
+            "fr": "Calculer le diapason La sur la cloche (1 à 16 bocas)",
+            "pt": "Calcular o diapasão Lá pela campana (1 a 16 bocas)"
+          },
+          "goal": {
+            "fr": "Déduire le diapason officiel depuis le métal forgé du Gonguê ou de l’Agogô.",
+            "pt": "Deduzir o diapasão oficial a partir do metal forjado do Gonguê ou do Agogô."
+          },
+          "context": {
+            "fr": "Le calcul automatique sur cloche est borné à [427, 453] Hz (±50 cents autour de 440 Hz), tandis que la saisie manuelle couvre [415, 466] Hz.",
+            "pt": "O cálculo automático pela campana fica em [427, 453] Hz (±50 cents de 440 Hz), enquanto o ajuste manual cobre [415, 466] Hz."
+          },
+          "steps": {
+            "fr": [
+              "Ouvrez le banc du Gonguê ou Agogô et choisissez le nombre de bocas (1 à 16).",
+              "Frappez la campane principale : la hauteur est captée et l’étoile ★ marque la référence.",
+              "Contrôlez le diapason La déduit dans la pastille de l’en-tête."
+            ],
+            "pt": [
+              "Abra a bancada do Gonguê ou Agogô e selecione o número de bocas (1 a 16).",
+              "Toque a campana principal: a altura é medida e a estrela ★ marca a referência.",
+              "Confira o diapasão Lá deduzido no selo do cabeçalho."
+            ]
+          },
+          "tip": {
+            "fr": "Tenez la cloche librement sans plaquer les doigts sur la lèvre pour laisser chanter sa fondamentale.",
+            "pt": "Segure a campana livremente sem encostar os dedos na borda para deixar soar a fundamental."
+          },
+          "diagramId": null,
+          "bridgeId": null,
+          "sourceBridgeId": null,
+          "audioSampleUrl": null,
+          "media": {
+            "kind": "video",
+            "urlLight": "https://afinador.o-girador.com/guide/af-07-light.webm",
+            "preferredTheme": "light",
+            "alt": {
+              "fr": "Banc multi-cloches Gonguê et calcul automatique du diapason La",
+              "pt": "Bancada multi-sinos Gonguê e cálculo automático do diapasão Lá"
+            }
+          }
+        },
+        {
+          "id": "af-08",
+          "code": "AF-08",
+          "orquestradorId": "af-08-publication-cloud-sequenciador-cantador",
+          "poleId": "pole-3",
+          "level": "studio",
+          "shortcut": null,
+          "title": {
+            "fr": "Ajuster manuellement le diapason La entre 415 et 466 Hz",
+            "pt": "Ajustar manualmente o diapasão Lá entre 415 e 466 Hz"
+          },
+          "goal": {
+            "fr": "Accorder tout un ensemble ou un atelier selon un diapason spécifique (ex. 432 Hz ou 444 Hz).",
+            "pt": "Afinar um conjunto ou oficina em um diapasão específico (ex.: 432 Hz ou 444 Hz)."
+          },
+          "context": {
+            "fr": "La pastille `La = XXX Hz` applique immédiatement le décalage sur les conversions Note ↔ Hz, la jauge et le son témoin.",
+            "pt": "O selo `Lá = XXX Hz` aplica imediatamente o ajuste nas conversões Nota ↔ Hz, no mostrador e no som guia."
+          },
+          "steps": {
+            "fr": [
+              "Touchez la pastille `La = XXX Hz` dans l’en-tête ou en haut de la vue parc.",
+              "Ajustez par pas de 0,5 Hz ou saisissez une valeur comprise entre 415 et 466 Hz.",
+              "Revenez en un clic sur « La 440 » pour réinitialiser la référence."
+            ],
+            "pt": [
+              "Toque no selo `Lá = XXX Hz` no cabeçalho ou no topo do acervo.",
+              "Ajuste em passos de 0,5 Hz ou digite um valor entre 415 e 466 Hz.",
+              "Volte em um clique para \"Lá 440\" quando quiser redefinir a referência."
+            ]
+          },
+          "tip": {
+            "fr": "En mode Catalogue ou Perso, ce réglage reste 100 % local et ne modifie jamais le Cloud de votre troupe.",
+            "pt": "No modo Catálogo ou Pessoal, esse ajuste é 100 % local e nunca altera a Nuvem do grupo."
+          },
+          "diagramId": null,
+          "bridgeId": null,
+          "sourceBridgeId": null,
+          "audioSampleUrl": null,
+          "media": {
+            "kind": "image",
+            "urlLight": "https://afinador.o-girador.com/guide/af-08-light.webp",
+            "preferredTheme": "light",
+            "alt": {
+              "fr": "Pastille de réglage manuel du diapason La entre 415 et 466 Hz",
+              "pt": "Controle manual do diapasão Lá entre 415 e 466 Hz"
+            }
+          }
+        },
+        {
+          "id": "af-09",
+          "code": "AF-09",
+          "orquestradorId": "af-09-mode-catalogue-solo",
+          "poleId": "pole-3",
+          "level": "practice",
+          "shortcut": null,
+          "title": {
+            "fr": "Accorder en solo avec Catalogue & Mes percussions",
+            "pt": "Afinar em solo com Catálogo & Minhas percussões"
+          },
+          "goal": {
+            "fr": "Utiliser tous les archétypes brésiliens (Berimbau, Pandeiro, Cuíca, Zabumba, Pratos) hors troupe.",
+            "pt": "Usar todos os arquétipos brasileiros (Berimbau, Pandeiro, Cuíca, Zabumba, Pratos) fora do grupo."
+          },
+          "context": {
+            "fr": "Les épingles et presets personnels restent stockés sur votre appareil et n’écrivent rien sur l’inventaire associatif.",
+            "pt": "Os favoritos e instrumentos pessoais ficam salvos no seu aparelho sem tocar no inventário da associação."
+          },
+          "steps": {
+            "fr": [
+              "Ouvrez « Catalogue » depuis l’accueil et filtrez par univers ou famille.",
+              "Choisissez votre taille (ex. Pandeiro 10\", Berimbau Gunga, Zabumba 20\") et accordez.",
+              "Enregistrez votre réglage dans « Mes percussions » pour le retrouver à la prochaine session."
+            ],
+            "pt": [
+              "Abra \"Catálogo\" na tela inicial e filtre por universo ou família.",
+              "Escolha o tamanho (ex.: Pandeiro 10\", Berimbau Gunga, Zabumba 20\") e afine.",
+              "Salve seu ajuste em \"Minhas percussões\" para reabrir rapidamente na próxima sessão."
+            ]
+          },
+          "tip": {
+            "fr": "Les favoris épinglés dans Catalogue apparaissent aussi comme raccourcis sur l’accueil.",
+            "pt": "Os favoritos fixados no Catálogo também aparecem como atalhos rápidos na tela inicial."
+          },
+          "diagramId": null,
+          "bridgeId": null,
+          "sourceBridgeId": null,
+          "audioSampleUrl": null,
+          "media": {
+            "kind": "image",
+            "urlLight": "https://afinador.o-girador.com/guide/af-09-light.webp",
+            "preferredTheme": "light",
+            "alt": {
+              "fr": "Explorateur Catalogue multi-univers et presets personnels",
+              "pt": "Explorador Catálogo multi-universos e ajustes pessoais"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "pole-4",
+      "num": "04",
+      "title": {
+        "fr": "Spectre, Projets & Carnet d’Atelier",
+        "pt": "Espectro, Projetos & Caderno de Oficina"
+      },
+      "subtitle": {
+        "fr": "Cartographier l’équilibre des timbres, partager un set et consulter les 16 fiches métier.",
+        "pt": "Mapear o equilíbrio de timbres, compartilhar um set e consultar as 16 fichas práticas."
+      },
+      "cards": [
+        {
+          "id": "af-10",
+          "code": "AF-10",
+          "orquestradorId": "af-10-choix-peaux-naturelles",
+          "poleId": "pole-4",
+          "level": "practice",
+          "shortcut": null,
+          "title": {
+            "fr": "Observer le Spectre & comparer les hauteurs du set",
+            "pt": "Observar o Espectro & comparar as alturas do set"
+          },
+          "goal": {
+            "fr": "Visualiser d’un coup d’œil l’espacement sonore entre vos cloches, tambours et hochets.",
+            "pt": "Visualizar rapidamente o espaçamento sonoro entre sinos, tambores e chocalhos."
+          },
+          "context": {
+            "fr": "L’écran Spectre & Projets rassemble vos mesures locales, l’onglet troupe connectée et les liens de partage encodés sans serveur.",
+            "pt": "A tela Espectro & Projetos reúne suas medições locais, a visão do grupo conectado e links de compartilhamento sem servidor."
+          },
+          "steps": {
+            "fr": [
+              "Ouvrez « Spectre & Projets » depuis le bandeau Atelier de l’accueil.",
+              "Captez une cloche ou un hochet, ou sélectionnez l’onglet Spectre de la troupe.",
+              "Générez un lien de partage pour envoyer votre relevé à un luthier ou un collègue."
+            ],
+            "pt": [
+              "Abra \"Espectro & Projetos\" na seção Oficina da tela inicial.",
+              "Capte um sino ou chocalho, ou selecione a aba Espectro da tropa.",
+              "Gere um link de compartilhamento para enviar seu registro a um luthier ou colega."
+            ]
+          },
+          "tip": {
+            "fr": "Les liens partagés fonctionnent aussi hors compte et pré-remplissent le projet chez le destinataire.",
+            "pt": "Os links compartilhados funcionam mesmo sem conta e abrem o projeto pronto para quem recebe."
+          },
+          "diagramId": null,
+          "bridgeId": null,
+          "sourceBridgeId": null,
+          "audioSampleUrl": null,
+          "media": {
+            "kind": "video",
+            "urlLight": "https://afinador.o-girador.com/guide/af-10-light.webm",
+            "preferredTheme": "light",
+            "alt": {
+              "fr": "Cartographie Spectre et partage d’un projet de troupe",
+              "pt": "Mapa do Espectro e compartilhamento de um projeto do grupo"
+            }
+          }
+        },
+        {
+          "id": "af-11",
+          "code": "AF-11",
+          "orquestradorId": "af-11-zabumba-pirulito-bacalhau",
+          "poleId": "pole-4",
+          "level": "practice",
+          "shortcut": null,
+          "title": {
+            "fr": "Consulter les 9 Guides d’accordage pas-à-pas",
+            "pt": "Consultar os 9 Guias de afinação passo a passo"
+          },
+          "goal": {
+            "fr": "Appliquer les gestes exacts pour cordes en V, ronds de cuir, pandeiro, berimbau et accordage au feu.",
+            "pt": "Aplicar os gestos exatos para cordas em V, anéis de couro, pandeiro, berimbau e afinação a fogo."
+          },
+          "context": {
+            "fr": "Chaque guide combine une explication concise, les pièges à éviter et un lien direct vers le banc d’accordage correspondant.",
+            "pt": "Cada guia traz explicação direta, cuidados importantes e atalho imediato para a bancada correspondente."
+          },
+          "steps": {
+            "fr": [
+              "Depuis l’accueil, cliquez sur « Guides d’accordage ».",
+              "Choisissez le guide adapté à votre mécanique (Alfaia, Atabaque, Berimbau, Pandeiro, etc.).",
+              "Appuyez sur le pont vers le banc pour pratiquer immédiatement avec le micro."
+            ],
+            "pt": [
+              "Na tela inicial, toque em \"Guias de afinação\".",
+              "Escolha o guia adequado ao seu sistema (Alfaia, Atabaque, Berimbau, Pandeiro etc.).",
+              "Use o atalho para a bancada para praticar logo em seguida com o microfone."
+            ]
+          },
+          "tip": {
+            "fr": "L’URL `?guide=<slug>` permet de partager un guide précis directement dans un message.",
+            "pt": "O endereço `?guide=<slug>` permite compartilhar um guia exato diretamente em uma mensagem."
+          },
+          "diagramId": "zabumba_mallets_compare",
+          "bridgeId": null,
+          "sourceBridgeId": null,
+          "audioSampleUrl": null,
+          "media": {
+            "kind": "image",
+            "urlLight": "https://afinador.o-girador.com/guide/af-11-light.webp",
+            "preferredTheme": "light",
+            "alt": {
+              "fr": "Grille des 9 Guides d’accordage illustrés du Carnet",
+              "pt": "Grade dos 9 Guias de afinação ilustrados do Caderno"
+            }
+          }
+        },
+        {
+          "id": "af-12",
+          "code": "AF-12",
+          "orquestradorId": "af-12-limage-cloche-abafadores",
+          "poleId": "pole-4",
+          "level": "studio",
+          "shortcut": null,
+          "title": {
+            "fr": "Atelier Lutherie : 7 fiches & capteur de limage de cloche",
+            "pt": "Oficina de Luthieria: 7 fichas e sensor de lima na campânula"
+          },
+          "goal": {
+            "fr": "Préparer peaux naturelles, doser les abafadores et retoucher une cloche trop basse en sécurité.",
+            "pt": "Preparar peles naturais, dosar abafadores e ajustar uma campânula baixa com segurança."
+          },
+          "context": {
+            "fr": "L’Atelier rassemble 7 fiches natives (chaulage, abafadores, atabaque, etc.) complétées par les fiches publiques de la bibliothèque O Girador.",
+            "pt": "A Oficina reúne 7 fichas nativas (cal, abafadores, atabaque etc.) complementadas pelas fichas públicas da biblioteca O Girador."
+          },
+          "steps": {
+            "fr": [
+              "Ouvrez « Lutherie » depuis l’accueil pour parcourir les fiches de fabrication.",
+              "Utilisez le capteur Avant / Après pour vérifier une passe de lime sur la lèvre libre.",
+              "Attendez toujours le refroidissement du métal avant de valider la nouvelle note."
+            ],
+            "pt": [
+              "Abra \"Luthieria\" na tela inicial para navegar pelas fichas de fabricação.",
+              "Use o sensor Antes / Depois para conferir cada passada de lima na borda livre.",
+              "Aguarde sempre o metal esfriar antes de validar a nova nota."
+            ]
+          },
+          "tip": {
+            "fr": "On peut toujours remonter une cloche en limant la lèvre, jamais redescendre la fréquence.",
+            "pt": "Sempre é possível subir uma campânula limando a borda, mas nunca baixar a frequência."
+          },
+          "diagramId": "bell_filing_lip",
+          "bridgeId": null,
+          "sourceBridgeId": null,
+          "audioSampleUrl": null,
+          "media": {
+            "kind": "image",
+            "urlLight": "https://afinador.o-girador.com/guide/af-12-light.webp",
+            "preferredTheme": "light",
+            "alt": {
+              "fr": "Fiches de Lutherie et capteur Avant / Après de limage de cloche",
+              "pt": "Fichas de Luthieria e sensor Antes / Depois de lima na campânula"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "pole-5",
+      "num": "05",
+      "title": {
+        "fr": "Ponts avec l’Écosystème O Girador",
+        "pt": "Pontes com o Ecossistema O Girador"
+      },
+      "subtitle": {
+        "fr": "Ce que Afinador reçoit et envoie concrètement avec Organizador, Sequenciador, Cantador et Orquestrador.",
+        "pt": "O que o Afinador recebe e envia concretamente com Organizador, Sequenciador, Cantador e Orquestrador."
+      },
+      "cards": [
+        {
+          "id": "af-13",
+          "code": "AF-13",
+          "orquestradorId": null,
+          "poleId": "pole-5",
+          "level": "studio",
+          "shortcut": null,
+          "title": {
+            "fr": "Synchroniser le parc & le sceau depuis Organizador",
+            "pt": "Sincronizar o acervo e o selo a partir de Organizador"
+          },
+          "goal": {
+            "fr": "Lire l’inventaire réel, les affectations et le sceau de la troupe sans double saisie.",
+            "pt": "Ler o inventário real, as atribuições e o selo do grupo sem redigitação."
+          },
+          "context": {
+            "fr": "Reçoit : `associations/{groupId}` (nom, univers, `branding.combinedLogoUrl`, `logoUrl`), `inventory` et `instrument_models`. Envoie : fiches de lutherie (`lutherieSpec`) et demandes de réinitialisation peau.",
+            "pt": "Recebe: `associations/{groupId}` (nome, universo, `branding.combinedLogoUrl`, `logoUrl`), `inventory` e `instrument_models`. Envia: fichas de luthieria (`lutherieSpec`) e avisos de troca de pele."
+          },
+          "steps": {
+            "fr": [
+              "Connectez votre compte membre ou Mestre de Organizador.",
+              "Ouvrez « Ma troupe » pour retrouver vos pupitres et fûts classés par série.",
+              "Toute mise à jour de lutherie effectuée par le Mestre est répliquée sur la fiche inventaire."
+            ],
+            "pt": [
+              "Conecte sua conta de integrante ou Mestre cadastrada no Organizador.",
+              "Abra \"Minha tropa\" para ver os naipes e tambores organizados por série.",
+              "Toda atualização de luthieria feita pelo Mestre é refletida na ficha do inventário."
+            ]
+          },
+          "tip": {
+            "fr": "Les comptes en mode démo restent 100 % isolés et n’écrivent jamais dans `inventory`.",
+            "pt": "Contas em modo demo ficam 100 % isoladas e nunca gravam em `inventory`."
+          },
+          "diagramId": null,
+          "bridgeId": "pont-organizador-afinador",
+          "sourceBridgeId": "pont-organizador-afinador",
+          "audioSampleUrl": null,
+          "media": {
+            "kind": "image",
+            "urlLight": "https://afinador.o-girador.com/guide/af-13-light.webp",
+            "preferredTheme": "light",
+            "alt": {
+              "fr": "Pont Organizador vers Afinador : parc instrumental et sceau de troupe",
+              "pt": "Ponte Organizador para Afinador: acervo instrumental e selo do grupo"
+            }
+          }
+        },
+        {
+          "id": "af-14",
+          "code": "AF-14",
+          "orquestradorId": null,
+          "poleId": "pole-5",
+          "level": "studio",
+          "shortcut": null,
+          "title": {
+            "fr": "Publier `referencePitchHz` & `roleTargetsHz` vers Sequenciador",
+            "pt": "Publicar `referencePitchHz` e `roleTargetsHz` para Sequenciador"
+          },
+          "goal": {
+            "fr": "Accorder automatiquement les percussions synthétisées de Sequenciador sur vos vrais fûts.",
+            "pt": "Afinar automaticamente os timbres do Sequenciador com os tambores reais do grupo."
+          },
+          "context": {
+            "fr": "Envoie : document `/groups/{groupId}/config/batuqueTuning` contenant `referencePitchHz` [415–466 Hz], `referenceBellHz` et `roleTargetsHz` issu des séries de référence.",
+            "pt": "Envia: documento `/groups/{groupId}/config/batuqueTuning` contendo `referencePitchHz` [415–466 Hz], `referenceBellHz` e `roleTargetsHz` das séries de referência."
+          },
+          "steps": {
+            "fr": [
+              "Vérifiez votre diapason La et la cible de chaque série marquée comme référence.",
+              "Les modifications Mestre / Référent sont enregistrées avec file d’attente hors-ligne.",
+              "Ouvrez Sequenciador pour entendre les baques alignés sur vos hauteurs réelles."
+            ],
+            "pt": [
+              "Confira o diapasão Lá e o alvo de cada série marcada como referência.",
+              "As edições do Mestre / Referente ficam protegidas com fila offline.",
+              "Abra o Sequenciador para ouvir os baques alinhados às alturas reais."
+            ]
+          },
+          "tip": {
+            "fr": "Si deux séries coexistent (ex. Tarol 14\" Baque vs Agudo), seule celle marquée référence pilote `roleTargetsHz`.",
+            "pt": "Se houver duas séries (ex.: Tarol 14\" Baque vs Agudo), apenas a marcada como referência define `roleTargetsHz`."
+          },
+          "diagramId": null,
+          "bridgeId": "pont-afinador-sequenciador",
+          "sourceBridgeId": "pont-afinador-sequenciador",
+          "audioSampleUrl": null,
+          "media": {
+            "kind": "image",
+            "urlLight": "https://afinador.o-girador.com/guide/af-14-light.webp",
+            "preferredTheme": "light",
+            "alt": {
+              "fr": "Pont Afinador vers Sequenciador : publication batuqueTuning et roleTargetsHz",
+              "pt": "Ponte Afinador para Sequenciador: publicação batuqueTuning e roleTargetsHz"
+            }
+          }
+        },
+        {
+          "id": "af-15",
+          "code": "AF-15",
+          "orquestradorId": null,
+          "poleId": "pole-5",
+          "level": "practice",
+          "shortcut": null,
+          "title": {
+            "fr": "Partager le diapason `referencePitchHz` avec Cantador",
+            "pt": "Compartilhar o diapasão `referencePitchHz` com o Cantador"
+          },
+          "goal": {
+            "fr": "Aligner les tonalités vocales et les prises des Toadas sur la cloche réelle de votre troupe.",
+            "pt": "Alinhar as tonalidades vocais e gravações das Toadas à campana real do grupo."
+          },
+          "context": {
+            "fr": "Envoie : `referencePitchHz` [415–466 Hz] lu par Cantador sans écraser sa note tonique `referencePitch` (`\"C4\"`, `\"A3\"`).",
+            "pt": "Envia: `referencePitchHz` [415–466 Hz] lido pelo Cantador sem sobrescrever a nota tônica `referencePitch` (`\"C4\"`, `\"A3\"`)."
+          },
+          "steps": {
+            "fr": [
+              "Validez la hauteur de votre Gonguê ou ajustez manuellement `referencePitchHz`.",
+              "Ouvrez Cantador depuis le menu « Suite » en haut à droite.",
+              "Retrouvez le diapason de la troupe automatiquement appliqué à votre séance vocale."
+            ],
+            "pt": [
+              "Valide a altura do Gonguê ou ajuste manualmente `referencePitchHz`.",
+              "Abra o Cantador pelo menu \"Suíte\" no topo direito.",
+              "Encontre o diapasão do grupo aplicado automaticamente à sua sessão vocal."
+            ]
+          },
+          "tip": {
+            "fr": "Utile pour enregistrer une Toada avec un Gonguê légèrement plus bas ou plus haut que 440 Hz.",
+            "pt": "Útil para gravar uma Toada com um Gonguê levemente abaixo ou acima de 440 Hz."
+          },
+          "diagramId": null,
+          "bridgeId": "pont-afinador-cantador",
+          "sourceBridgeId": "pont-afinador-cantador",
+          "audioSampleUrl": null,
+          "media": {
+            "kind": "image",
+            "urlLight": "https://afinador.o-girador.com/guide/af-15-light.webp",
+            "preferredTheme": "light",
+            "alt": {
+              "fr": "Pont Afinador vers Cantador : partage du diapason referencePitchHz",
+              "pt": "Ponte Afinador para Cantador: compartilhamento do diapasão referencePitchHz"
+            }
+          }
+        },
+        {
+          "id": "af-16",
+          "code": "AF-16",
+          "orquestradorId": null,
+          "poleId": "pole-5",
+          "level": "practice",
+          "shortcut": null,
+          "title": {
+            "fr": "Naviguer en SSO 1-clic via le portail Orquestrador",
+            "pt": "Navegar em SSO 1 clique pelo portal Orquestrador"
+          },
+          "goal": {
+            "fr": "Passer sans reconnexion vers toutes les applications de la suite O Girador et afficher le sceau de troupe.",
+            "pt": "Alternar sem novo login entre todos os aplicativos da suíte O Girador exibindo o selo do grupo."
+          },
+          "context": {
+            "fr": "Reçoit : jeton SSO (`getCrossAppAuthToken`) et thème Jour / Nuit. Envoie : saut SSO vers Organizador, Sequenciador, Cantador, Dançador et Orquestrador (`https://o-girador.com`).",
+            "pt": "Recebe: token SSO (`getCrossAppAuthToken`) e tema Claro / Escuro. Envia: salto SSO para Organizador, Sequenciador, Cantador, Dançador e Orquestrador (`https://o-girador.com`)."
+          },
+          "steps": {
+            "fr": [
+              "Cliquez sur « Suite ↗ » dans l’en-tête pour afficher les 5 applications sœurs.",
+              "Choisissez une destination : votre session reste active automatiquement si vous êtes connecté.",
+              "Utilisez le bouton langue FR / PT et le bouton thème Jour / Nuit pour adapter l’écran."
+            ],
+            "pt": [
+              "Clique em \"Suíte ↗\" no cabeçalho para ver os 5 aplicativos irmãos.",
+              "Escolha um destino: sua sessão permanece ativa automaticamente quando conectado.",
+              "Use o seletor FR / PT e o botão Claro / Escuro para ajustar o visual."
+            ]
+          },
+          "tip": {
+            "fr": "Hors connexion ou en mode démo, le lanceur ouvre directement l’URL cible sans appel réseau inutile.",
+            "pt": "Offline ou em modo demo, o menu abre diretamente o endereço desejado sem chamada desnecessária."
+          },
+          "diagramId": null,
+          "bridgeId": "pont-orquestrador-sso-axe",
+          "sourceBridgeId": "pont-orquestrador-sso",
+          "audioSampleUrl": null,
+          "media": {
+            "kind": "image",
+            "urlLight": "https://afinador.o-girador.com/guide/af-16-light.webp",
+            "preferredTheme": "light",
+            "alt": {
+              "fr": "Menu Suite O Girador SSO et navigation vers Orquestrador",
+              "pt": "Menu Suíte O Girador SSO e navegação para o Orquestrador"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

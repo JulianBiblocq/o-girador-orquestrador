@@ -1,15 +1,12 @@
 /**
- * Fiche complète à 2 niveaux de l'application O Girador Afinador (Lot E1).
- * - Niveau 1 : Panorama + Gravure SVG Cordel + 4 pôles / 12 fiches phares (Option A sans média factice)
+ * Fiche complète à 2 niveaux de l'application O Girador Afinador.
+ * - Niveau 1 : Panorama + Gravure SVG Cordel + 5 pôles / 16 fiches synchronisés depuis
+ *   `o-girador-afinador` (`afinadorSourceGuide.json`, médias HD distants Mode Clair uniquement)
  * - Niveau 2 : Accordéons HTML natifs (<details>) des 9 guides d'accordage & 7 fiches de lutherie
  *   reliés aux articles complets du Carnet d'Atelier (`/guides/...` & `/guides/pt/...`).
  */
 
-import { AFINADOR_POLE_0_PANORAMA } from './afinadorPole0Panorama.js';
-import { AFINADOR_POLE_1 } from './afinadorPole1.js';
-import { AFINADOR_POLE_2 } from './afinadorPole2.js';
-import { AFINADOR_POLE_3 } from './afinadorPole3.js';
-import { AFINADOR_POLE_4 } from './afinadorPole4.js';
+import afinadorSourceGuide from '../generated/afinadorSourceGuide.json' with { type: 'json' };
 import { AFINADOR_DEEP_REFERENCE_GROUPS } from './afinadorDeepReferences.js';
 
 export const AFINADOR_GUIDE = Object.freeze({
@@ -17,7 +14,7 @@ export const AFINADOR_GUIDE = Object.freeze({
   name: 'Afinador',
   isComplete: true,
   hasSvgShowcase: true,
-  theme: 'dark',
+  theme: 'light',
   svgShowcaseCopy: Object.freeze({
     kicker: Object.freeze({
       fr: 'Schéma acoustique Cordel — Afinador',
@@ -46,7 +43,7 @@ export const AFINADOR_GUIDE = Object.freeze({
     Object.freeze({ fr: 'Diapason [415–466 Hz] Cloud', pt: 'Diapasão [415–466 Hz] Nuvem' }),
   ]),
   ctaUrlKey: 'afinador',
-  panorama: AFINADOR_POLE_0_PANORAMA,
+  panorama: Object.freeze(afinadorSourceGuide.panorama),
   baseHighlights: Object.freeze([]),
   deepReferenceGroups: AFINADOR_DEEP_REFERENCE_GROUPS,
   platforms: Object.freeze([
@@ -57,12 +54,7 @@ export const AFINADOR_GUIDE = Object.freeze({
         pt: 'Oficina & Mobile PWA',
       }),
       status: 'ready',
-      poles: Object.freeze([
-        AFINADOR_POLE_1,
-        AFINADOR_POLE_2,
-        AFINADOR_POLE_3,
-        AFINADOR_POLE_4,
-      ]),
+      poles: Object.freeze(afinadorSourceGuide.poles),
     }),
   ]),
 });
