@@ -5,11 +5,7 @@
  *   (guides synchronisés + doubles vues Membre / Bureau + article Carnet Bula).
  */
 
-import { ORGANIZADOR_POLE_0_PANORAMA } from './organizadorPole0Panorama.js';
-import { ORGANIZADOR_POLE_1 } from './organizadorPole1.js';
-import { ORGANIZADOR_POLE_2 } from './organizadorPole2.js';
-import { ORGANIZADOR_POLE_3 } from './organizadorPole3.js';
-import { ORGANIZADOR_POLE_4 } from './organizadorPole4.js';
+import organizadorAppGuide from '../generated/organizadorAppGuide.json' with { type: 'json' };
 import { ORGANIZADOR_DEEP_REFERENCE_GROUPS } from './organizadorDeepReferences.js';
 
 export const ORGANIZADOR_GUIDE = Object.freeze({
@@ -60,7 +56,7 @@ export const ORGANIZADOR_GUIDE = Object.freeze({
     Object.freeze({ fr: 'Bureau, Lutherie & Diffusion', pt: 'Diretoria, Luthieria & Difusão' }),
   ]),
   ctaUrlKey: 'organizador',
-  panorama: ORGANIZADOR_POLE_0_PANORAMA,
+  panorama: Object.freeze(organizadorAppGuide.panorama),
   baseHighlights: Object.freeze([]),
   deepReferenceGroups: ORGANIZADOR_DEEP_REFERENCE_GROUPS,
   platforms: Object.freeze([
@@ -71,12 +67,7 @@ export const ORGANIZADOR_GUIDE = Object.freeze({
         pt: 'Espaço Grupo & Diretoria',
       }),
       status: 'ready',
-      poles: Object.freeze([
-        ORGANIZADOR_POLE_1,
-        ORGANIZADOR_POLE_2,
-        ORGANIZADOR_POLE_3,
-        ORGANIZADOR_POLE_4,
-      ]),
+      poles: Object.freeze(organizadorAppGuide.poles),
     }),
   ]),
 });

@@ -56,7 +56,9 @@ describe('Lot E3 — 7 Fiches Complètes, Articles 18 & 19 Cantador, Mode Clair,
             slug !== 'sequenciador' &&
             slug !== 'cantador' &&
             slug !== 'dancador' &&
-            slug !== 'afinador'
+            slug !== 'afinador' &&
+            slug !== 'organizador' &&
+            slug !== 'mostrador'
           ) {
             assert.strictEqual(card.media, null, `Média factice interdit sur ${slug}/${card.id}`);
           }

@@ -14,6 +14,8 @@ export const SEQUENCIADOR_MEDIA_BASE_URL = 'https://sequenciador.o-girador.com/g
 export const CANTADOR_MEDIA_BASE_URL = 'https://cantador.o-girador.com/guide';
 export const DANCADOR_MEDIA_BASE_URL = 'https://dancador.o-girador.com/guide';
 export const AFINADOR_MEDIA_BASE_URL = 'https://afinador.o-girador.com/guide';
+export const ORGANIZADOR_MEDIA_BASE_URL = 'https://organizador.o-girador.com/guide';
+export const MOSTRADOR_MEDIA_BASE_URL = 'https://mostrador.o-girador.com/guide';
 
 /**
  * Construit les métadonnées média publiques vers Sequenciador (`https://sequenciador.o-girador.com/guide/...`).
@@ -68,6 +70,34 @@ export function buildAfinadorGuideMedia(id, kind, altFr, altPt) {
   return Object.freeze({
     kind: normalizedKind,
     urlLight: `${AFINADOR_MEDIA_BASE_URL}/${id}-light.${ext}`,
+    preferredTheme: 'light',
+    alt: Object.freeze({ fr: altFr, pt: altPt }),
+  });
+}
+
+/**
+ * Construit les métadonnées média publiques Mode Clair vers Organizador (`https://organizador.o-girador.com/guide/...`).
+ */
+export function buildOrganizadorGuideMedia(id, kind, altFr, altPt) {
+  const normalizedKind = kind === 'video' ? 'video' : 'image';
+  const ext = normalizedKind === 'video' ? 'webm' : 'webp';
+  return Object.freeze({
+    kind: normalizedKind,
+    urlLight: `${ORGANIZADOR_MEDIA_BASE_URL}/${id}-light.${ext}`,
+    preferredTheme: 'light',
+    alt: Object.freeze({ fr: altFr, pt: altPt }),
+  });
+}
+
+/**
+ * Construit les métadonnées média publiques Mode Clair vers Mostrador (`https://mostrador.o-girador.com/guide/...`).
+ */
+export function buildMostradorGuideMedia(id, kind, altFr, altPt) {
+  const normalizedKind = kind === 'video' ? 'video' : 'image';
+  const ext = normalizedKind === 'video' ? 'webm' : 'webp';
+  return Object.freeze({
+    kind: normalizedKind,
+    urlLight: `${MOSTRADOR_MEDIA_BASE_URL}/${id}-light.${ext}`,
     preferredTheme: 'light',
     alt: Object.freeze({ fr: altFr, pt: altPt }),
   });

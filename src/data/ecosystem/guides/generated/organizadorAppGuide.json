@@ -1,0 +1,959 @@
+{
+  "panorama": {
+    "id": "panorama",
+    "num": "00",
+    "title": {
+      "fr": "Panorama Organizador",
+      "pt": "Panorama Organizador"
+    },
+    "subtitle": {
+      "fr": "Vue d’ensemble des 5 pôles fonctionnels, des 16 fiches pratiques et des ponts O Girador.",
+      "pt": "Visão geral dos 5 polos funcionais, das 16 fichas práticas e das pontes O Girador."
+    },
+    "promise": {
+      "fr": "Organizador centralise toute la vie de votre collectif musical et culturel : agenda et convocations, répertoire et Grammaire Vocale v2, parc en pouces relié à Afinador, costumerie, trésorerie, diffusion pro et pilotage de Mostrador.",
+      "pt": "O Organizador centraliza toda a vida do seu coletivo musical e cultural: agenda e convocações, repertório e Gramática Vocal v2, acervo em polegadas ligado ao Afinador, figurinos, tesouraria, difusão profissional e controle do Mostrador."
+    },
+    "pillars": [
+      {
+        "id": "troupe-agenda",
+        "icon": "layers",
+        "title": {
+          "fr": "Vie de Troupe & Agenda",
+          "pt": "Vida do Grupo & Agenda"
+        },
+        "description": {
+          "fr": "Convocations, sondages matriciels Dates × Pupitres, covoiturage solidaire et messagerie Le Zap / Porte-Voix.",
+          "pt": "Convocações, enquetes matriciais Datas × Naipes, carona solidária e mensagens O Zap / Porta-Voz."
+        }
+      },
+      {
+        "id": "repertoire-bula",
+        "icon": "disc",
+        "title": {
+          "fr": "Répertoire, Toadas & Bula",
+          "pt": "Repertório, Toadas & Bula"
+        },
+        "description": {
+          "fr": "Varal, éditeur Toada Grammaire Vocale v2, partitions Bula MusicXML 4.0, Défi Réflexe et Conducteur à trous.",
+          "pt": "Varal, editor de Toada Gramática Vocal v2, partituras Bula MusicXML 4.0, Desafio Reflexo e Condutor."
+        }
+      },
+      {
+        "id": "lutherie-costumes",
+        "icon": "gauge",
+        "title": {
+          "fr": "Lutherie, Parc & Costumes",
+          "pt": "Luthieria, Acervo & Figurino"
+        },
+        "description": {
+          "fr": "Fûts en pouces synchronisés avec Afinador, établi lutherie, malles logistiques et matrice des tailles.",
+          "pt": "Tambores em polegadas sincronizados com Afinador, bancada de luthieria, malas logísticas e tabela de medidas."
+        }
+      },
+      {
+        "id": "bureau-ponts",
+        "icon": "book",
+        "title": {
+          "fr": "Bureau, Diffusion & Ponts",
+          "pt": "Diretoria, Difusão & Pontes"
+        },
+        "description": {
+          "fr": "Pipeline concerts gigs_pipeline, trésorerie, gouvernance CA/AG et ponts SSO vers les 6 autres applications.",
+          "pt": "Funil de shows gigs_pipeline, tesouraria, governança Conselho/AG e pontes SSO com as 6 outras aplicações."
+        }
+      }
+    ],
+    "tracks": [
+      {
+        "id": "member",
+        "badge": {
+          "fr": "Parcours Membre & Musicien",
+          "pt": "Percurso Integrante & Músico"
+        },
+        "title": {
+          "fr": "Participer aux répétitions et progresser au quotidien",
+          "pt": "Participar dos ensaios e evoluir no dia a dia"
+        },
+        "points": {
+          "fr": [
+            "Confirmez vos présences, votez aux sondages et rejoignez un covoiturage depuis l’Agenda.",
+            "Ouvrez le Varal et le Répertoire pour réviser les paroles, la Bula et lancer vos paliers Sequenciador.",
+            "Échangez sur Le Zap et consultez vos instruments et costumes attribués dans Mon Espace."
+          ],
+          "pt": [
+            "Confirme presenças, vote nas enquetes e combine caronas diretamente na Agenda.",
+            "Abra o Varal e o Repertório para revisar letras, Bula e abrir seus níveis no Sequenciador.",
+            "Converse no O Zap e acompanhe seus instrumentos e figurinos em Meu Espaço."
+          ]
+        }
+      },
+      {
+        "id": "mestre",
+        "badge": {
+          "fr": "Parcours Mestre & Bureau",
+          "pt": "Percurso Mestre & Diretoria"
+        },
+        "title": {
+          "fr": "Orchestrer la direction artistique, l’atelier et la diffusion",
+          "pt": "Conduzir direção artística, oficina e difusão"
+        },
+        "points": {
+          "fr": [
+            "Pilotez l’aisance collective, les arbitrages signalOverrides et la parution des Toadas v2.",
+            "Synchronisez le parc en pouces avec Afinador et suivez la trésorerie et les contrats concerts.",
+            "Publiez en 1 clic sur Mostrador tout en gardant les répétitions internes strictement privées."
+          ],
+          "pt": [
+            "Acompanhe o domínio coletivo, ajustes signalOverrides e a edição das Toadas v2.",
+            "Sincronize o acervo em polegadas com o Afinador e gerencie tesouraria e contratos de shows.",
+            "Publique em 1 clique no Mostrador mantendo os ensaios internos totalmente privados."
+          ]
+        }
+      }
+    ]
+  },
+  "poles": [
+    {
+      "id": "pole-1",
+      "num": "01",
+      "title": {
+        "fr": "Accueil, Agenda & Vie de Troupe",
+        "pt": "Início, Agenda & Vida do Grupo"
+      },
+      "subtitle": {
+        "fr": "Tableau de bord, recherche rapide Ctrl+K, convocations par pupitre, covoiturage et messagerie interne.",
+        "pt": "Painel inicial, busca rápida Ctrl+K, convocações por naipe, carona solidária e mensagens internas."
+      },
+      "cards": [
+        {
+          "id": "or-01",
+          "code": "OR-01",
+          "poleId": "pole-1",
+          "level": "practice",
+          "shortcut": {
+            "fr": "Ctrl + K",
+            "pt": "Ctrl + K"
+          },
+          "title": {
+            "fr": "Accueil, Mégaphone & recherche rapide universelle",
+            "pt": "Início, Megafone & busca rápida universal"
+          },
+          "goal": {
+            "fr": "Retrouver dès la connexion les annonces clés, les prochains rendez-vous et accéder à tout écran en 2 secondes.",
+            "pt": "Encontrar ao entrar os avisos principais, próximos eventos e abrir qualquer tela em 2 segundos."
+          },
+          "context": {
+            "fr": "L’écran d’accueil réunit le Mégaphone, le carrousel vidéo, le mot du Mestre et les accès rapides selon vos badges.",
+            "pt": "A tela inicial reúne o Megafone, o carrossel de vídeos, a palavra do Mestre e os atalhos conforme seus selos."
+          },
+          "steps": {
+            "fr": [
+              "Consultez les annonces épinglées dans le Mégaphone et cliquez sur le bouton d’action pour ouvrir la vue liée.",
+              "Appuyez sur Ctrl+K (ou cliquez sur Rechercher) pour sauter instantanément vers un onglet ou un pôle.",
+              "Utilisez le sélecteur FR / PT-BR en haut à droite pour basculer immédiatement l’interface."
+            ],
+            "pt": [
+              "Leia os avisos fixados no Megafone e clique no botão de ação para abrir a tela correspondente.",
+              "Pressione Ctrl+K (ou clique em Buscar) para navegar imediatamente para qualquer aba ou polo.",
+              "Use o seletor FR / PT-BR no canto superior direito para alternar o idioma na hora."
+            ]
+          },
+          "tip": {
+            "fr": "Les membres sans rôle administratif profitent d’une navigation latérale épurée sans onglets superflus.",
+            "pt": "Integrantes sem papel administrativo veem um menu lateral limpo sem abas desnecessárias."
+          },
+          "diagramId": null,
+          "bridgeId": null,
+          "bridgeAlias": null,
+          "audioSampleUrl": null,
+          "media": {
+            "kind": "video",
+            "urlLight": "https://organizador.o-girador.com/guide/or-01-light.webm",
+            "preferredTheme": "light",
+            "alt": {
+              "fr": "Navigation accueil Organizador, Mégaphone et recherche rapide Ctrl+K",
+              "pt": "Navegação inicial do Organizador, Megafone e busca rápida Ctrl+K"
+            }
+          }
+        },
+        {
+          "id": "or-02",
+          "code": "OR-02",
+          "poleId": "pole-1",
+          "level": "practice",
+          "shortcut": null,
+          "title": {
+            "fr": "Agenda, convocations & sondages Dates × Pupitres",
+            "pt": "Agenda, convocações & enquetes Datas × Naipes"
+          },
+          "goal": {
+            "fr": "Planifier répétitions, concerts et ateliers tout en mesurant l’équilibre des présences par pupitre.",
+            "pt": "Planejar ensaios, shows e oficinas acompanhando o equilíbrio de presenças por naipe."
+          },
+          "context": {
+            "fr": "Chaque événement affiche un statut clair (Présent, Absent, À confirmer) et distingue les renforts sur second instrument.",
+            "pt": "Cada evento mostra status claros (Presente, Ausente, A confirmar) e destaca reforços em segundo instrumento."
+          },
+          "steps": {
+            "fr": [
+              "Créez une répétition, sortie publique ou un sondage d’atelier depuis le pôle Agenda.",
+              "Indiquez vos disponibilités sur la matrice Dates × Pupitres ou répondez à la convocation.",
+              "Validez le créneau gagnant en un clic : l’événement passe instantanément au calendrier confirmé."
+            ],
+            "pt": [
+              "Crie um ensaio, apresentação pública ou enquete de oficina na Agenda.",
+              "Informe suas disponibilidades na matriz Datas × Naipes ou responda à convocação.",
+              "Confirme o horário escolhido em um clique para fixar a data no calendário."
+            ]
+          },
+          "tip": {
+            "fr": "Les dates de type Option restent invisibles du public sur Mostrador jusqu’à leur confirmation.",
+            "pt": "Datas em modo Opção permanecem invisíveis ao público no Mostrador até a confirmação."
+          },
+          "diagramId": null,
+          "bridgeId": null,
+          "bridgeAlias": null,
+          "audioSampleUrl": null,
+          "media": {
+            "kind": "image",
+            "urlLight": "https://organizador.o-girador.com/guide/or-02-light.webp",
+            "preferredTheme": "light",
+            "alt": {
+              "fr": "Agenda Organizador avec sondage matriciel Dates × Pupitres",
+              "pt": "Agenda do Organizador com enquete matricial Datas × Naipes"
+            }
+          }
+        },
+        {
+          "id": "or-03",
+          "code": "OR-03",
+          "poleId": "pole-1",
+          "level": "practice",
+          "shortcut": null,
+          "title": {
+            "fr": "Covoiturage solidaire, feuille de route PDF & Le Zap",
+            "pt": "Carona solidária, roteiro PDF & O Zap"
+          },
+          "goal": {
+            "fr": "Organiser les trajets de la troupe et centraliser les discussions sans disperser les infos.",
+            "pt": "Organizar os deslocamentos do grupo e centralizar conversas sem espalhar informações."
+          },
+          "context": {
+            "fr": "Le Porte-Voix rassemble les salons thématiques par commission et Le Zap pour les échanges rapides liés à chaque événement.",
+            "pt": "O Porta-Voz reúne salas temáticas por comissão e O Zap para trocas rápidas ligadas a cada evento."
+          },
+          "steps": {
+            "fr": [
+              "Sur une sortie confirmée, proposez un véhicule ou réservez une place (passagers + coffre instruments).",
+              "Ouvrez le fil dédié ou le salon Le Zap pour coordonner les horaires de départ et le chargement.",
+              "Téléchargez la feuille de route PDF consolidée pour emporter le planning le jour J."
+            ],
+            "pt": [
+              "Em uma saída confirmada, ofereça um carro ou reserve vaga (passageiros + porta-malas).",
+              "Abra o tópico dedicado ou o chat O Zap para alinhar horários de saída e carregamento.",
+              "Baixe o roteiro consolidado em PDF para levar o planejamento no dia do evento."
+            ]
+          },
+          "tip": {
+            "fr": "Les capacités véhicule renseignées une fois dans Mon Profil pré-remplissent vos prochains trajets.",
+            "pt": "Os dados do veículo salvos em Meu Perfil preenchem automaticamente suas próximas caronas."
+          },
+          "diagramId": null,
+          "bridgeId": null,
+          "bridgeAlias": null,
+          "audioSampleUrl": null,
+          "media": {
+            "kind": "image",
+            "urlLight": "https://organizador.o-girador.com/guide/or-03-light.webp",
+            "preferredTheme": "light",
+            "alt": {
+              "fr": "Covoiturage solidaire, feuille de route et salons Le Zap dans Organizador",
+              "pt": "Carona solidária, roteiro e salas O Zap no Organizador"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "pole-2",
+      "num": "02",
+      "title": {
+        "fr": "Répertoire, Toadas v2 & Pédagogie",
+        "pt": "Repertório, Toadas v2 & Pedagogia"
+      },
+      "subtitle": {
+        "fr": "Varal, éditeur Toada Grammaire Vocale v2, partitions Bula et défis pédagogiques du Mestre.",
+        "pt": "Varal, editor de Toada Gramática Vocal v2, partituras Bula e desafios pedagógicos do Mestre."
+      },
+      "cards": [
+        {
+          "id": "or-04",
+          "code": "OR-04",
+          "poleId": "pole-2",
+          "level": "studio",
+          "shortcut": null,
+          "title": {
+            "fr": "Répertoire Varal & éditeur Toada (Grammaire Vocale v2)",
+            "pt": "Repertório Varal & editor de Toada (Gramática Vocal v2)"
+          },
+          "goal": {
+            "fr": "Éditer des chants précis en synchronisant paroles, rôles Puxador/Coro et placement exact des temps.",
+            "pt": "Editar cantos precisos sincronizando letra, papéis Puxador/Coro e posição exata dos tempos."
+          },
+          "context": {
+            "fr": "La Grammaire Vocale v2 attribue un rôle unique à chaque symbole : 0/𝄽 silence, _ tenue/mélisme, - coupe syllabique liée à <u>, ' élision et / soudure de durée.",
+            "pt": "A Gramática Vocal v2 dá função única a cada símbolo: 0/𝄽 silêncio, _ sustentação/melisma, - sílaba ligada a <u>, ' elisão e / ligadura de duração."
+          },
+          "steps": {
+            "fr": [
+              "Saisissez les paroles en mode Texte (*Puxador*, Coro, ***Tutti***) puis ouvrez l’outil Coller par lot si nécessaire.",
+              "Basculez en mode Poser les Temps pour cliquer les temps 1..4 ou insérer une Pause du Batuque.",
+              "Consultez la Légende v2 et l’Atelier Papier pour imprimer des fiches de répétition prêtes à annoter."
+            ],
+            "pt": [
+              "Digite a letra no modo Texto (*Puxador*, Coro, ***Tutti***) ou use Colar em lote para agilizar.",
+              "Alterne para Marcar os Tempos para posicionar tempos 1..4 ou inserir uma Pausa do Batuque.",
+              "Abra a Legenda v2 e a Oficina Papel para imprimir folhas prontas para o ensaio."
+            ]
+          },
+          "tip": {
+            "fr": "Dans parolesOriginales, chaque balise <u> reste reliée en 1:1 aux tirets syllabiques de l’Atelier Papier.",
+            "pt": "Em parolesOriginales, cada marcação <u> corresponde 1:1 aos hífens silábicos da Oficina Papel."
+          },
+          "diagramId": null,
+          "bridgeId": null,
+          "bridgeAlias": null,
+          "audioSampleUrl": null,
+          "media": {
+            "kind": "video",
+            "urlLight": "https://organizador.o-girador.com/guide/or-04-light.webm",
+            "preferredTheme": "light",
+            "alt": {
+              "fr": "Éditeur musical de Toada et légende Grammaire Vocale v2 dans Organizador",
+              "pt": "Editor musical de Toada e legenda Gramática Vocal v2 no Organizador"
+            }
+          }
+        },
+        {
+          "id": "or-05",
+          "code": "OR-05",
+          "poleId": "pole-2",
+          "level": "practice",
+          "shortcut": null,
+          "title": {
+            "fr": "Partitions percussions Bula (MusicXML 4.0) & mode gaucher",
+            "pt": "Partituras Bula de percussão (MusicXML 4.0) & modo canhoto"
+          },
+          "goal": {
+            "fr": "Lire, partager et imprimer des partitions lisibles par pupitre avec légende dynamique bilingue.",
+            "pt": "Ler, compartilhar e imprimir partituras claras por naipe com legenda dinâmica bilíngue."
+          },
+          "context": {
+            "fr": "Le lecteur Bula prend en charge les équipements réels du groupe, l’inversion gaucher et l’export PDF / MusicXML 4.0.",
+            "pt": "O leitor Bula suporta equipamentos reais do grupo, inversão para canhotos e exportação PDF / MusicXML 4.0."
+          },
+          "steps": {
+            "fr": [
+              "Ouvrez une fiche morceau du Répertoire et sélectionnez votre pupitre pour afficher sa partition.",
+              "Activez la légende dynamique Bula ou basculez la lecture en mode gaucher si besoin.",
+              "Exportez la partition en PDF propre pour votre classeur ou votre pupitre hors-ligne."
+            ],
+            "pt": [
+              "Abra uma ficha no Repertório e escolha seu naipe para exibir a partitura correspondente.",
+              "Ative a legenda dinâmica Bula ou alterne para leitura canhota se precisar.",
+              "Exporte a partitura em PDF limpo para estudar fora da rede."
+            ]
+          },
+          "tip": {
+            "fr": "Chaque élève peut signaler son niveau d’aisance ou cocher « Révision souhaitée » directement sur la fiche.",
+            "pt": "Cada aluno pode marcar seu domínio ou pedir revisão diretamente na ficha da música."
+          },
+          "diagramId": "bula-percussion-staff",
+          "bridgeId": null,
+          "bridgeAlias": null,
+          "audioSampleUrl": null,
+          "media": {
+            "kind": "image",
+            "urlLight": "https://organizador.o-girador.com/guide/or-05-light.webp",
+            "preferredTheme": "light",
+            "alt": {
+              "fr": "Lecteur de partitions percussions Bula et légende dynamique dans Organizador",
+              "pt": "Leitor de partituras Bula e legenda dinâmica no Organizador"
+            }
+          }
+        },
+        {
+          "id": "or-06",
+          "code": "OR-06",
+          "poleId": "pole-2",
+          "level": "studio",
+          "shortcut": null,
+          "title": {
+            "fr": "Défi Réflexe, Conducteur à trous & arbitrages Mestre",
+            "pt": "Desafio Reflexo, Condutor com lacunas & ajustes do Mestre"
+          },
+          "goal": {
+            "fr": "Renforcer la mémoire des appels du Mestre et suivre les scores collectifs avant les concerts.",
+            "pt": "Fortalecer a memória das chamadas do Mestre e acompanhar os resultados antes dos shows."
+          },
+          "context": {
+            "fr": "Les surcharges Mestre (signalOverrides) priment toujours sur les réglages automatiques pour les repères, pauses et leurres.",
+            "pt": "Os ajustes do Mestre (signalOverrides) têm prioridade absoluta sobre os padrões de marcos, pausas e distratores."
+          },
+          "steps": {
+            "fr": [
+              "Configurez les appels interactifs et leurs leurres via signalOverrides sur la fiche morceau.",
+              "Invitez les musiciens à lancer le Défi Réflexe « Temps 1 » ou le Conducteur à trous.",
+              "Analysez la synthèse d’aisance par pupitre dans le tableau de bord Pédagogie du Mestre."
+            ],
+            "pt": [
+              "Configure chamadas interativas e distratores via signalOverrides na ficha da música.",
+              "Convide os músicos a jogar o Desafio Reflexo « Tempo 1 » ou o Condutor com lacunas.",
+              "Analise o painel de domínio por naipe na área pedagógica do Mestre."
+            ]
+          },
+          "tip": {
+            "fr": "Les scores Défi Réflexe et Conducteur sont stockés séparément des paliers de tempo d’entraînement progressif.",
+            "pt": "As notas de Reflexo e Condutor ficam separadas dos níveis de andamento de treino progressivo."
+          },
+          "diagramId": null,
+          "bridgeId": null,
+          "bridgeAlias": null,
+          "audioSampleUrl": null,
+          "media": {
+            "kind": "image",
+            "urlLight": "https://organizador.o-girador.com/guide/or-06-light.webp",
+            "preferredTheme": "light",
+            "alt": {
+              "fr": "Tableau de bord pédagogique Mestre, Défi Réflexe et Conducteur à trous",
+              "pt": "Painel pedagógico do Mestre, Desafio Reflexo e Condutor com lacunas"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "pole-3",
+      "num": "03",
+      "title": {
+        "fr": "Lutherie, Logistique & Costumerie",
+        "pt": "Luthieria, Logística & Figurino"
+      },
+      "subtitle": {
+        "fr": "Parc instrumental en pouces, établi de fabrication, malles de convoi, prêts et gestion des tenues.",
+        "pt": "Acervo em polegadas, bancada de construção, malas de transporte, empréstimos e trajes."
+      },
+      "cards": [
+        {
+          "id": "or-07",
+          "code": "OR-07",
+          "poleId": "pole-3",
+          "level": "studio",
+          "shortcut": null,
+          "title": {
+            "fr": "Parc instrumental en pouces & établi de fabrication lutherie",
+            "pt": "Acervo instrumental em polegadas & bancada de luthieria"
+          },
+          "goal": {
+            "fr": "Documenter chaque fût avec ses dimensions réelles et suivre les chantiers de fabrication ou d’entretien.",
+            "pt": "Registrar cada tambor com suas dimensões reais e acompanhar projetos de oficina e manutenção."
+          },
+          "context": {
+            "fr": "Les diamètres en pouces, peaux, tirants et séries servent directement à calibrer Afinador sans double saisie.",
+            "pt": "Diâmetros em polegadas, peles, tirantes e séries calibram diretamente o Afinador sem retrabalho."
+          },
+          "steps": {
+            "fr": [
+              "Créez chaque instrument avec son numéro, son diamètre en pouces, son type de peau et ses tirants.",
+              "Suivez les réparations ou assemblages neufs sur l’établi Lutherie.",
+              "Baptisez le fût terminé pour le faire apparaître immédiatement dans le parc actif et dans Afinador."
+            ],
+            "pt": [
+              "Cadastre cada instrumento com número, diâmetro em polegadas, pele e tirantes.",
+              "Acompanhe reparos ou montagens novas na bancada de Luthieria.",
+              "Finalize o tambor para exibi-lo imediatamente no acervo ativo e no Afinador."
+            ]
+          },
+          "tip": {
+            "fr": "Renseigner fidèlement le nombre de tirants permet un équilibrage en étoile exact dans Afinador.",
+            "pt": "Preencher corretamente os tirantes garante equilíbrio em estrela exato no Afinador."
+          },
+          "diagramId": "alfaia_rope_crossing",
+          "bridgeId": null,
+          "bridgeAlias": null,
+          "audioSampleUrl": null,
+          "media": {
+            "kind": "image",
+            "urlLight": "https://organizador.o-girador.com/guide/or-07-light.webp",
+            "preferredTheme": "light",
+            "alt": {
+              "fr": "Établi de lutherie et fiches instruments en pouces dans Organizador",
+              "pt": "Bancada de luthieria e fichas de instrumentos em polegadas no Organizador"
+            }
+          }
+        },
+        {
+          "id": "or-08",
+          "code": "OR-08",
+          "poleId": "pole-3",
+          "level": "practice",
+          "shortcut": null,
+          "title": {
+            "fr": "Logistique, malles de convoi, prêts & commandes groupées",
+            "pt": "Logística, malas de comboio, empréstimos & pedidos coletivos"
+          },
+          "goal": {
+            "fr": "Suivre en un clin d’œil quel instrument ou accessoire est prêté, disponible ou chargé en remorque.",
+            "pt": "Saber rapidamente qual instrumento ou acessório está emprestado, livre ou embarcado."
+          },
+          "context": {
+            "fr": "Les malles logistiques relient instruments, sangles et baguettes aux feuilles de route de l’Agenda.",
+            "pt": "As malas logísticas conectam instrumentos, talabartes e baquetas aos roteiros da Agenda."
+          },
+          "steps": {
+            "fr": [
+              "Filtrez l’inventaire par famille, état technique ou affectation membre.",
+              "Enregistrez les prêts individuels avec caution et les retours en un clic.",
+              "Associez vos malles collectives aux sorties et gérez les achats groupés dans Commandes."
+            ],
+            "pt": [
+              "Filtre o inventário por família, estado ou membro responsável.",
+              "Registre empréstimos individuais com caução e devoluções em um clique.",
+              "Vincule malas coletivas aos eventos e organize compras em Pedidos."
+            ]
+          },
+          "tip": {
+            "fr": "Les membres visualisent leur matériel attribué dans leur onglet personnel sans voir les fiches des autres.",
+            "pt": "Cada integrante vê seu próprio material emprestado sem expor o cadastro de terceiros."
+          },
+          "diagramId": null,
+          "bridgeId": null,
+          "bridgeAlias": null,
+          "audioSampleUrl": null,
+          "media": {
+            "kind": "image",
+            "urlLight": "https://organizador.o-girador.com/guide/or-08-light.webp",
+            "preferredTheme": "light",
+            "alt": {
+              "fr": "Inventaire logistique, malles de transport et suivi des prêts",
+              "pt": "Inventário logístico, malas de transporte e controle de empréstimos"
+            }
+          }
+        },
+        {
+          "id": "or-09",
+          "code": "OR-09",
+          "poleId": "pole-3",
+          "level": "studio",
+          "shortcut": null,
+          "title": {
+            "fr": "Costumerie, patronages, mensurations & vestiaire de scène",
+            "pt": "Figurino, modelagens, medidas & guarda-roupa de palco"
+          },
+          "goal": {
+            "fr": "Préparer des cortèges homogènes en croisant tailles des adhérents, stock prêt et ateliers couture.",
+            "pt": "Preparar cortejos uniformes cruzando medidas dos integrantes, estoque pronto e oficinas de costura."
+          },
+          "context": {
+            "fr": "Chaque membre met à jour ses mensurations une seule fois dans son profil ; la Costumerie en déduit automatiquement les besoins.",
+            "pt": "Cada integrante atualiza suas medidas uma vez no perfil e o Figurino calcula automaticamente as demandas."
+          },
+          "steps": {
+            "fr": [
+              "Inventoriez jupes, blouses, coiffes et ceintures par taille et état.",
+              "Planifiez la confection textile sur l’établi Costumerie avec vos fournitures.",
+              "Attribuez les tenues avant une sortie et suivez les retours au vestiaire."
+            ],
+            "pt": [
+              "Inventarie saias, blusas, adereços e faixas por tamanho e estado.",
+              "Planeje a confecção têxtil na bancada de Figurino com os insumos.",
+              "Atribua os trajes antes das apresentações e controle as devoluções."
+            ]
+          },
+          "tip": {
+            "fr": "En mode atelier collectif, le vestiaire s’adapte automatiquement pour suivre les lots communs.",
+            "pt": "No modo oficina coletiva, o guarda-roupa adapta-se automaticamente para acompanhar lotes comuns."
+          },
+          "diagramId": null,
+          "bridgeId": null,
+          "bridgeAlias": null,
+          "audioSampleUrl": null,
+          "media": {
+            "kind": "image",
+            "urlLight": "https://organizador.o-girador.com/guide/or-09-light.webp",
+            "preferredTheme": "light",
+            "alt": {
+              "fr": "Atelier costumerie, tableau des mensurations et vestiaire dans Organizador",
+              "pt": "Oficina de figurino, tabela de medidas e guarda-roupa no Organizador"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "pole-4",
+      "num": "04",
+      "title": {
+        "fr": "Bureau, Diffusion & Trésorerie",
+        "pt": "Diretoria, Difusão & Tesouraria"
+      },
+      "subtitle": {
+        "fr": "Pipeline concerts gigs_pipeline, cotisations et comptabilité, gouvernance CA/AG et Studio Social.",
+        "pt": "Funil de shows gigs_pipeline, mensalidades e finanças, Conselho/AG e Estúdio Social."
+      },
+      "cards": [
+        {
+          "id": "or-10",
+          "code": "OR-10",
+          "poleId": "pole-4",
+          "level": "studio",
+          "shortcut": null,
+          "title": {
+            "fr": "Pipeline concerts (gigs_pipeline), devis & signatures Bureau",
+            "pt": "Funil de shows (gigs_pipeline), orçamentos & assinaturas"
+          },
+          "goal": {
+            "fr": "Piloter chaque opportunité de spectacle du premier contact jusqu’au contrat signé et facturé.",
+            "pt": "Acompanhar cada oportunidade de show do primeiro contato até o contrato assinado e faturado."
+          },
+          "context": {
+            "fr": "Les demandes de devis reçues depuis Mostrador arrivent directement dans votre Kanban multi-saisons avec mémoire tarifaire.",
+            "pt": "Pedidos de orçamento enviados pelo Mostrador chegam direto no seu Kanban com histórico de valores."
+          },
+          "steps": {
+            "fr": [
+              "Enregistrez vos contacts programmateurs (manuel, CSV ou import MBOX) et suivez leur avancement.",
+              "Déplacez chaque dossier entre Prospect, Devis, Option, Confirmé et Facturé.",
+              "Déclenchez la demande de signature Présidence / Trésorerie pour générer et envoyer le PDF signé."
+            ],
+            "pt": [
+              "Cadastre contratantes (manual, CSV ou importação MBOX) e acompanhe o histórico.",
+              "Mova cada proposta entre Prospecção, Orçamento, Opção, Confirmado e Faturado.",
+              "Solicite assinatura da Presidência / Tesouraria para gerar e enviar o PDF assinado."
+            ]
+          },
+          "tip": {
+            "fr": "Reliez les prestations confirmées à l’Agenda pour éviter toute double saisie des horaires et cachets.",
+            "pt": "Vincule os shows confirmados à Agenda para evitar redigitar horários e cachês."
+          },
+          "diagramId": null,
+          "bridgeId": null,
+          "bridgeAlias": null,
+          "audioSampleUrl": null,
+          "media": {
+            "kind": "video",
+            "urlLight": "https://organizador.o-girador.com/guide/or-10-light.webm",
+            "preferredTheme": "light",
+            "alt": {
+              "fr": "Pipeline diffusion concerts gigs_pipeline et génération de devis signés",
+              "pt": "Funil de difusão de shows gigs_pipeline e geração de orçamentos assinados"
+            }
+          }
+        },
+        {
+          "id": "or-11",
+          "code": "OR-11",
+          "poleId": "pole-4",
+          "level": "studio",
+          "shortcut": null,
+          "title": {
+            "fr": "Trésorerie, cotisations, frais kilométriques & bilans",
+            "pt": "Tesouraria, mensalidades, reembolsos & balanços"
+          },
+          "goal": {
+            "fr": "Tenir une comptabilité associative limpide et prête pour le rapport financier annuel.",
+            "pt": "Manter uma contabilidade associativa clara e pronta para o relatório financeiro anual."
+          },
+          "context": {
+            "fr": "Comptes bancaires, caisse, cotisations, cautions et notes de frais avancés sont cloisonnés par badge Trésorerie.",
+            "pt": "Contas bancárias, caixa, mensalidades, cauções e reembolsos são restritos ao selo Tesouraria."
+          },
+          "steps": {
+            "fr": [
+              "Consultez les soldes consolidés par compte et surveillez les seuils d’alerte.",
+              "Pointez les cotisations membres, validations de remboursement et budgets prévisionnels d’événements.",
+              "Exportez les journaux CSV/PDF classés par saison pour l’Assemblée Générale."
+            ],
+            "pt": [
+              "Confira os saldos consolidados por conta e acompanhe os limites de alerta.",
+              "Registre mensalidades, aprovações de reembolso e orçamentos de eventos.",
+              "Exporte os extratos CSV/PDF por temporada para a Assembleia Geral."
+            ]
+          },
+          "tip": {
+            "fr": "Chaque adhérent accède uniquement à sa propre situation cotisation et à ses notes de frais.",
+            "pt": "Cada integrante visualiza apenas suas próprias mensalidades e pedidos de reembolso."
+          },
+          "diagramId": null,
+          "bridgeId": null,
+          "bridgeAlias": null,
+          "audioSampleUrl": null,
+          "media": {
+            "kind": "image",
+            "urlLight": "https://organizador.o-girador.com/guide/or-11-light.webp",
+            "preferredTheme": "light",
+            "alt": {
+              "fr": "Tableau de bord Trésorerie, cotisations et frais kilométriques dans Organizador",
+              "pt": "Painel de Tesouraria, mensalidades e reembolsos no Organizador"
+            }
+          }
+        },
+        {
+          "id": "or-12",
+          "code": "OR-12",
+          "poleId": "pole-4",
+          "level": "studio",
+          "shortcut": null,
+          "title": {
+            "fr": "Gouvernance CA/AG, badges, droits & Studio Social",
+            "pt": "Governança Conselho/AG, selos, permissões & Estúdio Social"
+          },
+          "goal": {
+            "fr": "Déléguer chaque pôle en sécurité et produire des publications culturelles justes et bilingues.",
+            "pt": "Delegar cada polo com segurança e criar publicações culturais fiéis e bilíngues."
+          },
+          "context": {
+            "fr": "La matrice de droits contrôle finement chaque sous-onglet, tandis que le Studio Social inclut le guide d’équivalences culturelles.",
+            "pt": "A matriz de permissões controla cada sub-aba, e o Estúdio Social inclui o guia de equivalências culturais."
+          },
+          "steps": {
+            "fr": [
+              "Créez vos badges et cochez exactement les pôles ou onglets ouverts à chaque responsable.",
+              "Convoquez vos réunions CA/AG, suivez le collège de relecture des PV et projetez le bilan annuel.",
+              "Préparez vos visuels et textes de sortie dans le Studio Social avec le guide terminologique FR / PT-BR."
+            ],
+            "pt": [
+              "Crie seus selos e marque exatamente os polos ou abas liberados para cada responsável.",
+              "Convoque reuniões de Conselho/AG, revise atas e projete o balanço anual.",
+              "Prepare artes e textos de divulgação no Estúdio Social com o guia cultural FR / PT-BR."
+            ]
+          },
+          "tip": {
+            "fr": "Activez le Simulateur de vue pour vérifier exactement ce que voit un adhérent ou un référent avant d’annoncer une nouveauté.",
+            "pt": "Use o Simulador de visão para conferir o que um integrante ou responsável enxerga antes de publicar."
+          },
+          "diagramId": null,
+          "bridgeId": null,
+          "bridgeAlias": null,
+          "audioSampleUrl": null,
+          "media": {
+            "kind": "image",
+            "urlLight": "https://organizador.o-girador.com/guide/or-12-light.webp",
+            "preferredTheme": "light",
+            "alt": {
+              "fr": "Gouvernance CA/AG, matrice des droits par badge et Studio Social",
+              "pt": "Governança Conselho/AG, matriz de permissões por selo e Estúdio Social"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "pole-5",
+      "num": "05",
+      "title": {
+        "fr": "Ponts avec l’Écosystème O Girador",
+        "pt": "Pontes com o Ecossistema O Girador"
+      },
+      "subtitle": {
+        "fr": "Flux bidirectionnels réels avec Mostrador, Afinador, Sequenciador, Cantador, Dançador et Orquestrador.",
+        "pt": "Fluxos bidirecionais reais com Mostrador, Afinador, Sequenciador, Cantador, Dançador e Orquestrador."
+      },
+      "cards": [
+        {
+          "id": "or-13",
+          "code": "OR-13",
+          "poleId": "pole-5",
+          "level": "studio",
+          "shortcut": null,
+          "title": {
+            "fr": "Piloter Mostrador en 1 clic (Agenda, Dossiers Pro & Bénévoles)",
+            "pt": "Controlar o Mostrador em 1 clique (Agenda, Dossiês Pro & Voluntários)"
+          },
+          "goal": {
+            "fr": "Publier dates, galerie et dossiers techniques sur votre vitrine sans aucune double saisie.",
+            "pt": "Publicar datas, galeria e dossiês técnicos na sua vitrine sem nenhum retrabalho."
+          },
+          "context": {
+            "fr": "Envoie : dates publiques confirmées, thème, galerie et PDF pro vers Mostrador. Reçoit : demandes de devis dans gigs_pipeline et candidatures bénévoles.",
+            "pt": "Envia: datas públicas confirmadas, tema, galeria e PDFs pro para o Mostrador. Recebe: pedidos de orçamento em gigs_pipeline e inscrições de voluntários."
+          },
+          "steps": {
+            "fr": [
+              "Dans le pôle Mostrador d’Organizador, renseignez nom, description SEO, couleurs et liens réseaux.",
+              "Déposez vos 4 ressources pro (dossier artistique, fiche technique, plan de scène, kit presse).",
+              "Cochez « Publier sur la vitrine » sur vos prestations confirmées : elles paraissent aussitôt en ligne."
+            ],
+            "pt": [
+              "No polo Mostrador do Organizador, ajuste nome, descrição SEO, cores e redes sociais.",
+              "Envie os 4 materiais pro (portfólio, ficha técnica, mapa de palco, kit de imprensa).",
+              "Marque « Publicar na vitrine » nos shows confirmados para exibi-los imediatamente."
+            ]
+          },
+          "tip": {
+            "fr": "Les répétitions internes et options non confirmées ne sont jamais exposées sur Mostrador.",
+            "pt": "Ensaios internos e opções não confirmadas nunca aparecem no Mostrador."
+          },
+          "diagramId": null,
+          "bridgeId": "pont-organizador-mostrador",
+          "bridgeAlias": null,
+          "audioSampleUrl": null,
+          "media": {
+            "kind": "video",
+            "urlLight": "https://organizador.o-girador.com/guide/or-13-light.webm",
+            "preferredTheme": "light",
+            "alt": {
+              "fr": "Pont Organizador ↔ Mostrador : publication des dates publiques et retour devis",
+              "pt": "Ponte Organizador ↔ Mostrador: publicação de datas públicas e retorno de orçamentos"
+            }
+          }
+        },
+        {
+          "id": "or-14",
+          "code": "OR-14",
+          "poleId": "pole-5",
+          "level": "studio",
+          "shortcut": null,
+          "title": {
+            "fr": "Synchroniser fûts en pouces & diapason officiel avec Afinador",
+            "pt": "Sincronizar tambores em polegadas & diapasão oficial com Afinador"
+          },
+          "goal": {
+            "fr": "Garantir un accordage homogène sur tout le parc de la troupe sans ressaisir un seul diamètre.",
+            "pt": "Garantir afinação homogênea em todo o acervo do grupo sem redigitar nenhum diâmetro."
+          },
+          "context": {
+            "fr": "Envoie : inventaire réel en pouces, peaux, tirants et séries multiples vers Afinador. Reçoit : diapason officiel referencePitchHz [415–466 Hz] du groupe.",
+            "pt": "Envia: inventário real em polegadas, peles, tirantes e séries para o Afinador. Recebe: diapasão oficial referencePitchHz [415–466 Hz] do grupo."
+          },
+          "steps": {
+            "fr": [
+              "Complétez les diamètres en pouces et le nombre de tirants de chaque fût dans l’inventaire Organizador.",
+              "Ouvrez Afinador via le lanceur d’applications : vos séries physiques et numéros sont chargés automatiquement.",
+              "Validez le diapason officiel sur la cloche dans Afinador : le badge Hz s’actualise aussitôt dans Organizador."
+            ],
+            "pt": [
+              "Preencha diâmetros em polegadas e quantidade de tirantes de cada tambor no inventário.",
+              "Abra o Afinador pelo lançador de aplicativos: séries e números chegam automaticamente.",
+              "Confirme o diapasão oficial na campana do Afinador: o selo Hz atualiza na hora no Organizador."
+            ]
+          },
+          "tip": {
+            "fr": "Chaque série physique (ex. Tarols 14\" Baque vs Agudo) conserve ses propres cibles acoustiques.",
+            "pt": "Cada série física (ex.: Taróis 14\" Baque vs Agudo) preserva seus próprios alvos acústicos."
+          },
+          "diagramId": null,
+          "bridgeId": "pont-organizador-afinador",
+          "bridgeAlias": null,
+          "audioSampleUrl": null,
+          "media": {
+            "kind": "image",
+            "urlLight": "https://organizador.o-girador.com/guide/or-14-light.webp",
+            "preferredTheme": "light",
+            "alt": {
+              "fr": "Pont Organizador ↔ Afinador : parc instrumental en pouces et badge diapason Hz",
+              "pt": "Ponte Organizador ↔ Afinador: acervo em polegadas e selo diapasão Hz"
+            }
+          }
+        },
+        {
+          "id": "or-15",
+          "code": "OR-15",
+          "poleId": "pole-5",
+          "level": "practice",
+          "shortcut": null,
+          "title": {
+            "fr": "Relier Répertoire, Sequenciador & Cantador (paliers & Toadas)",
+            "pt": "Conectar Repertório, Sequenciador & Cantador (níveis & Toadas)"
+          },
+          "goal": {
+            "fr": "Lancer les exercices de tempo et les prises vocales directement depuis la fiche morceau du Répertoire.",
+            "pt": "Abrir exercícios de andamento e gravações vocais direto da ficha musical no Repertório."
+          },
+          "context": {
+            "fr": "Reçoit : entraînements /trainings de Sequenciador, packs Toadas et tonalité verrouillée de Cantador. Envoie : nomenclature des pupitres, paroles syllabiques et diapason.",
+            "pt": "Recebe: treinos /trainings do Sequenciador, pacotes de Toadas e tom travado do Cantador. Envia: nomenclatura dos naipes, letras silábicas e diapasão."
+          },
+          "steps": {
+            "fr": [
+              "Associez l’identifiant preset Sequenciador et la Toada Cantador sur la fiche morceau.",
+              "Cliquez sur un palier TrainingCompactCard pour ouvrir l’exercice pré-paramétré via SSO.",
+              "Observez les paliers validés et la tonalité de troupe synchronisés automatiquement."
+            ],
+            "pt": [
+              "Vincule o preset do Sequenciador e a Toada do Cantador na ficha da música.",
+              "Clique em um nível no cartão TrainingCompactCard para abrir o treino via SSO.",
+              "Acompanhe os níveis concluídos e a tonalidade oficial sincronizados automaticamente."
+            ]
+          },
+          "tip": {
+            "fr": "Règle Zéro Bloc Vide : si aucun entraînement n’est rattaché à un morceau, aucun encart fantôme n’apparaît.",
+            "pt": "Regra Zero Bloco Vazio: se não houver treino vinculado, nenhum quadro vazio é exibido."
+          },
+          "diagramId": null,
+          "bridgeId": "pont-organizador-sequenciador",
+          "bridgeAlias": "pont-organizador-cantador",
+          "audioSampleUrl": null,
+          "media": {
+            "kind": "image",
+            "urlLight": "https://organizador.o-girador.com/guide/or-15-light.webp",
+            "preferredTheme": "light",
+            "alt": {
+              "fr": "Pont Organizador ↔ Sequenciador & Cantador : paliers d’entraînement et Toadas",
+              "pt": "Ponte Organizador ↔ Sequenciador & Cantador: níveis de treino e Toadas"
+            }
+          }
+        },
+        {
+          "id": "or-16",
+          "code": "OR-16",
+          "poleId": "pole-5",
+          "level": "practice",
+          "shortcut": null,
+          "title": {
+            "fr": "Chorégraphies Dançador & Moyeu SSO 1 clic Orquestrador",
+            "pt": "Coreografias Dançador & Hub SSO 1 clique Orquestrador"
+          },
+          "goal": {
+            "fr": "Relier les chorégraphies aux sorties du groupe et naviguer dans les 7 applications sans ressaisir son mot de passe.",
+            "pt": "Ligar coreografias aos shows do grupo e navegar pelos 7 aplicativos sem redigitar a senha."
+          },
+          "context": {
+            "fr": "Dançador renvoie le lien chorégraphie, l’ouverture Table Mestre / Lecteur Élève et les quiz Danse. Orquestrador fournit le jeton SSO, le sceau combiné et les Points d’Axé.",
+            "pt": "O Dançador envia o vínculo coreográfico, abertura Mestre/Aluno e quizzes de Dança. O Orquestrador fornece token SSO, selo combinado e Pontos de Axé."
+          },
+          "steps": {
+            "fr": [
+              "Ouvrez le lanceur d’applications dans la barre supérieure pour basculer vers Dançador ou Orquestrador en SSO.",
+              "Sur une fiche morceau ou un événement, ouvrez directement la chorégraphie associée selon votre rôle.",
+              "Retrouvez votre sceau de troupe unifié et vos partages communautaires Terreiro dans Orquestrador."
+            ],
+            "pt": [
+              "Abra o lançador na barra superior para saltar para Dançador ou Orquestrador via SSO.",
+              "Em uma música ou evento, abra diretamente a coreografia ligada conforme o seu papel.",
+              "Confira seu selo do grupo unificado e as partilhas Terreiro no Orquestrador."
+            ]
+          },
+          "tip": {
+            "fr": "Sur les écrans internes d’Organizador, l’en-tête affiche toujours le sceau combiné de votre association.",
+            "pt": "Nas telas internas do Organizador, o cabeçalho exibe sempre o selo combinado da associação."
+          },
+          "diagramId": null,
+          "bridgeId": "pont-dancador-organizador",
+          "bridgeAlias": "pont-orquestrador-sso-axe",
+          "audioSampleUrl": null,
+          "media": {
+            "kind": "image",
+            "urlLight": "https://organizador.o-girador.com/guide/or-16-light.webp",
+            "preferredTheme": "light",
+            "alt": {
+              "fr": "Pont Dançador ↔ Organizador et lanceur SSO Orquestrador avec sceau combiné",
+              "pt": "Ponte Dançador ↔ Organizador e lançador SSO Orquestrador com selo combinado"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

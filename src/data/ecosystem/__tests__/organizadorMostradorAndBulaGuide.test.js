@@ -23,24 +23,27 @@ function assertRule0Clean(payload, label) {
 }
 
 describe('Lot E2 — Organizador, Mostrador (2 niveaux) & 17e article Bula du Carnet', () => {
-  it('valide /applications/organizador : 4 pôles / 16 fiches Option A + 12 groupes Niveau 2 + lien Bula', () => {
+  it('valide /applications/organizador : 5 pôles / 16 fiches synchronisées Mode Clair + 12 groupes Niveau 2 + lien Bula', () => {
     const guide = getAppGuideBySlug('organizador');
     assert.strictEqual(guide, ORGANIZADOR_GUIDE);
     assert.strictEqual(guide.isComplete, true);
     assert.strictEqual(guide.hasSvgShowcase, true);
 
     const poles = guide.platforms[0].poles;
-    assert.strictEqual(poles.length, 4);
+    assert.strictEqual(poles.length, 5);
     const cards = poles.flatMap((pole) => pole.cards);
     assert.strictEqual(cards.length, 16);
 
     for (const card of cards) {
-      assert.strictEqual(card.media, null, `Média factice interdit sur ${card.id}`);
+      assert.ok(card.media, `Média manquant sur ${card.id}`);
+      assert.ok(card.media.urlLight.startsWith('https://organizador.o-girador.com/guide/'));
+      assert.strictEqual(card.media.urlDark, undefined, `urlDark interdit sur ${card.id}`);
       assert.ok(card.title.fr && card.title.pt);
       assert.ok(card.steps.fr.length >= 3 && card.steps.pt.length >= 3);
     }
 
     assert.ok(cards.some((card) => card.diagramId === 'bula-percussion-staff'));
+    assert.ok(cards.some((card) => card.diagramId === 'alfaia_rope_crossing'));
     assert.strictEqual(guide.deepReferenceGroups.length, 12);
 
     const totalDeepEntries = guide.deepReferenceGroups.reduce(
@@ -63,19 +66,21 @@ describe('Lot E2 — Organizador, Mostrador (2 niveaux) & 17e article Bula du Ca
     assertRule0Clean(guide, 'ORGANIZADOR_GUIDE');
   });
 
-  it('valide /applications/mostrador : 3 pôles / 8 fiches Option A + références Niveau 2 non vides', () => {
+  it('valide /applications/mostrador : 4 pôles / 12 fiches synchronisées Mode Clair + références Niveau 2 non vides', () => {
     const guide = getAppGuideBySlug('mostrador');
     assert.strictEqual(guide, MOSTRADOR_GUIDE);
     assert.strictEqual(guide.isComplete, true);
     assert.strictEqual(guide.hasSvgShowcase, true);
 
     const poles = guide.platforms[0].poles;
-    assert.strictEqual(poles.length, 3);
+    assert.strictEqual(poles.length, 4);
     const cards = poles.flatMap((pole) => pole.cards);
-    assert.strictEqual(cards.length, 8);
+    assert.strictEqual(cards.length, 12);
 
     for (const card of cards) {
-      assert.strictEqual(card.media, null, `Média factice interdit sur ${card.id}`);
+      assert.ok(card.media, `Média manquant sur ${card.id}`);
+      assert.ok(card.media.urlLight.startsWith('https://mostrador.o-girador.com/guide/'));
+      assert.strictEqual(card.media.urlDark, undefined, `urlDark interdit sur ${card.id}`);
       assert.ok(card.title.fr && card.title.pt);
       assert.ok(card.steps.fr.length >= 3 && card.steps.pt.length >= 3);
     }

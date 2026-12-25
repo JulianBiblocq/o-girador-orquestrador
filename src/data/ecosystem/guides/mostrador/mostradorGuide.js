@@ -5,10 +5,7 @@
  *   l'étanchéité agenda interne/public, le circuit `gigs_pipeline` et les 8 écrans sources.
  */
 
-import { MOSTRADOR_POLE_0_PANORAMA } from './mostradorPole0Panorama.js';
-import { MOSTRADOR_POLE_1 } from './mostradorPole1.js';
-import { MOSTRADOR_POLE_2 } from './mostradorPole2.js';
-import { MOSTRADOR_POLE_3 } from './mostradorPole3.js';
+import mostradorAppGuide from '../generated/mostradorAppGuide.json' with { type: 'json' };
 import { MOSTRADOR_DEEP_REFERENCE_GROUPS } from './mostradorDeepReferences.js';
 
 export const MOSTRADOR_GUIDE = Object.freeze({
@@ -59,7 +56,7 @@ export const MOSTRADOR_GUIDE = Object.freeze({
     Object.freeze({ fr: 'Synchronisé Organizador', pt: 'Sincronizado Organizador' }),
   ]),
   ctaUrlKey: 'mostrador',
-  panorama: MOSTRADOR_POLE_0_PANORAMA,
+  panorama: Object.freeze(mostradorAppGuide.panorama),
   baseHighlights: Object.freeze([]),
   deepReferenceGroups: MOSTRADOR_DEEP_REFERENCE_GROUPS,
   platforms: Object.freeze([
@@ -70,11 +67,7 @@ export const MOSTRADOR_GUIDE = Object.freeze({
         pt: 'Portal Web & Mobile',
       }),
       status: 'ready',
-      poles: Object.freeze([
-        MOSTRADOR_POLE_1,
-        MOSTRADOR_POLE_2,
-        MOSTRADOR_POLE_3,
-      ]),
+      poles: Object.freeze(mostradorAppGuide.poles),
     }),
   ]),
 });

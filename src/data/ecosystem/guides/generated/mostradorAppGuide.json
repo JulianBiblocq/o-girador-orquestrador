@@ -1,0 +1,750 @@
+{
+  "panorama": {
+    "id": "panorama",
+    "num": "00",
+    "title": {
+      "fr": "Panorama Mostrador",
+      "pt": "Panorama Mostrador"
+    },
+    "subtitle": {
+      "fr": "Vue d’ensemble du portail public marque blanche, des 4 pôles et des 12 fiches pratiques.",
+      "pt": "Visão geral do portal público marca branca, dos 4 polos e das 12 fichas práticas."
+    },
+    "promise": {
+      "fr": "Mostrador offre à chaque troupe un site public sobre en marque blanche, mis à jour en direct depuis Organizador : agenda filtré, espace organisateur pro, galerie HD, recrutement et appels à bénévoles sans maintenance technique.",
+      "pt": "O Mostrador oferece a cada grupo um site público em marca branca, atualizado ao vivo pelo Organizador: agenda filtrada, espaço do contratante, galeria HD, recrutamento e chamados de voluntários sem manutenção técnica."
+    },
+    "pillars": [
+      {
+        "id": "identite-seo",
+        "icon": "layers",
+        "title": {
+          "fr": "Identité & SEO SSR",
+          "pt": "Identidade & SEO SSR"
+        },
+        "description": {
+          "fr": "URL dédiée ou domaine personnalisé, métadonnées OpenGraph dynamiques et logo pur de la troupe.",
+          "pt": "URL dedicada ou domínio próprio, metadados OpenGraph dinâmicos e logo puro do grupo."
+        }
+      },
+      {
+        "id": "histoire-medias",
+        "icon": "disc",
+        "title": {
+          "fr": "Histoire & Galerie HD",
+          "pt": "História & Galeria HD"
+        },
+        "description": {
+          "fr": "Présentation culturelle, crédits photo, réseaux sociaux officiels et infolettre publique.",
+          "pt": "Apresentação cultural, créditos fotográficos, redes sociais oficiais e informativo público."
+        }
+      },
+      {
+        "id": "agenda-booking",
+        "icon": "gauge",
+        "title": {
+          "fr": "Agenda & Dossiers Pro",
+          "pt": "Agenda & Dossiês Pro"
+        },
+        "description": {
+          "fr": "Prochaines prestations confirmées, souvenirs passés et 4 documents pro prêts à télécharger.",
+          "pt": "Próximos shows confirmados, registros passados e 4 materiais profissionais para download."
+        }
+      },
+      {
+        "id": "benevoles-ponts",
+        "icon": "book",
+        "title": {
+          "fr": "Bénévoles & Ponts",
+          "pt": "Voluntários & Pontes"
+        },
+        "description": {
+          "fr": "Pages /benevoles/:eventId, retour automatique des devis dans gigs_pipeline et accès SSO Organizador.",
+          "pt": "Páginas /benevoles/:eventId, retorno automático dos orçamentos para gigs_pipeline e acesso SSO Organizador."
+        }
+      }
+    ],
+    "tracks": [
+      {
+        "id": "visitor",
+        "badge": {
+          "fr": "Parcours Visiteur & Programmateur",
+          "pt": "Percurso Visitante & Contratante"
+        },
+        "title": {
+          "fr": "Découvrir la troupe, voir les dates et réserver une prestation",
+          "pt": "Conhecer o grupo, conferir datas e contratar uma apresentação"
+        },
+        "points": {
+          "fr": [
+            "Consultez la présentation, les photos de cortèges et les prochains événements confirmés.",
+            "Téléchargez le dossier de présentation, la fiche technique, le plan de scène et le kit presse.",
+            "Envoyez une demande de devis ou inscrivez-vous comme bénévole ou futur élève en quelques clics."
+          ],
+          "pt": [
+            "Confira a apresentação, as fotos de cortejo e os próximos eventos confirmados.",
+            "Baixe portfólio, ficha técnica, mapa de palco e kit de imprensa.",
+            "Envie pedido de orçamento ou inscreva-se como voluntário ou novo aluno em poucos cliques."
+          ]
+        }
+      },
+      {
+        "id": "comms",
+        "badge": {
+          "fr": "Parcours Communication",
+          "pt": "Percurso Comunicação"
+        },
+        "title": {
+          "fr": "Piloter la vitrine sans double saisie depuis Organizador",
+          "pt": "Atualizar a vitrine sem retrabalho direto pelo Organizador"
+        },
+        "points": {
+          "fr": [
+            "Ajustez palette, polices, texte d’accroche et liens sociaux une seule fois dans Organizador.",
+            "Cochez les concerts publics dans l’Agenda : les répétitions et options restent invisibles.",
+            "Centralisez chaque demande Booking et chaque candidature bénévole dans vos tableaux internes."
+          ],
+          "pt": [
+            "Ajuste paleta, fontes, frase de destaque e redes sociais uma única vez no Organizador.",
+            "Marque os shows públicos na Agenda: ensaios e opções permanecem invisíveis.",
+            "Receba cada pedido de show e inscrição de voluntário nos painéis internos."
+          ]
+        }
+      }
+    ]
+  },
+  "poles": [
+    {
+      "id": "pole-1",
+      "num": "01",
+      "title": {
+        "fr": "Identité, Thème & SEO SSR",
+        "pt": "Identidade, Tema & SEO SSR"
+      },
+      "subtitle": {
+        "fr": "Navigation visiteur, domaine dédié, métadonnées OpenGraph et sobriété marque blanche.",
+        "pt": "Navegação do visitante, domínio próprio, metadados OpenGraph e sobriedade marca branca."
+      },
+      "cards": [
+        {
+          "id": "mo-01",
+          "code": "MO-01",
+          "poleId": "pole-1",
+          "level": "practice",
+          "shortcut": null,
+          "title": {
+            "fr": "Portail public marque blanche & navigation visiteur",
+            "pt": "Portal público marca branca & navegação do visitante"
+          },
+          "goal": {
+            "fr": "Offrir une première impression claire et rapide sur ordinateur comme sur mobile.",
+            "pt": "Oferecer uma primeira impressão clara e rápida no computador e no celular."
+          },
+          "context": {
+            "fr": "Chaque troupe dispose de son URL dédiée (/nom-du-groupe ou domaine personnalisé) servie en marque blanche sans surcharge interne.",
+            "pt": "Cada grupo tem URL dedicada (/nome-do-grupo ou domínio próprio) em marca branca sem elementos internos."
+          },
+          "steps": {
+            "fr": [
+              "Accédez à la vitrine publique depuis votre URL de groupe ou le lien « Voir la vitrine ».",
+              "Parcourez les sections ancrées : Présentation, Agenda, Espace Pro, Galerie, Recrutement et Contact.",
+              "Activez ou masquez librement chaque section depuis le pôle Mostrador d’Organizador."
+            ],
+            "pt": [
+              "Acesse a vitrine pública pela URL do grupo ou pelo botão « Ver vitrine ».",
+              "Navegue pelas seções: Apresentação, Agenda, Espaço Pro, Galeria, Recrutamento e Contato.",
+              "Exiba ou oculte cada seção livremente pelo polo Mostrador no Organizador."
+            ]
+          },
+          "tip": {
+            "fr": "Mostrador ne charge aucun papier peint interne : la lecture reste lumineuse et centrée sur votre identité.",
+            "pt": "O Mostrador mantém visual limpo sem texturas internas, destacando a identidade do seu grupo."
+          },
+          "diagramId": null,
+          "bridgeId": null,
+          "bridgeAlias": null,
+          "audioSampleUrl": null,
+          "media": {
+            "kind": "video",
+            "urlLight": "https://mostrador.o-girador.com/guide/mo-01-light.webm",
+            "preferredTheme": "light",
+            "alt": {
+              "fr": "Parcours complet de la vitrine publique Mostrador en marque blanche",
+              "pt": "Navegação completa da vitrine pública Mostrador em marca branca"
+            }
+          }
+        },
+        {
+          "id": "mo-02",
+          "code": "MO-02",
+          "poleId": "pole-1",
+          "level": "studio",
+          "shortcut": null,
+          "title": {
+            "fr": "Référencement SEO local & aperçu OpenGraph SSR",
+            "pt": "SEO local & prévia OpenGraph SSR"
+          },
+          "goal": {
+            "fr": "Être facilement trouvé sur les moteurs de recherche et afficher une belle carte lors des partages.",
+            "pt": "Ser facilmente encontrado em buscadores e exibir um cartão bonito ao compartilhar links."
+          },
+          "context": {
+            "fr": "Le rendu serveur (serveDynamicApp) injecte dynamiquement titre, description, favicon et visuel de partage propres à chaque troupe.",
+            "pt": "A renderização no servidor (serveDynamicApp) injeta título, descrição, favicon e imagem próprios de cada grupo."
+          },
+          "steps": {
+            "fr": [
+              "Renseignez le titre SEO, la description courte et les mots-clés locaux dans l’onglet Général.",
+              "Précisez votre ville d’ancrage et la phrase d’accroche du bandeau principal.",
+              "Partagez le lien de la vitrine dans une messagerie pour vérifier l’aperçu automatique."
+            ],
+            "pt": [
+              "Preencha título SEO, descrição curta e palavras-chave locais na aba Geral.",
+              "Informe a cidade-sede e a frase de destaque do topo da vitrine.",
+              "Compartilhe o link em um aplicativo de mensagens para conferir a prévia automática."
+            ]
+          },
+          "tip": {
+            "fr": "Mentionner votre ville et votre style musical améliore directement le repérage par les festivals locaux.",
+            "pt": "Incluir cidade e estilo musical ajuda festivais e produtores locais a encontrarem seu grupo."
+          },
+          "diagramId": null,
+          "bridgeId": null,
+          "bridgeAlias": null,
+          "audioSampleUrl": null,
+          "media": {
+            "kind": "image",
+            "urlLight": "https://mostrador.o-girador.com/guide/mo-02-light.webp",
+            "preferredTheme": "light",
+            "alt": {
+              "fr": "Configuration SEO et métadonnées OpenGraph dynamiques de Mostrador",
+              "pt": "Configuração de SEO e metadados OpenGraph dinâmicos do Mostrador"
+            }
+          }
+        },
+        {
+          "id": "mo-03",
+          "code": "MO-03",
+          "poleId": "pole-1",
+          "level": "studio",
+          "shortcut": null,
+          "title": {
+            "fr": "Palette graphique, typographies & logo pur de troupe",
+            "pt": "Paleta de cores, tipografia & logo puro do grupo"
+          },
+          "goal": {
+            "fr": "Habiller la vitrine aux couleurs exactes du collectif tout en gardant un contraste irréprochable.",
+            "pt": "Vestir a vitrine com as cores oficiais do coletivo mantendo ótima leitura."
+          },
+          "context": {
+            "fr": "Mostrador affiche le logo pur de la troupe (publicTheme.logoUrl), distinct du sceau combiné utilisé dans Organizador.",
+            "pt": "O Mostrador exibe o logo puro do grupo (publicTheme.logoUrl), separado do selo combinado do Organizador."
+          },
+          "steps": {
+            "fr": [
+              "Choisissez les couleurs primaire, secondaire, de fond et de boutons dans l’onglet Apparence.",
+              "Sélectionnez la paire de typographies Titres / Texte adaptée à l’identité de votre groupe.",
+              "Enregistrez : les variables CSS --public-* s’appliquent instantanément sur Mostrador."
+            ],
+            "pt": [
+              "Escolha cores primária, secundária, fundo e botões na aba Aparência.",
+              "Defina a dupla de fontes Títulos / Texto alinhada à identidade do grupo.",
+              "Salve para aplicar imediatamente as variáveis CSS --public-* no Mostrador."
+            ]
+          },
+          "tip": {
+            "fr": "Un contraste franc entre texte et boutons garantit une lecture confortable même en plein soleil sur mobile.",
+            "pt": "Alto contraste entre texto e botões garante ótima leitura até sob sol forte no celular."
+          },
+          "diagramId": null,
+          "bridgeId": null,
+          "bridgeAlias": null,
+          "audioSampleUrl": null,
+          "media": {
+            "kind": "image",
+            "urlLight": "https://mostrador.o-girador.com/guide/mo-03-light.webp",
+            "preferredTheme": "light",
+            "alt": {
+              "fr": "Personnalisation du thème couleur et du logo pur sur Mostrador",
+              "pt": "Personalização do tema de cores e logo puro no Mostrador"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "pole-2",
+      "num": "02",
+      "title": {
+        "fr": "Histoire, Galerie & Réseaux",
+        "pt": "História, Galeria & Redes"
+      },
+      "subtitle": {
+        "fr": "Récit du collectif, visuels de scène, canaux sociaux officiels et inscription à l’infolettre.",
+        "pt": "Trajetória do coletivo, fotos de palco, canais sociais oficiais e inscrição no informativo."
+      },
+      "cards": [
+        {
+          "id": "mo-04",
+          "code": "MO-04",
+          "poleId": "pole-2",
+          "level": "practice",
+          "shortcut": null,
+          "title": {
+            "fr": "Présentation culturelle, histoire & vie associative",
+            "pt": "Apresentação cultural, história & vida associativa"
+          },
+          "goal": {
+            "fr": "Raconter l’identité artistique, l’ancrage territorial et les pupitres de votre groupe.",
+            "pt": "Contar a identidade artística, o vínculo local e os naipes do seu grupo."
+          },
+          "context": {
+            "fr": "Les textes de présentation supportent le français et le portugais brésilien pour toucher tous vos publics.",
+            "pt": "Os textos de apresentação aceitam francês e português brasileiro para alcançar todo o público."
+          },
+          "steps": {
+            "fr": [
+              "Rédigez une accroche courte résumant votre univers musical et votre ville.",
+              "Développez l’histoire du collectif, la direction artistique et la répartition des sections.",
+              "Mettez en avant le Bureau ou la Mestria si vous souhaitez afficher l’équipe référente."
+            ],
+            "pt": [
+              "Escreva uma frase curta resumindo seu universo musical e sua cidade.",
+              "Detalhe a história do coletivo, a direção artística e os naipes participantes.",
+              "Destaque a Diretoria ou a Mestria se desejar apresentar a equipe responsável."
+            ]
+          },
+          "tip": {
+            "fr": "Des phrases courtes et concrètes facilitent la lecture rapide par les programmateurs culturels.",
+            "pt": "Frases curtas e diretas facilitam a leitura rápida por produtores culturais."
+          },
+          "diagramId": null,
+          "bridgeId": null,
+          "bridgeAlias": null,
+          "audioSampleUrl": null,
+          "media": {
+            "kind": "video",
+            "urlLight": "https://mostrador.o-girador.com/guide/mo-04-light.webm",
+            "preferredTheme": "light",
+            "alt": {
+              "fr": "Section Présentation et histoire du groupe sur Mostrador",
+              "pt": "Seção Apresentação e história do grupo no Mostrador"
+            }
+          }
+        },
+        {
+          "id": "mo-05",
+          "code": "MO-05",
+          "poleId": "pole-2",
+          "level": "studio",
+          "shortcut": null,
+          "title": {
+            "fr": "Galerie photo HD & souvenirs de cortèges",
+            "pt": "Galeria de fotos HD & registros de cortejos"
+          },
+          "goal": {
+            "fr": "Transmettre l’énergie de la scène et valoriser les photographies officielles de la troupe.",
+            "pt": "Transmitir a energia do palco e valorizar as fotos oficiais do grupo."
+          },
+          "context": {
+            "fr": "Chaque photo peut recevoir une légende bilingue FR / PT-BR et un ordre d’affichage maîtrisé.",
+            "pt": "Cada imagem aceita legenda bilíngue FR / PT-BR e ordenação personalizada."
+          },
+          "steps": {
+            "fr": [
+              "Ajoutez des photos nettes et lumineuses représentant vos sorties, ateliers et costumes.",
+              "Renseignez les légendes et crédits photographes dans l’onglet Galerie d’Organizador.",
+              "Placez votre cliché horizontal le plus marquant en première position."
+            ],
+            "pt": [
+              "Envie fotos nítidas e iluminadas mostrando apresentações, oficinas e figurinos.",
+              "Preencha legendas e créditos fotográficos na aba Galeria do Organizador.",
+              "Coloque sua foto horizontal mais forte na primeira posição."
+            ]
+          },
+          "tip": {
+            "fr": "En Mode Démo, la galerie fonctionne 100 % hors-ligne avec des visuels vectoriels autonomes.",
+            "pt": "No Modo Demo, a galeria funciona 100% offline com ilustrações vetoriais próprias."
+          },
+          "diagramId": null,
+          "bridgeId": null,
+          "bridgeAlias": null,
+          "audioSampleUrl": null,
+          "media": {
+            "kind": "image",
+            "urlLight": "https://mostrador.o-girador.com/guide/mo-05-light.webp",
+            "preferredTheme": "light",
+            "alt": {
+              "fr": "Galerie photo HD bilingue sur la vitrine Mostrador",
+              "pt": "Galeria de fotos HD bilíngue na vitrine Mostrador"
+            }
+          }
+        },
+        {
+          "id": "mo-06",
+          "code": "MO-06",
+          "poleId": "pole-2",
+          "level": "studio",
+          "shortcut": null,
+          "title": {
+            "fr": "Réseaux sociaux officiels & infolettre publique",
+            "pt": "Redes sociais oficiais & informativo público"
+          },
+          "goal": {
+            "fr": "Prolonger la visite en reliant vos communautés sociales et en fidélisant le public.",
+            "pt": "Manter contato com o público conectando suas redes oficiais e o cadastro de novidades."
+          },
+          "context": {
+            "fr": "Mostrador affiche automatiquement uniquement les réseaux renseignés (Instagram, Facebook, YouTube, Spotify, TikTok, etc.).",
+            "pt": "O Mostrador exibe automaticamente apenas os canais preenchidos (Instagram, Facebook, YouTube, Spotify, TikTok etc.)."
+          },
+          "steps": {
+            "fr": [
+              "Saisissez les URLs officielles de vos réseaux dans l’onglet Réseaux & Infolettre.",
+              "Activez la section Infolettre pour permettre aux visiteurs de suivre vos prochaines dates.",
+              "Vérifiez que le lien « Espace membre » redirige proprement vers Organizador."
+            ],
+            "pt": [
+              "Informe os links oficiais das redes na aba Redes & Informativo.",
+              "Ative a seção Informativo para que visitantes acompanhem as próximas datas.",
+              "Confira se o botão « Área do integrante » direciona corretamente para o Organizador."
+            ]
+          },
+          "tip": {
+            "fr": "Un seul bouton discret donne accès à l’espace membre sans alourdir la navigation publique.",
+            "pt": "Um único botão discreto abre a área do integrante sem poluir a vitrine pública."
+          },
+          "diagramId": null,
+          "bridgeId": null,
+          "bridgeAlias": null,
+          "audioSampleUrl": null,
+          "media": {
+            "kind": "image",
+            "urlLight": "https://mostrador.o-girador.com/guide/mo-06-light.webp",
+            "preferredTheme": "light",
+            "alt": {
+              "fr": "Liens réseaux sociaux officiels et infolettre sur Mostrador",
+              "pt": "Links de redes sociais oficiais e informativo no Mostrador"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "pole-3",
+      "num": "03",
+      "title": {
+        "fr": "Agenda Public, Espace Pro & Booking",
+        "pt": "Agenda Pública, Espaço Pro & Shows"
+      },
+      "subtitle": {
+        "fr": "Prestations confirmées et passées, 4 documents pro téléchargeables, devis et recrutement.",
+        "pt": "Shows confirmados e passados, 4 materiais pro, pedidos de orçamento e recrutamento."
+      },
+      "cards": [
+        {
+          "id": "mo-07",
+          "code": "MO-07",
+          "poleId": "pole-3",
+          "level": "practice",
+          "shortcut": null,
+          "title": {
+            "fr": "Agenda public filtré (à venir & souvenirs passés)",
+            "pt": "Agenda pública filtrada (próximos & passados)"
+          },
+          "goal": {
+            "fr": "Présenter un calendrier fiable et à jour des sorties ouvertes au public.",
+            "pt": "Exibir um calendário confiável e atualizado das apresentações abertas ao público."
+          },
+          "context": {
+            "fr": "Seules les dates marquées isPublic sont affichées ; les cartes conservent une esthétique sobre sans icônes internes de validation.",
+            "pt": "Apenas datas marcadas como isPublic aparecem, mantendo visual limpo sem ícones internos."
+          },
+          "steps": {
+            "fr": [
+              "Cochez la visibilité publique sur vos prestations confirmées dans l’Agenda d’Organizador.",
+              "Ajoutez une illustration, un lieu précis et une description bilingue FR / PT-BR.",
+              "Les dates passées récentes basculent automatiquement dans la section Souvenirs de prestations."
+            ],
+            "pt": [
+              "Ative a visibilidade pública nos shows confirmados da Agenda no Organizador.",
+              "Inclua imagem de capa, local exato e descrição bilíngue FR / PT-BR.",
+              "Datas passadas recentes aparecem automaticamente nos registros de apresentações anteriores."
+            ]
+          },
+          "tip": {
+            "fr": "Répétitions internes, réunions CA et options restent strictement privées.",
+            "pt": "Ensaios internos, reuniões e datas em opção permanecem estritamente privados."
+          },
+          "diagramId": null,
+          "bridgeId": null,
+          "bridgeAlias": null,
+          "audioSampleUrl": null,
+          "media": {
+            "kind": "image",
+            "urlLight": "https://mostrador.o-girador.com/guide/mo-07-light.webp",
+            "preferredTheme": "light",
+            "alt": {
+              "fr": "Cartes PublicEventCard à venir et passées sur l’agenda Mostrador",
+              "pt": "Cartões PublicEventCard futuros e passados na agenda do Mostrador"
+            }
+          }
+        },
+        {
+          "id": "mo-08",
+          "code": "MO-08",
+          "poleId": "pole-3",
+          "level": "practice",
+          "shortcut": null,
+          "title": {
+            "fr": "Espace Organisateur Pro & 4 documents téléchargeables",
+            "pt": "Espaço do Contratante & 4 documentos para download"
+          },
+          "goal": {
+            "fr": "Mettre instantanément à disposition des programmateurs tout le dossier technique et presse.",
+            "pt": "Disponibilizar imediatamente aos produtores todo o material técnico e de imprensa."
+          },
+          "context": {
+            "fr": "PublicProDocsSection gère jusqu’à 4 boutons : Dossier de présentation, Fiche technique, Plan de scène et Kit presse.",
+            "pt": "A seção PublicProDocsSection reúne até 4 botões: Portfólio, Ficha técnica, Mapa de palco e Kit imprensa."
+          },
+          "steps": {
+            "fr": [
+              "Déposez vos fichiers à jour dans l’onglet Espace Pro d’Organizador.",
+              "Personnalisez les intitulés si vous souhaitez adapter les libellés à votre discipline.",
+              "Les programmateurs téléchargent directement la dernière version depuis Mostrador."
+            ],
+            "pt": [
+              "Envie seus arquivos atualizados na aba Espaço Pro do Organizador.",
+              "Personalize os títulos conforme a realidade da sua apresentação.",
+              "Produtores baixam sempre a versão mais recente direto pelo Mostrador."
+            ]
+          },
+          "tip": {
+            "fr": "Si aucun document n’est configuré, la section se masque proprement sans bloc vide.",
+            "pt": "Se nenhum documento estiver configurado, a seção se oculta sem deixar espaço vazio."
+          },
+          "diagramId": null,
+          "bridgeId": null,
+          "bridgeAlias": null,
+          "audioSampleUrl": null,
+          "media": {
+            "kind": "image",
+            "urlLight": "https://mostrador.o-girador.com/guide/mo-08-light.webp",
+            "preferredTheme": "light",
+            "alt": {
+              "fr": "Espace Organisateur Pro avec 4 documents téléchargeables sur Mostrador",
+              "pt": "Espaço do Contratante com 4 documentos para download no Mostrador"
+            }
+          }
+        },
+        {
+          "id": "mo-09",
+          "code": "MO-09",
+          "poleId": "pole-3",
+          "level": "studio",
+          "shortcut": null,
+          "title": {
+            "fr": "Formulaire Booking / Devis & Formules de recrutement",
+            "pt": "Formulário de Orçamento & Modalidades de recrutamento"
+          },
+          "goal": {
+            "fr": "Convertir les visites en demandes de concert qualifiées et en nouvelles inscriptions.",
+            "pt": "Transformar visitas em pedidos de show qualificados e novas inscrições."
+          },
+          "context": {
+            "fr": "Le formulaire Booking alimente gigs_pipeline dans Organizador tandis que les cartes Recrutement détaillent vos ateliers et tarifs.",
+            "pt": "O formulário de orçamento alimenta gigs_pipeline no Organizador e os cartões exibem oficinas e valores."
+          },
+          "steps": {
+            "fr": [
+              "Renseignez vos formules (Percussions, Danse, Chant, Soutien) avec descriptions FR / PT-BR.",
+              "Testez l’ouverture de la modale Booking pour vérifier les coordonnées de contact diffusion.",
+              "Retrouvez chaque nouvelle demande directement dans votre tableau Kanban de diffusion."
+            ],
+            "pt": [
+              "Cadastre suas modalidades (Percussão, Dança, Canto, Apoio) com descrições FR / PT-BR.",
+              "Teste o modal de orçamento para validar os contatos de difusão.",
+              "Acompanhe cada pedido diretamente no seu quadro Kanban de difusão."
+            ]
+          },
+          "tip": {
+            "fr": "Ouvrez ou refermez le recrutement selon la période de la saison en un seul interrupteur.",
+            "pt": "Abra ou feche as inscrições conforme o período da temporada com um único controle."
+          },
+          "diagramId": null,
+          "bridgeId": null,
+          "bridgeAlias": null,
+          "audioSampleUrl": null,
+          "media": {
+            "kind": "video",
+            "urlLight": "https://mostrador.o-girador.com/guide/mo-09-light.webm",
+            "preferredTheme": "light",
+            "alt": {
+              "fr": "Formulaire Booking vers gigs_pipeline et cartes formules sur Mostrador",
+              "pt": "Formulário de orçamento para gigs_pipeline e modalidades no Mostrador"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "pole-4",
+      "num": "04",
+      "title": {
+        "fr": "Bénévoles & Ponts Écosystème",
+        "pt": "Voluntários & Pontes do Ecossistema"
+      },
+      "subtitle": {
+        "fr": "Pages publiques /benevoles/:eventId, flux bidirectionnel Organizador et lien Orquestrador.",
+        "pt": "Páginas públicas /benevoles/:eventId, fluxo bidirecional Organizador e ligação Orquestrador."
+      },
+      "cards": [
+        {
+          "id": "mo-10",
+          "code": "MO-10",
+          "poleId": "pole-4",
+          "level": "practice",
+          "shortcut": null,
+          "title": {
+            "fr": "Pages publiques d’appel à bénévoles (/benevoles/:eventId)",
+            "pt": "Páginas públicas de chamado a voluntários (/benevoles/:eventId)"
+          },
+          "goal": {
+            "fr": "Recruter facilement des coups de main extérieurs sur vos festivals et grands cortèges.",
+            "pt": "Recrutar apoio externo com facilidade para festivais e grandes cortejos."
+          },
+          "context": {
+            "fr": "Chaque événement peut exposer une page dédiée présentant les créneaux horaires, quotas restants et questions pratiques.",
+            "pt": "Cada evento pode publicar uma página própria com turnos, vagas disponíveis e perguntas práticas."
+          },
+          "steps": {
+            "fr": [
+              "Activez l’appel public sur la fiche événement dans Organizador et créez vos créneaux bénévoles.",
+              "Partagez le lien /benevoles/:eventId sur vos réseaux et affiches.",
+              "Validez les candidatures reçues dans Organizador et envoyez le Mémo Jour J en un clic."
+            ],
+            "pt": [
+              "Ative o chamado público no evento do Organizador e crie os turnos de voluntariado.",
+              "Compartilhe o link /benevoles/:eventId nas redes e cartazes.",
+              "Valide as inscrições no Organizador e envie o Resumo do Dia em um clique."
+            ]
+          },
+          "tip": {
+            "fr": "Les bénévoles externes n’ont besoin d’aucun compte O Girador pour s’inscrire.",
+            "pt": "Voluntários externos não precisam de conta O Girador para se inscrever."
+          },
+          "diagramId": null,
+          "bridgeId": "pont-organizador-mostrador",
+          "bridgeAlias": null,
+          "audioSampleUrl": null,
+          "media": {
+            "kind": "image",
+            "urlLight": "https://mostrador.o-girador.com/guide/mo-10-light.webp",
+            "preferredTheme": "light",
+            "alt": {
+              "fr": "Page publique d’appel à bénévoles Mostrador avec créneaux horaires",
+              "pt": "Página pública de voluntários Mostrador com turnos e vagas"
+            }
+          }
+        },
+        {
+          "id": "mo-11",
+          "code": "MO-11",
+          "poleId": "pole-4",
+          "level": "studio",
+          "shortcut": null,
+          "title": {
+            "fr": "Pont bidirectionnel Organizador ↔ Mostrador (zéro double saisie)",
+            "pt": "Ponte bidirecional Organizador ↔ Mostrador (zero retrabalho)"
+          },
+          "goal": {
+            "fr": "Comprendre ce qui est publié automatiquement et ce qui revient dans vos outils de gestion.",
+            "pt": "Entender o que vai automaticamente ao ar e o que retorna para a sua gestão interna."
+          },
+          "context": {
+            "fr": "Reçoit : dates publiques, dossiers pro, galerie, formules et thème. Envoie : demandes de devis gigs_pipeline, inscriptions bénévoles et contacts.",
+            "pt": "Recebe: datas públicas, dossiês pro, galeria, modalidades e tema. Envia: pedidos em gigs_pipeline, inscrições de voluntários e contatos."
+          },
+          "steps": {
+            "fr": [
+              "Mettez à jour un événement ou un document PDF une seule fois côté Organizador.",
+              "Actualisez Mostrador : la vitrine reflète instantanément la donnée canonique.",
+              "Traitez chaque formulaire public entrant depuis votre tableau Diffusion ou Événement."
+            ],
+            "pt": [
+              "Atualize um evento ou PDF uma única vez no Organizador.",
+              "Recarregue o Mostrador: a vitrine exibe na hora os dados oficiais.",
+              "Acompanhe cada formulário recebido no painel Difusão ou no evento."
+            ]
+          },
+          "tip": {
+            "fr": "Le domaine canonique de la plateforme est https://o-girador.com avec tolérance entrante sur www.",
+            "pt": "O domínio canônico da plataforma é https://o-girador.com com aceitação automática de www."
+          },
+          "diagramId": null,
+          "bridgeId": "pont-organizador-mostrador",
+          "bridgeAlias": null,
+          "audioSampleUrl": null,
+          "media": {
+            "kind": "image",
+            "urlLight": "https://mostrador.o-girador.com/guide/mo-11-light.webp",
+            "preferredTheme": "light",
+            "alt": {
+              "fr": "Flux bidirectionnel entre Organizador et la vitrine Mostrador",
+              "pt": "Fluxo bidirecional entre Organizador e a vitrine Mostrador"
+            }
+          }
+        },
+        {
+          "id": "mo-12",
+          "code": "MO-12",
+          "poleId": "pole-4",
+          "level": "practice",
+          "shortcut": null,
+          "title": {
+            "fr": "Accès Espace Membre & passerelle réseau Orquestrador",
+            "pt": "Acesso Área do Integrante & conexão Orquestrador"
+          },
+          "goal": {
+            "fr": "Offrir une porte d’entrée discrète aux membres connectés tout en préservant la marque blanche.",
+            "pt": "Oferecer uma entrada discreta para integrantes conectados preservando a marca branca."
+          },
+          "context": {
+            "fr": "Le pied de page discret renvoie vers l’écosystème O Girador (Orquestrador) et le bouton Espace Membre ouvre directement Organizador en SSO.",
+            "pt": "O rodapé discreto conecta ao ecossistema O Girador (Orquestrador) e o acesso abre diretamente o Organizador via SSO."
+          },
+          "steps": {
+            "fr": [
+              "Cliquez sur « Espace Membre » depuis la vitrine pour rejoindre votre groupe dans Organizador.",
+              "Utilisez le lien discret de pied de page pour découvrir les autres applications sur Orquestrador.",
+              "En Mode Démo, basculez entre Mostrador et Organizador sans authentification."
+            ],
+            "pt": [
+              "Clique em « Área do Integrante » na vitrine para entrar no seu grupo no Organizador.",
+              "Use o link discreto do rodapé para conhecer os demais aplicativos no Orquestrador.",
+              "No Modo Demo, alterne entre Mostrador e Organizador sem precisar fazer login."
+            ]
+          },
+          "tip": {
+            "fr": "La sobriété marque blanche garantit que l’attention reste portée sur votre troupe et vos dates.",
+            "pt": "A sobriedade marca branca garante que o foco fique no seu grupo e nas suas apresentações."
+          },
+          "diagramId": null,
+          "bridgeId": "pont-orquestrador-sso-axe",
+          "bridgeAlias": null,
+          "audioSampleUrl": null,
+          "media": {
+            "kind": "image",
+            "urlLight": "https://mostrador.o-girador.com/guide/mo-12-light.webp",
+            "preferredTheme": "light",
+            "alt": {
+              "fr": "Passerelle discrète Mostrador vers Organizador et Orquestrador",
+              "pt": "Ponte discreta do Mostrador para Organizador e Orquestrador"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

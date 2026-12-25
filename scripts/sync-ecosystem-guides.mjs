@@ -10,6 +10,8 @@ import { createServer } from 'vite';
 import { syncAfinadorCarnet } from './guide-sync/syncAfinadorCarnet.mjs';
 import { syncAfinadorGuide } from './guide-sync/syncAfinadorGuide.mjs';
 import { syncOrganizadorPoles } from './guide-sync/syncOrganizadorPoles.mjs';
+import { syncOrganizadorGuide } from './guide-sync/syncOrganizadorGuide.mjs';
+import { syncMostradorGuide } from './guide-sync/syncMostradorGuide.mjs';
 import { syncBulaNotationCarnet } from './guide-sync/syncBulaNotationCarnet.mjs';
 import { syncCantadorCarnet } from './guide-sync/syncCantadorCarnet.mjs';
 import { syncCantadorGuide } from './guide-sync/syncCantadorGuide.mjs';
@@ -44,6 +46,14 @@ async function runSync() {
       orquestradorRoot: ORQUESTRADOR_ROOT,
       server,
     });
+    const organizadorGuideStats = await syncOrganizadorGuide({
+      orquestradorRoot: ORQUESTRADOR_ROOT,
+      server,
+    });
+    const mostradorGuideStats = await syncMostradorGuide({
+      orquestradorRoot: ORQUESTRADOR_ROOT,
+      server,
+    });
     const bulaStats = await syncBulaNotationCarnet({
       orquestradorRoot: ORQUESTRADOR_ROOT,
       server,
@@ -69,6 +79,12 @@ async function runSync() {
     );
     console.log(
       `[sync:guides] Organizador : ${organizadorStats.poleCount} pôles, ${organizadorStats.organizadorGuideCount} guides -> ${organizadorStats.orgOutRel} | Mostrador : ${organizadorStats.mostradorGuideCount} guides -> ${organizadorStats.mosOutRel}`
+    );
+    console.log(
+      `[sync:guides] Organizador Guide : ${organizadorGuideStats.poleCount} pôles, ${organizadorGuideStats.cardCount} fiches, ${organizadorGuideStats.verifiedMediaCount} médias HD Mode Clair vérifiés, ${organizadorGuideStats.bridgeCount} ponts -> ${organizadorGuideStats.outputRel}`
+    );
+    console.log(
+      `[sync:guides] Mostrador Guide : ${mostradorGuideStats.poleCount} pôles, ${mostradorGuideStats.cardCount} fiches, ${mostradorGuideStats.verifiedMediaCount} médias HD Mode Clair vérifiés, ${mostradorGuideStats.bridgeCount} ponts -> ${mostradorGuideStats.outputRel}`
     );
     console.log(
       `[sync:guides] Bula & Notation : ${bulaStats.articleCount} article (${bulaStats.verifiedSymbols} symboles / ${bulaStats.verifiedTechniques} techniques vérifiés) -> ${bulaStats.outputRel}`
